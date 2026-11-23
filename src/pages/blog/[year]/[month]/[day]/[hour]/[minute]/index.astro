@@ -18,8 +18,7 @@ export async function getStaticPaths() {
       props: {
         id: post.id,
         title: post.data.title,
-        description:
-          post.data.excerpt || `Read "${post.data.title}" on ${getSiteName(post.data.language || "en")}.`,
+        description: post.data.excerpt || `Read "${post.data.title}" on ${getSiteName(post.data.language || "en")}.`,
         language: post.data.language || "en",
       },
     };

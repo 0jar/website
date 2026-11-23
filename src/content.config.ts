@@ -1,23 +1,50 @@
-// Content Collections
-// https://docs.astro.build/en/guides/content-collections/
-
+// Content Collections: https://docs.astro.build/en/guides/content-collections/
 import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { glob } from "astro/loaders";
-import { supportedLanguages } from "@/lib/constants";
-type Locale = (typeof supportedLanguages)[number]["code"];
-const localeCodes = supportedLanguages.map(l => l.code);
+import { supportedLanguages, type SupportedLanguage } from "@/lib/constants";
 
-const i18nContent = z.object(Object.fromEntries(localeCodes.map(l => [l, z.string()])) as Record<Locale, z.ZodString>);
+const localeCodes = supportedLanguages.map((l) => l.code);
+
+const i18nContent = z.object(Object.fromEntries(localeCodes.map((l) => [l, z.string()])) as Record<SupportedLanguage, z.ZodString>);
+
 const i18nContentOptional = z.object(
-  Object.fromEntries(localeCodes.map(l => [l, l === "en" ? z.string() : z.string().optional()])) as
-    { en: z.ZodString } & Record<Exclude<Locale, "en">, z.ZodOptional<z.ZodString>>
+  Object.fromEntries(localeCodes.map((l) => [l, l === "en" ? z.string() : z.string().optional()])) as { en: z.ZodString } & Record<
+    Exclude<SupportedLanguage, "en">,
+    z.ZodOptional<z.ZodString>
+  >,
 );
 
 const usesItem = z.object({
   name: z.string(),
   description: z.union([z.string(), i18nContentOptional]).optional(),
   link: z.string().optional(),
+});
+
+const nowSchema = z.object({
+  id: z.number(),
+  category: z.string(),
+  icon: z.string(),
+  image: z.string().optional(),
+  content: i18nContent,
+  contentSecondary: i18nContentOptional.optional(),
+  date: z.string(),
+});
+
+const usesSchema = z.object({
+  title: z.string(),
+  icon: z.string(),
+  items: z.array(usesItem),
+});
+
+const webringsSchema = z.object({
+  name: z.string(),
+  url: z.string(),
+  previous: z.string(),
+  random: z.string().nullable(),
+  next: z.string(),
+  description: z.string().optional(),
+  status: z.enum(["active", "pending"]),
 });
 
 const blog = defineCollection({
@@ -61,68 +88,40 @@ const aboutCommit = defineCollection({
   }),
 });
 
-const nowSchema = z.object({
-    id: z.number(),
-    category: z.string(),
-    icon: z.string(),
-    image: z.string().optional(),
-    content: i18nContent,
-    contentSecondary: i18nContentOptional.optional(),
-    date: z.string(),
-  });
-
 const now = defineCollection({
   loader: glob({ pattern: "**/*.json", base: "src/content/now" }),
   schema: nowSchema,
 });
-
-const usesSchema = z.object({
-    title: z.string(),
-    icon: z.string(),
-    items: z.array(usesItem),
-    subsections: z.array(z.object({
-      title: z.string(),
-      icon: z.string().optional(),
-      items: z.array(usesItem),
-    })).optional(),
-  });
 
 const uses = defineCollection({
   loader: glob({ pattern: ["**/*.json", "!hidden.json"], base: "src/content/uses" }),
   schema: usesSchema,
 });
 
-const webringsSchema = z.object({
-    name: z.string(),
-    url: z.string(),
-    previous: z.string(),
-    random: z.string().nullable(),
-    next: z.string(),
-    description: z.string().optional(),
-    status: z.enum(["active", "pending"]),
-  });
-
 const webrings = defineCollection({
   loader: glob({ pattern: "**/*.json", base: "src/content/webrings" }),
   schema: webringsSchema,
 });
 
-const aboutInterestsSchema = z.object({
+const aboutInterests = defineCollection({
+  loader: glob({ pattern: "**/*.json", base: "src/content/about/interests" }),
+  schema: z.object({
     id: z.string(),
     order: z.number(),
     content: i18nContentOptional,
-  });
-
-const aboutInterests = defineCollection({
-  loader: glob({ pattern: "**/*.json", base: "src/content/about/interests" }),
-  schema: aboutInterestsSchema,
+  }),
 });
 
-export const collections = { blog, scrapbook, aboutCommit, now, uses, webrings, aboutInterests };
-export type I18nContent = Record<Locale, string>;
-export type I18nContentOptional = { en: string } & Partial<Record<Exclude<Locale, "en">, string>>;
+export const collections = {
+  blog,
+  scrapbook,
+  aboutCommit,
+  now,
+  uses,
+  webrings,
+  aboutInterests,
+};
 
-// Infer types directly from Zod schemas to avoid duplication
 export type NowItem = z.infer<typeof nowSchema>;
 export type UsesItem = z.infer<typeof usesItem>;
 export type UsesCategory = z.infer<typeof usesSchema>;

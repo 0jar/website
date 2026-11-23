@@ -4,9 +4,7 @@ import { locales } from "@/i18n/routing";
 import { localePages } from "@/lib/constants";
 
 export function getStaticPaths() {
-  return locales.flatMap((locale) =>
-    localePages.map((page) => ({ params: { locale, page } }))
-  );
+  return locales.flatMap((locale) => localePages.map((page) => ({ params: { locale, page } })));
 }
 
 const views = import.meta.glob<{ default: typeof import("../index.astro").default }>("../*/index.astro");

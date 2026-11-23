@@ -5,8 +5,10 @@ export async function recentTrack() {
   if (/(^|\.)neocities\.org$/.test(location.hostname)) return;
   const url = new URL(services.lastFm.apiUrl);
   url.search = new URLSearchParams({
-    method: "user.getrecenttracks", user: author.lastFmUsername,
-    api_key: services.lastFm.apiKey, limit: "1",
+    method: "user.getrecenttracks",
+    user: author.lastFmUsername,
+    api_key: services.lastFm.apiKey,
+    limit: "1",
   }).toString();
 
   const response = await fetch(url, { signal: AbortSignal.timeout(5000) });
@@ -21,5 +23,12 @@ export async function recentTrack() {
   const timestamp = Number(track?.querySelector("date")?.getAttribute("uts")) * 1000;
   const date = live ? new Date() : new Date(timestamp);
   if (!live && (!timestamp || !Number.isFinite(date.getTime()))) return;
-  return { title, artist, live, date, url: httpUrl(text("url")), image: httpUrl(text('image[size="large"]')) };
+  return {
+    title,
+    artist,
+    live,
+    date,
+    url: httpUrl(text("url")),
+    image: httpUrl(text('image[size="large"]')),
+  };
 }
