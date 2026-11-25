@@ -1,23 +1,187 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import Game2048 from "@/components/game/Game2048";
+import Icon from "@/components/ui/Icon.astro";
+import T from "@/components/ui/T.astro";
+import { t } from "@/i18n";
+
+const lang = Astro.locals.lang;
+const tl = (key: string) => t(lang, `2048.${key}`);
+
+const mobileDirs = [
+  null,
+  { dir: "up", icon: "↑", label: tl("moveUp") },
+  null,
+  { dir: "left", icon: "←", label: tl("moveLeft") },
+  { dir: "down", icon: "↓", label: tl("moveDown") },
+  { dir: "right", icon: "→", label: tl("moveRight") },
+];
+
+const controls = [
+  { keys: ["←", "A"], key: "moveLeft" },
+  { keys: ["→", "D"], key: "moveRight" },
+  { keys: ["↑", "W"], key: "moveUp" },
+  { keys: ["↓", "S"], key: "moveDown" },
+];
 ---
 
-<BaseLayout clientSections={["2048"]} title="2048">
-  <div class="container mx-auto px-4">
-    <div class="relative">
+<BaseLayout title={tl("title")} description={tl("description")}>
+  <div class="container mx-auto px-4 py-8">
+    <div class="max-w-4xl mx-auto">
+      <header class="text-center mb-8">
+        <T key="2048.title" tag="h1" class="text-4xl md:text-5xl font-bold mb-4" />
+        <T key="2048.description" tag="p" class="text-lg text-muted-foreground max-w-2xl mx-auto" />
+      </header>
+
       <noscript>
-        <div class="flex items-center justify-center bg-background/90 p-6">
-          <div class="max-w-4xl w-full bg-card border rounded-lg p-6 text-center">
-            <h1 class="text-2xl font-bold mb-2">JavaScript required</h1>
-            <p class="text-muted-foreground">
-              This game needs JavaScript to run. Please enable JavaScript and reload the page.
-            </p>
-          </div>
+        <div class="mb-8 border-y py-4 text-center">
+          <p class="font-semibold mb-1">JavaScript required</p>
+          <p class="text-sm text-muted-foreground">This game needs JavaScript to run. Please enable JavaScript and reload the page.</p>
         </div>
       </noscript>
 
-      <Game2048 client:only="preact" />
+      <div class="flex flex-col md:flex-row justify-center items-center md:items-start gap-8">
+        <div class="flex flex-col gap-4">
+          <div class="grid grid-cols-2 gap-3 text-center">
+            {
+              [
+                { id: "g2048-score", key: "2048.score" },
+                { id: "g2048-best", key: "2048.best" },
+              ].map(({ id, key }) => (
+                <div class="bg-card border rounded-lg p-3">
+                  <T key={key} tag="h2" class="text-sm font-medium text-muted-foreground" />
+                  <p id={id} class="text-2xl font-bold tabular-nums">
+                    0
+                  </p>
+                </div>
+              ))
+            }
+          </div>
+
+          <div class="bg-card border rounded-lg p-4 relative" role="region" aria-label={tl("title")}>
+            <div class="grid grid-cols-4 gap-2 bg-muted rounded-lg p-2 w-[min(80vw,340px)]" aria-hidden="true">
+              {
+                Array.from({ length: 16 }).map(() => (
+                  <div
+                    data-2048-cell
+                    class="w-16 h-16 sm:w-20 sm:h-20 rounded-lg flex items-center justify-center transition-all duration-150 font-bold text-2xl bg-transparent"
+                  />
+                ))
+              }
+            </div>
+
+            <div
+              id="g2048-win"
+              role="status"
+              class="hidden absolute inset-0 flex flex-col items-center justify-center bg-background/80 backdrop-blur-sm rounded-lg animate-fade-in z-10"
+            >
+              <T key="2048.youWin" tag="h2" class="text-2xl md:text-3xl font-bold mb-3 text-green-500" />
+              <p class="text-base md:text-lg mb-4"><T key="2048.currentScore" />: <span id="g2048-win-score" class="font-bold">0</span></p>
+              <div class="flex gap-3">
+                <button id="g2048-continue" type="button" class="px-4 py-2 border rounded-lg hover:bg-muted transition-colors font-medium">
+                  <T key="2048.keepPlaying" />
+                </button>
+                <button
+                  data-2048-reset
+                  type="button"
+                  class="px-6 py-2 bg-primary text-primary-foreground rounded-lg font-bold hover:bg-primary/95 dark:hover:bg-primary/90 transition-colors"
+                >
+                  <T key="2048.newGame" />
+                </button>
+              </div>
+            </div>
+
+            <div
+              id="g2048-over"
+              role="status"
+              class="hidden absolute inset-0 flex flex-col items-center justify-center bg-background/80 backdrop-blur-sm rounded-lg animate-fade-in z-10"
+            >
+              <T key="2048.gameOver" tag="h2" class="text-2xl md:text-3xl font-bold mb-3 text-red-500" />
+              <p class="text-base md:text-lg mb-4"><T key="2048.finalScore" />: <span id="g2048-over-score" class="font-bold">0</span></p>
+              <button
+                data-2048-reset
+                type="button"
+                class="px-6 py-2 bg-primary text-primary-foreground rounded-lg font-bold hover:bg-primary/95 dark:hover:bg-primary/90 transition-colors"
+              >
+                <T key="2048.tryAgain" />
+              </button>
+            </div>
+          </div>
+
+          <nav class="md:hidden flex justify-center" aria-label="Mobile controls">
+            <div class="grid grid-cols-3 gap-2">
+              {
+                mobileDirs.map((item) =>
+                  item ? (
+                    <button
+                      type="button"
+                      data-2048-dir
+                      data-dir={item.dir}
+                      aria-label={item.label}
+                      class="w-14 h-14 bg-primary text-primary-foreground rounded-lg hover:bg-primary/95 dark:hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center text-xl font-bold"
+                    >
+                      <span aria-hidden="true">{item.icon}</span>
+                    </button>
+                  ) : (
+                    <div />
+                  ),
+                )
+              }
+            </div>
+          </nav>
+
+          <div class="flex gap-2 w-full">
+            <button
+              id="g2048-undo"
+              type="button"
+              disabled
+              class="flex-1 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/95 dark:hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 font-medium"
+            >
+              <Icon name="undo" size={16} />
+              <T key="2048.undo" />
+            </button>
+            <button
+              data-2048-reset
+              type="button"
+              class="flex-1 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/95 dark:hover:bg-primary/90 transition-colors flex items-center justify-center gap-2 font-medium"
+            >
+              <Icon name="refresh-cw" size={16} />
+              <T key="2048.newGame" />
+            </button>
+          </div>
+        </div>
+
+        <aside class="bg-card border rounded-lg p-6 w-full max-w-md">
+          <T key="2048.howToPlay" tag="h2" class="text-xl font-bold mb-3" />
+          <div class="space-y-2.5 text-sm text-muted-foreground">
+            {[1, 2, 3, 4].map((num) => <T key={`2048.instructions${num}`} tag="p" />)}
+          </div>
+
+          <T key="2048.controls" tag="h3" class="text-lg font-bold mt-6 mb-3" />
+          <ul class="space-y-2 text-sm">
+            {
+              controls.map(({ keys, key }) => (
+                <li class="flex items-center gap-2.5">
+                  <div class="flex gap-1" aria-hidden="true">
+                    {keys.map((k) => (
+                      <kbd class="inline-flex w-7 h-7 border bg-muted/60 shadow-[0_2px_0_0_hsl(var(--border))] text-xs items-center justify-center rounded-md font-monaspice font-medium">
+                        {k}
+                      </kbd>
+                    ))}
+                  </div>
+                  <T key={`2048.${key}`} />
+                </li>
+              ))
+            }
+          </ul>
+
+          <T key="2048.touchInstructions" tag="p" class="mt-6 text-sm text-muted-foreground md:hidden" />
+        </aside>
+      </div>
     </div>
   </div>
 </BaseLayout>
+
+<script>
+  import { initGame2048 } from "@/lib/games/game-2048";
+  initGame2048();
+</script>
