@@ -1,0 +1,45 @@
+---
+import Icon from "@/components/ui/Icon.astro";
+
+export interface Props {
+  as?: "button" | "input";
+  id?: string;
+  name?: string;
+  checked?: boolean;
+  disabled?: boolean;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const { as = "button", id, name, checked = false, disabled = false, class: className = "", ...rest } = Astro.props;
+---
+
+{
+  as === "input" ? (
+    <span class:list={["relative inline-flex shrink-0", className]}>
+      <input
+        type="checkbox"
+        id={id}
+        name={name}
+        checked={checked}
+        disabled={disabled}
+        role="switch"
+        class="ui-switch-input absolute inset-0 m-0 opacity-0 cursor-pointer"
+        {...rest}
+      />
+      <span class="ui-switch" aria-hidden="true">
+        <span class="ui-switch-knob">
+          <Icon name="check" size={11} stroke-width="3" class="ui-switch-on" />
+          <Icon name="close" size={11} stroke-width="3" class="ui-switch-off" />
+        </span>
+      </span>
+    </span>
+  ) : (
+    <button type="button" id={id} role="switch" aria-checked={checked ? "true" : "false"} disabled={disabled} class:list={["ui-switch", className]} {...rest}>
+      <span class="ui-switch-knob" aria-hidden="true">
+        <Icon name="check" size={11} stroke-width="3" class="ui-switch-on" />
+        <Icon name="close" size={11} stroke-width="3" class="ui-switch-off" />
+      </span>
+    </button>
+  )
+}

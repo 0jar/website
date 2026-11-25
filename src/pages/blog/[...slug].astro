@@ -1,79 +1,43 @@
 ---
-// Dynamic blog post page
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { render, type CollectionEntry } from "astro:content";
 import ShareButtons from "@/components/blog/ShareButtons.astro";
+import Webmentions from "@/components/blog/Webmentions.astro";
+import Icon from "@/components/ui/Icon.astro";
 import T from "@/components/ui/T.astro";
+import { render, type CollectionEntry } from "astro:content";
 import { t } from "@/i18n";
-import {
-  supportedLanguages,
-  siteUrl,
-  getSiteName,
-  author,
-  routes,
-} from "@/lib/constants";
+import { supportedLanguages, siteUrl, getSiteName, author, routes, flagColors } from "@/lib/constants";
 import { localePath, stripLocale } from "@/i18n/routing";
-import { dateFull } from "@/lib/utils/timezone";
-
+import { formatDate, dateFull } from "@/lib/utils/timezone";
 import { getPublishedPosts, postPath, taxonomyLabel } from "@/lib/blog";
-
-
-
-
-import { fetchWebmentions, type Webmention } from "@/lib/webmentions";
-import { httpUrl as safeUrl } from "@/lib/utils/url";
-
-const lang = Astro.locals?.lang || "en";
+import { fetchWebmentions } from "@/lib/webmentions";
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
-  return posts.map((post: CollectionEntry<"blog">) => ({
-    params: { slug: post.id },
-    props: { post },
-  }));
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 
 interface Props {
   post: CollectionEntry<"blog">;
 }
 
+const lang = Astro.locals.lang;
 const { post } = Astro.props;
 const { Content } = await render(post);
-const {
-  title,
-  excerpt,
-  date,
-  updated,
-  language,
-  tags,
-  categories: rawCategories,
-  readingTime,
-  mood,
-  catApproved,
-  alternates,
-} = post.data;
-const categories = rawCategories?.length
-  ? rawCategories
-  : post.data.category
-    ? [post.data.category]
-    : [];
+const { title, excerpt, date, updated, written, language, tags, categories: rawCategories, readingTime, mood, catApproved, alternates } = post.data;
 
-type TaxonomyMeta = { key: string; label: string };
-
-const categoryMeta = categories.map((c: string) => taxonomyLabel(lang, c, "category"));
-const tagMeta = (tags ?? []).map((t: string) => taxonomyLabel(lang, t, "tag"));
-const taxonomyKeywords = Array.from(new Set([...categoryMeta, ...tagMeta].map(e => e.label)));
+const categories = rawCategories.length ? rawCategories : post.data.category ? [post.data.category] : [];
+const categoryMeta = categories.map((c) => taxonomyLabel(lang, c, "category"));
+const tagMeta = tags.map((tag) => taxonomyLabel(lang, tag, "tag"));
+const taxonomyKeywords = Array.from(new Set([...categoryMeta, ...tagMeta].map((e) => e.label)));
 
 const postUrl = Astro.url.href;
-const postLang = language ?? "en";
-const resolvedSiteName = getSiteName(
-  post.data.language || Astro.locals?.lang || "en",
-);
+const postLang = language || "en";
+const resolvedSiteName = getSiteName(postLang || lang);
 const description = excerpt || `Read "${title}" on ${resolvedSiteName}.`;
 const hasUpdatedDate = Boolean(updated && updated.getTime() > date.getTime());
 
-// Structured data
-const blogPostingStructuredData: Record<string, unknown> = {
+const blogPostingStructuredData = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "@id": `${postUrl}#blogposting`,
@@ -88,147 +52,79 @@ const blogPostingStructuredData: Record<string, unknown> = {
   image: [`${siteUrl}/android-chrome-512x512.png`],
   isAccessibleForFree: true,
   ...(updated && { dateModified: updated.toISOString() }),
-  ...(taxonomyKeywords.length && { keywords: taxonomyKeywords.join(", ") }),
-  ...(categoryMeta.length && {
-    articleSection: categoryMeta
-      .map((entry: TaxonomyMeta) => entry.label)
-      .join(", "),
-  }),
   ...(taxonomyKeywords.length && {
-    about: taxonomyKeywords.map((label) => ({
-      "@type": "Thing",
-      name: label,
-    })),
+    keywords: taxonomyKeywords.join(", "),
+    about: taxonomyKeywords.map((name) => ({ "@type": "Thing", name })),
   }),
-  ...(readingTime && {
-    timeRequired: `PT${Math.max(1, Math.round(readingTime))}M`,
-  }),
+  ...(categoryMeta.length && { articleSection: categoryMeta.map((e) => e.label).join(", ") }),
+  ...(readingTime && { timeRequired: `PT${Math.max(1, Math.round(readingTime))}M` }),
 };
 
 const postMetaTags = [
   { property: "article:published_time", content: date.toISOString() },
-  ...(updated
-    ? [{ property: "article:modified_time", content: updated.toISOString() }]
-    : []),
-  ...categoryMeta.map((entry: TaxonomyMeta) => ({
-    property: "article:section",
-    content: entry.label,
-  })),
-  ...tagMeta.map((entry: TaxonomyMeta) => ({
-    property: "article:tag",
-    content: entry.label,
-  })),
+  ...(updated ? [{ property: "article:modified_time", content: updated.toISOString() }] : []),
+  ...categoryMeta.map((e) => ({ property: "article:section", content: e.label })),
+  ...tagMeta.map((e) => ({ property: "article:tag", content: e.label })),
 ];
 
-// Post navigation
 const sortedPosts = await getPublishedPosts();
-const currentIndex = sortedPosts.findIndex(
-  (p: CollectionEntry<"blog">) => p.id === post.id,
-);
-const prevPost =
-  currentIndex < sortedPosts.length - 1 ? sortedPosts[currentIndex + 1] : null;
+const currentIndex = sortedPosts.findIndex((p) => p.id === post.id);
+const prevPost = currentIndex < sortedPosts.length - 1 ? sortedPosts[currentIndex + 1] : null;
 const nextPost = currentIndex > 0 ? sortedPosts[currentIndex - 1] : null;
 
-// Webmentions
-const webmentionPath = stripLocale(new URL(postUrl).pathname);
+const alternatePosts = sortedPosts.filter((p) => alternates?.some((a) => a.slug === p.id));
+const languagePaths = Object.fromEntries([post, ...alternatePosts].map((p) => [p.data.language, postPath(p, p.data.language)]));
+
 const webmentionUrl = import.meta.env.DEV ? new URL(siteUrl) : new URL(postUrl);
-webmentionUrl.pathname = webmentionPath;
+webmentionUrl.pathname = stripLocale(new URL(postUrl).pathname);
 webmentionUrl.search = "";
 webmentionUrl.hash = "";
-const webmentionTarget = webmentionUrl.href.endsWith("/")
-  ? webmentionUrl.href
-  : `${webmentionUrl.href}/`;
-const skipWebmentions = process.env.SKIP_WEBMENTIONS === "1";
-const webmentions = skipWebmentions
-  ? []
-  : await fetchWebmentions(webmentionTarget);
-
-const wmLikes = webmentions.filter((wm) => wm["wm-property"] === "like-of");
-const wmReposts = webmentions.filter((wm) => wm["wm-property"] === "repost-of");
-const wmReplies = webmentions.filter(
-  (wm) => wm["wm-property"] === "in-reply-to",
-);
-const wmMentions = webmentions.filter(
-  (wm) => wm["wm-property"] === "mention-of",
-);
-const hasWebmentions = webmentions.length > 0;
-
-interface ReplyThread {
-  parent: Webmention;
-  replies: Webmention[];
-}
-
-const threadMap = new Map<string, ReplyThread>();
-wmReplies.forEach((wm) => {
-  const source = wm["wm-source"] || "";
-  const prefix = source.substring(0, source.lastIndexOf("/")) || source;
-  const thread = threadMap.get(prefix);
-  if (thread) thread.replies.push(wm);
-  else threadMap.set(prefix, { parent: wm, replies: [] });
-});
-const replyThreads = Array.from(threadMap.values());
-
-// Helper: format date for display
-const formatDate = (d: Date) => d.toLocaleDateString("en", dateFull);
+const webmentionTarget = webmentionUrl.href.endsWith("/") ? webmentionUrl.href : `${webmentionUrl.href}/`;
+const webmentions = process.env.SKIP_WEBMENTIONS === "1" ? [] : await fetchWebmentions(webmentionTarget);
 ---
 
 <BaseLayout
   title={title}
   description={description}
   lang={lang}
-  languagePaths={Object.fromEntries([post, ...sortedPosts.filter(p => alternates?.some(a => a.slug === p.id))]
-    .map(p => [p.data.language, postPath(p, p.data.language)]))}
+  languagePaths={languagePaths}
   structuredData={blogPostingStructuredData}
   canonicalUrl={postUrl}
   ogType="article"
   keywords={[title, ...taxonomyKeywords]}
   metaTags={postMetaTags}
 >
+  <div id="reading-progress" aria-hidden="true"></div>
   <article lang={postLang} class="h-entry container mx-auto px-4 py-8 lg:py-12 max-w-3xl">
-    <header class="mb-8">
+    <header class="mb-8 pb-6 border-b border-dashed">
       <div class="text-sm text-muted-foreground mb-4">
-        <a
-          href={localePath(lang, routes.blog)}
-          class="hover:text-primary transition-colors"
-        >
-          ← <T key="blog.back" />
+        <a href={localePath(lang, routes.blog)} class="group inline-flex items-center gap-1 hover:text-primary transition-colors">
+          <span class="transition-transform group-hover:-translate-x-0.5" aria-hidden="true">←</span>
+          <T key="blog.back" />
         </a>
       </div>
 
-      <h1 class="p-name text-3xl md:text-4xl font-bold mb-4">{title}</h1>
-      {excerpt && (
-        <div class="p-summary mb-6 p-4 rounded-lg bg-muted/40 border-l-4 border-l-primary text-muted-foreground leading-relaxed">
-          <strong class="text-foreground font-semibold mr-1">TL;DR:</strong> {excerpt}
-        </div>
-      )}
-      <a href={postUrl} class="u-url u-uid hidden" aria-hidden="true"
-        >{postUrl}</a
-      >
+      <h1 class="p-name text-3xl md:text-4xl font-bold mb-3">{title}</h1>
+      {excerpt && <p class="p-summary text-lg text-muted-foreground leading-relaxed mb-5">{excerpt}</p>}
+      <a href={postUrl} class="u-url u-uid hidden" aria-hidden="true">{postUrl}</a>
 
-      <div
-        class="flex flex-wrap items-center gap-3 text-sm text-muted-foreground"
-      >
+      <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-muted-foreground">
         <span>
           <T key="blog.postedOn" />{" "}
-          <time
-            class="dt-published"
-            datetime={date.toISOString()}
-            data-date={date.toISOString()}
-          >
-            {formatDate(date)}
+          <time class="dt-published" datetime={date.toISOString()} data-date={date.toISOString()}>
+            {formatDate(date, lang, dateFull)}
           </time>
         </span>
         {
-          post.data.written && (
+          written && (
             <>
-              <span aria-hidden="true">•</span>
+              <span aria-hidden="true" class="text-border">
+                |
+              </span>
               <span>
                 <T key="blog.writtenOn" />{" "}
-                <time
-                  datetime={post.data.written.toISOString()}
-                  data-date={post.data.written.toISOString()}
-                >
-                  {formatDate(post.data.written)}
+                <time datetime={written.toISOString()} data-date={written.toISOString()}>
+                  {formatDate(written, lang, dateFull)}
                 </time>
               </span>
             </>
@@ -237,29 +133,26 @@ const formatDate = (d: Date) => d.toLocaleDateString("en", dateFull);
         {
           hasUpdatedDate && updated && (
             <>
-              <span aria-hidden="true">•</span>
+              <span aria-hidden="true" class="text-border">
+                |
+              </span>
               <span>
                 <T key="now.lastUpdated" />{" "}
-                <time
-                  class="dt-updated"
-                  datetime={updated.toISOString()}
-                  data-date={updated.toISOString()}
-                >
-                  {formatDate(updated)}
+                <time class="dt-updated" datetime={updated.toISOString()} data-date={updated.toISOString()}>
+                  {formatDate(updated, lang, dateFull)}
                 </time>
               </span>
             </>
           )
         }
-        <span aria-hidden="true">•</span>
-        <span
-          ><span id="reading-time-value">{readingTime || 5}</span>
-          <T key="blog.minRead" /></span
-        >
+        <span aria-hidden="true" class="text-border">|</span>
+        <span>{readingTime || 5} <T key="blog.minRead" /></span>
         {
           mood && (
             <>
-              <span aria-hidden="true">•</span>
+              <span aria-hidden="true" class="text-border">
+                |
+              </span>
               <span>
                 <T key="blog.mood" />: {mood}
               </span>
@@ -269,9 +162,12 @@ const formatDate = (d: Date) => d.toLocaleDateString("en", dateFull);
         {
           catApproved && (
             <>
-              <span aria-hidden="true">•</span>
-              <span title="Cat approved!" aria-label="Cat approved">
-                🐱 ✓
+              <span aria-hidden="true" class="text-border">
+                |
+              </span>
+              <span class="inline-flex items-center gap-1">
+                <Icon name="cat" size={14} />
+                <T key="blog.cat" />
               </span>
             </>
           )
@@ -280,17 +176,18 @@ const formatDate = (d: Date) => d.toLocaleDateString("en", dateFull);
 
       {
         [
-          { items: tags, meta: tagMeta, type: "tag" },
-          { items: categories, meta: categoryMeta, type: "category" }
-        ].map(({ items, meta, type }) => items?.length > 0 && (
-          <div class="flex gap-2 flex-wrap mb-2" role="list" aria-label={t(lang, `blog.${type}`)}>
-            {meta.map((entry: TaxonomyMeta) => (
-              <span role="listitem" class={`p-category text-xs px-2 py-1 rounded text-muted-foreground hidden ${type === 'category' ? 'border' : 'bg-muted'}`} aria-hidden="true">
-                {entry.label}
-              </span>
-            ))}
-          </div>
-        ))
+          { items: tagMeta, type: "tag" },
+          { items: categoryMeta, type: "category" },
+        ].map(
+          ({ items, type }) =>
+            items.length > 0 && (
+              <div class="hidden" aria-hidden="true" data-taxonomy={type}>
+                {items.map((entry) => (
+                  <span class="p-category">{entry.label}</span>
+                ))}
+              </div>
+            ),
+        )
       }
 
       <div class="mt-6">
@@ -298,19 +195,23 @@ const formatDate = (d: Date) => d.toLocaleDateString("en", dateFull);
       </div>
 
       {
-        (alternates && alternates.length > 0) && (
-          <div class="mt-4 p-3 rounded-lg bg-muted/50 border" aria-label="Language alternates">
-            <T key="blog.availableIn" class="text-sm text-muted-foreground" />
-            <span class="text-sm text-muted-foreground"> </span>
-            {alternates.map((alt: { slug: string; language: string }, i: number) => (
-              <>
-                <a href={`/blog/${alt.slug}/`} hreflang={alt.language} class="text-sm text-primary hover:underline">
-                  {supportedLanguages.find((l) => l.code === alt.language)?.name || alt.language.toUpperCase()}
-                </a>
-                {alternates && i < alternates.length - 1 && <span class="text-muted-foreground">, </span>}
-              </>
-            ))}
-          </div>
+        alternates && alternates.length > 0 && (
+          <p class="mt-4 text-sm text-muted-foreground" aria-label={t(lang, "blog.availableIn")}>
+            <T key="blog.availableIn" />{" "}
+            {alternates.map((alt, i) => {
+              const target = sortedPosts.find((p) => p.id === alt.slug);
+              const href = target ? postPath(target, alt.language) : `/blog/${alt.slug}/`;
+              const name = supportedLanguages.find((l) => l.code === alt.language)?.name || alt.language.toUpperCase();
+              return (
+                <>
+                  <a href={href} hreflang={alt.language} class="text-primary hover:underline">
+                    {name}
+                  </a>
+                  {i < alternates.length - 1 && <span>, </span>}
+                </>
+              );
+            })}
+          </p>
         )
       }
     </header>
@@ -323,238 +224,146 @@ const formatDate = (d: Date) => d.toLocaleDateString("en", dateFull);
       <Content />
     </div>
 
-    <!-- Webmentions -->
-    <section class="mt-12 pt-8 border-t" aria-labelledby="webmentions-heading">
-      <h2 id="webmentions-heading" class="text-2xl font-bold mb-6">
-        <T key="blog.webmentions" />
-      </h2>
+    <template id="blog-copy-btn-tpl">
+      <button type="button" class="copy-button" title="Copy to clipboard">
+        <Icon name="copy" size={16} class="copy-icon" />
+        <Icon name="check" size={16} class="check-icon hidden" />
+      </button>
+    </template>
 
-      {
-        hasWebmentions ? (
-          <div class="space-y-8">
-            {/* Likes & Reposts */}
-            {
-              [
-                { items: wmLikes, icon: "❤️", key: "Like" },
-                { items: wmReposts, icon: "🔁", key: "Repost" }
-              ].map(({ items, icon, key }) => items.length > 0 && (
-                <div>
-                  <h3 class="text-sm font-semibold text-muted-foreground mb-3">
-                    {icon} {items.length} <T key={`blog.webmention${key}`} />
-                  </h3>
-                  <div class="flex flex-wrap gap-1" role="list" aria-label={t(lang, `blog.webmention${key}`)}>
-                    {items.map((wm) => (
-                      <a role="listitem" href={safeUrl(wm.author?.url || wm.url)} target="_blank" rel="noopener noreferrer" title={wm.author?.name || "Anonymous"} class="block">
-                        {wm.author?.photo ? (
-                          <img src={safeUrl(wm.author.photo)} alt={`Avatar of ${wm.author?.name || "Anonymous"}`} width="32" height="32" class="rounded-full bg-muted" loading="lazy" />
-                        ) : (
-                          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-muted text-xs font-medium">{(wm.author?.name || "?")[0].toUpperCase()}</span>
-                        )}
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              ))
-            }
+    <Webmentions webmentions={webmentions} lang={lang} />
 
-            {/* Replies */}
-            {replyThreads.length > 0 && (
-              <div>
-                <h3 class="text-sm font-semibold text-muted-foreground mb-3">
-                  💬 {wmReplies.length} <T key="blog.webmentionReply" />
-                </h3>
-                <ol class="space-y-6" aria-label={t(lang, "blog.webmentionReply")}>
-                  {replyThreads.map((thread) => (
-                    <li>
-                      <div class="flex gap-3 p-3 rounded-lg bg-muted/30">
-                        <a href={safeUrl(thread.parent.author?.url)} target="_blank" rel="noopener noreferrer" class="shrink-0">
-                          {thread.parent.author?.photo ? (
-                            <img src={safeUrl(thread.parent.author.photo)} alt={`Avatar of ${thread.parent.author?.name || "Anonymous"}`} width="40" height="40" class="rounded-full bg-muted" loading="lazy" />
-                          ) : (
-                            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-muted text-sm font-medium">
-                              {(thread.parent.author?.name || "?")[0].toUpperCase()}
-                            </span>
-                          )}
-                        </a>
-                        <div class="min-w-0">
-                          <div class="flex items-baseline gap-2 text-sm">
-                            <a href={safeUrl(thread.parent.author?.url)} target="_blank" rel="noopener noreferrer" class="font-semibold hover:underline truncate">
-                              {thread.parent.author?.name || "Anonymous"}
-                            </a>
-                            {thread.parent.published && (
-                              <time class="text-xs text-muted-foreground shrink-0" datetime={thread.parent.published}>
-                                {formatDate(new Date(thread.parent.published))}
-                              </time>
-                            )}
-                          </div>
-                          {thread.parent.content?.text && (
-                            <p class="mt-1 text-sm text-muted-foreground line-clamp-3">{thread.parent.content.text}</p>
-                          )}
-                          {thread.parent.url && (
-                            <a href={safeUrl(thread.parent.url)} target="_blank" rel="noopener noreferrer" aria-label="Link to reply" class="text-xs text-primary hover:underline mt-1 inline-block">↗</a>
-                          )}
-                        </div>
-                      </div>
-
-                      {thread.replies.length > 0 && (
-                        <ol class="mt-3 space-y-3 pl-4 md:pl-6 border-l-2 border-muted/50 ml-4 md:ml-6">
-                          {thread.replies.map((reply) => (
-                            <li class="flex gap-3 p-3 rounded-lg bg-muted/20">
-                              <a href={safeUrl(reply.author?.url)} target="_blank" rel="noopener noreferrer" class="shrink-0">
-                                {reply.author?.photo ? (
-                                  <img src={safeUrl(reply.author.photo)} alt={`Avatar of ${reply.author?.name || "Anonymous"}`} width="32" height="32" class="rounded-full bg-muted" loading="lazy" />
-                                ) : (
-                                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-muted text-sm font-medium">
-                                    {(reply.author?.name || "?")[0].toUpperCase()}
-                                  </span>
-                                )}
-                              </a>
-                              <div class="min-w-0">
-                                <div class="flex items-baseline gap-2 text-sm">
-                                  <a href={safeUrl(reply.author?.url)} target="_blank" rel="noopener noreferrer" class="font-semibold hover:underline truncate">
-                                    {reply.author?.name || "Anonymous"}
-                                  </a>
-                                  {reply.published && (
-                                    <time class="text-xs text-muted-foreground shrink-0" datetime={reply.published}>
-                                      {formatDate(new Date(reply.published))}
-                                    </time>
-                                  )}
-                                </div>
-                                {reply.content?.text && (
-                                  <p class="mt-1 text-sm text-muted-foreground line-clamp-3">{reply.content.text}</p>
-                                )}
-                                {reply.url && (
-                                  <a href={safeUrl(reply.url)} target="_blank" rel="noopener noreferrer" aria-label="Link to reply" class="text-xs text-primary hover:underline mt-1 inline-block">↗</a>
-                                )}
-                              </div>
-                            </li>
-                          ))}
-                        </ol>
-                      )}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            )}
-
-            {/* Mentions */}
-            {wmMentions.length > 0 && (
-              <div>
-                <h3 class="text-sm font-semibold text-muted-foreground mb-3">
-                  🔗 {wmMentions.length} <T key="blog.webmentionMention" />
-                </h3>
-                <ul class="space-y-2" aria-label={t(lang, "blog.webmentionMention")}>
-                  {wmMentions.map((wm) => (
-                    <li class="flex items-center gap-2 text-sm">
-                      {wm.author?.photo ? (
-                        <img src={safeUrl(wm.author.photo)} alt={`Avatar of ${wm.author?.name || "Anonymous"}`} width="24" height="24" class="rounded-full bg-muted" loading="lazy" />
-                      ) : (
-                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-muted text-[10px] font-medium">
-                          {(wm.author?.name || "?")[0].toUpperCase()}
-                        </span>
-                      )}
-                      <a href={safeUrl(wm.url)} target="_blank" rel="noopener noreferrer" class="text-primary hover:underline truncate">
-                        {wm.author?.name || wm.url}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-        ) : (
-          <p class="text-muted-foreground">
-            <T key="blog.webmentionsNone" />
-          </p>
-        )
-      }
-    </section>
-
-    <!-- Post navigation -->
     <nav class="mt-12 pt-8 border-t" aria-label="Post navigation">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {prevPost && (
-          <a href={postPath(prevPost, lang)} rel="prev" class="group p-4 border rounded-lg hover:border-primary/50 transition-colors">
-            <div class="text-xs text-muted-foreground mb-1">← <T key="blog.prev" /></div>
-            <p class="font-medium group-hover:text-primary transition-colors line-clamp-1">{prevPost.data.title}</p>
-          </a>
-        )}
-        {nextPost && (
-          <a href={postPath(nextPost, lang)} rel="next" class="group p-4 border rounded-lg hover:border-primary/50 transition-colors md:text-right md:ml-auto w-full">
-            <div class="text-xs text-muted-foreground mb-1"><T key="blog.next" /> →</div>
-            <p class="font-medium group-hover:text-primary transition-colors line-clamp-1">{nextPost.data.title}</p>
-          </a>
-        )}
+        {
+          prevPost && (
+            <a href={postPath(prevPost, lang)} rel="prev" class="group p-3 -mx-3 md:mx-0 rounded-xl hover:bg-muted/40 transition-colors">
+              <div class="text-xs text-muted-foreground mb-1 inline-flex items-center gap-1">
+                <span class="transition-transform group-hover:-translate-x-0.5" aria-hidden="true">
+                  ←
+                </span>
+                <T key="blog.prev" />
+              </div>
+              <p class="font-medium group-hover:text-primary transition-colors line-clamp-1">{prevPost.data.title}</p>
+            </a>
+          )
+        }
+        {
+          nextPost && (
+            <a
+              href={postPath(nextPost, lang)}
+              rel="next"
+              class="group p-3 -mx-3 md:mx-0 rounded-xl hover:bg-muted/40 transition-colors md:text-right md:ml-auto w-full"
+            >
+              <div class="text-xs text-muted-foreground mb-1 inline-flex items-center gap-1 md:justify-end">
+                <T key="blog.next" />
+                <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">
+                  →
+                </span>
+              </div>
+              <p class="font-medium group-hover:text-primary transition-colors line-clamp-1">{nextPost.data.title}</p>
+            </a>
+          )
+        }
       </div>
     </nav>
   </article>
 </BaseLayout>
 
+<style define:vars={{ flagPink: flagColors.pink, flagPurple: flagColors.purple, flagBlue: flagColors.blue }}>
+  #reading-progress {
+    position: fixed;
+    inset-inline: 0;
+    top: calc(4rem + 1px);
+    height: 1px;
+    z-index: 40;
+    pointer-events: none;
+    background: linear-gradient(90deg, var(--flagPink), var(--flagPurple), var(--flagBlue));
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      @keyframes reading-progress {
+        from {
+          transform: scaleX(0);
+        }
+        to {
+          transform: scaleX(1);
+        }
+      }
+
+      #reading-progress {
+        animation: reading-progress auto linear;
+        animation-timeline: scroll(root);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #reading-progress {
+      display: none;
+    }
+  }
+
+  :global(.reduce-motion) #reading-progress {
+    display: none;
+  }
+</style>
+
 <script>
   import { getPageLocale } from "@/i18n/client";
-  import { updateDateElements, dateFull } from "@/lib/utils/timezone";
+  import { bindTimezoneUpdates, dateFull } from "@/lib/utils/timezone";
+  import { bindCopyFeedback } from "@/lib/utils/clipboard";
 
-  updateDateElements(document, getPageLocale(), dateFull);
+  bindTimezoneUpdates(document, getPageLocale(), dateFull);
 
-  const copyIcon =
-    '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>';
-  const checkIcon =
-    '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
-
-  async function copyHandler(
-    button: HTMLButtonElement,
-    text: string,
-  ): Promise<void> {
-    if (!text?.trim()) return;
-    try {
-      await navigator.clipboard.writeText(text);
-      button.classList.add("copied");
-      button.innerHTML = checkIcon;
-      setTimeout(() => {
-        button.classList.remove("copied");
-        button.innerHTML = copyIcon;
-      }, 2000);
-    } catch (err) {
-      console.error("Copy failed:", err);
-    }
-  }
-
-  function initMarkdownEnhancements() {
-    document.querySelectorAll('.blog-content pre, .blog-content blockquote').forEach(node => {
-      if (node.querySelector('.copy-button')) return;
-      const btn = document.createElement('button');
-      btn.className = 'copy-button';
-      btn.type = 'button';
-      btn.ariaLabel = node.tagName === 'PRE' ? 'Copy code' : 'Copy quote';
-      btn.title = 'Copy to clipboard';
-      btn.innerHTML = copyIcon;
+  const tpl = document.getElementById("blog-copy-btn-tpl") as HTMLTemplateElement | null;
+  if (tpl) {
+    document.querySelectorAll(".blog-content pre, .blog-content blockquote").forEach((node) => {
+      if (node.querySelector(".copy-button")) return;
+      const btn = tpl.content.firstElementChild!.cloneNode(true) as HTMLButtonElement;
+      btn.ariaLabel = node.tagName === "PRE" ? "Copy code" : "Copy quote";
       node.appendChild(btn);
-    });
-
-    document.querySelectorAll('.blog-content p > img:only-child').forEach(img => {
-      const imgEl = img as HTMLImageElement;
-      if (!imgEl.alt) return;
-      const p = imgEl.parentElement;
-      if (!p || p.textContent?.trim()) return; 
-      
-      const figure = document.createElement('figure');
-      const figcaption = document.createElement('figcaption');
-      figcaption.textContent = imgEl.alt;
-      
-      figure.appendChild(imgEl.cloneNode(true));
-      figure.appendChild(figcaption);
-      p.replaceWith(figure);
+      const copyIcon = btn.querySelector(".copy-icon");
+      const checkIcon = btn.querySelector(".check-icon");
+      bindCopyFeedback(
+        btn,
+        () => (node.querySelector("code")?.textContent || node.textContent || "").trim(),
+        () => {
+          btn.classList.add("copied");
+          copyIcon?.classList.add("hidden");
+          checkIcon?.classList.remove("hidden");
+          return () => {
+            btn.classList.remove("copied");
+            copyIcon?.classList.remove("hidden");
+            checkIcon?.classList.add("hidden");
+          };
+        },
+      );
     });
   }
 
-  initMarkdownEnhancements();
-  document.addEventListener('astro:page-load', initMarkdownEnhancements);
-
-  document.addEventListener("click", (e) => {
-    const btn = (e.target as Element).closest(".copy-button") as HTMLButtonElement | null;
-    if (btn && btn.parentElement) {
-      const text = btn.parentElement.querySelector("code")?.textContent || btn.parentElement.textContent || "";
-      copyHandler(btn, text);
-    }
+  document.querySelectorAll<HTMLImageElement>(".blog-content p > img:only-child").forEach((img) => {
+    const p = img.parentElement;
+    if (!img.alt || !p || p.textContent?.trim()) return;
+    const figure = document.createElement("figure");
+    const figcaption = document.createElement("figcaption");
+    figcaption.textContent = img.alt;
+    figure.append(img.cloneNode(true), figcaption);
+    p.replaceWith(figure);
   });
+
+  const progressBar = document.getElementById("reading-progress");
+  if (progressBar && !CSS.supports("animation-timeline", "scroll()") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const updateProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+      progressBar.style.transform = `scaleX(${ratio})`;
+    };
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress, { passive: true });
+    updateProgress();
+  }
 </script>

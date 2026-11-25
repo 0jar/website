@@ -1,0 +1,173 @@
+---
+import T from "@/components/ui/T.astro";
+import { t } from "@/i18n";
+import { httpUrl as safeUrl } from "@/lib/utils/url";
+import { formatDate, dateFull } from "@/lib/utils/timezone";
+import type { Webmention } from "@/lib/webmentions";
+
+interface Props {
+  webmentions: Webmention[];
+  lang: string;
+}
+
+const { webmentions, lang } = Astro.props;
+
+const likes = webmentions.filter((wm) => wm["wm-property"] === "like-of");
+const reposts = webmentions.filter((wm) => wm["wm-property"] === "repost-of");
+const replies = webmentions.filter((wm) => wm["wm-property"] === "in-reply-to");
+const mentions = webmentions.filter((wm) => wm["wm-property"] === "mention-of");
+
+interface ReplyThread {
+  parent: Webmention;
+  replies: Webmention[];
+}
+
+const threadMap = new Map<string, ReplyThread>();
+for (const wm of replies) {
+  const source = wm["wm-source"] || "";
+  const prefix = source.substring(0, source.lastIndexOf("/")) || source;
+  const thread = threadMap.get(prefix);
+  if (thread) thread.replies.push(wm);
+  else threadMap.set(prefix, { parent: wm, replies: [] });
+}
+const replyThreads = Array.from(threadMap.values());
+const authorName = (wm: Webmention) => wm.author?.name || "Anonymous";
+---
+
+<section class="mt-12 pt-8 border-t" aria-labelledby="webmentions-heading">
+  <h2 id="webmentions-heading" class="text-2xl font-bold mb-6">
+    <T key="blog.webmentions" />
+  </h2>
+
+  {
+    webmentions.length > 0 ? (
+      <div class="space-y-8">
+        {[
+          { items: likes, key: "Like" },
+          { items: reposts, key: "Repost" },
+        ].map(
+          ({ items, key }) =>
+            items.length > 0 && (
+              <div>
+                <h3 class="text-sm font-semibold text-muted-foreground mb-3">
+                  {items.length} <T key={`blog.webmention${key}`} />
+                </h3>
+                <ul class="flex flex-wrap gap-1.5 list-none p-0 m-0" role="list" aria-label={t(lang, `blog.webmention${key}`)}>
+                  {items.map((wm) => (
+                    <li>
+                      <a
+                        href={safeUrl(wm.author?.url || wm.url)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={authorName(wm)}
+                        class="block transition-transform hover:-translate-y-0.5"
+                      >
+                        {wm.author?.photo ? (
+                          <img src={safeUrl(wm.author.photo)} alt={authorName(wm)} width="32" height="32" class="rounded-full bg-muted" loading="lazy" />
+                        ) : (
+                          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-muted text-xs font-medium" aria-label={authorName(wm)}>
+                            {authorName(wm)[0].toUpperCase()}
+                          </span>
+                        )}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ),
+        )}
+
+        {replyThreads.length > 0 && (
+          <div>
+            <h3 class="text-sm font-semibold text-muted-foreground mb-3">
+              {replies.length} <T key="blog.webmentionReply" />
+            </h3>
+            <ol class="divide-y divide-dashed border-t list-none p-0 m-0" aria-label={t(lang, "blog.webmentionReply")}>
+              {replyThreads.map((thread) => (
+                <li class="py-4">
+                  {[thread.parent, ...thread.replies].map((wm, idx) => (
+                    <div class:list={["flex gap-3", idx > 0 && "mt-3 ml-5 md:ml-7 pl-4 border-l-2 border-border"]}>
+                      <a href={safeUrl(wm.author?.url)} target="_blank" rel="noopener noreferrer" class="shrink-0" aria-label={authorName(wm)}>
+                        {wm.author?.photo ? (
+                          <img
+                            src={safeUrl(wm.author.photo)}
+                            alt=""
+                            width={idx === 0 ? 36 : 28}
+                            height={idx === 0 ? 36 : 28}
+                            class="rounded-full bg-muted"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <span
+                            class:list={[
+                              "inline-flex items-center justify-center rounded-full bg-muted text-sm font-medium",
+                              idx === 0 ? "w-9 h-9" : "w-7 h-7",
+                            ]}
+                          >
+                            {authorName(wm)[0].toUpperCase()}
+                          </span>
+                        )}
+                      </a>
+                      <div class="min-w-0">
+                        <div class="flex items-baseline gap-2 text-sm">
+                          <a href={safeUrl(wm.author?.url)} target="_blank" rel="noopener noreferrer" class="font-semibold hover:underline truncate">
+                            {authorName(wm)}
+                          </a>
+                          {wm.published && (
+                            <time class="text-xs text-muted-foreground shrink-0" datetime={wm.published} data-date={wm.published}>
+                              {formatDate(wm.published, lang, dateFull)}
+                            </time>
+                          )}
+                        </div>
+                        {wm.content?.text && <p class="mt-1 text-sm text-muted-foreground line-clamp-3">{wm.content.text}</p>}
+                        {wm.url && (
+                          <a
+                            href={safeUrl(wm.url)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Link to reply"
+                            class="text-xs text-primary hover:underline mt-1 inline-block"
+                          >
+                            ↗
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+
+        {mentions.length > 0 && (
+          <div>
+            <h3 class="text-sm font-semibold text-muted-foreground mb-3">
+              {mentions.length} <T key="blog.webmentionMention" />
+            </h3>
+            <ul class="space-y-2 list-none p-0 m-0" role="list" aria-label={t(lang, "blog.webmentionMention")}>
+              {mentions.map((wm) => (
+                <li class="flex items-center gap-2 text-sm">
+                  {wm.author?.photo ? (
+                    <img src={safeUrl(wm.author.photo)} alt="" width="24" height="24" class="rounded-full bg-muted" loading="lazy" />
+                  ) : (
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-muted text-[10px] font-medium" aria-hidden="true">
+                      {authorName(wm)[0].toUpperCase()}
+                    </span>
+                  )}
+                  <a href={safeUrl(wm.url)} target="_blank" rel="noopener noreferrer" class="text-primary hover:underline truncate">
+                    {wm.author?.name || wm.url}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    ) : (
+      <p class="text-muted-foreground">
+        <T key="blog.webmentionsNone" />
+      </p>
+    )
+  }
+</section>

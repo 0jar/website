@@ -1,174 +1,184 @@
 ---
 import Icon from "@/components/ui/Icon.astro";
+import Switch from "@/components/ui/Switch.astro";
 import T from "@/components/ui/T.astro";
+import type { IconName } from "@/lib/constants/icons";
 
-const focusBase = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+const segBtnCls = "ui-segmented-btn py-1 text-xs";
 
+const toggles: readonly { id: string; i18n: string; defaultOn: boolean; icon: IconName }[] = [
+  {
+    id: "settings-shortcuts-toggle",
+    i18n: "keyboardShortcuts.title",
+    defaultOn: true,
+    icon: "keyboard",
+  },
+  { id: "settings-stars-toggle", i18n: "settings.stars", defaultOn: true, icon: "stars" },
+  { id: "settings-motion-toggle", i18n: "settings.reduceMotion", defaultOn: false, icon: "motion" },
+  {
+    id: "settings-contrast-toggle",
+    i18n: "settings.highContrast",
+    defaultOn: false,
+    icon: "contrast",
+  },
+];
 
-// Toggle switch class constants
-const toggleBase = "settings-toggle relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border border-border transition-colors";
-const knobBase = "pointer-events-none block size-4 rounded-full shadow-sm transition-transform";
-const toggleCls = (on: boolean) => `${toggleBase} ${on ? "bg-primary" : "bg-muted"}`;
-const knobCls = (on: boolean) => `${knobBase} ${on ? "bg-white translate-x-4" : "bg-muted-foreground translate-x-0.5"}`;
-
-// Settings toggles: id, i18n key, default on, SVG icon fragment
-const toggles = [
-  { id: "settings-shortcuts-toggle", i18n: "keyboardShortcuts.title", defaultOn: true, iconName: "keyboard" },
-  { id: "settings-stars-toggle",    i18n: "settings.stars",        defaultOn: true,  iconName: "stars" },
-  { id: "settings-motion-toggle",   i18n: "settings.reduceMotion", defaultOn: false, iconName: "motion" },
-  { id: "settings-contrast-toggle", i18n: "settings.highContrast", defaultOn: false, iconName: "contrast" },
-] as const;
+const fonts = [
+  {
+    val: "personal",
+    style: "'Lexend', ui-sans-serif, system-ui, sans-serif",
+    key: "settings.fontPersonal",
+  },
+  { val: "system", style: "system-ui, sans-serif", key: "settings.fontSystem" },
+  { val: "atkinson", style: "'Atkinson Hyperlegible', sans-serif", label: "Atkinson Hyperlegible" },
+  { val: "be-vietnam-pro", style: "'Be Vietnam Pro', sans-serif", label: "Be Vietnam Pro" },
+  { val: "dyslexia", style: "'OpenDyslexic', sans-serif", label: "OpenDyslexic" },
+  { val: "geist", style: "'Geist', sans-serif", label: "Geist" },
+  { val: "grandstander", style: "'Grandstander', sans-serif", label: "Grandstander" },
+  { val: "lexend", style: "'Lexend', ui-sans-serif, system-ui, sans-serif", label: "Lexend" },
+  { val: "outfit", style: "'Outfit', sans-serif", label: "Outfit" },
+  { val: "recursive", style: "'Recursive', sans-serif", label: "Recursive" },
+  {
+    val: "space-grotesk",
+    style: "'Space Grotesk', ui-sans-serif, system-ui, sans-serif",
+    label: "Space Grotesk",
+  },
+  { val: "tiresias", style: "'Tiresias Infofont', sans-serif", label: "Tiresias Infofont" },
+];
 ---
 
-<details id="settings-menu" class="group relative">
-  <summary class={`p-2 rounded-md hover:bg-muted transition-colors cursor-pointer list-none [&::-webkit-details-marker]:hidden ${focusBase}`} aria-label="Settings">
-    <Icon name="settings" width="20" height="20" />
+<details id="settings-menu" data-dropdown class="group relative">
+  <summary class="p-2 rounded-lg hover:bg-muted transition-colors cursor-pointer list-none [&::-webkit-details-marker]:hidden" aria-label="Settings">
+    <Icon name="settings" size={20} class="transition-transform duration-300 group-hover:rotate-45 group-open:rotate-90" />
   </summary>
-  <div class="absolute right-0 top-full mt-2 w-72 rounded-md border bg-background/95 backdrop-blur-sm shadow-lg py-3 px-4 z-50 space-y-4" role="group" aria-label="Settings">
-    <T key="settings.title" tag="h3" class="text-lg font-semibold text-foreground" />
-    <hr class="border-border" />
+  <div
+    class="absolute right-0 top-full mt-2 w-72 rounded-xl border bg-background/95 backdrop-blur-sm shadow-[0_4px_0_0_hsl(var(--border)/0.55),0_12px_24px_-8px_rgba(0,0,0,0.3)] py-3.5 px-4 z-50 space-y-4"
+    role="group"
+    aria-label="Settings"
+  >
+    <T key="settings.title" tag="p" class="text-lg font-semibold text-foreground" />
+    <hr class="border-dashed border-border" />
 
-    <!-- Theme -->
     <div class="flex items-center justify-between">
       <div class="flex items-center gap-2.5">
-        <Icon name="settings" width="18" height="18" class="text-muted-foreground" />
+        <Icon name="palette" size={18} class="text-muted-foreground" />
         <T key="settings.theme" class="text-sm font-medium" />
       </div>
-      <div class="flex rounded-md border border-border overflow-hidden" role="radiogroup" aria-label="Theme selection">
-        <button data-set-theme="system" class="settings-theme-btn px-2.5 py-1 text-xs font-medium transition-colors" role="radio" aria-checked="false" aria-label="Auto (system theme)"><T key="settings.themeAuto" /></button>
-        <button data-set-theme="light" class="settings-theme-btn px-2 py-1 transition-colors border-x border-border" role="radio" aria-checked="false" aria-label="Light theme">
-          <Icon name="sun" width="14" height="14" />
+      <div class="ui-segmented" role="radiogroup" aria-label="Theme selection">
+        <button
+          type="button"
+          data-set-theme="system"
+          class={`settings-theme-btn px-2.5 ${segBtnCls}`}
+          role="radio"
+          aria-checked="false"
+          aria-label="Auto (system theme)"
+        >
+          <T key="settings.themeAuto" />
         </button>
-        <button data-set-theme="dark" class="settings-theme-btn px-2 py-1 transition-colors" role="radio" aria-checked="false" aria-label="Dark theme">
-          <Icon name="moon" width="14" height="14" />
+        <button type="button" data-set-theme="light" class={`settings-theme-btn px-2 ${segBtnCls}`} role="radio" aria-checked="false" aria-label="Light theme">
+          <Icon name="sun" size={14} />
+        </button>
+        <button type="button" data-set-theme="dark" class={`settings-theme-btn px-2 ${segBtnCls}`} role="radio" aria-checked="false" aria-label="Dark theme">
+          <Icon name="moon" size={14} />
         </button>
       </div>
     </div>
 
-    <!-- Toggle switches -->
-    {toggles.map(({ id, i18n, defaultOn, iconName }) => (
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <Icon name={iconName} width="18" height="18" class="text-muted-foreground" />
-          <T key={i18n} class="text-sm font-medium" id={`${id}-label`} />
+    {
+      toggles.map(({ id, i18n, defaultOn, icon }) => (
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <Icon name={icon} size={18} class="text-muted-foreground" />
+            <T key={i18n} class="text-sm font-medium" id={`${id}-label`} />
+          </div>
+          <Switch id={id} checked={defaultOn} aria-labelledby={`${id}-label`} class="settings-toggle" />
         </div>
-        <button id={id} type="button" role="switch" aria-checked={defaultOn ? "true" : "false"} aria-labelledby={`${id}-label`}
-          class={toggleCls(defaultOn)}>
-          <span class={knobCls(defaultOn)} aria-hidden="true"></span>
-        </button>
-      </div>
-    ))}
+      ))
+    }
 
     <div class="flex items-center justify-between gap-4">
       <div class="flex items-center gap-2.5">
-        <Icon name="font" width="18" height="18" class="text-muted-foreground" />
+        <Icon name="font" size={18} class="text-muted-foreground" />
         <T key="settings.fontFamily" class="text-sm font-medium" id="font-family-label" />
       </div>
-      <select id="settings-font-select" aria-labelledby="font-family-label" class={`font-preview-select px-3 py-1.5 text-sm font-medium bg-muted text-foreground border border-border rounded-md transition-all hover:bg-muted/80 hover:border-primary/50 ${focusBase}`}>
-        {[
-          { val: "personal", style: "'Lexend', ui-sans-serif, system-ui, sans-serif;", key: "settings.fontPersonal" },
-          { val: "system", style: "-apple-system, BlinkMacSystemFont, 'Avenir Next', Avenir, 'Nimbus Sans L', Roboto, Noto, 'Segoe UI', Arial, Helvetica, 'Helvetica Neue', sans-serif;", key: "settings.fontSystem" },
-          { val: "atkinson", style: "'Atkinson Hyperlegible', sans-serif;", label: "Atkinson Hyperlegible" },
-          { val: "be-vietnam-pro", style: "'Be Vietnam Pro', sans-serif;", label: "Be Vietnam Pro" },
-          { val: "dyslexia", style: "'OpenDyslexic', sans-serif;", label: "OpenDyslexic" },
-          { val: "geist", style: "'Geist', sans-serif;", label: "Geist" },
-          { val: "grandstander", style: "'Grandstander', sans-serif;", label: "Grandstander" },
-          { val: "lexend", style: "'Lexend', ui-sans-serif, system-ui, sans-serif;", label: "Lexend" },
-          { val: "outfit", style: "'Outfit', sans-serif;", label: "Outfit" },
-          { val: "recursive", style: "'Recursive', sans-serif;", label: "Recursive" },
-          { val: "space-grotesk", style: "'Space Grotesk', ui-sans-serif, system-ui, sans-serif;", label: "Space Grotesk" },
-          { val: "tiresias", style: "'Tiresias Infofont', sans-serif;", label: "Tiresias Infofont" },
-        ].map(f => (
-          <option value={f.val} style={`font-family: ${f.style}`}>
-            {f.key ? <T key={f.key} /> : f.label}
-          </option>
-        ))}
+      <select
+        id="settings-font-select"
+        aria-labelledby="font-family-label"
+        class="font-preview-select px-3 py-1.5 text-sm font-medium bg-muted text-foreground border border-border rounded-[10px] transition-all hover:bg-muted/80 hover:border-primary/50"
+      >
+        {
+          fonts.map((f) => (
+            <option value={f.val} style={`font-family: ${f.style}`}>
+              {f.key ? <T key={f.key} /> : f.label}
+            </option>
+          ))
+        }
       </select>
     </div>
 
-    <hr class="border-border" />
+    <hr class="border-dashed border-border" />
 
-    <!-- Timezone anchor -->
     <div class="flex items-center justify-between">
       <div class="flex items-center gap-2.5">
-        <Icon name="clock" width="18" height="18" class="text-muted-foreground" />
+        <Icon name="clock" size={18} class="text-muted-foreground" />
         <T key="settings.timezone" class="text-sm font-medium" />
       </div>
-      <div class="flex rounded-md border border-border overflow-hidden" role="radiogroup" aria-label="Timezone selection">
-        <button data-set-tz="local" class="settings-tz-btn px-2.5 py-1 text-xs font-medium transition-colors" role="radio" aria-checked="true"><T key="settings.tzYours" /></button>
-        <button data-set-tz="author" class="settings-tz-btn px-2.5 py-1 text-xs font-medium transition-colors border-l border-border" role="radio" aria-checked="false"><T key="settings.tzAuthor" /></button>
+      <div class="ui-segmented" role="radiogroup" aria-label="Timezone selection">
+        <button type="button" data-set-tz="local" class={`settings-tz-btn px-2.5 ${segBtnCls}`} role="radio" aria-checked="true">
+          <T key="settings.tzYours" />
+        </button>
+        <button type="button" data-set-tz="author" class={`settings-tz-btn px-2.5 ${segBtnCls}`} role="radio" aria-checked="false">
+          <T key="settings.tzAuthor" />
+        </button>
       </div>
     </div>
 
-    <!-- Music (disabled) -->
     <div class="flex items-center justify-between">
       <div class="flex items-center gap-2.5">
-        <Icon name="musicOff" width="18" height="18" class="text-muted-foreground" />
+        <Icon name="music-off" size={18} class="text-muted-foreground" />
         <div>
           <T key="settings.music" class="text-sm font-medium" />
           <T key="settings.musicUnavailable" tag="p" class="text-xs text-muted-foreground" />
         </div>
       </div>
-      <button type="button" disabled aria-pressed="false" aria-label="Music currently unavailable"
-        class={`${toggleCls(false)} cursor-not-allowed opacity-50`}>
-        <span class={knobCls(false)} aria-hidden="true"></span>
-      </button>
+      <Switch disabled aria-label="Music currently unavailable" class="settings-toggle" />
     </div>
   </div>
 </details>
 
 <script>
-  import { applyTheme } from '@/lib/utils/theme';
-  import { bindToggle, bindRadioGroup, applyFont, setToggle } from '@/lib/utils/settings';
+  import { applyTheme, initThemeSync } from "@/lib/utils/theme";
+  import { bindToggle, bindRadioGroup, applyFont, setToggle } from "@/lib/utils/settings";
+  import { readStorage, writeStorage } from "@/lib/utils/storage";
+  import type { Theme } from "@/lib/constants";
 
-  const syncTheme = bindRadioGroup('.settings-theme-btn', 'theme', 'dark', applyTheme);
-  document.addEventListener('theme-change', syncTheme);
-  bindRadioGroup('.settings-tz-btn', 'timezone-anchor', 'local', () =>
-    document.dispatchEvent(new CustomEvent('timezone-change'))
-  );
+  initThemeSync();
+  const syncTheme = bindRadioGroup(".settings-theme-btn", "theme", "dark", (v) => applyTheme(v as Theme));
+  document.addEventListener("theme-change", syncTheme);
 
-  const fontSelect = document.getElementById('settings-font-select') as HTMLSelectElement | null;
+  bindRadioGroup(".settings-tz-btn", "timezone-anchor", "local", () => document.dispatchEvent(new CustomEvent("timezone-change")));
+
+  const fontSelect = document.getElementById("settings-font-select") as HTMLSelectElement | null;
   if (fontSelect) {
-    const savedFont = localStorage.getItem('font-family') || 'personal';
-    fontSelect.value = savedFont;
-    if (!fontSelect.value) fontSelect.value = 'personal';
+    fontSelect.value = readStorage("font-family") || "personal";
+    if (!fontSelect.value) fontSelect.value = "personal";
     applyFont(fontSelect.value);
-    fontSelect.addEventListener('change', () => {
-      const font = fontSelect.value;
-      localStorage.setItem('font-family', font);
-      applyFont(font);
+    fontSelect.addEventListener("change", () => {
+      writeStorage("font-family", fontSelect.value);
+      applyFont(fontSelect.value);
     });
   }
 
   bindToggle("settings-shortcuts-toggle", "keyboard-shortcuts", () => {});
-  bindToggle('settings-stars-toggle', 'stars-enabled', (on) =>
-    document.documentElement.toggleAttribute('data-no-stars', !on));
-
-  bindToggle('settings-contrast-toggle', 'high-contrast', (on) =>
-    document.documentElement.classList.toggle('high-contrast', on));
-
-  bindToggle('settings-motion-toggle', 'reduce-motion', (on) => {
-    document.documentElement.classList.toggle('reduce-motion', on);
-    const starsBtn = document.getElementById('settings-stars-toggle') as HTMLButtonElement | null;
+  bindToggle("settings-stars-toggle", "stars-enabled", (on) => document.documentElement.toggleAttribute("data-no-stars", !on));
+  bindToggle("settings-contrast-toggle", "high-contrast", (on) => document.documentElement.classList.toggle("high-contrast", on));
+  bindToggle("settings-motion-toggle", "reduce-motion", (on) => {
+    document.documentElement.classList.toggle("reduce-motion", on);
+    const starsBtn = document.getElementById("settings-stars-toggle") as HTMLButtonElement | null;
     if (!starsBtn) return;
     starsBtn.disabled = on;
-    starsBtn.classList.toggle('opacity-50', on);
-    starsBtn.classList.toggle('cursor-not-allowed', on);
-    starsBtn.classList.toggle('cursor-pointer', !on);
-    if (on) {
-      setToggle(starsBtn, false);
-      document.documentElement.toggleAttribute('data-no-stars', true);
-    } else {
-      const saved = (localStorage.getItem('stars-enabled') ?? 'true') === 'true';
-      setToggle(starsBtn, saved);
-      document.documentElement.toggleAttribute('data-no-stars', !saved);
-    }
+    const starsOn = !on && (readStorage("stars-enabled") ?? "true") === "true";
+    setToggle(starsBtn, starsOn);
+    document.documentElement.toggleAttribute("data-no-stars", !starsOn);
   });
-
-  const menu = document.getElementById('settings-menu') as HTMLDetailsElement | null;
-  if (menu) {
-    document.addEventListener('click', (e) => {
-      if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
-    });
-  }
 </script>

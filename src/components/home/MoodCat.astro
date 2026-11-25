@@ -1,107 +1,117 @@
 ---
 import Icon from "@/components/ui/Icon.astro";
 import T from "@/components/ui/T.astro";
+import { cats } from "@/lib/constants/cats";
+import { routes } from "@/lib/constants";
+import { localePath } from "@/i18n/routing";
 
 interface Props {
   isHomepage?: boolean;
 }
-const { isHomepage = false } = Astro.props;
-import { cats } from "@/lib/constants/cats";
 
+const { isHomepage = false } = Astro.props;
 const initial = cats[Math.floor(Math.random() * cats.length)];
 ---
 
-<mood-cat data-current={initial.image} class="flex flex-col h-full group/widget">
+<mood-cat data-current={initial.image} class="flex flex-col h-full">
   <section aria-labelledby="mood-cat-heading" class="flex flex-col h-full">
-    <h2 id="mood-cat-heading" class="text-2xl font-bold mb-4 text-center relative group flex-shrink-0">
-      <a href="/now/" class="no-underline hover:underline focus:underline text-inherit">
+    <h2 id="mood-cat-heading" class="text-2xl font-bold mb-4 flex-shrink-0">
+      <a
+        href={localePath(Astro.locals.lang, routes.now)}
+        class="group inline-flex items-center gap-2 no-underline hover:underline decoration-wavy decoration-primary/70 underline-offset-4 text-inherit"
+      >
+        <Icon name="cat" size={20} class="text-primary transition-transform duration-200 group-hover:rotate-12" />
         <T key="moodCat.title" />
       </a>
-      <span class="absolute left-0 -bottom-1 w-full h-1 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
     </h2>
 
-    <div class="border rounded-lg p-4 bg-card flex flex-col flex-1">
-      <figure class={`relative rounded-xl overflow-hidden bg-muted flex-1 m-0 ${isHomepage ? 'min-h-0' : ''}`}>
-        <div class={`w-full relative h-[350px] ${isHomepage ? 'lg:absolute lg:inset-0 lg:h-full' : ''}`}>
-          <img
-            src={initial.image}
-            alt={`Mood cat: ${initial.caption}`}
-            class="w-full h-full object-cover transition-opacity duration-150 ease-in-out"
-            loading="eager"
-            width="550"
-            height="360"
-            data-image
-          />
-          <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 pt-8 text-center" aria-live="polite">
-            <p class="text-white text-base lg:text-lg font-medium" data-caption>{initial.caption}</p>
-            <p class={`text-white/80 text-xs mt-1 transition-opacity ${!initial.url ? 'hidden' : ''}`} data-attr>
-              <a href={initial.url || "#"} target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors focus-visible:outline-white">
-                Image source
-              </a>
-            </p>
-          </figcaption>
-        </div>
-      </figure>
-
-      <div class="mt-4 flex justify-center gap-3">
-        <button
-          type="button"
-          class="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium border rounded-lg hover:bg-accent hover:text-accent-foreground transition-colors group focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-          data-refresh
-        >
-          <Icon name="refresh" width="16" height="16" class="group-hover:rotate-180 transition-transform duration-500" />
-          <T key="moodCat.refresh" />
-        </button>
-        <a
-          href="https://www.reddit.com/r/Catswithjobs/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium border rounded-lg hover:bg-accent hover:text-accent-foreground transition-colors group focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-        >
-          <Icon name="externalLink" width="16" height="16" class="motion-safe:group-hover:animate-pulse" />
-          <T key="moodCat.seeMore" />
-        </a>
+    <figure class:list={["relative rounded-xl overflow-hidden bg-muted border-2 border-border/80 flex-1 m-0", isHomepage && "min-h-0"]}>
+      <div class:list={["w-full relative h-[320px]", isHomepage && "lg:absolute lg:inset-0 lg:h-full"]}>
+        <img
+          src={initial.image}
+          alt={`Mood cat: ${initial.caption}`}
+          class="w-full h-full object-cover transition-opacity duration-150 ease-in-out"
+          loading="eager"
+          width="550"
+          height="360"
+          data-image
+        />
+        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 pt-8 text-center" aria-live="polite">
+          <p class="text-white text-base font-medium" data-caption>{initial.caption}</p>
+          <p class:list={["text-white/80 text-xs mt-1", !initial.url && "hidden"]} data-attr>
+            <a href={initial.url || "#"} target="_blank" rel="noopener noreferrer" class="hover:text-white underline"> Image source </a>
+          </p>
+        </figcaption>
       </div>
+    </figure>
+
+    <div class="mt-3 flex flex-wrap justify-center gap-3 flex-shrink-0">
+      <button
+        type="button"
+        class="inline-flex items-center gap-2 px-3.5 py-1.5 text-sm font-medium border rounded-lg shadow-[0_2px_0_0_hsl(var(--border))] active:translate-y-[1px] active:shadow-none hover:border-primary/60 hover:bg-accent hover:text-accent-foreground transition-all group"
+        data-refresh
+      >
+        <Icon name="refresh" size={16} class="group-hover:rotate-180 transition-transform duration-500" />
+        <T key="moodCat.refresh" />
+      </button>
+      <a
+        href="https://www.reddit.com/r/Catswithjobs/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-3.5 py-1.5 text-sm font-medium border rounded-lg shadow-[0_2px_0_0_hsl(var(--border))] active:translate-y-[1px] active:shadow-none hover:border-primary/60 hover:bg-accent hover:text-accent-foreground transition-all"
+      >
+        <Icon name="external-link" size={16} />
+        <T key="moodCat.seeMore" />
+      </a>
     </div>
+    <p data-cat-count class="hidden mt-2 text-center text-xs text-muted-foreground items-center justify-center gap-1 tabular-nums" aria-live="polite">
+      <Icon name="cat" size={12} class="text-primary" />
+      <span data-cat-num></span>
+    </p>
   </section>
 </mood-cat>
 
 <script>
   import { cats } from "@/lib/constants/cats";
+
   class MoodCat extends HTMLElement {
     connectedCallback() {
       if (cats.length < 2) return;
-
-      let currentImage = this.dataset.current || "";
-      const btn = this.querySelector("[data-refresh]");
-      const img = this.querySelector("[data-image]") as HTMLImageElement | null;
+      let current = this.dataset.current || "";
+      let pets = 0;
+      const img = this.querySelector<HTMLImageElement>("[data-image]");
       const caption = this.querySelector("[data-caption]");
       const attr = this.querySelector("[data-attr]");
       const link = attr?.querySelector("a");
+      const counter = this.querySelector("[data-cat-count]");
+      const countNum = this.querySelector("[data-cat-num]");
 
-      btn?.addEventListener("click", () => {
-        let newCat;
-        do { newCat = cats[Math.floor(Math.random() * cats.length)]; } while (newCat.image === currentImage);
-        currentImage = newCat.image;
-
+      this.querySelector("[data-refresh]")?.addEventListener("click", () => {
+        let next = cats[Math.floor(Math.random() * cats.length)];
+        while (next.image === current) next = cats[Math.floor(Math.random() * cats.length)];
+        current = next.image;
+        pets++;
+        if (pets >= 3 && counter && countNum) {
+          countNum.textContent = `×${pets}`;
+          counter.classList.remove("hidden");
+          counter.classList.add("flex");
+        }
         if (img) img.style.opacity = "0";
-        setTimeout(() => {
+        window.setTimeout(() => {
           if (img) {
-            img.src = newCat.image;
-            img.alt = `Mood cat: ${newCat.caption}`;
+            img.src = next.image;
+            img.alt = `Mood cat: ${next.caption}`;
+            img.style.opacity = "1";
           }
-          if (caption) caption.textContent = newCat.caption;
+          if (caption) caption.textContent = next.caption;
           if (attr && link) {
-            attr.classList.toggle("hidden", !newCat.url);
-            if (newCat.url) link.href = newCat.url;
+            attr.classList.toggle("hidden", !next.url);
+            if (next.url) link.href = next.url;
           }
-          if (img) img.style.opacity = "1";
         }, 150);
       });
     }
   }
 
-  if (!customElements.get("mood-cat")) {
-    customElements.define("mood-cat", MoodCat);
-  }
+  if (!customElements.get("mood-cat")) customElements.define("mood-cat", MoodCat);
 </script>

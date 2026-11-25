@@ -1,12 +1,14 @@
 ---
 import Icon from "@/components/ui/Icon.astro";
-import { Image } from "astro:assets";
 import T from "@/components/ui/T.astro";
+import { Image } from "astro:assets";
+import { author } from "@/lib/constants";
 
 export interface Commit {
   hash: string;
   msg: string;
   date: string;
+  isoDate?: string;
   author: string;
   badges: string[];
 }
@@ -16,98 +18,121 @@ export interface Props {
 }
 
 const { commits } = Astro.props;
-
-import { author } from "@/lib/constants";
 ---
 
-<article class="mt-4 bg-card text-card-foreground border border-border/60 rounded-lg shadow-sm overflow-hidden text-sm">
-  <div class="p-2.5 bg-muted/20 border-b border-border/60 flex items-center gap-2">
+<article class="mt-4 bg-card text-card-foreground border rounded-xl overflow-hidden text-sm">
+  <div class="p-2.5 bg-muted/20 border-b flex items-center gap-2">
     <div class="relative w-full sm:max-w-[280px]">
       <label for="commit-search" class="sr-only"><T key="scrapbook.searchCommits" tag="Fragment" /></label>
-      <input type="text" id="commit-search" placeholder="Search commits" class="w-full bg-background border border-input dark:border-border/60 rounded-md px-3 py-1.5 text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary/50 placeholder:text-muted-foreground shadow-sm transition-shadow" />
+      <input
+        type="search"
+        id="commit-search"
+        placeholder="Search commits"
+        class="w-full bg-background border border-input rounded-md px-3 py-1.5 text-sm text-foreground placeholder:text-muted-foreground"
+      />
     </div>
-    <button class="px-3 py-1.5 bg-background border border-border/60 rounded-md text-sm flex flex-shrink-0 items-center gap-1 sm:gap-2 hover:bg-muted/50 shadow-sm transition-colors disabled:opacity-50" disabled>
-      <T key="scrapbook.thisBranch" tag="Fragment" /> <Icon name="chevronDown" width="12" height="12" class="hidden sm:block" />
-    </button>
   </div>
   <div class="overflow-x-auto">
     <table class="w-full text-left border-collapse">
       <caption class="sr-only">Commit history</caption>
-      <thead class="bg-muted/40 text-muted-foreground text-sm border-b border-border/60">
+      <thead class="bg-muted/40 text-muted-foreground text-sm border-b">
         <tr>
-          <th class="py-2.5 px-3 sm:px-4 font-semibold text-left w-[110px] sm:w-32"><T key="scrapbook.author" tag="Fragment" /></th>
-          <th class="py-2.5 px-4 font-semibold text-left w-40 hidden sm:table-cell"><T key="scrapbook.sha1" tag="Fragment" /></th>
-          <th class="py-2.5 px-3 sm:px-4 font-semibold text-left"><T key="scrapbook.message" tag="Fragment" /></th>
-          <th class="py-2.5 px-3 sm:px-4 font-semibold text-right sm:pr-[4.5rem]"><T key="scrapbook.date" tag="Fragment" /></th>
+          <th scope="col" class="py-2.5 px-3 sm:px-4 font-semibold text-left w-[110px] sm:w-32"><T key="scrapbook.author" tag="Fragment" /></th>
+          <th scope="col" class="py-2.5 px-4 font-semibold text-left w-36 hidden sm:table-cell"><T key="scrapbook.sha1" tag="Fragment" /></th>
+          <th scope="col" class="py-2.5 px-3 sm:px-4 font-semibold text-left"><T key="scrapbook.message" tag="Fragment" /></th>
+          <th scope="col" class="py-2.5 px-3 sm:px-4 font-semibold text-right sm:pr-16"><T key="scrapbook.date" tag="Fragment" /></th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-border/60 bg-background/50" id="commit-list">
-        {commits.map((commit) => (
-          <tr class="hover:bg-muted/40 transition-colors group commit-row" data-search={`${commit.author.toLowerCase()} ${commit.hash.toLowerCase()} ${commit.msg.toLowerCase()}`}>
-            <td class="py-2.5 px-3 sm:px-4 align-top sm:align-middle">
-              <div class="flex items-center gap-1.5 sm:gap-2">
-                <Image src={author.image} alt={commit.author} width={20} height={20} class="rounded-sm flex-shrink-0" />
-                <span class="font-medium text-sm">{commit.author}</span>
-              </div>
-            </td>
-            <td class="py-2.5 px-4 hidden sm:table-cell align-middle">
-              <div class="flex items-center gap-1.5">
-                <span class="px-1.5 py-0.5 bg-green-900/20 text-green-600 dark:text-green-500 rounded border border-green-700/30 text-xs font-monaspice">{commit.hash.substring(0, 10)}</span>
-                <span class="text-green-600 dark:text-green-500" title="Verified commit">
-                  <span class="sr-only"><T key="scrapbook.verifiedCommit" tag="Fragment" /></span>
-                  <Icon name="shield" width="14" height="14" />
-                </span>
-              </div>
-            </td>
-            <td class="py-2.5 px-3 sm:px-4 align-top sm:align-middle">
-              <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
-                <span class="text-sm font-medium text-foreground break-words">{commit.msg}</span>
-                {commit.badges?.length > 0 && (
-                  <div class="hidden md:flex gap-1 flex-shrink-0">
-                    {commit.badges.map((badge: string) => (
-                      <span class="px-1.5 py-[1px] text-sm font-bold tracking-wider rounded-sm border border-primary/20 text-primary dark:text-primary/70 bg-primary/5">{badge}</span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </td>
-            <td class="py-2.5 px-3 sm:px-4 text-right align-top sm:align-middle">
-              <div class="flex items-center justify-end gap-1.5 sm:gap-3">
-                <span class="text-xs text-muted-foreground whitespace-nowrap">{commit.date}</span>
-                <div class="flex gap-0.5 sm:gap-1">
-                  <button class="p-1 sm:p-1.5 hover:bg-muted rounded text-muted-foreground hover:text-foreground copy-hash-btn transition-colors" data-hash={commit.hash} title="Copy hash">
-                    <span class="sr-only"><T key="about.timeline.copyHash" tag="Fragment" /></span>
-                    <Icon name="copy" width="14" height="14" />
-                  </button>
-                  <a href={`${author.repoUrl}/commit/${commit.hash}`} target="_blank" rel="noopener noreferrer" class="p-1 sm:p-1.5 hover:bg-muted rounded text-muted-foreground hover:text-foreground transition-colors" title="View commit">
-                    <span class="sr-only"><T key="scrapbook.viewCommit" tag="Fragment" /></span>
-                    <Icon name="externalLink" width="14" height="14" />
-                  </a>
+      <tbody class="divide-y" id="commit-list">
+        {
+          commits.map((commit) => (
+            <tr class="hover:bg-muted/30 transition-colors group commit-row" data-search={`${commit.author} ${commit.hash} ${commit.msg}`.toLowerCase()}>
+              <td class="py-2.5 px-3 sm:px-4 align-top sm:align-middle">
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                  <Image src={author.image} alt="" width={20} height={20} class="rounded-full flex-shrink-0" />
+                  <span class="font-medium text-sm">{commit.author}</span>
                 </div>
-              </div>
-            </td>
-          </tr>
-        ))}
+              </td>
+              <td class="py-2.5 px-4 hidden sm:table-cell align-middle">
+                <code class="text-xs font-monaspice text-muted-foreground">{commit.hash.substring(0, 10)}</code>
+              </td>
+              <td class="py-2.5 px-3 sm:px-4 align-top sm:align-middle">
+                <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
+                  <span class="text-sm text-foreground break-words">{commit.msg}</span>
+                  {commit.badges.length > 0 && (
+                    <span class="hidden md:inline text-xs font-monaspice text-muted-foreground flex-shrink-0">
+                      {commit.badges.map((b) => `[${b}]`).join(" ")}
+                    </span>
+                  )}
+                </div>
+              </td>
+              <td class="py-2.5 px-3 sm:px-4 text-right align-top sm:align-middle">
+                <div class="flex items-center justify-end gap-1.5 sm:gap-2">
+                  <time datetime={commit.isoDate} data-date={commit.isoDate} class="text-xs text-muted-foreground whitespace-nowrap">
+                    {commit.date}
+                  </time>
+                  <div class="flex gap-0.5">
+                    <button
+                      type="button"
+                      class="p-1 hover:bg-muted rounded text-muted-foreground hover:text-foreground copy-hash-btn transition-colors"
+                      data-hash={commit.hash}
+                      title="Copy hash"
+                    >
+                      <span class="sr-only">
+                        <T key="about.timeline.copyHash" tag="Fragment" />
+                      </span>
+                      <Icon name="copy" size={14} class="copy-icon" />
+                      <Icon name="check" size={14} class="check-icon hidden text-green-500" />
+                    </button>
+                    <a
+                      href={`${author.repoUrl}/commit/${commit.hash}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="p-1 hover:bg-muted rounded text-muted-foreground hover:text-foreground transition-colors"
+                      title="View commit"
+                    >
+                      <span class="sr-only">
+                        <T key="scrapbook.viewCommit" tag="Fragment" />
+                      </span>
+                      <Icon name="external-link" size={14} />
+                    </a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          ))
+        }
       </tbody>
     </table>
   </div>
 </article>
 
 <script>
-  document.querySelectorAll(".copy-hash-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const hash = btn.getAttribute("data-hash");
-      if (hash) navigator.clipboard.writeText(hash);
-    });
+  import { bindCopyFeedback } from "@/lib/utils/clipboard";
+
+  document.querySelectorAll<HTMLButtonElement>(".copy-hash-btn").forEach((btn) => {
+    const copyIcon = btn.querySelector(".copy-icon");
+    const checkIcon = btn.querySelector(".check-icon");
+    bindCopyFeedback(
+      btn,
+      () => btn.dataset.hash || "",
+      () => {
+        copyIcon?.classList.add("hidden");
+        checkIcon?.classList.remove("hidden");
+        return () => {
+          copyIcon?.classList.remove("hidden");
+          checkIcon?.classList.add("hidden");
+        };
+      },
+    );
   });
 
-  const searchInput = document.getElementById("commit-search") as HTMLInputElement;
-  const commitRows = document.querySelectorAll<HTMLElement>(".commit-row");
-
-  searchInput?.addEventListener("input", (e) => {
-    const query = (e.target as HTMLInputElement).value.toLowerCase();
-    commitRows.forEach((row) => {
-      row.style.display = (row.dataset.search || "").includes(query) ? "" : "none";
+  const searchInput = document.getElementById("commit-search") as HTMLInputElement | null;
+  const rows = document.querySelectorAll<HTMLElement>(".commit-row");
+  searchInput?.addEventListener("input", () => {
+    const query = searchInput.value.toLowerCase();
+    rows.forEach((row) => {
+      row.hidden = !(row.dataset.search || "").includes(query);
     });
   });
 </script>
