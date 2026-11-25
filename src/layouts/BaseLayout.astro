@@ -1,19 +1,26 @@
 ---
-// Base Layout for website
-
 import "@/styles/globals.css";
 import Header from "@/components/layout/Header.astro";
 import Footer from "@/components/layout/Footer.astro";
 import Galaxy from "@/components/layout/Galaxy.astro";
-import BarListener from "@/components/layout/BarListener.astro";
+import CommandBar from "@/components/layout/CommandBar.astro";
 import Banners from "@/components/layout/Banners.astro";
-import { hrefLangLanguages, siteUrl, getSiteName, siteDescription, siteKeywords, author, socialLinks, alternativeDomains, services, themeColors, ogLocaleMap } from "@/lib/constants";
+import {
+  hrefLangLanguages,
+  siteUrl,
+  getSiteName,
+  siteDescription,
+  siteKeywords,
+  author,
+  socialLinks,
+  alternativeDomains,
+  services,
+  themeColors,
+  ogLocaleMap,
+} from "@/lib/constants";
 import { locales, localePath, stripLocale } from "@/i18n/routing";
 import { scriptJson } from "@/lib/utils/escape";
 import { translations } from "@/i18n";
-
-const analyticsWebsiteIds = services.analytics.websiteIds;
-const analyticsScriptUrl = services.analytics.scriptUrl;
 
 interface BreadcrumbItem {
   name: string;
@@ -43,13 +50,12 @@ interface Props {
   showFooter?: boolean;
 }
 
+const basePath = stripLocale(Astro.url.pathname);
 const {
   lang = Astro.locals.lang,
   title = getSiteName(lang),
   clientSections = [],
-  languagePaths = Object.fromEntries(["en", ...locales].map(code => [
-    code, localePath(code, stripLocale(Astro.url.pathname)),
-  ])),
+  languagePaths = Object.fromEntries(["en", ...locales].map((code) => [code, localePath(code, basePath)])),
   description = siteDescription,
   isHomePage = false,
   breadcrumbs = [],
@@ -64,125 +70,113 @@ const {
 
 const dictionary = translations[lang] ?? translations.en;
 const clientMessages = Object.fromEntries(
-  ["nav", "keyboardShortcuts", "actionSearch", ...clientSections].map(key => [
-    key, dictionary[key] ?? translations.en[key],
-  ])
+  ["nav", "keyboardShortcuts", "actionSearch", ...clientSections].map((key) => [key, dictionary[key] ?? translations.en[key]]),
 );
-const feedLanguages = hrefLangLanguages.filter(l => l.code === "en" || locales.includes(l.code));
-const siteName = getSiteName(lang);
-const basePath = stripLocale(Astro.url.pathname);
 
-const extraStructuredData = Array.isArray(structuredDataProp)
-  ? structuredDataProp
-  : structuredDataProp
-    ? [structuredDataProp]
-    : [];
+const feedLanguages = hrefLangLanguages.filter((l) => l.code === "en" || (locales as readonly string[]).includes(l.code));
+const siteName = getSiteName(lang);
+const extraStructuredData = Array.isArray(structuredDataProp) ? structuredDataProp : structuredDataProp ? [structuredDataProp] : [];
 
 const fullTitle = isHomePage ? title : `${title} - ${siteName}`;
 const canonicalHref = canonicalUrl ?? new URL(localePath(lang, basePath), siteUrl).href;
 const resolvedKeywords = Array.isArray(keywords) ? keywords.join(", ") : keywords;
-const resolvedOgImage = ogImage
-  ? /^https?:\/\//.test(ogImage)
-    ? ogImage
-    : new URL(ogImage, siteUrl).href
-  : `${siteUrl}/android-chrome-512x512.png`;
+const resolvedOgImage = ogImage ? (/^https?:\/\//.test(ogImage) ? ogImage : new URL(ogImage, siteUrl).href) : `${siteUrl}/android-chrome-512x512.png`;
 
 const defaultBreadcrumbs: BreadcrumbItem[] = (() => {
-  const segments = Astro.url.pathname.split("/").filter(Boolean);
+  const segments = basePath.split("/").filter(Boolean);
   const isBlogDatedPath = segments[0] === "blog" && /^\d{4}$/.test(segments[1] ?? "") && /^(0?[1-9]|1[0-2])$/.test(segments[2] ?? "");
-  const items: BreadcrumbItem[] = [{ name: "Home", url: siteUrl }];
-
-  const prettify = (segment: string) => decodeURIComponent(segment).replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+  const items: BreadcrumbItem[] = [{ name: "Home", url: new URL(localePath(lang, "/"), siteUrl).href }];
+  const prettify = (s: string) =>
+    decodeURIComponent(s)
+      .replace(/[-_]+/g, " ")
+      .replace(/\b\w/g, (c) => c.toUpperCase());
 
   segments.forEach((segment, index) => {
     if (isBlogDatedPath && (index === 1 || index === 2)) return;
     const isLast = index === segments.length - 1;
     items.push({
       name: isLast && title?.trim() ? title.trim() : prettify(segment),
-      url: new URL(`/${segments.slice(0, index + 1).join("/")}`, siteUrl).href,
+      url: new URL(localePath(lang, `/${segments.slice(0, index + 1).join("/")}/`), siteUrl).href,
     });
   });
-
   return items;
 })();
 
-const personSameAs = [
-  ...alternativeDomains,
-  socialLinks.github,
-];
-
+const personSameAs = [...alternativeDomains, socialLinks.github];
 const ogLocale = ogLocaleMap[lang] ?? "en_US";
 
-const structuredDataGraph: any[] = [
-  {
-    "@type": "Person",
-    "@id": `${siteUrl}/#person`,
-    name: author.name,
-    url: siteUrl,
-    image: `${siteUrl}${author.image}`,
-    email: `mailto:${author.email}`,
-    sameAs: personSameAs,
-  },
-  {
-    "@type": "WebSite",
-    "@id": `${siteUrl}/#website`,
-    url: siteUrl,
-    name: siteName,
-    description: siteDescription,
-    inLanguage: lang,
-    publisher: { "@id": `${siteUrl}/#person` },
-  },
-];
-
-const breadcrumbItems = breadcrumbs.length > 0 ? breadcrumbs : defaultBreadcrumbs;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: author.name,
+      url: siteUrl,
+      image: `${siteUrl}${author.image}`,
+      email: `mailto:${author.email}`,
+      sameAs: personSameAs,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: siteName,
+      description: siteDescription,
+      inLanguage: lang,
+      publisher: { "@id": `${siteUrl}/#person` },
+    },
+  ],
+};
 
 const breadcrumbStructuredData = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  itemListElement: breadcrumbItems.map((item, index) => ({
+  itemListElement: (breadcrumbs.length > 0 ? breadcrumbs : defaultBreadcrumbs).map((item, i) => ({
     "@type": "ListItem",
-    position: index + 1,
+    position: i + 1,
     name: item.name,
     item: item.url,
   })),
 };
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": structuredDataGraph,
-};
+const analyticsWebsiteIds = services.analytics.websiteIds;
+const analyticsScriptUrl = services.analytics.scriptUrl;
 ---
 
 <!doctype html>
-<!--- Hello from Jarema :D --->
-<!--- My code's a lil messy, please bear with me :p --->
+<!-- Hello from Jarema :D -->
 <html lang={lang} data-locale={lang} class="dark">
   <head>
     <meta charset="UTF-8" />
-    <script id="client-messages" type="application/json" is:inline set:html={scriptJson(clientMessages)}></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <script is:inline>
+      try {
+        var t = localStorage.getItem("theme");
+        var m = t === "system" ? "light dark" : t === "light" ? "light" : "dark";
+        var r = t === "light" ? "light" : t === "system" && !matchMedia("(prefers-color-scheme:dark)").matches ? "light" : "dark";
+        document.querySelector('meta[name="color-scheme"]').content = m;
+        document.documentElement.classList.replace("dark", r);
+        document.documentElement.style.colorScheme = r;
+      } catch {}
+    </script>
+    <script id="client-messages" type="application/json" is:inline set:html={scriptJson(clientMessages)} />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- Primary Meta Tags -->
     <title>{fullTitle}</title>
-    <meta name="title" content={fullTitle} />
     <meta name="description" content={description} />
-    <meta name="keywords"
-      content={resolvedKeywords}
-    />
+    <meta name="keywords" content={resolvedKeywords} />
     <meta name="author" content={author.name} />
 
-    <!-- Favicons -->
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="alternate icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Theme colors -->
     <meta name="theme-color" content={themeColors.dark} media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content={themeColors.light} media="(prefers-color-scheme: light)" />
 
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalHref} />
     <meta property="og:title" content={fullTitle} />
@@ -191,113 +185,84 @@ const structuredData = {
     <meta property="og:site_name" content={siteName} />
     <meta property="og:locale" content={ogLocale} />
 
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={resolvedOgImage} />
 
-    <!-- Fediverse -->
-    {socialLinks.fediverse.map((handle) => (
-      <meta name="fediverse:creator" content={handle} />
-    ))}
+    {socialLinks.fediverse.map((handle) => <meta name="fediverse:creator" content={handle} />)}
 
-    {metaTags.map((tag) => (
-      tag.property ? (
-        <meta property={tag.property} content={tag.content} />
-      ) : tag.name ? (
-        <meta name={tag.name} content={tag.content} />
-      ) : null
-    ))}
+    {
+      metaTags.map((tag) =>
+        tag.property ? <meta property={tag.property} content={tag.content} /> : tag.name ? <meta name={tag.name} content={tag.content} /> : null,
+      )
+    }
 
-    <!-- Identity verification -->
     <link rel="me" href={socialLinks.codeberg} />
     <link rel="me" href={socialLinks.github} />
     <link rel="me" href={socialLinks.pronounsPage} />
 
-    <!-- IndieAuth endpoints -->
     <link rel="authorization_endpoint" href={services.indieAuth.authEndpoint} />
     <link rel="token_endpoint" href={services.indieAuth.tokenEndpoint} />
 
-    <!-- Webmention endpoint -->
     <link rel="webmention" href={services.webmention.endpoint} />
     <link rel="microsub" href={services.webmention.microsubEndpoint} />
     <link rel="pingback" href={services.webmention.pingbackEndpoint} />
 
-    <!-- RSS/Atom Feeds -->
     <link rel="alternate" type="application/rss+xml" href={`${siteUrl}/rss.xml`} title={`${siteName} - RSS Feed`} />
     <link rel="alternate" type="application/atom+xml" href={`${siteUrl}/atom.xml`} title={`${siteName} - Atom Feed`} />
     <link rel="alternate" type="application/json" href={`${siteUrl}/feed.json`} title={`${siteName} - JSON Feed`} />
 
-    <!-- Alternate language feeds -->
-    {feedLanguages.map((lang) => (
-      <>
-        <link rel="alternate" type="application/rss+xml" href={`${siteUrl}/rss/${lang.code}.xml`} title={`RSS Feed - ${lang.code.toUpperCase()}`} hreflang={lang.code} />
-        <link rel="alternate" type="application/atom+xml" href={`${siteUrl}/atom/${lang.code}.xml`} title={`Atom Feed - ${lang.code.toUpperCase()}`} hreflang={lang.code} />
-      </>
-    ))}
+    {
+      feedLanguages.map((l) => (
+        <>
+          <link
+            rel="alternate"
+            type="application/rss+xml"
+            href={`${siteUrl}/rss/${l.code}.xml`}
+            title={`RSS Feed - ${l.code.toUpperCase()}`}
+            hreflang={l.code}
+          />
+          <link
+            rel="alternate"
+            type="application/atom+xml"
+            href={`${siteUrl}/atom/${l.code}.xml`}
+            title={`Atom Feed - ${l.code.toUpperCase()}`}
+            hreflang={l.code}
+          />
+        </>
+      ))
+    }
 
-    <!-- hreflang tags -->
     <link rel="canonical" href={canonicalHref} />
-    {feedLanguages.filter(l => languagePaths[l.code]).map((l) => (
-        <link rel="alternate" hreflang={l.code} href={new URL(languagePaths[l.code], siteUrl).href} />
-      ))}
+    {
+      feedLanguages
+        .filter((l) => languagePaths[l.code])
+        .map((l) => <link rel="alternate" hreflang={l.code} href={new URL(languagePaths[l.code], siteUrl).href} />)
+    }
     {Object.keys(languagePaths).length > 0 && <link rel="alternate" hreflang="x-default" href={new URL(languagePaths.en ?? basePath, siteUrl).href} />}
 
-    <!-- Structured data -->
-    <script type="application/ld+json" is:inline set:html={scriptJson(structuredData)}></script>
-    <script type="application/ld+json" is:inline set:html={scriptJson(breadcrumbStructuredData)}></script>
-    {extraStructuredData.map((data) => (
-      <script type="application/ld+json" is:inline set:html={scriptJson(data)}></script>
-    ))}
-
-    <!-- Theme initialization script (runs before page render) -->
-    <script is:inline>
-      (function () {
-        try {
-          var stored = localStorage.getItem("theme");
-          var resolved = stored === "light" ? "light"
-            : stored === "system" ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
-            : "dark";
-          document.documentElement.classList.remove("light", "dark");
-          document.documentElement.classList.add(resolved);
-          document.documentElement.style.colorScheme = resolved;
-        } catch (e) {
-          document.documentElement.classList.add("dark");
-        }
-      })();
-    </script>
-
+    <script type="application/ld+json" is:inline set:html={scriptJson(structuredData)} />
+    <script type="application/ld+json" is:inline set:html={scriptJson(breadcrumbStructuredData)} />
+    {extraStructuredData.map((data) => <script type="application/ld+json" is:inline set:html={scriptJson(data)} />)}
 
     <script is:inline define:vars={{ analyticsWebsiteIds, analyticsScriptUrl }}>
-      (function () {
-        try {
-          const host = location.hostname;
-          if (/^(localhost|::1|0\.0\.0\.0)$/.test(host) || host.startsWith("127.") || host.includes("neocities.org")) return;
-
-          const siteId = (host === "z.is-a.dev" || host.endsWith(".z.is-a.dev"))
-            ? analyticsWebsiteIds["z.is-a.dev"]
-            : analyticsWebsiteIds["jarema.me"];
-
+      try {
+        const host = location.hostname;
+        if (!/^(localhost|::1|0\.0\.0\.0)$/.test(host) && !host.startsWith("127.") && !host.includes("neocities.org")) {
+          const siteId = host === "z.is-a.dev" || host.endsWith(".z.is-a.dev") ? analyticsWebsiteIds["z.is-a.dev"] : analyticsWebsiteIds["jarema.me"];
           const s = document.createElement("script");
           s.defer = true;
           s.src = analyticsScriptUrl;
-          s.setAttribute("data-website-id", siteId);
+          s.dataset.websiteId = siteId;
           document.head.appendChild(s);
-        } catch (e) {}
-      })();
+        }
+      } catch {}
     </script>
 
-    <style>
-      .emoji-flag {
-        font-family: "Twemoji Country Flags", "Twemoji Mozilla", "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
-        font-variant-emoji: emoji;
-      }
-    </style>
     <slot name="head" />
   </head>
   <body class="min-h-screen bg-background">
-    <!-- h-card -->
     <div hidden>
       <div class="h-card vcard">
         <a class="p-name u-url u-uid fn url uid" href={siteUrl}>{author.name}</a>
@@ -307,12 +272,13 @@ const structuredData = {
         <a class="u-key key" href={author.keyUrl}>{author.keyUrl}</a>
         <span class="p-category category">{author.category}</span>
         <span class="p-country-name country-name">{author.country}</span>
-
-        {personSameAs.map((url) => (
-          <a class="u-url url" rel="me" href={url}>{url}</a>
-        ))}
-
-        <!-- Mark h-card as representative for current page URL -->
+        {
+          personSameAs.map((url) => (
+            <a class="u-url url" rel="me" href={url}>
+              {url}
+            </a>
+          ))
+        }
         <a class="u-url url" rel="me" href={Astro.url.href}>{Astro.url.href}</a>
       </div>
     </div>
@@ -320,14 +286,12 @@ const structuredData = {
     <Galaxy />
 
     <div class="flex flex-col min-h-screen relative z-10">
-      <nav aria-label="Skip navigation">
-        <a
-          href="#main-content"
-          class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-background focus:text-foreground focus:px-4 focus:py-2 focus:rounded-md focus:shadow-lg focus:ring-2 focus:ring-ring focus:outline-none"
-        >
-          Skip to main content
-        </a>
-      </nav>
+      <a
+        href="#main-content"
+        class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-background focus:text-foreground focus:px-4 focus:py-2 focus:rounded-md focus:shadow-lg focus:ring-2 focus:ring-ring focus:outline-none"
+      >
+        Skip to main content
+      </a>
 
       <Header languagePaths={languagePaths} />
 
@@ -338,7 +302,7 @@ const structuredData = {
       {showFooter && <Footer />}
     </div>
 
-    <BarListener transition:persist />
-    <Banners transition:persist />
+    <CommandBar />
+    <Banners />
   </body>
 </html>
