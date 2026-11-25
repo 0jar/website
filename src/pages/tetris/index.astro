@@ -1,23 +1,172 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import TetrisGame from "@/components/game/TetrisGame";
+import Icon from "@/components/ui/Icon.astro";
+import T from "@/components/ui/T.astro";
+import { t } from "@/i18n";
+
+const lang = Astro.locals.lang;
+const tl = (key: string) => t(lang, `tetris.${key}`);
+
+const btnPrimary = "px-6 py-3 bg-primary text-primary-foreground rounded-lg font-bold hover:bg-primary/95 dark:hover:bg-primary/90 transition-colors";
+const keyBadge =
+  "inline-flex w-7 h-7 border bg-muted/60 shadow-[0_2px_0_0_hsl(var(--border))] text-xs items-center justify-center rounded-md font-monaspice font-medium";
+const overlayCls = "absolute inset-0 flex flex-col items-center justify-center bg-black/80 rounded-lg animate-fade-in";
+
+const controls = [
+  { keys: ["←", "A"], key: "moveLeft" },
+  { keys: ["→", "D"], key: "moveRight" },
+  { keys: ["↓", "S"], key: "moveDown" },
+  { keys: ["↑", "W"], key: "rotate" },
+];
 ---
 
-<BaseLayout clientSections={["tetris"]} title="Tetris">
-  <div class="container mx-auto px-4">
-    <div class="relative">
+<BaseLayout title={tl("title")} description={tl("description")}>
+  <div class="container mx-auto px-4 py-8">
+    <div class="max-w-4xl mx-auto">
+      <header class="text-center mb-8">
+        <T key="tetris.title" tag="h1" class="text-4xl md:text-5xl font-bold mb-4" />
+        <T key="tetris.description" tag="p" class="text-lg text-muted-foreground max-w-2xl mx-auto" />
+      </header>
+
       <noscript>
-        <div class="flex items-center justify-center bg-background/90 p-6">
-          <div class="max-w-4xl w-full bg-card border rounded-lg p-6 text-center">
-            <h1 class="text-2xl font-bold mb-2">JavaScript required</h1>
-            <p class="text-muted-foreground">
-              This game needs JavaScript to run. Please enable JavaScript and reload the page.
-            </p>
-          </div>
+        <div class="mb-8 border-y py-4 text-center">
+          <p class="font-semibold mb-1">JavaScript required</p>
+          <p class="text-sm text-muted-foreground">This game needs JavaScript to run. Please enable JavaScript and reload the page.</p>
         </div>
       </noscript>
 
-      <TetrisGame client:only="preact" />
+      <div class="flex flex-col md:flex-row justify-center items-center md:items-start gap-8">
+        <div class="bg-card border rounded-lg p-4 relative" role="region" aria-label={tl("title")}>
+          <div id="tetris-board-wrap" class="relative">
+            <div
+              aria-hidden="true"
+              class="grid gap-px bg-slate-800"
+              style="grid-template-columns: repeat(10, 1fr); width: min(80vw, 300px); aspect-ratio: 10 / 20;"
+            >
+              {Array.from({ length: 200 }).map(() => <div data-tetris-cell class="aspect-square bg-slate-900/50" />)}
+            </div>
+
+            <div id="tetris-start-overlay" role="status" class={overlayCls}>
+              <button data-tetris-start type="button" class={`${btnPrimary} text-lg`}>
+                <T key="tetris.start" />
+              </button>
+            </div>
+
+            <div id="tetris-pause-overlay" role="status" class={`hidden ${overlayCls}`}>
+              <T key="tetris.pause" tag="p" class="text-2xl font-bold mb-4" />
+              <button id="tetris-resume-btn" type="button" class={btnPrimary}>
+                <T key="tetris.resume" />
+              </button>
+            </div>
+
+            <div id="tetris-over-overlay" role="status" class={`hidden ${overlayCls}`}>
+              <T key="tetris.gameOver" tag="p" class="text-3xl font-bold mb-2 text-red-500" />
+              <p class="text-xl mb-4"><T key="tetris.score" />: <span id="tetris-over-score">0</span></p>
+              <button data-tetris-start type="button" class={btnPrimary}>
+                <T key="tetris.playAgain" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="flex flex-col gap-6 w-full max-w-md">
+          <div class="bg-card border rounded-lg p-6">
+            <T key="tetris.gameInfo" tag="h2" class="text-xl font-bold mb-4" />
+            <dl class="space-y-2 text-sm">
+              <div class="flex justify-between">
+                <dt class="text-muted-foreground"><T key="tetris.score" /></dt>
+                <dd id="tetris-score" class="text-primary font-bold tabular-nums">0</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-muted-foreground"><T key="tetris.level" /></dt>
+                <dd id="tetris-level" class="text-primary font-bold tabular-nums">1</dd>
+              </div>
+              <div class="flex justify-between">
+                <dt class="text-muted-foreground"><T key="tetris.status" /></dt>
+                <dd
+                  id="tetris-status"
+                  class="font-semibold text-green-500"
+                  data-ready={tl("ready")}
+                  data-playing={tl("playing")}
+                  data-paused={tl("paused")}
+                  data-over={tl("gameOver")}
+                >
+                  {tl("ready")}
+                </dd>
+              </div>
+            </dl>
+
+            <div class="mt-4 pt-4 border-t">
+              <T key="tetris.next" tag="p" class="text-sm text-muted-foreground mb-2" />
+              <div class="flex justify-center" aria-hidden="true">
+                <div id="tetris-next" class="grid gap-px"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-card border rounded-lg p-6">
+            <T key="tetris.controls" tag="h2" class="text-xl font-bold mb-4" />
+            <ul class="space-y-2 text-sm">
+              {
+                controls.map(({ keys, key }) => (
+                  <li class="flex items-center gap-2.5">
+                    <div class="flex gap-1" aria-hidden="true">
+                      {keys.map((k) => (
+                        <kbd class={keyBadge}>{k}</kbd>
+                      ))}
+                    </div>
+                    <T key={`tetris.${key}`} />
+                  </li>
+                ))
+              }
+              <li class="flex items-center gap-2.5">
+                <kbd
+                  class="inline-flex min-w-[60px] h-7 border bg-muted/60 shadow-[0_2px_0_0_hsl(var(--border))] text-xs items-center justify-center rounded-md px-2 font-monaspice font-medium"
+                >
+                  <T key="tetris.spacebar" />
+                </kbd>
+                <T key="tetris.hardDrop" />
+              </li>
+              <li class="flex items-center gap-2.5">
+                <kbd class={keyBadge}>P</kbd>
+                <T key="tetris.pauseGame" />
+              </li>
+            </ul>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <button
+              id="tetris-reset-btn"
+              data-tetris-start
+              type="button"
+              class="px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/95 dark:hover:bg-primary/90 transition-colors flex items-center gap-2 text-sm"
+            >
+              <Icon name="refresh-cw" size={16} />
+              <span data-label-reset><T key="tetris.reset" /></span>
+              <span data-label-again class="hidden"><T key="tetris.playAgain" /></span>
+            </button>
+            <button
+              id="tetris-music-btn"
+              type="button"
+              aria-pressed="false"
+              class="px-4 py-2 rounded-lg transition-colors flex items-center gap-2 border hover:bg-muted text-sm"
+            >
+              <Icon name="music" size={16} />
+              <span data-label-on class="hidden"><T key="tetris.musicOn" /></span>
+              <span data-label-off><T key="tetris.musicOff" /></span>
+            </button>
+          </div>
+
+          <div id="tetris-track-banner" class="hidden text-sm text-muted-foreground">
+            <T key="tetris.nowPlaying" />: <span id="tetris-track-title"></span>
+          </div>
+        </aside>
+      </div>
     </div>
   </div>
 </BaseLayout>
+
+<script>
+  import { initTetris } from "@/lib/games/tetris";
+  initTetris();
+</script>
