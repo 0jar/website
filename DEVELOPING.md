@@ -16,6 +16,8 @@ The development server listens at `http://localhost:4321`. The site builds to `d
 | Command | Purpose |
 | --- | --- |
 | `pnpm check` | Run Astro and TypeScript checks. |
+| `pnpm lint` | Check code formatting with Prettier. |
+| `pnpm format` | Format source files with Prettier. |
 | `pnpm test` | Run `pnpm check` and `pnpm build:fast`, then validate local links, feeds, the sitemap, and embedded JSON. |
 | `pnpm build` | Build the site with Webmentions from webmention.io. |
 | `pnpm build:fast` | Build the site without fetching Webmentions. |
@@ -23,11 +25,11 @@ The development server listens at `http://localhost:4321`. The site builds to `d
 
 ## Architecture
 
-This is an Astro website using islands architecture, static HTML by default and Preact for interactive components.
+This is a static Astro website using `.astro` components and vanilla TypeScript for interactive features.
 
 - Use `.astro` for static content, layouts, and pages. Tailwind CSS handles styling.
-- The games use Preact components (`.tsx`) with `client:only="preact"`. The [command palette listener](src/components/layout/BarListener.astro) loads the palette when someone opens it.
-- The [middleware](src/middleware.js) reads the locale from the URL and sets `Astro.locals.lang`.
+- Interactive features like 2048, Tetris, and the command palette use plain TypeScript modules under `src/lib/`. The [command bar](src/components/layout/CommandBar.astro) loads its action list on demand when opened.
+- The [middleware](src/middleware.ts) reads the locale from the URL and sets `Astro.locals.lang`.
 - The [blog post page](src/pages/blog/%5B...slug%5D.astro) uses a browser script to turn standalone images into figures with captions based on their alt text.
 
 ## Project structure
@@ -41,14 +43,13 @@ public/
 ├── site.webmanifest  # Manifest file
 └── ...               # Other static assets
 src/
-├── components/       # .astro (static) and .tsx (Preact islands)
+├── components/       # Astro components
 ├── content/          # Markdown posts and JSON data
 ├── content.config.ts # Content collection schemas
-├── hooks/game/       # Game hooks
 ├── i18n/             # Translations and language utilities
 ├── layouts/          # Main and retro site layouts
-├── lib/              # Shared utilities and constants
-├── middleware.js     # Locale detection
+├── lib/              # Shared utilities, constants, command palette and games
+├── middleware.ts     # Locale detection
 ├── pages/            # Pages, localised routes, feeds, and sitemap
 └── styles/           # Global styling
 tests/                # Static-output checks
@@ -98,8 +99,8 @@ Dark mode is the default, the site stores the theme preference in local storage.
 ### Internationalisation (i18n)
 
 - Add translations to the [locale dictionaries](src/i18n/translations). Use [`T.astro`](src/components/ui/T.astro) for static translations.
-- English routes stay at the root, other languages use prefixes defined by the [routing helpers](src/i18n/routing.js).
-- Client-side language helpers are in [`client.js`](src/i18n/client.js).
+- English routes stay at the root, other languages use prefixes defined by the [routing helpers](src/i18n/routing.ts).
+- Client-side language helpers are in [`client.ts`](src/i18n/client.ts).
 
 ### Feeds and SEO
 

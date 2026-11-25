@@ -11,7 +11,7 @@ In scope:
   - All code inside the `src/` folder
   - The build and deploy pipeline (Netlify adapter, `astro.config.mjs`, `vercel.json`, `netlify.toml`)
   - Content collection handling, middleware, i18n routing logic
-  - Client-side `.tsx` islands hydrated via Preact (command bar, 2048, Tetris)
+  - Client-side TypeScript modules (command bar, 2048, Tetris, browser tools)
 - All files hosted publicly (the `public/` folder)
 
 Out of scope:
