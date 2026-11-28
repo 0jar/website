@@ -1,73 +1,72 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import T from "@/components/ui/T.astro";
-import Card from "@/components/ui/Card.astro";
-import CardList from "@/components/ui/CardList.astro";
+import { t } from "@/i18n";
 import { getData } from "@/lib/data";
 
+const lang = Astro.locals.lang;
 const allWebrings = await getData("webrings");
-const activeWebringItems = allWebrings.filter(w => w.status === "active");
-const pendingWebringItems = allWebrings.filter(w => w.status === "pending");
+const groups = [
+  { items: allWebrings.filter((w) => w.status === "active"), pending: false },
+  { items: allWebrings.filter((w) => w.status === "pending"), pending: true },
+].filter((g) => g.items.length > 0);
 
-const navBtnClass = "px-4 py-2 rounded border hover:bg-primary/10 hover:border-primary transition-colors text-sm";
+const navBtnClass =
+  "px-2.5 py-1 rounded-lg border shadow-[0_2px_0_0_hsl(var(--border))] active:translate-y-[1px] active:shadow-none hover:border-primary hover:text-primary transition-all text-sm font-monaspice";
 ---
 
-
-<BaseLayout title="Webrings" description="Webrings I'm part of. Discover more independent websites and personal blogs.">
+<BaseLayout title={t(lang, "webrings.title")} description={t(lang, "webrings.description")}>
   <div class="container mx-auto px-4 py-8 lg:py-12 max-w-3xl">
-    <header class="mb-10 text-center">
-      <T key="webrings.title" tag="h1" class="text-4xl font-bold mb-4" />
-      <T key="webrings.description" tag="p" class="text-muted-foreground text-lg mx-auto" />
+    <header class="mb-8">
+      <T key="webrings.title" tag="h1" class="text-4xl font-bold mb-3" />
+      <T key="webrings.description" tag="p" class="text-muted-foreground text-lg" />
     </header>
 
-    <div class="mb-10 p-6 bg-muted/30 rounded-lg text-justify">
-      <T key="webrings.intro1" tag="p" class="text-sm text-muted-foreground mb-3" />
-      <T key="webrings.intro2" tag="p" class="text-sm text-muted-foreground" />
+    <div class="mb-10 p-5 rounded-xl border border-dashed bg-muted/25 space-y-2 text-sm text-muted-foreground">
+      <T key="webrings.intro1" tag="p" />
+      <T key="webrings.intro2" tag="p" />
     </div>
 
-    <CardList class="mb-12">
-      {activeWebringItems.map((ring) => (
-        <Card padding="base">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="flex-1">
-              <a href={ring.url} target="_blank" rel="noopener noreferrer" class="text-primary hover:underline font-semibold text-lg">{ring.name}</a>
-              {ring.description && <p class="text-sm text-muted-foreground mt-1 line-clamp-2">{ring.description}</p>}
-            </div>
-            <nav class="flex items-center gap-2" aria-label={`Navigate ${ring.name}`}>
-              <a href={ring.previous} class={navBtnClass} title="Previous site" aria-label={`Previous site in ${ring.name}`}>←</a>
-              {ring.random ? <a href={ring.random} class={navBtnClass} title="Random site" aria-label={`Random site in ${ring.name}`}>🎲</a> : <span class="px-4 py-2 opacity-50" aria-hidden="true">🎲</span>}
-              <a href={ring.next} class={navBtnClass} title="Next site" aria-label={`Next site in ${ring.name}`}>→</a>
-            </nav>
-          </div>
-        </Card>
-      ))}
-    </CardList>
-
-    {pendingWebringItems.length > 0 && (
-      <div class="mt-12">
-        <header class="mb-6">
-          <T key="webrings.pending.title" tag="h2" class="text-2xl font-bold mb-2" />
-          <T key="webrings.pending.description" tag="p" class="text-muted-foreground text-sm" />
-        </header>
-        <CardList>
-          {pendingWebringItems.map((ring) => (
-            <Card padding="base" class="bg-card/75" hover={false}>
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="flex-1">
-                  <a href={ring.url} target="_blank" rel="noopener noreferrer" class="text-primary hover:underline font-semibold text-lg">{ring.name}</a>
-                  <span class="ml-2 text-xs px-2 py-0.5 rounded bg-yellow-500/20 text-yellow-700 dark:text-yellow-300"><T key="webrings.pending.badge" /></span>
-                  {ring.description && <p class="text-sm text-muted-foreground mt-1 line-clamp-2">{ring.description}</p>}
+    {
+      groups.map(({ items, pending }) => (
+        <section class={pending ? "mt-12" : "mb-12"}>
+          {pending && (
+            <header class="mb-4">
+              <T key="webrings.pending.title" tag="h2" class="text-xl font-bold mb-1" />
+              <T key="webrings.pending.description" tag="p" class="text-muted-foreground text-sm" />
+            </header>
+          )}
+          <ul class="divide-y divide-dashed border-y">
+            {items.map((ring) => (
+              <li class:list={["py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3", pending && "opacity-75"]}>
+                <div class="flex-1 min-w-0">
+                  <a href={ring.url} target="_blank" rel="noopener noreferrer" class="text-primary hover:underline font-semibold">
+                    {ring.name}
+                  </a>
+                  {ring.description && <p class="text-sm text-muted-foreground mt-0.5 line-clamp-2">{ring.description}</p>}
                 </div>
-                <nav class="flex items-center gap-2 opacity-75" aria-label={`Navigate ${ring.name} (pending)`}>
-                  <a href={ring.previous} class={navBtnClass} title="Previous site" aria-label={`Previous site in ${ring.name}`}>←</a>
-                  {ring.random ? <a href={ring.random} class={navBtnClass} title="Random site" aria-label={`Random site in ${ring.name}`}>🎲</a> : <span class="px-4 py-2 opacity-50" aria-hidden="true">🎲</span>}
-                  <a href={ring.next} class={navBtnClass} title="Next site" aria-label={`Next site in ${ring.name}`}>→</a>
+                <nav class="flex items-center gap-1.5 shrink-0" aria-label={`Navigate ${ring.name}${pending ? " (pending)" : ""}`}>
+                  <a href={ring.previous} class={navBtnClass} title="Previous site" aria-label={`Previous site in ${ring.name}`}>
+                    ←
+                  </a>
+                  {ring.random ? (
+                    <a href={ring.random} class={navBtnClass} title="Random site" aria-label={`Random site in ${ring.name}`}>
+                      ?
+                    </a>
+                  ) : (
+                    <span class="px-2.5 py-1 text-sm font-monaspice invisible" aria-hidden="true">
+                      ?
+                    </span>
+                  )}
+                  <a href={ring.next} class={navBtnClass} title="Next site" aria-label={`Next site in ${ring.name}`}>
+                    →
+                  </a>
                 </nav>
-              </div>
-            </Card>
-          ))}
-        </CardList>
-      </div>
-    )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
   </div>
 </BaseLayout>
