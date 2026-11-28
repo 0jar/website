@@ -1,21 +1,26 @@
-// Site constants
+// Site configuration
 
 export const siteUrl = "https://jarema.me";
 export const siteName = "Jarema's digital garden";
-export const getSiteName = (lang?: string) => {
-  if (lang === "vi") return "Vườn số nhà Jarema";
-  if (lang === "ru") return "Цифровой сад Яремы";
-  if (lang === "et") return "Jarema digiaed";
-  if (lang === "da") return "Jaremas digitalhave";
-  if (lang === "zh") return "承靖的数字花园";
-  if (lang === "pl") return "Cyfrowy ogród Jaremy";
-  if (lang === "tok") return "ma kasi pi jan Jalema";
-  return siteName;
-};
-export const siteDescription = "This site is the personal playground and digital garden for Jarema. I write some blog posts, sometimes content about economics, coding, and occasionally I post some cats too.";
-export const siteKeywords = "Jarema, 0jar, digital garden, personal website, blog, economics, coding, tech, multilingual, student, cat, personal blog, digital playground, independent blog, independent writer, indie web, technology, now page, about page, personal reflections, ideas, thoughts, observation journal, how to build a personal site, economics and coding personal site";
 
-// Author/Person constants
+const localizedSiteNames: Record<string, string> = {
+  vi: "Vườn số nhà Jarema",
+  ru: "Цифровой сад Яремы",
+  et: "Jarema digiaed",
+  da: "Jaremas digitalhave",
+  zh: "承靖的数字花园",
+  pl: "Cyfrowy ogród Jaremy",
+  tok: "ma kasi pi jan Jalema",
+};
+
+export const getSiteName = (lang?: string) => (lang && localizedSiteNames[lang]) || siteName;
+
+export const siteDescription =
+  "This site is the personal playground and digital garden for Jarema. I write some blog posts, sometimes content about economics, coding, and occasionally I post some cats too.";
+
+export const siteKeywords =
+  "Jarema, 0jar, digital garden, personal website, blog, economics, coding, tech, multilingual, student, cat, personal blog, digital playground, independent blog, independent writer, indie web, technology, now page, about page, personal reflections, ideas, thoughts, observation journal, how to build a personal site, economics and coding personal site";
+
 export const author = {
   name: "Jarema",
   displayName: "∴ Jarema",
@@ -33,7 +38,6 @@ export const author = {
   statusCafeUsername: "jarema",
 } as const;
 
-// Social media and identity links
 export const socialLinks = {
   codeberg: "https://codeberg.org/0jar",
   github: "https://github.com/0jar",
@@ -42,37 +46,39 @@ export const socialLinks = {
   neocities: "https://neocities.org/site/jarema",
 } as const;
 
-// Alternative domains/mirrors
+export const footerLinks = {
+  uptime: "https://stats.uptimerobot.com/r43KzDQuuC",
+  icpUrl: "https://icp.gov.moe/?keyword=20266195",
+  icpLabel: "萌ICP备20266195号",
+} as const;
+
 export const alternativeDomains = ["https://jar.tf", "https://z.is-a.dev"] as const;
 
-// External services configuration
+// External services configuration (keys below are intentionally public btw)
 export const services = {
-  // IndieAuth
   indieAuth: {
     authEndpoint: "https://indieauth.com/auth",
     tokenEndpoint: "https://tokens.indieauth.com/token",
   },
-  // Webmention
   webmention: {
     endpoint: "https://webmention.io/jarema.me/webmention",
     microsubEndpoint: "https://aperture.p3k.io/microsub/1060",
     pingbackEndpoint: "https://webmention.io/jarema.me/xmlrpc",
   },
-  // Last.fm
   lastFm: {
     apiUrl: "https://ws.audioscrobbler.com/2.0/",
     apiKey: "c8526c48e3bd3c6f35e365480426f1be",
   },
-  // iMood
   iMood: {
     profileUrl: "https://www.imood.com/users/jarema",
     widgetUrl: "https://moods.imood.com/display/uname-jarema/fg-F2F2F2/bg-1A0F2E/imood.gif",
   },
-  // status.cafe
   statusCafe: {
     profileUrl: "https://status.cafe/users/jar",
   },
-  // Analytics (Umami)
+  mapTiler: {
+    embedUrl: "https://api.maptiler.com/tiles/satellite-night/?key=ZtNe0LkdF7pMF24Pxqme#4/21/105.8",
+  },
   analytics: {
     scriptUrl: "/stats/script.js",
     websiteIds: {
@@ -80,58 +86,56 @@ export const services = {
       "z.is-a.dev": "bea729d4-bbf9-494e-a4d9-bcbf2a2ab2f3",
     },
   },
-  // Chat
   iframeChat: {
     host: "https://iframe.chat/embed?chat=jaremame",
     scriptUrl: "https://iframe.chat/scripts/main.min.js",
   },
 } as const;
 
-// Theme colors
 export const themeColors = {
   dark: "#1A0F2E",
   light: "#FFFFFF",
 } as const;
 
-// Pride flag colors (for footer)
 export const flagColors = {
   pink: "#D60270",
   purple: "#9B4F96",
   blue: "#0038A8",
 } as const;
 
-// Supported languages
 export const supportedLanguages = [
-  { code: "en", name: "English", flag: "🇬🇧", main: true, aliases: ["English"] },
-  { code: "vi", name: "Tiếng Việt", flag: "🇻🇳", main: true, aliases: ["Vietnamese", "Tieng Viet"] },
-  { code: "et", name: "Eesti", flag: "🇪🇪", main: true, aliases: ["Estonian"] },
-  { code: "ru", name: "Русский", flag: "🇷🇺", main: true, aliases: ["Russian", "Russkii", "Russkiy"] },
-  { code: "da", name: "Dansk", flag: "🇩🇰", main: true, aliases: ["Danish"] },
-  { code: "zh", name: "中文", flag: "🇨🇳", main: true, aliases: ["Chinese", "Zhongwen", "Hanyu"] },
-  { code: "pl", name: "Polski", flag: "🇵🇱", other: true, aliases: ["Polish"] },
-  { code: "tok", name: "toki pona", flag: "😇", other: true, aliases: ["language of the good"] },
-  { code: "vi-Hani", name: "㗂越（漢喃）", flag: "🇻🇳", other: true, aliases: ["Vietnamese", "Han Nom", "Hannom"] },
+  { code: "en", name: "English", main: true, aliases: ["English"] },
+  { code: "vi", name: "Tiếng Việt", main: true, aliases: ["Vietnamese", "Tieng Viet"] },
+  { code: "et", name: "Eesti", main: true, aliases: ["Estonian"] },
+  { code: "ru", name: "Русский", main: true, aliases: ["Russian", "Russkii", "Russkiy"] },
+  { code: "da", name: "Dansk", main: true, aliases: ["Danish"] },
+  { code: "zh", name: "中文", main: true, aliases: ["Chinese", "Zhongwen", "Hanyu"] },
+  { code: "pl", name: "Polski", other: true, aliases: ["Polish"] },
+  { code: "tok", name: "toki pona", other: true, aliases: ["language of the good"] },
+  { code: "vi-Hani", name: "㗂越（漢喃）", other: true, aliases: ["Vietnamese", "Han Nom", "Hannom"] },
 ] as const;
 
 export type SupportedLanguage = (typeof supportedLanguages)[number]["code"];
 
-// Languages for hreflang tags (excludes non-standard codes of tok and vi-Hani)
 export const hrefLangLanguages = supportedLanguages.filter((l) => l.code !== "tok" && l.code !== "vi-Hani");
 
-// Completed translations
-export const completedLanguages = ["en", "vi", "et", "ru", "da", "zh"] as const;
+export const completedLanguages: readonly string[] = ["en", "vi", "et", "ru", "da", "zh"];
 
-// Map site language codes to Open Graph locale values
 export const ogLocaleMap: Record<string, string> = {
-  en: "en_US", vi: "vi_VN", "vi-Hani": "vi_VN", zh: "zh_CN", ru: "ru_RU",
-  da: "da_DK", et: "et_EE", pl: "pl_PL", tok: "en_US",
+  en: "en_US",
+  vi: "vi_VN",
+  "vi-Hani": "vi_VN",
+  zh: "zh_CN",
+  ru: "ru_RU",
+  da: "da_DK",
+  et: "et_EE",
+  pl: "pl_PL",
+  tok: "en_US",
 };
 
-// Theme constants
 export const themes = ["light", "dark", "system"] as const;
 export type Theme = (typeof themes)[number];
 
-// Navigation routes
 export const routes = {
   home: "/",
   about: "/about/",
@@ -154,26 +158,9 @@ export const routes = {
   blank: "/blank/",
 } as const;
 
-/**
- * Pages that get locale variants under /[locale]/[page].
- * Derived from `routes`, excluding `home` (handled by [locale]/index)
- * and `retro` (has its own sub-page routing).
- */
 export const localePages = Object.values(routes)
   .filter((p) => p !== "/" && p !== "/retro/")
-  .map((p) => p.replace(/^\//,  "").replace(/\/$/, ""));
-
-// Keyboard shortcuts
-export const nowIcons: Record<string, string> = {
-  Headphones: "🎧", BookOpen: "📚", Code: "💻", Coffee: "☕",
-  Brain: "🧠", GraduationCap: "🎓", Activity: "📡", Lightbulb: "💡",
-};
-
-export const usesIcons: Record<string, string> = {
-  hardware: "💻", mobile: "📱", audio: "🎧", os: "🖥️", development: "⌨️",
-  email: "📧", privacy: "🔒", mobile_tools: "🔧", mapping: "🗺️", gaming: "🎮",
-  multimedia: "🎨", design: "🎨", photo: "📷", video: "🎬", media: "🎵",
-};
+  .map((p) => p.replace(/^\/|\/$/g, ""));
 
 export const keyboardShortcuts: Record<string, string> = {
   home: "h",
@@ -198,7 +185,6 @@ export const keyboardShortcuts: Record<string, string> = {
   keyboardShortcuts: ",",
 };
 
-// Navigation items for header
 export const navItems = [
   { href: routes.home, key: "home" },
   { href: routes.about, key: "about" },
@@ -213,16 +199,6 @@ export const navItems = [
   { href: routes.slashes, key: "slashes" },
 ] as const;
 
-// Footer badges
-export interface FooterBadge {
-  src: string;
-  alt: string;
-  href?: string;
-}
-
-// API configuration
 export const discordHash = "dh=1d651c707c7a9a0d03b235429393417f9506161c";
-
-// Timezone
 export const authorTimezone = "Europe/Tallinn";
 export const authorTimezoneLabel = "Tartu, EE";
