@@ -20,8 +20,14 @@ const lang = Astro.locals?.lang || "en";
         <T key="chat.description" tag="p" class="text-lg text-muted-foreground" />
       </header>
 
-      <div class="border rounded-lg overflow-hidden bg-card">
-        <iframe src={services.iframeChat.host} id="chattable" class="w-full min-h-[600px] border-0" title="iframe.chat widget" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+      <div class="border rounded-lg overflow-hidden">
+        <iframe
+          src={services.iframeChat.host}
+          id="chattable"
+          class="w-full min-h-[600px] border-0"
+          title="iframe.chat widget"
+          loading="lazy"
+          sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
         <noscript>
           <div class="p-6 text-center">
             <T key="chat.noscript" tag="p" class="text-muted-foreground" />

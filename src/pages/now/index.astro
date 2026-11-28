@@ -1,35 +1,37 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import T from "@/components/ui/T.astro";
-import { getNowItems } from "@/lib/data";
 import NowItems from "@/components/home/NowItems.astro";
+import { t } from "@/i18n";
+import { getNowItems } from "@/lib/data";
+import { formatDate, dateLong } from "@/lib/utils/timezone";
 
-const sortedItems = await getNowItems();
 const lang = Astro.locals.lang;
+const sortedItems = await getNowItems();
 ---
 
-<BaseLayout title="Now" description="What I'm currently up to, thinking about, and focused on.">
+<BaseLayout title={t(lang, "now.title")} description={t(lang, "now.description")}>
   <div class="py-8 lg:py-12" id="now-page">
     <div class="max-w-3xl mx-auto px-4">
       <header class="text-center mb-10">
         <T key="now.title" tag="h1" class="text-4xl font-bold mb-4" />
         <T key="now.description" tag="p" class="text-muted-foreground text-lg mx-auto" />
-        {sortedItems.length > 0 && (
-          <p class="text-sm text-muted-foreground/70 mt-4">
-            <T key="now.lastUpdated" />:{" "}
-            <time id="last-updated-date" data-date={sortedItems[0].date} datetime={sortedItems[0].date}>
-              {new Date(sortedItems[0].date).toLocaleDateString(lang, { year: "numeric", month: "long", day: "numeric" })}
-            </time>
-          </p>
-        )}
+        {
+          sortedItems.length > 0 && (
+            <p class="text-sm text-muted-foreground/70 mt-4">
+              <T key="now.lastUpdated" />:{" "}
+              <time id="last-updated-date" data-date={sortedItems[0].date} datetime={sortedItems[0].date}>
+                {formatDate(sortedItems[0].date, lang, dateLong)}
+              </time>
+            </p>
+          )
+        }
       </header>
 
-      <!-- What is a /now page? -->
-      <div class="mb-8 p-6 border rounded-lg bg-muted/30">
-        <T key="now.whatIsNow" tag="h2" class="font-semibold mb-2" />
+      <div class="mb-8 p-5 rounded-xl border border-dashed bg-muted/25">
+        <T key="now.whatIsNow" tag="h2" class="text-sm font-semibold mb-1.5" />
         <p class="text-muted-foreground text-sm">
-          <T key="now.whatIsNowDescription" />
-          {" "}
+          <T key="now.whatIsNowDescription" />{" "}
           <a href="https://nownownow.com/about" target="_blank" rel="noopener noreferrer" class="text-primary underline">nownownow.com</a>
         </p>
       </div>

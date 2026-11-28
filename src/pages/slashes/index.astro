@@ -1,47 +1,46 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import T from "@/components/ui/T.astro";
-import Card from "@/components/ui/Card.astro";
-import CardList from "@/components/ui/CardList.astro";
+import { t } from "@/i18n";
 import { routes } from "@/lib/constants";
 import { localePath } from "@/i18n/routing";
 
-const lang = Astro.locals?.lang || "en";
+const lang = Astro.locals.lang;
 const slashPages = [
-  { path: routes.about, name: "nav.about", nameDefault: "About", desc: "about.description", descDefault: "Learn about me" },
-  { path: routes.blog, name: "nav.blog", nameDefault: "Blog", desc: "blog.description", descDefault: "Read my posts" },
-  { path: routes.contact, name: "nav.contact", nameDefault: "Contact", desc: "contact.description", descDefault: "Get in touch" },
-  { path: routes.now, name: "nav.now", nameDefault: "Now", desc: "now.description", descDefault: "What I'm doing now" },
-  { path: routes.uses, name: "nav.uses", nameDefault: "Uses", desc: "uses.description", descDefault: "Tech and tools I use" },
-  { path: routes.colophon, name: "nav.colophon", nameDefault: "Colophon", desc: "colophon.description", descDefault: "How this site is built" },
-  { path: routes.guestbook, name: "nav.guestbook", nameDefault: "Guestbook", desc: "guestbook.description", descDefault: "Leave a message" },
-  { path: routes.webring, name: "nav.webring", nameDefault: "Webrings", desc: "webrings.description", descDefault: "Web communities" },
-  { path: routes.badges, name: "nav.badges", nameDefault: "Badges", desc: "badges.description", descDefault: "88x31 badges" },
-  { path: routes.scrapbook, name: "nav.scrapbook", nameDefault: "Devlog", desc: "scrapbook.description", descDefault: "Development log" },
-  { path: routes.brand, name: "nav.brand", nameDefault: "Brand", desc: "brand.pageDescription", descDefault: "Visual identity and brand elements" },
-  { path: routes.tools, name: "nav.tools", nameDefault: "Tools", desc: "tools.description", descDefault: "A collection of handy browser-based utilities" },
+  { path: routes.about, name: "nav.about", desc: "about.description" },
+  { path: routes.blog, name: "nav.blog", desc: "blog.description" },
+  { path: routes.contact, name: "nav.contact", desc: "contact.description" },
+  { path: routes.now, name: "nav.now", desc: "now.description" },
+  { path: routes.uses, name: "nav.uses", desc: "uses.description" },
+  { path: routes.colophon, name: "nav.colophon", desc: "colophon.description" },
+  { path: routes.guestbook, name: "nav.guestbook", desc: "guestbook.description" },
+  { path: routes.webring, name: "nav.webring", desc: "webrings.description" },
+  { path: routes.badges, name: "nav.badges", desc: "badges.description" },
+  { path: routes.scrapbook, name: "nav.scrapbook", desc: "scrapbook.description" },
+  { path: routes.brand, name: "nav.brand", desc: "brand.pageDescription" },
+  { path: routes.tools, name: "nav.tools", desc: "tools.description" },
 ];
 ---
 
-<BaseLayout title="Slashes" description="Common slash pages on this site.">
+<BaseLayout title={t(lang, "slashes.title")} description={t(lang, "slashes.description")}>
   <div class="container max-w-3xl mx-auto px-4 py-8 lg:py-12">
-      <header class="mb-8 text-center">
-        <T key="slashes.title" tag="h1" class="text-4xl font-bold mb-4" />
-        <p class="text-muted-foreground">
-          <T key="slashes.description" />
-        </p>
-      </header>
+    <header class="mb-8">
+      <T key="slashes.title" tag="h1" class="text-4xl font-bold mb-3" />
+      <T key="slashes.description" tag="p" class="text-muted-foreground" />
+    </header>
 
-      <CardList>
-        {slashPages.map(({ path, name, desc }) => (
-          <Card as="a" padding="sm" href={localePath(lang, path)} class="flex items-start justify-between group">
-            <div class="flex-1">
-              <T key={name} tag="span" class="font-medium group-hover:text-primary transition-colors" />
-              <T key={desc} tag="p" class="text-sm text-muted-foreground" />
+    <nav aria-label={t(lang, "slashes.title")} class="divide-y divide-dashed border-y">
+      {
+        slashPages.map(({ path, name, desc }) => (
+          <a href={localePath(lang, path)} class="group flex items-baseline justify-between gap-4 py-4">
+            <div class="flex-1 min-w-0">
+              <T key={name} tag="span" class="inline-block font-medium group-hover:text-primary group-hover:translate-x-1 transition-all" />
+              <T key={desc} tag="p" class="text-sm text-muted-foreground mt-0.5" />
             </div>
-            <span class="text-muted-foreground font-monaspice text-sm self-start text-right ml-4">{path}</span>
-          </Card>
-        ))}
-      </CardList>
+            <span class="text-muted-foreground font-monaspice text-xs shrink-0">{path}</span>
+          </a>
+        ))
+      }
+    </nav>
   </div>
 </BaseLayout>

@@ -1,47 +1,62 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import Icon from "@/components/ui/Icon.astro";
 import T from "@/components/ui/T.astro";
-import { siteUrl } from "@/lib/constants";
 import MoodCat from "@/components/home/MoodCat.astro";
+import { siteUrl } from "@/lib/constants";
 
-const iconClass = "fill-none stroke-current stroke-2 stroke-linecap-round stroke-linejoin-round";
-const btnClass = "inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium h-10 px-4";
+const btnClass = "inline-flex items-center justify-center gap-2 rounded-lg text-sm font-medium h-10 px-5 transition-all active:translate-y-[2px]";
 ---
 
 <BaseLayout languagePaths={{}} canonicalUrl={`${siteUrl}/404.html`} title="404 - Page Not Found">
   <div class="container mx-auto px-4 py-10">
     <div class="max-w-4xl mx-auto text-center">
-      <div class="mb-8 flex bg-primary rounded-full p-6 w-fit mx-auto">
-        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary-foreground">
-          <path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3.1-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/>
-          <path d="M8 14v.5 M16 14v.5 M11.25 16.25h1.5L12 17l-.75-.75Z"/>
-        </svg>
-      </div>
+      <button
+        id="cat-404-btn"
+        type="button"
+        aria-label="Pet the cat"
+        class="mb-6 flex bg-primary rounded-full p-6 w-fit mx-auto text-primary-foreground shadow-[0_4px_0_0_hsl(var(--primary)/0.45)] transition-transform duration-200 hover:-rotate-6 hover:scale-105 active:scale-95"
+      >
+        <Icon name="cat" size={64} />
+      </button>
+      <p id="cat-404-purr" role="status" class="h-5 mb-3 text-xs font-monaspice text-primary opacity-0 transition-opacity"></p>
 
       <T key="404.title" tag="h1" class="text-4xl font-bold mb-4" />
       <T key="404.description" tag="p" class="text-muted-foreground mb-8" />
 
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
         <a href="/" class={`${btnClass} bg-primary text-primary-foreground hover:bg-primary/95 dark:hover:bg-primary/90`}>
-          <svg width="16" height="16" viewBox="0 0 24 24" class={iconClass}>
-            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
-          </svg>
+          <Icon name="home" size={16} />
           <T key="404.button" />
         </a>
-        <a href="/slashes/" class={`${btnClass} border border-input bg-background hover:bg-accent`}>
-          <svg width="16" height="16" viewBox="0 0 24 24" class={iconClass}>
-            <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/>
-          </svg>
+        <a
+          href="/slashes/"
+          class={`${btnClass} border border-input bg-background shadow-[0_2px_0_0_hsl(var(--border))] active:shadow-none hover:border-primary/60 hover:bg-accent`}
+        >
+          <Icon name="map" size={16} />
           <T key="404.sitemap" />
         </a>
       </div>
 
-
-      <div class="mt-16">
-        <div class="max-w-xl mx-auto">
-          <MoodCat />
-        </div>
+      <div class="mt-16 max-w-xl mx-auto">
+        <MoodCat />
       </div>
     </div>
   </div>
 </BaseLayout>
+
+<script>
+  const btn = document.getElementById("cat-404-btn");
+  const purr = document.getElementById("cat-404-purr");
+  const sounds = ["mrrp :3", "purr~", "nya~", "=^._.^=", "*headbutt*"];
+  let idx = 0;
+  let timer: number | undefined;
+
+  btn?.addEventListener("click", () => {
+    if (!purr) return;
+    purr.textContent = sounds[idx++ % sounds.length];
+    purr.classList.remove("opacity-0");
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => purr.classList.add("opacity-0"), 1800);
+  });
+</script>
