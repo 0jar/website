@@ -9,7 +9,7 @@ import { author } from "@/lib/constants";
     <font size="5">
       <b>About me</b>
     </font>
-    <hr style="width: 50%">
+    <hr style="width: 50%" />
   </center>
 
   <!-- Profile section -->
@@ -20,8 +20,8 @@ import { author } from "@/lib/constants";
         <table border="0" cellpadding="5" cellspacing="0" bgcolor="#F4F4F5" style="border: 3px ridge #4A3F6F;">
           <tr>
             <td align="center">
-              <font size="6">🧑‍💻</font>
-              <br>
+              <font size="5" color="#000000"><code>:-)</code></font>
+              <br />
               <font size="2"><i>That's me!</i></font>
             </td>
           </tr>
@@ -30,16 +30,10 @@ import { author } from "@/lib/constants";
       <td style="width: 80%; vertical-align: top;">
         <font size="3">
           <p>
-            <b>Hello!</b> I'm <font color="#54D4FF"><b>{author.name}</b></font>,
-            a student from somewhere on Earth.
+            <b>Hello!</b> I'm <font color="#54D4FF"><b>{author.name}</b></font>, a student from somewhere on Earth.
           </p>
-          <p>
-            I enjoy tinkering with my stuff, and sometimes you'll find me
-            maintaining this little corner of the internet that I call home.
-          </p>
-          <p>
-            When I'm not coding, you might find me:
-          </p>
+          <p>I enjoy tinkering with my stuff, and sometimes you'll find me maintaining this little corner of the internet that I call home.</p>
+          <p>When I'm not coding, you might find me:</p>
           <ul>
             <li>Reading about technology</li>
             <li>Watching something on YouTube</li>
@@ -51,7 +45,7 @@ import { author } from "@/lib/constants";
     </tr>
   </table>
 
-  <hr>
+  <hr />
 
   <!-- Skills section -->
   <font size="4">
@@ -60,8 +54,8 @@ import { author } from "@/lib/constants";
 
   <table width="100%" border="1" cellpadding="5" cellspacing="0">
     <tr style="background-color: #2A1F45;">
-      <th align="left"><font size="2">Category</font></th>
-      <th align="left"><font size="2">Technologies</font></th>
+      <th scope="col" align="left"><font size="2">Category</font></th>
+      <th scope="col" align="left"><font size="2">Technologies</font></th>
     </tr>
     <tr>
       <td><font size="2"><b>Languages</b></font></td>
@@ -81,7 +75,7 @@ import { author } from "@/lib/constants";
     </tr>
   </table>
 
-  <hr>
+  <hr />
 
   <!-- Philosophy section -->
   <font size="4">
@@ -90,17 +84,12 @@ import { author } from "@/lib/constants";
 
   <blockquote style="border-left: 4px solid #4A3F6F; padding-left: 15px; margin-left: 10px;">
     <font size="3">
-      <i>
-        "The web should be accessible to everyone, regardless of their browser
-        or device. That's why this site works even on browsers from 1993!"
-      </i>
+      <i> "The web should be accessible to everyone, regardless of their browser or device. That's why this site works even on browsers from 1993!" </i>
     </font>
   </blockquote>
 
   <p>
-    <font size="3">
-      I believe in:
-    </font>
+    <font size="3"> I believe in: </font>
   </p>
   <ul>
     <li><font size="3">Progressive enhancement</font></li>
@@ -110,17 +99,16 @@ import { author } from "@/lib/constants";
     <li><font size="3">Open source software</font></li>
   </ul>
 
-  <hr>
+  <hr />
 
   <!-- Contact CTA -->
   <center>
     <font size="3">
       Want to get in touch?
-      <br>
+      <br />
       <a href="/retro/contact/">
         <b>Contact me!</b>
       </a>
     </font>
   </center>
-
 </RetroLayout>

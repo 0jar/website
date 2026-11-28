@@ -16,7 +16,7 @@ import { author } from "@/lib/constants";
     <font size="5">
       <b>What I'm doing now</b>
     </font>
-    <hr style="width: 50%">
+    <hr style="width: 50%" />
     <font size="2">
       <i>
         A <a href="https://nownownow.com/about">now page</a> inspired by Derek Sivers
@@ -24,49 +24,47 @@ import { author } from "@/lib/constants";
     </font>
   </center>
 
-  <hr>
+  <hr />
 
   <p>
-    <font size="3">
-      This page shows what I'm currently focused on in life.
-      It's updated periodically.
-    </font>
+    <font size="3"> This page shows what I'm currently focused on in life. It's updated periodically. </font>
   </p>
 
   <!-- Now items -->
-  {nowItems.map((item) => (
-    <table width="100%" border="0" cellpadding="10" cellspacing="0" style="border: 2px inset #4A3F6F; margin-bottom: 10px;">
-      <tr>
-        <td>
-          <font size="3">
-            <b>{item.category.charAt(0).toUpperCase() + item.category.slice(1)}</b>
-          </font>
-          <br>
-          <font size="2">
-            {item.content.en}
-          </font>
-          <br>
-          <font size="1" color="#F4F4F5">
-            <i>Updated: {new Date(item.date).toLocaleDateString('en-GB')}</i>
-          </font>
-        </td>
-      </tr>
-    </table>
-  ))}
+  {
+    nowItems.map((item) => (
+      <table width="100%" border="0" cellpadding="10" cellspacing="0" style="border: 2px inset #4A3F6F; margin-bottom: 10px;">
+        <tr>
+          <td>
+            <font size="3">
+              <b>{item.category.charAt(0).toUpperCase() + item.category.slice(1)}</b>
+            </font>
+            <br />
+            <font size="2">{item.content.en}</font>
+            <br />
+            <font size="1" color="#F4F4F5">
+              <i>Updated: {new Date(item.date).toLocaleDateString("en-GB")}</i>
+            </font>
+          </td>
+        </tr>
+      </table>
+    ))
+  }
 
-  <hr>
+  <hr />
 
   <!-- Last updated -->
   <center>
     <font size="2">
       <i>
-        Last updated: {lastUpdated.toLocaleDateString('en-GB', {
-          year: 'numeric',
-          month: 'long',
-          day: 'numeric',
-        })}
+        Last updated: {
+          lastUpdated.toLocaleDateString("en-GB", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          })
+        }
       </i>
     </font>
   </center>
-
 </RetroLayout>

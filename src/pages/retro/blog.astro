@@ -1,7 +1,7 @@
 ---
 import RetroLayout from "@/layouts/RetroLayout.astro";
 import { getPublishedPosts } from "@/lib/blog";
-import { type CollectionEntry } from 'astro:content';
+import { type CollectionEntry } from "astro:content";
 
 // Get all blog posts and sort by date
 const posts = await getPublishedPosts();
@@ -16,80 +16,83 @@ import { author } from "@/lib/constants";
     </font>
   </center>
 
-  <hr>
+  <hr />
 
   <!-- Blog posts list -->
-  {posts.length === 0 ? (
-    <center>
-      <font size="3">
-        <i>No blog posts yet! Check back soon.</i>
-      </font>
-    </center>
-  ) : (
-    <>
-      <font size="3">
-        <b>All posts ({posts.length})</b>
-      </font>
+  {
+    posts.length === 0 ? (
+      <center>
+        <font size="3">
+          <i>No blog posts yet! Check back soon.</i>
+        </font>
+      </center>
+    ) : (
+      <>
+        <font size="3">
+          <b>All posts ({posts.length})</b>
+        </font>
 
-      <table width="100%" border="1" cellpadding="5" cellspacing="0" style="margin-top: 10px;">
-        <tr style="background-color: #2A1F45;">
-          <th align="left" style="width: 120px;">
-            <font size="3" color="#F2F2F2">Date</font>
-          </th>
-          <th align="left">
-            <font size="3" color="#F2F2F2">Title</font>
-          </th>
-        </tr>
-
-        {posts.map((post: CollectionEntry<'blog'>) => (
-          <tr>
-            <td style="width: 120px; vertical-align: top;">
-              <font size="2">
-                {new Date(post.data.date).toLocaleDateString('en-GB', {
-                  year: 'numeric',
-                  month: 'short',
-                  day: 'numeric',
-                })}
+        <table width="100%" border="1" cellpadding="5" cellspacing="0" style="margin-top: 10px;">
+          <tr style="background-color: #2A1F45;">
+            <th scope="col" align="left" style="width: 120px;">
+              <font size="3" color="#F2F2F2">
+                Date
               </font>
-            </td>
-            <td>
-              <font size="3">
-                <a href={`/blog/${post.id}/`}>
-                  <b>{post.data.title}</b>
-                </a>
-                {post.data.excerpt && (
-                  <>
-                    <br>
-                    <font size="2" color="#F4F4F5">
-                      {post.data.excerpt.length > 150
-                        ? post.data.excerpt.substring(0, 150) + '...'
-                        : post.data.excerpt
-                      }
-                    </font>
-                  </>
-                )}
-                {post.data.tags && post.data.tags.length > 0 && (
-                  <>
-                    <br>
-                    <font size="1">
-                      Tags: {post.data.tags.map((tag: string, i: number) => (
-                        <span>
-                          [{tag}]
-                          {i < (post.data.tags?.length ?? 0) - 1 ? ' ' : ''}
-                        </span>
-                      ))}
-                    </font>
-                  </>
-                )}
+            </th>
+            <th scope="col" align="left">
+              <font size="3" color="#F2F2F2">
+                Title
               </font>
-            </td>
+            </th>
           </tr>
-        ))}
-      </table>
-    </>
-  )}
 
-  <br>
+          {posts.map((post: CollectionEntry<"blog">) => (
+            <tr>
+              <td style="width: 120px; vertical-align: top;">
+                <font size="2">
+                  {new Date(post.data.date).toLocaleDateString("en-GB", {
+                    year: "numeric",
+                    month: "short",
+                    day: "numeric",
+                  })}
+                </font>
+              </td>
+              <td>
+                <font size="3">
+                  <a href={`/blog/${post.id}/`}>
+                    <b>{post.data.title}</b>
+                  </a>
+                  {post.data.excerpt && (
+                    <>
+                      <br />
+                      <font size="2" color="#F4F4F5">
+                        {post.data.excerpt.length > 150 ? post.data.excerpt.substring(0, 150) + "..." : post.data.excerpt}
+                      </font>
+                    </>
+                  )}
+                  {post.data.tags && post.data.tags.length > 0 && (
+                    <>
+                      <br />
+                      <font size="1">
+                        Tags:{" "}
+                        {post.data.tags.map((tag: string, i: number) => (
+                          <span>
+                            [{tag}]{i < (post.data.tags?.length ?? 0) - 1 ? " " : ""}
+                          </span>
+                        ))}
+                      </font>
+                    </>
+                  )}
+                </font>
+              </td>
+            </tr>
+          ))}
+        </table>
+      </>
+    )
+  }
+
+  <br />
 
   <!-- RSS feed -->
   <table width="100%" border="0" cellpadding="10" cellspacing="0" style="border: 2px solid #4A3F6F;">
@@ -98,18 +101,18 @@ import { author } from "@/lib/constants";
         <font size="3" color="#54D4FF">
           <b>Subscribe via XML feeds</b>
         </font>
-        <br>
+        <br />
         <font size="2">
           Stay updated with my latest posts!
-          <br>
+          <br />
           <a href="/rss.xml">
             <b>RSS 2.0</b>
           </a>
-          {' | '}
+          {" | "}
           <a href="/atom.xml">
             <b>Atom</b>
           </a>
-          {' | '}
+          {" | "}
           <a href="/feed.json">
             <b>JSON</b>
           </a>
@@ -117,5 +120,4 @@ import { author } from "@/lib/constants";
       </td>
     </tr>
   </table>
-
 </RetroLayout>

@@ -1,74 +1,46 @@
 ---
 import RetroLayout from "@/layouts/RetroLayout.astro";
 import { getData } from "@/lib/data";
+import { author } from "@/lib/constants";
 
 const usesCategories = await getData("uses");
-const lang = Astro.locals?.lang || "en";
-import { author } from "@/lib/constants";
 ---
 
 <RetroLayout title={`Uses - ${author.name}'s Retro Site`}>
-  <!-- Page title -->
   <center>
-    <font size="5">
-      <b>Uses</b>
-    </font>
-    <hr style="width: 50%">
+    <font size="5"><b>Uses</b></font>
+    <hr style="width: 50%" />
     <font size="2">
-      <i>
-        A <a href="https://uses.tech/">uses page</a> listing my tools and tech
-      </i>
+      <i>A <a href="https://uses.tech/">uses page</a> listing my tools and tech</i>
     </font>
   </center>
 
-  <hr>
-
+  <hr />
   <p>
-    <font size="3">
-      Here's a list of the hardware, software, and tools I use on a daily basis.
-    </font>
+    <font size="3">Here's a list of the hardware, software, and tools I use on a daily basis.</font>
   </p>
+  <br />
 
-  <br>
-
-  <!-- Uses categories -->
-  {usesCategories.map((category) => (
-    <>
-      <font size="4">
-        <b>
-          {category.title.charAt(0).toUpperCase() + category.title.slice(1).replace(/_/g, ' ')}
-        </b>
-      </font>
-
-      <br><br>
-
-      <table width="100%" border="1" cellpadding="5" cellspacing="0" style="margin-bottom: 15px;">
-        <tr style="background-color: #2A1F45;">
-          <th style="width: 35%;" align="left"><font size="2">Name</font></th>
-          <th style="width: 65%;" align="left"><font size="2">Description</font></th>
-        </tr>
-        {category.items.map((item) => (
-          <tr>
-            <td valign="top">
-              <font size="2">
-                <b>{item.name}</b>
-              </font>
-            </td>
-            <td>
-              <font size="2">
-                {item.description ? (typeof item.description === 'string' ? item.description : (item.description[lang as keyof typeof item.description] || item.description.en)) : ""}
-                {item.link && (
-                  <>
-                    {' '}
-                    <a href={item.link} aria-label={`Link to ${item.name}`}>[Link]</a>
-                  </>
-                )}
-              </font>
-            </td>
+  {
+    usesCategories.map((category) => (
+      <>
+        <font size="4">
+          <b>{category.title.charAt(0).toUpperCase() + category.title.slice(1).replace(/_/g, " ")}</b>
+        </font>
+        <>
+          <br />
+          <br />
+        </>
+        <table width="100%" border="1" cellpadding="5" cellspacing="0" style="margin-bottom: 15px;">
+          <tr style="background-color: #2A1F45;">
+            <th scope="col" style="width: 35%;" align="left">
+              <font size="2">Name</font>
+            </th>
+            <th scope="col" style="width: 65%;" align="left">
+              <font size="2">Description</font>
+            </th>
           </tr>
-        ))}
-        {category.subsections?.map((sub) => (
-          sub.items.map((item) => (
+          {category.items.map((item) => (
             <tr>
               <td valign="top">
                 <font size="2">
@@ -77,21 +49,23 @@ import { author } from "@/lib/constants";
               </td>
               <td>
                 <font size="2">
-                  {item.description ? (typeof item.description === 'string' ? item.description : (item.description[lang as keyof typeof item.description] || item.description.en)) : ""}
+                  {typeof item.description === "string" ? item.description : (item.description?.en ?? "")}
                   {item.link && (
                     <>
-                      {' '}
-                      <a href={item.link} aria-label={`Link to ${item.name}`}>[Link]</a>
+                      {" "}
+                      <a href={item.link} aria-label={`Link to ${item.name}`}>
+                        [Link]
+                      </a>
                     </>
                   )}
                 </font>
               </td>
             </tr>
-          ))
-        ))}
-      </table>
-    </>
-  ))}
+          ))}
+        </table>
+      </>
+    ))
+  }
 
-  <hr>
+  <hr />
 </RetroLayout>

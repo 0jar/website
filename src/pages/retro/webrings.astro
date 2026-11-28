@@ -1,156 +1,111 @@
 ---
 import RetroLayout from "@/layouts/RetroLayout.astro";
 import { getData } from "@/lib/data";
+import { author } from "@/lib/constants";
 
 const allWebrings = await getData("webrings");
-const activeWebringItems = allWebrings.filter(w => w.status === "active");
-const pendingWebringItems = allWebrings.filter(w => w.status === "pending");
-import { author } from "@/lib/constants";
+const groups = [
+  { items: allWebrings.filter((w) => w.status === "active"), pending: false },
+  { items: allWebrings.filter((w) => w.status === "pending"), pending: true },
+].filter((g) => g.items.length > 0);
 ---
 
 <RetroLayout title={`Webrings - ${author.name}'s Retro Site`}>
-  <!-- Page title -->
   <center>
-    <font size="5">
-      <b>Webrings</b>
-    </font>
-    <hr style="width: 50%">
-    <font size="3">
-      <i>
-        The original way to discover cool websites on the interwebs!
-      </i>
-    </font>
+    <font size="5"><b>Webrings</b></font>
+    <hr style="width: 50%" />
+    <font size="3"><i>The original way to discover cool websites on the interwebs!</i></font>
   </center>
 
-  <hr>
-
+  <hr />
   <p>
     <font size="3">
-      <b>What are webrings?</b> Webrings are collections of websites linked together
-      in a circular structure. They were incredibly popular in the 1990s as a way
-      to discover new websites with similar interests before search engines came to be.
+      <b>What are webrings?</b> Webrings are collections of websites linked together in a circular structure. They were incredibly popular in the 1990s as a way to
+      discover new websites with similar interests before search engines came to be.
     </font>
   </p>
+  <p><font size="3">This website is proud to be part of the following webrings:</font></p>
+  <hr />
 
-  <p>
-    <font size="3">
-      This website is proud to be part of the following webrings:
-    </font>
-  </p>
-
-  <hr>
-
-  <!-- Active Webrings list -->
-  {activeWebringItems.map((webring) => (
-    <table width="100%" border="0" cellpadding="10" cellspacing="0" style="border: 2px groove #4A3F6F; margin-bottom: 10px;">
-      <tr>
-        <td align="center">
-          <font size="3" color="#54D4FF">
-            <b>
-              <a href={webring.url}>{webring.name}</a>
-            </b>
-          </font>
-          {webring.description && (
-            <>
-              <br>
+  {
+    groups.map(({ items, pending }) => (
+      <>
+        {pending && (
+          <>
+            <center>
+              <font size="4">
+                <b>Pending Approval</b>
+              </font>
+              <br />
               <font size="2">
-                <i>{webring.description}</i>
+                <i>Webrings I've applied to join and am waiting for approval</i>
               </font>
-            </>
-          )}
-          <br><br>
-          <font size="2">
-            [<a href={webring.previous} aria-label={`Previous site in ${webring.name}`}>&lt;&lt; Previous</a>]
-            {webring.random && (
-              <>
-                {' '}
-                [<a href={webring.random} aria-label={`Random site in ${webring.name}`}>🎲 Random</a>]
-              </>
-            )}
-            {' '}
-            [<a href={webring.next} aria-label={`Next site in ${webring.name}`}>Next &gt;&gt;</a>]
-          </font>
-        </td>
-      </tr>
-    </table>
-  ))}
-
-  <hr>
-
-  <!-- Pending Webrings -->
-  {pendingWebringItems.length > 0 && (
-    <>
-      <center>
-        <font size="4">
-          <b>⏳ Pending Approval</b>
-        </font>
-        <br>
-        <font size="2">
-          <i>Webrings I've applied to join and am waiting for approval</i>
-        </font>
-      </center>
-
-      <hr>
-
-      {pendingWebringItems.map((webring) => (
-        <table width="100%" border="0" cellpadding="10" cellspacing="0" style="border: 2px groove #4A3F6F; margin-bottom: 10px; opacity: 0.7; background-color: #2A1F45;">
-          <tr>
-            <td align="center">
-              <font size="3" color="#54D4FF">
-                <b>
-                  <a href={webring.url}>{webring.name}</a>
-                </b>
-                {' '}
-                <font size="1" style="background-color: #54D4FF; padding: 2px 5px; border: 1px solid #4A3F6F;">
-                  <b>PENDING</b>
+            </center>
+            <hr />
+          </>
+        )}
+        {items.map((webring) => (
+          <table
+            role="presentation"
+            width="100%"
+            border="0"
+            cellpadding="10"
+            cellspacing="0"
+            style={`border: 2px groove #4A3F6F; margin-bottom: 10px;${pending ? " opacity: 0.7; background-color: #2A1F45;" : ""}`}
+          >
+            <tr>
+              <td align="center">
+                <font size="3" color="#54D4FF">
+                  <b>
+                    <a href={webring.url}>{webring.name}</a>
+                  </b>
                 </font>
-              </font>
-              {webring.description && (
-                <>
-                  <br>
-                  <font size="2">
-                    <i>{webring.description}</i>
-                  </font>
-                </>
-              )}
-              <br><br>
-              <font size="2" style="opacity: 0.6;">
-                [<a href={webring.previous} aria-label={`Previous site in ${webring.name}`}>&lt;&lt; Previous</a>]
-                {webring.random && (
+                {webring.description && (
                   <>
-                    {' '}
-                    [<a href={webring.random} aria-label={`Random site in ${webring.name}`}>🎲 Random</a>]
+                    <br />
+                    <font size="2">
+                      <i>{webring.description}</i>
+                    </font>
                   </>
                 )}
-                {' '}
-                [<a href={webring.next} aria-label={`Next site in ${webring.name}`}>Next &gt;&gt;</a>]
-              </font>
-            </td>
-          </tr>
-        </table>
-      ))}
+                <br />
+                <br />
+                <font size="2" style={pending ? "opacity: 0.6;" : undefined}>
+                  [
+                  <a href={webring.previous} aria-label={`Previous site in ${webring.name}`}>
+                    &lt;&lt; Previous
+                  </a>
+                  ]
+                  {webring.random && (
+                    <>
+                      {" "}
+                      [
+                      <a href={webring.random} aria-label={`Random site in ${webring.name}`}>
+                        Random
+                      </a>
+                      ]
+                    </>
+                  )}{" "}
+                  [
+                  <a href={webring.next} aria-label={`Next site in ${webring.name}`}>
+                    Next &gt;&gt;
+                  </a>
+                  ]
+                </font>
+              </td>
+            </tr>
+          </table>
+        ))}
+        <hr />
+      </>
+    ))
+  }
 
-      <hr>
-    </>
-  )}
-
-  <!-- Discover CTA -->
-  <table width="100%" border="0" cellpadding="15" cellspacing="0" style="border: 3px ridge #54D4FF;">
+  <table role="presentation" width="100%" border="0" cellpadding="15" cellspacing="0" style="border: 3px ridge #54D4FF;">
     <tr>
       <td align="center">
-        <font size="3">
-          Choose one webring above and navigate through them to discover other cool websites!
-        </font>
+        <font size="3">Choose one webring above and navigate through them to discover other cool websites!</font>
       </td>
     </tr>
   </table>
-
-  <br>
-
-  <!-- Back link -->
-  <center>
-    <font size="2">
-      <a href="/retro/">&lt;&lt; Back to Homepage</a>
-    </font>
-  </center>
 </RetroLayout>

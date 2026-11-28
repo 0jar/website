@@ -1,4 +1,4 @@
-/* Base styles */
+/* Minimal CSS1-compatible stylesheet for the retro section */
 body {
   background-color: #1A0F2E;
   color: #F2F2F2;
@@ -8,329 +8,57 @@ body {
   padding: 0;
 }
 
-/* Links */
-a {
-  color: #54D4FF;
-}
+a { color: #54D4FF; }
+a:visited { color: #0099CC; }
+a:active { color: #54D4FF; }
 
-a:visited {
-  color: #0099CC;
-}
-
-a:active {
-  color: #54D4FF;
-}
-
-/* Headings */
-h1 {
-  font-size: 24px;
+h1, h2, h3 {
   font-weight: bold;
   color: #54D4FF;
-  margin-top: 10px;
-  margin-bottom: 10px;
 }
+h1 { font-size: 24px; margin: 10px 0; }
+h2 { font-size: 20px; margin: 8px 0; }
+h3 { font-size: 16px; margin: 6px 0; }
 
-h2 {
-  font-size: 20px;
-  font-weight: bold;
-  color: #54D4FF;
-  margin-top: 8px;
-  margin-bottom: 8px;
-}
+p { margin: 10px 0; }
+ul, ol { padding-left: 20px; margin: 5px 0; }
+li { margin-bottom: 3px; }
+li > a { display: inline-block; min-height: 24px; }
 
-h3 {
-  font-size: 16px;
-  font-weight: bold;
-  color: #54D4FF;
-  margin-top: 6px;
-  margin-bottom: 6px;
-}
-
-/* Paragraphs */
-p {
-  margin-top: 10px;
-  margin-bottom: 10px;
-}
-
-/* Lists */
-ul, ol {
-  padding-left: 20px;
-  margin-top: 5px;
-  margin-bottom: 5px;
-}
-
-li {
-  margin-bottom: 3px;
-}
-
-/* Horizontal rule */
 hr {
   border-style: none;
   height: 2px;
   background-color: #4A3F6F;
-  margin-top: 10px;
-  margin-bottom: 10px;
+  margin: 10px 0;
 }
 
-/* Tables */
-table {
-  border-collapse: collapse;
-}
+table { border-collapse: collapse; }
+td, th { padding: 5px; }
 
-td, th {
-  padding: 5px;
-}
-
-/* Blockquote */
 blockquote {
-  border-left-width: 4px;
-  border-left-style: solid;
-  border-left-color: #54D4FF;
+  border-left: 4px solid #54D4FF;
   padding-left: 15px;
   margin-left: 10px;
   font-style: italic;
   color: #F4F4F5;
 }
 
-/* Definition lists */
-dt {
-  font-weight: bold;
-  margin-top: 10px;
-}
+dt { font-weight: bold; margin-top: 10px; }
+dd { margin-left: 20px; margin-bottom: 5px; }
 
-dd {
-  margin-left: 20px;
-  margin-bottom: 5px;
-}
-
-/* Pre and code */
 pre, code {
   font-family: "Courier New", Courier, monospace;
   background-color: #2A1F45;
   color: #F2F2F2;
   padding: 2px;
 }
-
 pre {
   padding: 10px;
-  border-width: 1px;
-  border-style: solid;
-  border-color: #4A3F6F;
+  border: 1px solid #4A3F6F;
   overflow: auto;
 }
 
-/* Form elements (basic) */
-input, textarea, select {
-  font-family: "Times New Roman", Times, serif;
-  font-size: 14px;
-  padding: 2px;
-  border-width: 2px;
-  border-style: inset;
-  border-color: #4A3F6F;
-  background-color: #2A1F45;
-  color: #F2F2F2;
-}
-
-button {
-  font-family: "Times New Roman", Times, serif;
-  font-size: 14px;
-  padding: 4px 8px;
-  background-color: #2A1F45;
-  color: #F2F2F2;
-  border-width: 2px;
-  border-style: outset;
-  border-color: #54D4FF;
-  cursor: pointer;
-}
-
-/* Images */
-img {
-  border-width: 0;
-}
-
-/* Header bar */
-.header {
-  background-color: #2A1F45;
-  color: #F2F2F2;
-  padding: 10px;
-}
-
-.header a {
-  color: #54D4FF;
-}
-
-/* Navigation */
-.nav {
-  background-color: #2A1F45;
-  padding: 5px;
-  border-bottom-width: 2px;
-  border-bottom-style: groove;
-  border-bottom-color: #4A3F6F;
-}
-
-.nav a {
-  margin-right: 10px;
-  color: #54D4FF;
-}
-
-/* Content area */
-.content {
-  background-color: #2A1F45;
-  color: #F2F2F2;
-  padding: 15px;
-  border-width: 2px;
-  border-style: inset;
-  border-color: #4A3F6F;
-}
-
-/* Sidebar */
-.sidebar {
-  background-color: #2A1F45;
-  color: #F2F2F2;
-  padding: 10px;
-  border-width: 2px;
-  border-style: inset;
-  border-color: #4A3F6F;
-}
-
-/* Footer */
-.footer {
-  background-color: #2A1F45;
-  color: #F2F2F2;
-  padding: 10px;
-  text-align: center;
-}
-
-.footer a {
-  color: #54D4FF;
-}
-
-/* Notice boxes */
-.notice {
-  background-color: #2A1F45;
-  color: #F2F2F2;
-  border-width: 2px;
-  border-style: solid;
-  border-color: #54D4FF;
-  padding: 10px;
-  margin-top: 10px;
-  margin-bottom: 10px;
-}
-
-.notice-info {
-  background-color: #2A1F45;
-  border-color: #54D4FF;
-}
-
-.notice-success {
-  background-color: #2A1F45;
-  border-color: #54D4FF;
-}
-
-.notice-warning {
-  background-color: #2A1F45;
-  border-color: #4A3F6F;
-}
-
-/* Blink animation - for nostalgia! */
-/* Note: CSS1 doesn't support animations, this is for modern browsers viewing retro mode */
-@keyframes blink {
-  0% { opacity: 1; }
-  50% { opacity: 0; }
-  100% { opacity: 1; }
-}
-
-blink {
-  animation: blink 1s infinite;
-}
-
-/* Marquee-like text - for browsers that support it */
-.marquee {
-  white-space: nowrap;
-  overflow: hidden;
-}
-
-/* Badge container */
-.badges {
-  text-align: center;
-  padding: 20px;
-}
-
-.badges img {
-  margin: 5px;
-  border-width: 1px;
-  border-style: solid;
-  border-color: #4A3F6F;
-}
-
-/* Retro button style */
-.button-retro {
-  display: inline;
-  padding: 4px 12px;
-  background-color: #2A1F45;
-  border-width: 3px;
-  border-style: outset;
-  border-color: #54D4FF #4A3F6F #4A3F6F #54D4FF;
-  font-weight: bold;
-  text-decoration: none;
-  color: #F2F2F2;
-}
-
-/* Groove and ridge borders (90s favorite!) */
-.border-groove {
-  border-width: 2px;
-  border-style: groove;
-  border-color: #4A3F6F;
-}
-
-.border-ridge {
-  border-width: 2px;
-  border-style: ridge;
-  border-color: #4A3F6F;
-}
-
-.border-inset {
-  border-width: 2px;
-  border-style: inset;
-  border-color: #4A3F6F;
-}
-
-.border-outset {
-  border-width: 2px;
-  border-style: outset;
-  border-color: #4A3F6F;
-}
-
-/* Text alignment classes */
-.text-center {
-  text-align: center;
-}
-
-.text-left {
-  text-align: left;
-}
-
-.text-right {
-  text-align: right;
-}
-
-/* Common colors */
-.color-navy { color: #2A1F45; }
-.color-red { color: #54D4FF; }
-.color-green { color: #4A3F6F; }
-.color-yellow { color: #F4F4F5; }
-.color-cyan { color: #54D4FF; }
-.color-magenta { color: #3A2F5A; }
-.color-gray { color: #4A3F6F; }
-.color-white { color: #F2F2F2; }
-
-.bg-navy { background-color: #2A1F45; }
-.bg-silver { background-color: #1A0F2E; }
-.bg-white { background-color: #FFFFFF; }
-.bg-yellow { background-color: #3A2F5A; }
-.bg-gray { background-color: #1A0F2E; }
-
-li > a { display: inline-block; min-height: 24px; }
+img { border-width: 0; }
 
 .retro-badges {
   max-width: 800px;

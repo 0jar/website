@@ -1,11 +1,11 @@
 ---
 import RetroLayout from "@/layouts/RetroLayout.astro";
 
-const lastUpdated = new Date().toLocaleDateString('en-GB', {
-  weekday: 'long',
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
+const lastUpdated = new Date().toLocaleDateString("en-GB", {
+  weekday: "long",
+  year: "numeric",
+  month: "long",
+  day: "numeric",
 });
 import { author } from "@/lib/constants";
 ---
@@ -18,25 +18,24 @@ import { author } from "@/lib/constants";
     </font>
   </center>
 
-  <hr style="background-color: #4A3F6F; border: none; height: 2px;">
+  <hr style="background-color: #4A3F6F; border: none; height: 2px;" />
 
   <!-- Introduction -->
   <p>
     <font size="3">
-      <b>Hello wanderer!</b> My name is <font color="#54D4FF"><b>{author.name}</b></font> and
-      this is my corner on the internet!
+      <b>Hello wanderer!</b> My name is <font color="#54D4FF"><b>{author.name}</b></font> and this is my corner on the internet!
     </font>
   </p>
 
   <p>
     <font size="3">
-      I am a student and developer who enjoys tinkering and building things. This website is the place I share my{' '}
-      <a href="/retro/blog/" style="color: #54D4FF;">thoughts</a> and{' '}
+      I am a student and developer who enjoys tinkering and building things. This website is the place I share my{" "}
+      <a href="/retro/blog/" style="color: #54D4FF;">thoughts</a> and{" "}
       <a href="/retro/about/" style="color: #54D4FF;">a bit about myself</a>.
     </font>
   </p>
 
-  <hr style="background-color: #4A3F6F; border: none; height: 2px;">
+  <hr style="background-color: #4A3F6F; border: none; height: 2px;" />
 
   <!-- What's here section -->
   <table width="100%" cellpadding="5" cellspacing="0">
@@ -70,22 +69,22 @@ import { author } from "@/lib/constants";
     </dl>
   </blockquote>
 
-  <hr style="background-color: #4A3F6F; border: none; height: 2px;">
+  <hr style="background-color: #4A3F6F; border: none; height: 2px;" />
 
   <!-- Webrings -->
   <center>
     <font size="3">
       <b>Webrings</b>
     </font>
-    <br>
+    <br />
     <font size="2">
       This site is part of several webrings. Check them out, they're cool!
-      <br>
+      <br />
       <a href="/retro/webrings/" style="color: #54D4FF;">View all webrings</a>
     </font>
   </center>
 
-  <hr style="background-color: #4A3F6F; border: none; height: 2px;">
+  <hr style="background-color: #4A3F6F; border: none; height: 2px;" />
 
   <!-- Last updated -->
   <center>
