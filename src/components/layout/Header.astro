@@ -1,82 +1,115 @@
 ---
 import Icon from "@/components/ui/Icon.astro";
-import { navItems, author } from "@/lib/constants";
 import T from "@/components/ui/T.astro";
 import LanguageToggle from "@/components/layout/LanguageToggle.astro";
-import { Image } from "astro:assets";
-import { localePath, stripLocale } from "@/i18n/routing";
 import SettingsMenu from "./SettingsMenu.astro";
+import { Image } from "astro:assets";
+import { navItems, author } from "@/lib/constants";
+import { localePath, stripLocale } from "@/i18n/routing";
 
-interface Props { languagePaths: Record<string, string> }
+interface Props {
+  languagePaths: Record<string, string>;
+}
 
-const lang = Astro.locals?.lang || "en";
-const pathname = Astro.url.pathname;
-const basePath = stripLocale(pathname);
-const isActive = (href: string) => href === "/" ? basePath === "/" : basePath.startsWith(href);
-const navState = navItems.map((item) => ({ ...item, href: localePath(lang, item.href), active: isActive(item.href) }));
-
-const focusBase = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
-const navBase = `text-sm transition-colors hover:text-primary whitespace-nowrap ${focusBase} rounded-sm`;
-
+const lang = Astro.locals.lang;
+const basePath = stripLocale(Astro.url.pathname);
+const isActive = (href: string) => (href === "/" ? basePath === "/" : basePath.startsWith(href));
+const navState = navItems.map((item) => ({
+  ...item,
+  href: localePath(lang, item.href),
+  active: isActive(item.href),
+}));
+const navBase = "text-sm transition-colors hover:text-primary whitespace-nowrap rounded-sm";
 ---
 
-<header class="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-sm">
+<header class="sticky top-0 z-50 w-full border-b border-dashed bg-background/80 backdrop-blur-sm">
   <div class="container flex h-16 items-center justify-between px-4">
     <div class="flex items-center gap-2 min-w-0 flex-1">
-      <!-- Logo -->
-      <div class="flex-shrink-0">
-        <a href={localePath(lang, "/")} class={`flex items-center gap-2 transition-opacity hover:opacity-80 ${focusBase} rounded-md`} aria-label={`${author.name} - Homepage`}>
-          <div class="relative size-8 overflow-hidden">
-            <Image src="/favicon-128.png" alt={`${author.name}'s logo`} width={32} height={32} densities={[1.5, 2]} class="size-8" aria-hidden="true" loading="eager" fetchpriority="high" />
-          </div>
-          <span class="font-heading font-bold text-xl sm:inline-block">{author.displayName}</span>
-        </a>
-      </div>
+      <a
+        href={localePath(lang, "/")}
+        class="group flex items-center gap-2 flex-shrink-0 transition-opacity hover:opacity-90 rounded-md"
+        aria-label={`${author.name} - Homepage`}
+      >
+        <Image
+          src="/favicon-128.png"
+          alt=""
+          width={32}
+          height={32}
+          densities={[1.5, 2]}
+          class="size-8 transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-105"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <span class="font-heading font-bold text-xl sm:inline-block">{author.displayName}</span>
+      </a>
 
-      <!-- Desktop navigation -->
       <nav class="hidden lg:flex items-center ml-6 min-w-0" aria-label="Main navigation">
         <div class="flex items-center gap-4 lg:gap-6">
-          {navState.map(({ href, key, active }) => (
-            <a
-              href={href}
-              class:list={[navBase, active ? "text-foreground font-medium" : "text-muted-foreground"]}
-              aria-current={active ? "page" : undefined}
-            >
-              <T key={`nav.${key}`} />
-              {active && <div class="h-0.5 bg-primary mt-0.5" aria-hidden="true" />}
-            </a>
-          ))}
+          {
+            navState.map(({ href, key, active }) => (
+              <a
+                href={href}
+                class:list={[navBase, active ? "text-foreground font-medium" : "text-muted-foreground"]}
+                aria-current={active ? "page" : undefined}
+              >
+                <T key={`nav.${key}`} />
+                {active && <span class="block h-1 rounded-full bg-primary mt-0.5" aria-hidden="true" />}
+              </a>
+            ))
+          }
         </div>
       </nav>
     </div>
 
     <div class="flex items-center gap-1.5 md:gap-2 flex-shrink-0">
       <LanguageToggle paths={Astro.props.languagePaths} />
-
-      <!-- Settings menu -->
       <SettingsMenu />
 
-      <!-- Mobile hamburger menu -->
-      <details class="group lg:hidden relative">
-        <summary class={`p-2 rounded-md hover:bg-muted transition-colors cursor-pointer list-none [&::-webkit-details-marker]:hidden ${focusBase}`} aria-label="Toggle navigation menu">
-          <Icon name="menu" class="group-open:hidden" width="20" height="20" />
-          <Icon name="close" class="hidden group-open:block" width="20" height="20" />
+      <details data-dropdown class="group lg:hidden relative">
+        <summary
+          class="p-2 rounded-md hover:bg-muted transition-colors cursor-pointer list-none [&::-webkit-details-marker]:hidden"
+          aria-label="Toggle navigation menu"
+        >
+          <Icon name="menu" size={20} class="group-open:hidden" />
+          <Icon name="close" size={20} class="hidden group-open:block" />
         </summary>
-        <nav class="absolute right-0 top-full mt-2 w-48 rounded-md border bg-background/95 backdrop-blur-sm shadow-lg py-2 z-50" aria-label="Mobile navigation">
-          {navState.map(({ href, key, active }) => (
-            <a
-              href={href}
-              class:list={[
-                `block px-4 py-2 text-sm transition-colors hover:bg-muted ${focusBase}`,
-                active ? "text-foreground font-medium bg-muted/50" : "text-muted-foreground",
-              ]}
-              aria-current={active ? "page" : undefined}
-            >
-              <T key={`nav.${key}`} />
-            </a>
-          ))}
+        <nav
+          class="absolute right-0 top-full mt-2 w-48 rounded-xl border bg-background/95 backdrop-blur-sm shadow-[0_4px_0_0_hsl(var(--border)/0.55),0_12px_24px_-8px_rgba(0,0,0,0.3)] py-2 z-50"
+          aria-label="Mobile navigation"
+        >
+          {
+            navState.map(({ href, key, active }) => (
+              <a
+                href={href}
+                class:list={[
+                  "block px-4 py-2 text-sm transition-colors hover:bg-muted",
+                  active ? "text-foreground font-medium bg-muted/50" : "text-muted-foreground",
+                ]}
+                aria-current={active ? "page" : undefined}
+              >
+                <T key={`nav.${key}`} />
+              </a>
+            ))
+          }
         </nav>
       </details>
     </div>
   </div>
 </header>
+
+<script>
+  const dropdowns = () => document.querySelectorAll<HTMLDetailsElement>("details[data-dropdown][open]");
+  document.addEventListener("click", (e) => {
+    const target = e.target as Node;
+    dropdowns().forEach((el) => {
+      if (!el.contains(target)) el.open = false;
+    });
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    dropdowns().forEach((el) => {
+      el.open = false;
+      el.querySelector("summary")?.focus();
+    });
+  });
+</script>

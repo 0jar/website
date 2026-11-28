@@ -5,13 +5,20 @@ import { getNowItems } from "@/lib/data";
 import { localePath } from "@/i18n/routing";
 
 const items = (await getNowItems()).slice(0, 3);
+const lang = Astro.locals.lang;
 ---
 
 <section aria-labelledby="now-heading">
-  <h2 id="now-heading" class="text-2xl font-bold mb-4 text-center">
-    <a href={localePath(Astro.locals.lang, "/now/")} class="no-underline hover:underline focus:underline text-inherit">
-      <T key="home.latestNow" />
+  <div class="flex items-baseline justify-between gap-4 mb-4">
+    <h2 id="now-heading" class="text-2xl font-bold">
+      <a href={localePath(lang, "/now/")} class="no-underline hover:underline decoration-wavy decoration-primary/70 underline-offset-4 text-inherit">
+        <T key="home.latestNow" />
+      </a>
+    </h2>
+    <a href={localePath(lang, "/now/")} class="group inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary transition-colors">
+      <T key="nav.now" />
+      <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
     </a>
-  </h2>
+  </div>
   <NowItems items={items} compact />
 </section>
