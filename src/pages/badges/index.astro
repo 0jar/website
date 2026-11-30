@@ -1,111 +1,60 @@
 ---
-// Badges page
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { t } from "@/i18n";
+import Icon from "@/components/ui/Icon.astro";
 import T from "@/components/ui/T.astro";
 import { Image } from "astro:assets";
+import { t } from "@/i18n";
+import { normalizeSearch } from "@/lib/utils/text";
 import { siteUrl, getSiteName, author } from "@/lib/constants";
-
 import badgesData from "@/content/data/badges.json";
 
-const CATEGORIES = [
-  "all",
-  "personal",
-  "friends",
-  "worldview",
-  "other-sites",
-  "software",
-  "web",
-  "fun",
-];
-
-const lang = Astro.locals?.lang || "en";
+const categories = ["all", "personal", "friends", "worldview", "other-sites", "software", "web", "fun"];
+const lang = Astro.locals.lang;
 const resolvedSiteName = getSiteName(lang);
+const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badge.png" alt="${resolvedSiteName}" width="88" height="31" style="image-rendering: pixelated;">\n</a>`;
 ---
 
-<BaseLayout clientSections={["badges"]}
-  title={`Badges - ${resolvedSiteName}`}
-  description="A collection of 88x31 badges."
->
+<BaseLayout clientSections={["badges"]} title={t(lang, "badges.pageTitle")} description={t(lang, "badges.pageDescription")}>
   <div class="container mx-auto px-4 py-8 lg:py-12">
     <div class="max-w-4xl mx-auto">
       <header class="mb-8 text-center">
         <T key="badges.pageTitle" tag="h1" class="text-4xl font-bold mb-4" />
-        <T
-          key="badges.pageDescription"
-          tag="p"
-          class="text-lg text-muted-foreground"
-        />
+        <T key="badges.pageDescription" tag="p" class="text-lg text-muted-foreground" />
       </header>
 
-      <!-- My badge section -->
-      <section class="mb-12">
+      <section class="mb-10">
         <details class="border rounded-lg bg-card overflow-hidden">
-          <summary
-            class="p-4 cursor-pointer hover:bg-accent transition-colors font-semibold flex items-center gap-2"
-          >
+          <summary class="p-4 cursor-pointer hover:bg-accent transition-colors font-semibold flex items-center gap-2">
             <T key="badges.myBadgeTitle" />
           </summary>
           <div class="p-6 border-t">
-            <T
-              key="badges.myBadgeIntro"
-              tag="p"
-              class="text-sm text-muted-foreground mb-4"
-            />
-            <div class="text-center mb-6">
-              <img
-                src="/badges/badge.png"
-                alt={`${author.name}'s badge`}
-                width="176"
-                height="62"
-                class="pixelated mx-auto"
-              />
+            <T key="badges.myBadgeIntro" tag="p" class="text-sm text-muted-foreground mb-4" />
+            <div class="mb-5">
+              <img src="/badges/badge.png" alt={`${author.name}'s badge`} width="176" height="62" class="pixelated" />
             </div>
             <div class="mb-4">
-              <T
-                key="badges.hotlinkUrl"
-                tag="p"
-                class="text-xs text-muted-foreground mb-1"
-              />
-              <code
-                class="block bg-muted p-2 rounded text-xs overflow-x-auto select-all"
-                >{siteUrl}/badges/badge.png</code
-              >
+              <T key="badges.hotlinkUrl" tag="p" class="text-xs text-muted-foreground mb-1" />
+              <code class="block bg-muted/60 px-3 py-2 rounded text-xs overflow-x-auto select-all">{siteUrl}/badges/badge.png</code>
             </div>
             <div class="mb-4">
-              <T
-                key="badges.htmlCodeTitle"
-                tag="p"
-                class="text-xs text-muted-foreground mb-1"
-              />
-              <pre
-                class="bg-muted p-2 rounded text-xs overflow-x-auto select-all"><code>{`<a href="${siteUrl}/">
-  <img src="${siteUrl}/badges/badge.png" alt="${resolvedSiteName}" width="88" height="31" style="image-rendering: pixelated;">
-</a>`}</code></pre>
+              <T key="badges.htmlCodeTitle" tag="p" class="text-xs text-muted-foreground mb-1" />
+              <pre class="bg-muted/60 px-3 py-2 rounded text-xs overflow-x-auto select-all"><code>{embedSnippet}</code></pre>
             </div>
-            <div
-              class="text-xs text-muted-foreground space-y-1 mt-4 p-3 bg-muted/50 rounded"
-            >
-              <T
-                key="badges.embeddingSuggestionsTitle"
-                tag="p"
-                class="font-medium"
-              />
+            <div class="text-xs text-muted-foreground space-y-1 mt-4 pl-3 border-l-2 border-border">
+              <T key="badges.embeddingSuggestionsTitle" tag="p" class="font-medium text-foreground" />
               <ul class="list-disc list-inside space-y-1">
                 <li>
                   <T key="badges.suggestion1" />
-                  <code class="bg-muted px-1 rounded"
-                    >image-rendering: pixelated</code
-                  >
+                  <code class="bg-muted/60 px-1 rounded">image-rendering: pixelated</code>
                   <T key="badges.suggestion1b" />
                 </li>
                 <li>
                   <T key="badges.suggestion2" />
-                  <code class="bg-muted px-1 rounded">{siteUrl}/</code>
+                  <code class="bg-muted/60 px-1 rounded">{siteUrl}/</code>
                 </li>
                 <li>
                   <T key="badges.suggestion3" />
-                  <code class="bg-muted px-1 rounded">176x62</code>
+                  <code class="bg-muted/60 px-1 rounded">176x62</code>
                   <T key="badges.suggestion3b" />
                 </li>
               </ul>
@@ -115,72 +64,41 @@ const resolvedSiteName = getSiteName(lang);
       </section>
 
       <section>
-        <T
-          key="badges.collectionHeading"
-          tag="h2"
-          class="text-2xl font-bold mb-4"
-        />
+        <T key="badges.collectionHeading" tag="h2" class="text-2xl font-bold mb-4" />
 
-        <!-- Controls -->
         <div class="flex flex-col sm:flex-row gap-4 mb-6">
           <div class="relative flex-1">
-            <label for="badge-search" class="sr-only"
-              ><T key="badges.search" /></label
-            >
-            <svg
-              class="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              aria-hidden="true"
-              ><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"
-              ></path></svg
-            >
+            <label for="badge-search" class="sr-only"><T key="badges.search" /></label>
+            <Icon name="search" size={16} class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <input
-              type="text"
+              type="search"
               id="badge-search"
               placeholder={t(lang, "badges.search")}
-              aria-label={t(lang, "badges.search")}
               class="pl-10 w-full h-10 rounded-md border border-input bg-background px-3 py-2 text-sm"
             />
           </div>
-          <select
-            id="badge-category" aria-label={t(lang, "blog.category")}
-            class="h-10 rounded-md border border-input bg-background px-3 py-2 text-sm min-w-[150px]"
-          >
+          <label for="badge-category" class="sr-only"><T key="blog.category" /></label>
+          <select id="badge-category" class="h-10 rounded-md border border-input bg-background px-3 py-2 text-sm min-w-[150px]">
             {
-              CATEGORIES.map((cat) => (
+              categories.map((cat) => (
                 <option value={cat === "friends" ? "friend" : cat}>
                   <T key={`badges.categories.${cat}`} />
                 </option>
               ))
             }
           </select>
-          <div class="flex gap-2">
-            <button
-              id="view-verbose"
-              class="view-btn h-10 px-4 rounded-md text-sm font-medium bg-muted text-muted-foreground hover:bg-muted/80"
-              ><T key="badges.verboseView" /></button
-            >
-            <button
-              id="view-badge-only"
-              class="view-btn h-10 px-4 rounded-md text-sm font-medium bg-primary text-primary-foreground"
-              ><T key="badges.badgeOnlyView" /></button
-            >
+          <div class="ui-segmented h-10 shrink-0" role="group" aria-label="Display mode">
+            <button id="view-verbose" type="button" aria-pressed="false" class="view-btn ui-segmented-btn flex-1 sm:flex-none px-3.5 text-sm">
+              <T key="badges.verboseView" />
+            </button>
+            <button id="view-badge-only" type="button" aria-pressed="true" class="view-btn ui-segmented-btn flex-1 sm:flex-none px-3.5 text-sm">
+              <T key="badges.badgeOnlyView" />
+            </button>
           </div>
         </div>
 
-        <T
-          tag="p"
-          id="badge-count"
-          class="text-sm text-muted-foreground mb-4"
-          key="badges.showingCount"
-          params={{ count: badgesData.length }}
-        />
+        <T tag="p" id="badge-count" role="status" class="text-sm text-muted-foreground mb-4" key="badges.showingCount" params={{ count: badgesData.length }} />
 
-        <!-- Badges container with both views -->
         <div id="badges-container" class="badge-only">
           {
             badgesData.map((badge) => {
@@ -191,17 +109,15 @@ const resolvedSiteName = getSiteName(lang);
                   alt={badge.alt}
                   width={88}
                   height={31}
-                  class="pixelated hover:opacity-90 transition-opacity"
+                  class="pixelated transition-all duration-200 hover:brightness-110 hover:-translate-y-1"
                   loading="lazy"
                 />
               );
-
               return (
                 <div
-                  class="badge-item"
+                  class="badge-item odd:[&_img]:hover:-rotate-2 even:[&_img]:hover:rotate-2"
                   data-category={badge.category}
-                  data-name={badge.name.toLowerCase()}
-                  data-description={badge.description.toLowerCase()}
+                  data-search={normalizeSearch(`${badge.name} ${badge.description}`)}
                 >
                   {badge.url ? (
                     <a
@@ -218,9 +134,7 @@ const resolvedSiteName = getSiteName(lang);
                   )}
                   <div class="badge-details">
                     <h3 class="font-medium">{badge.name}</h3>
-                    <p class="text-sm text-muted-foreground">
-                      {badge.description}
-                    </p>
+                    <p class="text-sm text-muted-foreground">{badge.description}</p>
                   </div>
                 </div>
               );
@@ -237,7 +151,6 @@ const resolvedSiteName = getSiteName(lang);
 </BaseLayout>
 
 <style>
-  /* Badge only view (default) */
   #badges-container.badge-only {
     display: flex;
     flex-wrap: wrap;
@@ -245,42 +158,36 @@ const resolvedSiteName = getSiteName(lang);
     justify-content: center;
     padding: 1rem;
     border: 1px solid hsl(var(--border));
-    border-radius: 0.5rem;
+    border-radius: calc(var(--radius) + 4px);
     background: hsl(var(--card));
   }
-
   #badges-container.badge-only .badge-details {
     display: none;
   }
 
-  /* Verbose view */
   #badges-container.verbose {
     display: grid;
-    grid-template-columns: repeat(1, minmax(0, 1fr));
-    gap: 1rem;
+    grid-template-columns: 1fr;
+    gap: 1.5rem 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid hsl(var(--border));
   }
-
   @media (min-width: 640px) {
     #badges-container.verbose {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(2, 1fr);
     }
   }
-
   @media (min-width: 768px) {
     #badges-container.verbose {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(3, 1fr);
     }
   }
 
   #badges-container.verbose .badge-item {
-    border: 1px solid hsl(var(--border));
-    border-radius: 0.375rem;
-    padding: 1rem;
     display: flex;
     flex-direction: column;
     height: 100%;
   }
-
   #badges-container.verbose .badge-item > :first-child {
     margin-bottom: 0.5rem;
     min-height: 31px;
@@ -291,66 +198,40 @@ const resolvedSiteName = getSiteName(lang);
 
 <script>
   import { t } from "@/i18n/client";
+  import { normalizeSearch } from "@/lib/utils/text";
 
-  // View mode toggle
   const container = document.getElementById("badges-container")!;
-  const toggleView = (isVerbose: boolean) => {
-    container.className = isVerbose ? "verbose" : "badge-only";
-    document.querySelectorAll(".view-btn").forEach((btn) => {
-      const active = (btn.id === "view-verbose") === isVerbose;
-      btn.classList.toggle("bg-primary", active);
-      btn.classList.toggle("text-primary-foreground", active);
-      btn.classList.toggle("bg-muted", !active);
-      btn.classList.toggle("text-muted-foreground", !active);
-    });
-  };
-
-  document
-    .getElementById("view-verbose")
-    ?.addEventListener("click", () => toggleView(true));
-  document
-    .getElementById("view-badge-only")
-    ?.addEventListener("click", () => toggleView(false));
-
-  // Search and filter
-  const searchInput = document.getElementById(
-    "badge-search",
-  ) as HTMLInputElement;
-  const categorySelect = document.getElementById(
-    "badge-category",
-  ) as HTMLSelectElement;
+  const items = Array.from(container.querySelectorAll<HTMLElement>(".badge-item"));
+  const searchInput = document.getElementById("badge-search") as HTMLInputElement;
+  const categorySelect = document.getElementById("badge-category") as HTMLSelectElement;
   const badgeCount = document.getElementById("badge-count")!;
   const noResults = document.getElementById("no-results")!;
 
-  const filterBadges = () => {
-    const query = searchInput.value.toLowerCase();
-    const category = categorySelect.value;
-    let visibleCount = 0;
-
-    document.querySelectorAll(".badge-item").forEach((el) => {
-      const matches =
-        (category === "all" || el.getAttribute("data-category") === category) &&
-        (!query ||
-          el.getAttribute("data-name")!.includes(query) ||
-          el.getAttribute("data-description")!.includes(query));
-
-      (el as HTMLElement).style.display = matches ? "" : "none";
-      if (matches) visibleCount++;
+  const toggleView = (isVerbose: boolean) => {
+    container.className = isVerbose ? "verbose" : "badge-only";
+    document.querySelectorAll<HTMLButtonElement>(".view-btn").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String((btn.id === "view-verbose") === isVerbose));
     });
-
-    const total = document.querySelectorAll(".badge-item").length;
-    const showingText = t("badges.showingFiltered")
-      .replace("{{filtered}}", String(visibleCount))
-      .replace("{{total}}", String(total));
-    badgeCount.textContent =
-      showingText !== "badges.showingFiltered"
-        ? showingText
-        : `Showing ${visibleCount} of ${total} badges`;
-
-    container.style.display = visibleCount ? "" : "none";
-    noResults.classList.toggle("hidden", visibleCount > 0);
   };
 
-  searchInput?.addEventListener("input", filterBadges);
-  categorySelect?.addEventListener("change", filterBadges);
+  document.getElementById("view-verbose")?.addEventListener("click", () => toggleView(true));
+  document.getElementById("view-badge-only")?.addEventListener("click", () => toggleView(false));
+
+  const filterBadges = () => {
+    const query = normalizeSearch(searchInput.value);
+    const category = categorySelect.value;
+    let visible = 0;
+    for (const el of items) {
+      const matches = (category === "all" || el.dataset.category === category) && (!query || el.dataset.search!.includes(query));
+      el.hidden = !matches;
+      if (matches) visible++;
+    }
+    const text = t("badges.showingFiltered", { filtered: visible, total: items.length });
+    badgeCount.textContent = text !== "badges.showingFiltered" ? text : `Showing ${visible} of ${items.length} badges`;
+    container.classList.toggle("hidden", !visible);
+    noResults.classList.toggle("hidden", visible > 0);
+  };
+
+  searchInput.addEventListener("input", filterBadges);
+  categorySelect.addEventListener("change", filterBadges);
 </script>
