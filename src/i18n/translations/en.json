@@ -183,6 +183,7 @@
     "clearFilter": "Clear all filters",
     "mood": "Mood",
     "cat": "Cat approved",
+    "catAlwaysApproves": "The cat always approves, because I am the cat :3",
     "prev": "Previous post",
     "next": "Next post",
     "jumpToPost": "Jump to post",

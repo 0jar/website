@@ -1,16 +1,17 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import T from "@/components/ui/T.astro";
-import Card from "@/components/ui/Card.astro";
-import CardList from "@/components/ui/CardList.astro";
+import Icon from "@/components/ui/Icon.astro";
 import { getPublishedPosts, postPath, taxonomyLabel } from "@/lib/blog";
 import { supportedLanguages } from "@/lib/constants";
+import type { IconName } from "@/lib/constants/icons";
 import { t as serverT } from "@/i18n";
 import { locales } from "@/i18n/routing";
+import { formatDate, dateLong } from "@/lib/utils/timezone";
+import { normalizeSearch } from "@/lib/utils/text";
 
-const lang = Astro.locals?.lang || "en";
-const languageNames = Object.fromEntries(supportedLanguages.map(l => [l.code, l.name]));
-
+const lang = Astro.locals.lang;
+const languageNames = Object.fromEntries(supportedLanguages.map((l) => [l.code, l.name]));
 const posts = await getPublishedPosts();
 
 const uniqueLanguages = new Set<string>();
@@ -18,33 +19,25 @@ const uniqueMoods = new Set<string>();
 const categoryMetaMap = new Map<string, { key: string; label: string }>();
 const tagMetaMap = new Map<string, { key: string; label: string }>();
 
-posts.forEach((post) => {
-  uniqueLanguages.add(post.data.language || 'en');
+for (const post of posts) {
+  uniqueLanguages.add(post.data.language || "en");
   if (post.data.mood) uniqueMoods.add(post.data.mood);
-
-  const cats = post.data.categories?.length ? post.data.categories : post.data.category ? [post.data.category] : [];
+  const cats = post.data.categories.length ? post.data.categories : post.data.category ? [post.data.category] : [];
   for (const cat of cats) {
-    const meta = taxonomyLabel(lang, cat, 'category');
+    const meta = taxonomyLabel(lang, cat, "category");
     categoryMetaMap.set(meta.key, meta);
   }
-
   for (const tag of post.data.tags) {
-    const meta = taxonomyLabel(lang, tag, 'tag');
+    const meta = taxonomyLabel(lang, tag, "tag");
     tagMetaMap.set(meta.key, meta);
   }
-});
+}
 
 const categoryOptions = Array.from(categoryMetaMap.values()).sort((a, b) => a.label.localeCompare(b.label));
 const tagOptions = Array.from(tagMetaMap.values()).sort((a, b) => a.label.localeCompare(b.label));
-
-const getTrans = (key: string, fallback: string) => {
-  const translated = serverT(lang, key);
-  return translated === key ? fallback : translated;
-};
-
-const localizedBlogTitle = getTrans("blog.title", "Blog");
-const localizedBlogDescription = getTrans("blog.description", "Read my thoughts on economics, coding, and life.");
-const taxonomyKeywords = [...categoryOptions, ...tagOptions].map(e => e.label);
+const localizedBlogTitle = serverT(lang, "blog.title");
+const localizedBlogDescription = serverT(lang, "blog.description");
+const taxonomyKeywords = [...categoryOptions, ...tagOptions].map((e) => e.label);
 
 const blogIndexStructuredData = {
   "@context": "https://schema.org",
@@ -54,7 +47,9 @@ const blogIndexStructuredData = {
   name: localizedBlogTitle,
   description: localizedBlogDescription,
   inLanguage: lang,
-  ...(taxonomyKeywords.length && { about: taxonomyKeywords.map(name => ({ "@type": "Thing", name })) }),
+  ...(taxonomyKeywords.length && {
+    about: taxonomyKeywords.map((name) => ({ "@type": "Thing", name })),
+  }),
   mainEntity: {
     "@type": "ItemList",
     itemListElement: posts.map((post, index) => ({
@@ -71,26 +66,52 @@ const blogIndexStructuredData = {
   },
 };
 
-const feedButtons = [
-  { id: 'rss', icon: '<path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/>', label: 'blog.rss', titleKey: 'blog.subscribeRSS', descKey: 'blog.rssDescription', path: '/rss' },
-  { id: 'atom', icon: '<path d="M20.9423 3.05768C23.4117 5.52701 21.4099 11.5324 16.4712 16.4711C11.5326 21.4097 5.5272 23.4115 3.05787 20.9422C0.588547 18.4728 2.59033 12.4675 7.52899 7.5288C12.4676 2.59014 18.473 0.588345 20.9423 3.05768ZM3.05768 3.05782C0.588349 5.52715 2.59013 11.5325 7.52879 16.4712C12.4674 21.4099 18.4728 23.4117 20.9421 20.9423C23.4115 18.473 21.4097 12.4676 16.471 7.52894C11.5324 2.59028 5.527 0.588485 3.05768 3.05782Z" stroke="currentColor" stroke-width="1.5"/><path d="M14.5 12C14.5 13.3807 13.3807 14.5 12 14.5C10.6193 14.5 9.5 13.3807 9.5 12C9.5 10.6193 10.6193 9.5 12 9.5C13.3807 9.5 14.5 10.6193 14.5 12Z" fill="currentColor"/>', label: 'blog.atom', titleKey: 'blog.subscribeAtom', descKey: 'blog.atomDescription', path: '/atom' }
+const feedButtons: readonly {
+  id: IconName;
+  label: string;
+  titleKey: string;
+  descKey: string;
+  path: string;
+}[] = [
+  {
+    id: "rss",
+    label: "blog.rss",
+    titleKey: "blog.subscribeRSS",
+    descKey: "blog.rssDescription",
+    path: "/rss",
+  },
+  {
+    id: "atom",
+    label: "blog.atom",
+    titleKey: "blog.subscribeAtom",
+    descKey: "blog.atomDescription",
+    path: "/atom",
+  },
 ];
 
-const filterFieldsetClass = 'space-y-2 rounded-xl border p-3';
-const filterChipInputClass = 'peer absolute h-0 w-0 opacity-0 appearance-none';
-const filterChipLabelClass = 'inline-flex items-center rounded-full border border-input dark:border-border/70 px-3 py-1.5 text-sm transition-colors hover:bg-accent/60 peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-primary/60 peer-checked:border-primary dark:peer-checked:border-primary/50 peer-checked:bg-primary/15 peer-checked:text-foreground';
+const filterFieldsetClass = "space-y-2";
+const filterOptionClass =
+  "inline-flex items-center gap-1.5 text-sm cursor-pointer hover:text-foreground text-muted-foreground has-[:checked]:text-foreground has-[:checked]:font-medium";
 
 const checkboxFilterGroups = [
-  { key: 'blog.language', filterType: 'langs', fieldsetClass: filterFieldsetClass, items: Array.from(uniqueLanguages).map(value => ({ value, label: languageNames[value] || value })) },
-  { key: 'blog.mood', filterType: 'moods', fieldsetClass: filterFieldsetClass, items: Array.from(uniqueMoods).map(value => ({ value, label: value })) },
-  { key: 'blog.category', filterType: 'cats', fieldsetClass: filterFieldsetClass, items: categoryOptions.map(({ key, label }) => ({ value: key, label })) },
-].filter(group => group.items.length > 0);
+  {
+    key: "blog.language",
+    filterType: "langs",
+    items: Array.from(uniqueLanguages).map((v) => ({ value: v, label: languageNames[v] || v })),
+  },
+  {
+    key: "blog.mood",
+    filterType: "moods",
+    items: Array.from(uniqueMoods).map((v) => ({ value: v, label: v })),
+  },
+  {
+    key: "blog.category",
+    filterType: "cats",
+    items: categoryOptions.map(({ key, label }) => ({ value: key, label })),
+  },
+].filter((g) => g.items.length > 0);
 
-const catApprovedOptions = [
-  { value: 'any', label: 'Any', isDefault: true },
-  { value: 'yes', label: 'Yes', isDefault: false },
-  { value: 'no', label: 'No', isDefault: false },
-];
+const feedLangEntries = Object.entries(languageNames).filter(([code]) => code === "en" || (locales as readonly string[]).includes(code));
 ---
 
 <BaseLayout
@@ -104,192 +125,228 @@ const catApprovedOptions = [
       <div class="flex justify-between items-center mb-6">
         <T key="blog.title" tag="h1" class="text-4xl font-bold" />
         <div class="flex items-center gap-2">
-          {feedButtons.map(({ id, icon, label, titleKey, descKey, path }) => (
-            <details class="relative" name="blog-feed" data-feed>
-              <summary class="flex items-center gap-1.5 px-3 py-2 text-sm border rounded-lg hover:bg-accent transition-colors" aria-label={serverT(lang, label)}>
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" set:html={icon} />
-                <T key={label} class="sr-only sm:not-sr-only" />
-              </summary>
-              <div class="absolute right-0 top-full mt-2 w-72 p-4 bg-popover border rounded-lg shadow-lg z-50">
-                <T key={titleKey} tag="h3" class="font-medium mb-3" />
-                <div class="space-y-3">
-                  <div class="flex items-center justify-between">
-                    <T key="blog.allPosts" class="text-sm font-medium" />
-                    <a href={`${path}.xml`} target="_blank" rel="noopener noreferrer" class="text-xs bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-100 px-2 py-1 rounded-md hover:bg-orange-200 dark:hover:bg-orange-800 transition-colors flex items-center gap-1">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={id === 'rss' ? '2' : '1.5'} set:html={icon} />
-                      <span>{id.toUpperCase()}</span>
-                    </a>
-                  </div>
-                  <div class="border-t pt-3">
-                    <T key="blog.languageFeeds" tag="h4" class="text-sm font-medium mb-2" />
-                    <div class="grid grid-cols-2 gap-2">
-                      {Object.entries(languageNames).filter(([code]) => code === "en" || locales.some(l => l === code)).map(([code, name]) => (
-                        <a href={`${path}/${code}.xml`} target="_blank" rel="noopener noreferrer" class="text-xs px-2 py-1 rounded-md flex items-center justify-between hover:bg-muted transition-colors">
-                          <span>{name}</span>
-                          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width={id === 'rss' ? '2' : '1.5'} class="text-orange-600 dark:text-orange-400" set:html={icon} />
-                        </a>
-                      ))}
+          {
+            feedButtons.map(({ id, label, titleKey, descKey, path }) => (
+              <details class="relative" name="blog-feed" data-dropdown>
+                <summary
+                  class="flex items-center gap-1.5 px-3 py-2 text-sm border rounded-lg shadow-[0_2px_0_0_hsl(var(--border))] active:translate-y-[1px] active:shadow-none hover:border-primary/60 hover:bg-accent transition-all list-none [&::-webkit-details-marker]:hidden"
+                  aria-label={serverT(lang, label)}
+                >
+                  <Icon name={id} size={20} />
+                  <T key={label} class="sr-only sm:not-sr-only" />
+                </summary>
+                <div class="absolute right-0 top-full mt-2 w-72 p-4 bg-popover border rounded-xl shadow-[0_4px_0_0_hsl(var(--border)/0.55),0_12px_24px_-8px_rgba(0,0,0,0.3)] z-50">
+                  <T key={titleKey} tag="p" class="font-medium mb-3" />
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                      <T key="blog.allPosts" class="text-sm font-medium" />
+                      <a
+                        href={`${path}.xml`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-xs font-medium text-primary hover:underline flex items-center gap-1"
+                      >
+                        <Icon name={id} size={14} />
+                        <span>{id.toUpperCase()}</span>
+                      </a>
                     </div>
+                    <div class="border-t pt-3">
+                      <T key="blog.languageFeeds" tag="p" class="text-sm font-medium mb-2" />
+                      <div class="grid grid-cols-2 gap-1.5">
+                        {feedLangEntries.map(([code, name]) => (
+                          <a
+                            href={`${path}/${code}.xml`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="text-xs px-2 py-1 rounded flex items-center justify-between hover:bg-muted transition-colors"
+                          >
+                            <span>{name}</span>
+                            <Icon name={id} size={14} class="text-muted-foreground" />
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                    <T key={descKey} tag="p" class="text-xs text-muted-foreground mt-2" />
                   </div>
-                  <T key={descKey} tag="p" class="text-xs text-muted-foreground mt-2" />
                 </div>
-              </div>
-            </details>
-          ))}
+              </details>
+            ))
+          }
         </div>
       </div>
 
-      <!-- Search and filter bar -->
       <form id="blog-filters" class="mb-8 space-y-4">
         <div class="flex flex-wrap gap-2">
-          <!-- Search input -->
           <div class="relative flex-1 min-w-40">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">
-              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-            </svg>
-            <input type="search" id="blog-search" aria-label={serverT(lang, "blog.search")} placeholder={serverT(lang, "blog.search")} class="w-full pl-10 pr-4 py-2 border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50" />
+            <label for="blog-search" class="sr-only"><T key="blog.search" /></label>
+            <Icon name="search" size={16} class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+            <input type="search" id="blog-search" placeholder={serverT(lang, "blog.search")} class="w-full pl-10 pr-4 py-2 border rounded-lg bg-background" />
           </div>
 
-          <!-- Sort dropdown -->
           <label for="sort-select" class="sr-only"><T key="blog.sort" /></label>
-          <select id="sort-select" aria-label={serverT(lang, "blog.sort")} class="px-3 py-2 border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 min-w-[150px]">
+          <select id="sort-select" class="px-3 py-2 border rounded-lg bg-background min-w-[150px]">
             <option value="newest">{serverT(lang, "blog.sortNew")}</option>
             <option value="oldest">{serverT(lang, "blog.sortOld")}</option>
             <option value="readingTime">{serverT(lang, "blog.sortReadTime")}</option>
             <option value="alphabetical">{serverT(lang, "blog.sortABC")}</option>
           </select>
 
-          <!-- Filter button -->
-          <button id="filter-button" type="button" aria-controls="filter-panel" aria-expanded="false" class="flex items-center gap-2 px-3 py-2 border rounded-lg hover:bg-accent transition-colors focus:outline-none focus:ring-2 focus:ring-primary/50">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          <button
+            id="filter-button"
+            type="button"
+            aria-controls="filter-panel"
+            aria-expanded="false"
+            class="flex items-center gap-2 px-3 py-2 border rounded-lg shadow-[0_2px_0_0_hsl(var(--border))] active:translate-y-[1px] active:shadow-none hover:border-primary/60 hover:bg-accent transition-all"
+          >
+            <Icon name="filter" size={16} />
             <T key="blog.filter" />
-            <span id="filter-count" class="hidden ml-1 px-1.5 py-0.5 text-xs bg-primary text-primary-foreground rounded-full">0</span>
+            <span id="filter-count" class="hidden text-xs text-muted-foreground tabular-nums"></span>
           </button>
         </div>
 
-        <!-- Filter panel -->
-        <section id="filter-panel" class="hidden rounded-2xl border bg-card/80 p-4 md:p-5 backdrop-blur-sm" role="region" aria-label={serverT(lang, "blog.filter")}>
-          <div class="mb-4 flex items-center justify-between gap-3 border-b pb-3">
+        <section
+          id="filter-panel"
+          class="hidden rounded-xl border bg-card shadow-[0_3px_0_0_hsl(var(--border)/0.65)] p-4 space-y-4"
+          aria-label={serverT(lang, "blog.filter")}
+        >
+          <div class="flex items-center justify-between gap-3 border-b pb-3">
             <T key="blog.activeFilter" tag="p" class="text-sm text-muted-foreground" />
-            <button id="reset-filters" type="reset" class="text-sm text-muted-foreground hover:text-foreground"><T key="blog.clearFilter" /></button>
+            <button id="reset-filters" type="reset" class="text-sm text-muted-foreground hover:text-foreground hover:underline">
+              <T key="blog.clearFilter" />
+            </button>
           </div>
 
-          <div class="space-y-4">
-            {checkboxFilterGroups.map(group => (
-              <fieldset class={group.fieldsetClass}>
-                <legend class="px-1 text-sm font-medium"><T key={group.key} /></legend>
-                <div class="flex flex-wrap gap-2">
-                  {group.items.map(item => (
-                    <label class="relative cursor-pointer">
-                      <input type="checkbox" value={item.value} data-type={group.filterType} class={`filter-checkbox ${filterChipInputClass}`} />
-                      <span class={filterChipLabelClass}>{item.label}</span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-            ))}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {
+              checkboxFilterGroups.map((group) => (
+                <fieldset class={filterFieldsetClass}>
+                  <legend class="text-sm font-medium">
+                    <T key={group.key} />
+                  </legend>
+                  <div class="flex flex-wrap gap-x-4 gap-y-2 pt-1">
+                    {group.items.map((item) => (
+                      <label class={filterOptionClass}>
+                        <input type="checkbox" value={item.value} data-type={group.filterType} class="filter-checkbox accent-primary" />
+                        <span>{item.label}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              ))
+            }
 
             <fieldset class={filterFieldsetClass}>
-              <legend class="px-1 text-sm font-medium"><T key="blog.cat" /></legend>
-              <div class="flex flex-wrap gap-2">
-                {catApprovedOptions.map(option => (
-                  <label class="relative cursor-pointer">
-                    <input type="radio" name="cat-approved" value={option.value} class={filterChipInputClass} checked={option.isDefault} />
-                    <span class={filterChipLabelClass}>{option.label}</span>
-                  </label>
-                ))}
+              <legend class="text-sm font-medium"><T key="blog.cat" /></legend>
+              <div class="flex flex-wrap gap-x-4 gap-y-2 pt-1">
+                {
+                  ["any", "yes", "no"].map((value) => (
+                    <label class={filterOptionClass}>
+                      <input type="radio" name="cat-approved" value={value} class="accent-primary" checked={value === "any"} />
+                      <span>{value[0].toUpperCase() + value.slice(1)}</span>
+                    </label>
+                  ))
+                }
               </div>
             </fieldset>
           </div>
         </section>
 
-        <!-- Active filters display -->
-        <div id="active-filters" class="flex flex-wrap gap-2 items-center"></div>
+        <div id="active-filters" class="flex flex-wrap gap-x-3 gap-y-1.5 items-center text-xs"></div>
       </form>
 
-      <!-- Results count -->
-      <div id="results-count" class="mb-4 text-sm text-muted-foreground" role="status" data-template={serverT(lang, "blog.showingPosts")}>
+      <p id="results-count" class="mb-4 text-sm text-muted-foreground" role="status" data-template={serverT(lang, "blog.showingPosts")}>
         {serverT(lang, "blog.showingPosts", { current: posts.length, total: posts.length })}
+      </p>
+
+      <div id="blog-posts" class="divide-y divide-dashed border-y">
+        {
+          posts.map((post) => {
+            const postTags = post.data.tags.map((tag) => taxonomyLabel(lang, tag, "tag"));
+            const cats = post.data.categories.length ? post.data.categories : post.data.category ? [post.data.category] : [];
+            const postCats = cats.map((cat) => taxonomyLabel(lang, cat, "category"));
+
+            return (
+              <article
+                class="group blog-post"
+                data-title={post.data.title.toLowerCase()}
+                data-categories={postCats.map((x) => x.key).join(",")}
+                data-search={normalizeSearch(
+                  [post.data.title, post.data.excerpt || "", ...postTags.map((x) => `${x.key} ${x.label}`), ...postCats.map((x) => `${x.key} ${x.label}`)].join(
+                    " ",
+                  ),
+                )}
+                data-mood={(post.data.mood || "").toLowerCase()}
+                data-language={post.data.language || "en"}
+                data-cat-approved={String(post.data.catApproved)}
+                data-sort-date={post.data.date.getTime()}
+                data-reading-time={post.data.readingTime || 5}
+              >
+                <a href={postPath(post, lang)} class="block py-6">
+                  <h2 class="text-xl sm:text-2xl font-bold mb-1.5 group-hover:text-primary group-hover:translate-x-1 transition-all">{post.data.title}</h2>
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-muted-foreground mb-2.5">
+                    <time datetime={post.data.date.toISOString()} data-date={post.data.date.toISOString()}>
+                      {formatDate(post.data.date, lang, dateLong)}
+                    </time>
+                    <span aria-hidden="true" class="text-border">
+                      |
+                    </span>
+                    <span>
+                      {post.data.readingTime || 5} <T key="blog.minRead" />
+                    </span>
+                    {post.data.language && (
+                      <>
+                        <span aria-hidden="true" class="text-border">
+                          |
+                        </span>
+                        <span>{languageNames[post.data.language] || post.data.language}</span>
+                      </>
+                    )}
+                    {post.data.mood && (
+                      <>
+                        <span aria-hidden="true" class="text-border">
+                          |
+                        </span>
+                        <span>
+                          <T key="blog.mood" />: {post.data.mood}
+                        </span>
+                      </>
+                    )}
+                    {post.data.catApproved && (
+                      <>
+                        <span aria-hidden="true" class="text-border">
+                          |
+                        </span>
+                        <span class="inline-flex items-center gap-1">
+                          <Icon name="cat" size={13} />
+                          <T key="blog.cat" />
+                        </span>
+                      </>
+                    )}
+                  </div>
+                  {post.data.excerpt && <p class="text-sm sm:text-base text-muted-foreground line-clamp-2">{post.data.excerpt}</p>}
+                </a>
+              </article>
+            );
+          })
+        }
       </div>
 
-      <!-- Blog posts list -->
-      <CardList id="blog-posts">
-        {posts.map((post) => {
-          const postTags = (post.data.tags || []).map((t: string) => taxonomyLabel(lang, t, 'tag'));
-          const cats = post.data.categories?.length ? post.data.categories : post.data.category ? [post.data.category] : [];
-          const postCats = cats.map((c: string) => taxonomyLabel(lang, c, 'category'));
+      {
+        posts.length === 0 && (
+          <div class="text-center py-12">
+            <T key="blog.noPosts" tag="p" class="text-muted-foreground" />
+          </div>
+        )
+      }
 
-          return (
-          <Card
-            padding="none"
-            class="group blog-post"
-            data-title={post.data.title.toLowerCase()}
-            data-tags={postTags.map((t: any) => t.key).join(',')}
-            data-categories={postCats.map((c: any) => c.key).join(',')}
-            data-excerpt={(post.data.excerpt || '').toLowerCase()}
-            data-mood={(post.data.mood || '').toLowerCase()}
-            data-language={post.data.language || 'en'}
-            data-cat-approved={post.data.catApproved ? 'true' : 'false'}
-            data-sort-date={post.data.date.getTime()}
-            data-reading-time={post.data.readingTime || 5}
-          >
-            <a href={postPath(post, lang)} class="block p-6">
-              <h2 class="text-2xl font-bold mb-2 group-hover:text-primary transition-colors">{post.data.title}</h2>
-
-              <div class="flex flex-wrap gap-3 text-sm text-muted-foreground mb-3">
-                <div class="flex items-center">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-1">
-                    <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>
-                  </svg>
-                  <time datetime={post.data.date.toISOString()} data-date={post.data.date.toISOString()}>
-                    {post.data.date.toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric' })}
-                  </time>
-                </div>
-
-                <div class="flex items-center">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-1">
-                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-                  </svg>
-                  <span>{post.data.readingTime || 5} <T key="blog.minRead" /></span>
-                </div>
-
-                {post.data.mood && (
-                  <span class="inline-flex items-center px-2 py-0.5 rounded border text-xs">
-                    <T key="blog.mood" />: {post.data.mood}
-                  </span>
-                )}
-
-                {post.data.language && (
-                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-100" data-language-badge={post.data.language}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>
-                    </svg>
-                    <span class="language-name">{languageNames[post.data.language] || post.data.language}</span>
-                  </span>
-                )}
-
-                {post.data.catApproved && (
-                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-100">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/>
-                      <path d="M8 14v.5"/><path d="M16 14v.5"/><path d="M11.25 16.25h1.5L12 17l-.75-.75Z"/>
-                    </svg>
-                    <T key="blog.cat" />
-                  </span>
-                )}
-              </div>
-
-              {post.data.excerpt && <p class="text-muted-foreground line-clamp-2">{post.data.excerpt}</p>}
-            </a>
-          </Card>
-        )})}
-      </CardList>
-
-      {posts.length === 0 && <div class="text-center py-12"><T key="blog.noPosts" tag="p" class="text-muted-foreground" /></div>}
-
-      <div id="no-results" class="hidden text-center py-12 bg-muted/20 rounded-lg">
-        <T key="blog.filterNoMatch" tag="p" class="text-muted-foreground" />
-        <button id="reset-filters-empty" class="mt-2 text-primary hover:underline"><T key="blog.clearFilter" /></button>
+      <div id="no-results" class="hidden text-center py-12 border-y border-dashed">
+        <T key="blog.filterNoMatch" tag="p" id="no-results-default" class="text-muted-foreground" />
+        <p id="no-results-cat" class="hidden text-muted-foreground">
+          <Icon name="cat" size={20} class="inline-block mr-1.5 -mt-0.5 text-primary" /><T key="blog.catAlwaysApproves" />
+        </p>
+        <button id="reset-filters-empty" type="button" class="mt-2 text-primary hover:underline">
+          <T key="blog.clearFilter" />
+        </button>
       </div>
     </div>
   </div>
@@ -297,7 +354,8 @@ const catApprovedOptions = [
 
 <script>
   import { getPageLocale } from "@/i18n/client";
-  import { updateDateElements } from "@/lib/utils/timezone";
+  import { bindTimezoneUpdates } from "@/lib/utils/timezone";
+  import { normalizeSearch } from "@/lib/utils/text";
 
   const form = document.querySelector<HTMLFormElement>("#blog-filters")!;
   const search = form.querySelector<HTMLInputElement>("#blog-search")!;
@@ -311,24 +369,29 @@ const catApprovedOptions = [
   const chips = document.getElementById("active-filters")!;
   const badgeCount = document.getElementById("filter-count")!;
   const anyCat = form.querySelector<HTMLInputElement>('[name="cat-approved"][value="any"]')!;
-  let previousSort = "newest"; // The static list is already in date order.
+  let previousSort = "newest";
 
   function applyFilters() {
-    const query = search.value.trim().toLowerCase();
-    const selected = Array.from(form.querySelectorAll<HTMLInputElement>('input:checked')).filter(input => input !== anyCat);
-    const values = (type: string) => selected.filter(input => input.dataset.type === type).map(input => input.value);
-    const languages = values("langs"), moods = values("moods"), categories = values("cats");
+    const query = normalizeSearch(search.value);
+    const selected = Array.from(form.querySelectorAll<HTMLInputElement>("input:checked")).filter((i) => i !== anyCat);
+    const values = (type: string) => selected.filter((i) => i.dataset.type === type).map((i) => i.value);
+    const languages = values("langs");
+    const moods = values("moods");
+    const categories = values("cats");
     const approved = form.querySelector<HTMLInputElement>('[name="cat-approved"]:checked')?.value;
+
     let visible = 0;
     for (const post of posts) {
-      const data = post.dataset;
-      post.hidden = ![data.title, data.excerpt, data.tags, data.categories].some(text => text?.includes(query))
-        || (languages.length > 0 && !languages.includes(data.language!))
-        || (moods.length > 0 && !moods.includes(data.mood!))
-        || (categories.length > 0 && !categories.some(cat => data.categories?.split(",").includes(cat)))
-        || (approved !== "any" && data.catApproved !== String(approved === "yes"));
+      const d = post.dataset;
+      post.hidden =
+        (query !== "" && !(d.search ?? "").includes(query)) ||
+        (languages.length > 0 && !languages.includes(d.language!)) ||
+        (moods.length > 0 && !moods.includes(d.mood!)) ||
+        (categories.length > 0 && !categories.some((cat) => d.categories?.split(",").includes(cat))) ||
+        (approved !== "any" && d.catApproved !== String(approved === "yes"));
       if (!post.hidden) visible++;
     }
+
     if (sort.value !== previousSort) {
       posts.sort((a, b) => {
         if (sort.value === "alphabetical") return a.dataset.title!.localeCompare(b.dataset.title!);
@@ -339,21 +402,25 @@ const catApprovedOptions = [
       list.append(...posts);
       previousSort = sort.value;
     }
+
     count.textContent = count.dataset.template!.replace("{{current}}", String(visible)).replace("{{total}}", String(posts.length));
     list.classList.toggle("hidden", !visible);
     document.getElementById("no-results")!.classList.toggle("hidden", visible > 0);
-    badgeCount.textContent = String(selected.length);
+    const catEasterEgg = visible === 0 && approved === "no";
+    document.getElementById("no-results-default")!.classList.toggle("hidden", catEasterEgg);
+    document.getElementById("no-results-cat")!.classList.toggle("hidden", !catEasterEgg);
+    badgeCount.textContent = `(${selected.length})`;
     badgeCount.classList.toggle("hidden", !selected.length);
 
     chips.replaceChildren();
     for (const input of selected) {
       const chip = document.createElement("button");
       chip.type = "button";
-      chip.className = "rounded-full border px-2.5 py-1 text-xs hover:bg-muted";
-      const group = input.closest("fieldset")!.querySelector("legend")!.textContent.trim();
-      const label = input.labels![0].textContent.trim();
+      chip.className = "text-xs text-muted-foreground hover:text-foreground underline decoration-dotted underline-offset-4";
+      const group = input.closest("fieldset")!.querySelector("legend")!.textContent!.trim();
+      const label = input.labels![0].textContent!.trim();
       chip.textContent = `${group}: ${label} ×`;
-      chip.setAttribute("aria-label", `${clear.textContent.trim()} · ${group}: ${label}`);
+      chip.setAttribute("aria-label", `${clear.textContent!.trim()}: ${group} (${label})`);
       chip.onclick = () => {
         if (input.type === "radio") anyCat.checked = true;
         else input.checked = false;
@@ -365,43 +432,45 @@ const catApprovedOptions = [
     if (selected.length || query || sort.value !== "newest") {
       const reset = document.createElement("button");
       reset.type = "reset";
-      reset.className = "px-2 text-xs underline";
+      reset.className = "text-xs text-primary hover:underline";
       reset.textContent = clear.textContent;
       chips.append(reset);
     }
   }
 
-  function showPanel(open: boolean) {
+  const showPanel = (open: boolean) => {
     panel.classList.toggle("hidden", !open);
     toggle.setAttribute("aria-expanded", String(open));
-  }
+  };
   toggle.addEventListener("click", () => showPanel(toggle.getAttribute("aria-expanded") !== "true"));
-  document.addEventListener("click", event => {
-    const target = event.target as Node;
+  document.addEventListener("click", (e) => {
+    const target = e.target as Node;
     if (!panel.contains(target) && !toggle.contains(target)) showPanel(false);
-    document.querySelectorAll<HTMLDetailsElement>("details[data-feed][open]").forEach(feed => {
-      if (!feed.contains(target)) feed.open = false;
-    });
   });
-  document.addEventListener("keydown", event => {
-    if (event.key !== "Escape") return;
-    if (panel.contains(document.activeElement)) toggle.focus();
-    showPanel(false);
-    const feed = document.querySelector<HTMLDetailsElement>("details[data-feed][open]");
-    if (feed) { feed.open = false; feed.querySelector("summary")?.focus(); }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !panel.classList.contains("hidden")) {
+      if (panel.contains(document.activeElement)) toggle.focus();
+      showPanel(false);
+    }
   });
 
   const lang = getPageLocale();
   const langInputs = Array.from(form.querySelectorAll<HTMLInputElement>('[data-type="langs"]'));
   const preferred = lang === "vi-Hani" ? ["vi", "vi-Hani"] : [lang];
-  const initial = langInputs.some(input => preferred.includes(input.value)) ? preferred : ["en"];
-  langInputs.forEach(input => { input.checked = initial.includes(input.value); });
-  form.addEventListener("submit", event => event.preventDefault());
+  const initial = langInputs.some((i) => preferred.includes(i.value)) ? preferred : ["en"];
+  langInputs.forEach((i) => {
+    i.checked = initial.includes(i.value);
+  });
+
+  form.addEventListener("submit", (e) => e.preventDefault());
   form.addEventListener("input", applyFilters);
-  form.addEventListener("reset", () => queueMicrotask(() => { applyFilters(); search.focus(); }));
+  form.addEventListener("reset", () =>
+    queueMicrotask(() => {
+      applyFilters();
+      search.focus();
+    }),
+  );
   document.getElementById("reset-filters-empty")?.addEventListener("click", () => form.reset());
-  const updateDates = () => updateDateElements(list, lang);
-  document.addEventListener("timezone-change", updateDates);
-  updateDates();
+  bindTimezoneUpdates(list, lang);
   applyFilters();
 </script>

@@ -142,6 +142,7 @@
     "clearFilter": "Tühjenda kõik filtrid",
     "mood": "Meeleolu",
     "cat": "Kassi heakskiit",
+    "catAlwaysApproves": "Kass kiidab alati heaks, sest mina olengi see kass :3",
     "prev": "Eelmine blogipostitus",
     "next": "Järgmine blogipostitus",
     "jumpToPost": "Hüppa postitusse",

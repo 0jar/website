@@ -142,6 +142,7 @@
     "clearFilter": "Wyczyść wszystkie filtry",
     "mood": "Nastrój",
     "cat": "Zatwierdzone przez kota",
+    "catAlwaysApproves": "Kot zawsze zatwierdza, bo to ja jestem kotem :3",
     "prev": "Poprzedni wpis",
     "next": "Następny wpis",
     "jumpToPost": "Przejdź do wpisu",
