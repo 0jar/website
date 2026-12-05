@@ -3,161 +3,130 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import T from "@/components/ui/T.astro";
 import { t } from "@/i18n";
 
-const lang = Astro.locals?.lang || "en";
+const lang = Astro.locals.lang;
 const tl = (key: string) => t(lang, `mrz.${key}`);
+const controlCls = "mt-1 w-full px-3 py-2 text-sm rounded-md border bg-background text-foreground";
+const btnCls = "w-full sm:w-auto py-2 px-6 rounded-md font-medium transition-colors bg-primary text-primary-foreground hover:bg-primary/90";
 
-const controlCls =
-  "mt-1 w-full px-3 py-2 text-sm rounded-lg border bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-ring";
-const btnCls =
-  "w-full py-2 px-4 rounded-lg font-medium transition-colors bg-primary text-primary-foreground hover:bg-primary/95 dark:hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-ring";
-
-const docTypes = [
-  { val: "td1", label: "td1" },
-  { val: "td2", label: "td2" },
-  { val: "td3", label: "td3" },
+const docTypes = ["td1", "td2", "td3"] as const;
+const sexOptions = ["M", "F", "X", "<"] as const;
+const dynamicFields = [
+  { type: "td1", id: "opt1", length: 15 },
+  { type: "td1", id: "opt2", length: 11 },
+  { type: "td2", id: "opt", length: 7 },
+  { type: "td3", id: "pNum", length: 14 },
 ];
-
-const sexOptions = ["M", "F", "X", "<"];
 ---
 
-<BaseLayout clientSections={["mrz"]} title={tl("title")}>
-  <div class="container mx-auto px-4 py-8">
+<BaseLayout clientSections={["mrz"]} title={tl("title")} description={tl("description")}>
+  <div class="container mx-auto px-4 py-8 lg:py-12">
     <div class="max-w-2xl mx-auto">
-      <header class="text-center mb-8">
-        <T key="mrz.title" tag="h1" class="text-4xl font-bold mb-4" />
-        <T
-          key="mrz.description"
-          tag="p"
-          class="text-lg text-muted-foreground mx-auto"
-        />
+      <header class="mb-8">
+        <T key="mrz.title" tag="h1" class="text-4xl font-bold mb-3" />
+        <T key="mrz.description" tag="p" class="text-lg text-muted-foreground" />
       </header>
 
-      <div class="bg-card border rounded-xl p-6 shadow-sm mb-6">
-        <form id="mrz-form" class="space-y-4">
-          
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label for="docType" class="block text-sm font-medium"><T key="mrz.docType" /></label>
-              <select id="docType" name="docType" class={controlCls}>
-                {docTypes.map((d) => (
-                  <option value={d.val}>{tl(d.val)}</option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label for="code" class="block text-sm font-medium"><T key="mrz.code" /></label>
-              <input type="text" id="code" name="code" class={controlCls} maxlength="2" placeholder="P" />
-            </div>
+      <form id="mrz-form" class="bg-card border rounded-xl p-6 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="docType" class="block text-sm font-medium"><T key="mrz.docType" /></label>
+            <select id="docType" name="docType" class={controlCls}>
+              {docTypes.map((d) => <option value={d}>{tl(d)}</option>)}
+            </select>
           </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label for="state" class="block text-sm font-medium"><T key="mrz.state" /></label>
-              <input type="text" id="state" name="state" required class={controlCls} maxlength="3" placeholder="UTO" />
-            </div>
-            <div>
-              <label for="nat" class="block text-sm font-medium"><T key="mrz.nat" /></label>
-              <input type="text" id="nat" name="nat" required class={controlCls} maxlength="3" placeholder="UTO" />
-            </div>
+          <div>
+            <label for="code" class="block text-sm font-medium"><T key="mrz.code" /></label>
+            <input type="text" id="code" name="code" class={controlCls} maxlength="2" placeholder="P" />
           </div>
+        </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label for="primary" class="block text-sm font-medium"><T key="mrz.primary" /></label>
-              <input type="text" id="primary" name="primary" required class={controlCls} placeholder="ERIKSSON" />
-            </div>
-            <div>
-              <label for="secondary" class="block text-sm font-medium"><T key="mrz.secondary" /></label>
-              <input type="text" id="secondary" name="secondary" class={controlCls} placeholder="ANNA MARIA" />
-            </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="state" class="block text-sm font-medium"><T key="mrz.state" /></label>
+            <input type="text" id="state" name="state" required class={controlCls} maxlength="3" placeholder="UTO" />
           </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label for="docNum" class="block text-sm font-medium"><T key="mrz.docNum" /></label>
-              <input type="text" id="docNum" name="docNum" required class={controlCls} maxlength="9" placeholder="L898902C3" />
-            </div>
-            <div>
-              <label for="sex" class="block text-sm font-medium"><T key="mrz.sex" /></label>
-              <select id="sex" name="sex" class={controlCls}>
-                {sexOptions.map(s => <option value={s}>{s}</option>)}
-              </select>
-            </div>
+          <div>
+            <label for="nat" class="block text-sm font-medium"><T key="mrz.nat" /></label>
+            <input type="text" id="nat" name="nat" required class={controlCls} maxlength="3" placeholder="UTO" />
           </div>
+        </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label for="dob" class="block text-sm font-medium"><T key="mrz.dob" /></label>
-              <input type="text" id="dob" name="dob" required class={controlCls} maxlength="6" placeholder="740812" pattern="\d{6}" title="YYMMDD" />
-            </div>
-            <div>
-              <label for="exp" class="block text-sm font-medium"><T key="mrz.exp" /></label>
-              <input type="text" id="exp" name="exp" required class={controlCls} maxlength="6" placeholder="120415" pattern="\d{6}" title="YYMMDD" />
-            </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="primary" class="block text-sm font-medium"><T key="mrz.primary" /></label>
+            <input type="text" id="primary" name="primary" required class={controlCls} placeholder="ERIKSSON" />
           </div>
+          <div>
+            <label for="secondary" class="block text-sm font-medium"><T key="mrz.secondary" /></label>
+            <input type="text" id="secondary" name="secondary" class={controlCls} placeholder="ANNA MARIA" />
+          </div>
+        </div>
 
-          <div id="dynamic-fields" class="grid grid-cols-1 md:grid-cols-2 gap-4 border-t pt-4 mt-4">
-            {[
-              { type: "td1", id: "opt1", length: 15 }, { type: "td1", id: "opt2", length: 11 },
-              { type: "td2", id: "opt", length: 7 }, { type: "td3", id: "pNum", length: 14 },
-            ].map(field => (
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="docNum" class="block text-sm font-medium"><T key="mrz.docNum" /></label>
+            <input type="text" id="docNum" name="docNum" required class={controlCls} maxlength="9" placeholder="L898902C3" />
+          </div>
+          <div>
+            <label for="sex" class="block text-sm font-medium"><T key="mrz.sex" /></label>
+            <select id="sex" name="sex" class={controlCls}>
+              {sexOptions.map((s) => <option value={s}>{s}</option>)}
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="dob" class="block text-sm font-medium"><T key="mrz.dob" /></label>
+            <input type="text" id="dob" name="dob" required class={controlCls} maxlength="6" placeholder="740812" pattern="\d{6}" title="YYMMDD" />
+          </div>
+          <div>
+            <label for="exp" class="block text-sm font-medium"><T key="mrz.exp" /></label>
+            <input type="text" id="exp" name="exp" required class={controlCls} maxlength="6" placeholder="120415" pattern="\d{6}" title="YYMMDD" />
+          </div>
+        </div>
+
+        <div id="dynamic-fields" class="grid grid-cols-1 md:grid-cols-2 gap-4 border-t pt-4">
+          {
+            dynamicFields.map((field) => (
               <div data-type={field.type} hidden={field.type !== "td1"}>
-                <label for={field.id} class="block text-sm font-medium">{tl(field.id)}</label>
+                <label for={field.id} class="block text-sm font-medium">
+                  {tl(field.id)}
+                </label>
                 <input id={field.id} name={field.id} class={controlCls} maxlength={field.length} />
               </div>
-            ))}
-          </div>
+            ))
+          }
+        </div>
 
-          <p id="mrz-error" aria-live="polite" class="text-xs text-destructive mt-1 hidden"></p>
+        <p id="mrz-error" role="alert" class="text-xs text-destructive mt-1 hidden"></p>
+        <noscript><p>Enable JavaScript to generate the MRZ in your browser.</p></noscript>
+        <div class="pt-2">
+          <button disabled type="submit" class={btnCls}><T key="mrz.generate" /></button>
+        </div>
+      </form>
 
-          <noscript><p>Enable JavaScript to generate the MRZ in your browser.</p></noscript>
-          <button disabled type="submit" class={btnCls + " mt-4"}>
-            <T key="mrz.generate" />
+      <div id="result-container" class="mt-6 bg-card border rounded-xl p-6 hidden opacity-0 transition-opacity duration-300">
+        <label for="output-string" class="block text-sm font-medium mb-1"><T key="mrz.outputString" /></label>
+        <div class="relative">
+          <textarea id="output-string" readonly rows="3" class={`${controlCls} font-monaspice text-sm break-all resize-none bg-muted tracking-widest`}
+          ></textarea>
+          <button
+            id="copy-btn"
+            type="button"
+            data-copied={t(lang, "recase.copied")}
+            class="absolute top-2 right-2 text-xs px-2 py-1 rounded bg-background border text-foreground hover:bg-muted transition-colors"
+          >
+            <T key="mrz.copy" />
           </button>
-        </form>
-      </div>
-
-      <div
-        id="result-container"
-        class="bg-card border rounded-xl p-6 shadow-sm hidden opacity-0 transition-opacity duration-300"
-      >
-        <div>
-          <label for="output-string" class="block text-sm font-medium mb-1"><T key="mrz.outputString" /></label>
-          <div class="relative">
-            <textarea
-              id="output-string"
-              readonly
-              rows="3"
-              class={controlCls + " font-monaspice text-sm break-all resize-none bg-muted tracking-widest"}
-            ></textarea>
-            <button
-              id="copy-btn"
-              type="button"
-              class="absolute top-2 right-2 text-xs px-2 py-1 rounded bg-background border text-foreground hover:bg-muted transition-colors"
-            >
-              <T key="mrz.copy" />
-            </button>
-          </div>
         </div>
       </div>
 
-      <details
-        class="mt-8 text-sm border rounded-lg px-4 py-3 text-muted-foreground bg-card/50"
-      >
-        <T
-          key="mrz.privacy.summary"
-          tag="summary"
-          class="cursor-pointer select-none font-medium text-foreground py-1"
-        />
-        <div class="mt-2 mb-1 space-y-2 text-xs leading-relaxed">
+      <details class="mt-6 text-sm text-muted-foreground">
+        <T key="mrz.privacy.summary" tag="summary" class="cursor-pointer select-none font-medium text-foreground py-1" />
+        <div class="mt-2 space-y-2 text-xs leading-relaxed">
           <T key="mrz.privacy.body" tag="p" />
-          <p>
-            <T
-              key="mrz.privacy.technicalLabel"
-              class="font-medium text-foreground"
-            />
-            <T key="mrz.privacy.technical" />
-          </p>
+          <p><T key="mrz.privacy.technicalLabel" class="font-medium text-foreground" /> <T key="mrz.privacy.technical" /></p>
         </div>
       </details>
     </div>
@@ -166,10 +135,80 @@ const sexOptions = ["M", "F", "X", "<"];
 
 <script>
   import { t } from "@/i18n/client";
-  const tl = (key: string) => t(`mrz.${key}`);
+  import { bindCopyFeedback } from "@/lib/utils/clipboard";
+  import { foldLatin, sanitiseText } from "@/lib/utils/text";
+
+  // ICAO Doc 9303 Part 3 transliteration for special Latin letters and Cyrillic.
+  const icaoMap: Record<string, string> = {
+    Ä: "AE",
+    Ö: "OE",
+    Ü: "UE",
+    Å: "AA",
+    Æ: "AE",
+    Ø: "OE",
+    Œ: "OE",
+    ß: "SS",
+    ẞ: "SS",
+    Þ: "TH",
+    Ð: "D",
+    Đ: "D",
+    Ł: "L",
+    Ĳ: "IJ",
+    А: "A",
+    Б: "B",
+    В: "V",
+    Г: "G",
+    Ґ: "G",
+    Д: "D",
+    Е: "E",
+    Ё: "E",
+    Є: "IE",
+    Ж: "ZH",
+    З: "Z",
+    И: "I",
+    І: "I",
+    Ї: "I",
+    Й: "I",
+    К: "K",
+    Л: "L",
+    М: "M",
+    Н: "N",
+    О: "O",
+    П: "P",
+    Р: "R",
+    С: "S",
+    Т: "T",
+    У: "U",
+    Ў: "U",
+    Ф: "F",
+    Х: "KH",
+    Ц: "TS",
+    Ч: "CH",
+    Ш: "SH",
+    Щ: "SHCH",
+    Ъ: "IE",
+    Ы: "Y",
+    Ь: "",
+    Э: "E",
+    Ю: "IU",
+    Я: "IA",
+  };
+
+  function transliterateMrz(raw: string): string {
+    let out = "";
+    for (const ch of sanitiseText(raw).normalize("NFC").toUpperCase()) {
+      if (ch in icaoMap) out += icaoMap[ch];
+      else if (ch === "'" || ch === "’" || ch === "ʼ") continue;
+      else if (ch === "-" || /\s/.test(ch)) out += "<";
+      else out += ch.normalize("NFKD").replace(/\p{Mn}+/gu, "");
+    }
+    return out
+      .replace(/[^A-Z<]/g, "")
+      .replace(/<+/g, "<")
+      .replace(/^<+|<+$/g, "");
+  }
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-
   const form = $<HTMLFormElement>("mrz-form");
   const docType = $<HTMLSelectElement>("docType");
   const dynFields = $("dynamic-fields");
@@ -178,107 +217,79 @@ const sexOptions = ["M", "F", "X", "<"];
   const copyBtn = $<HTMLButtonElement>("copy-btn");
   const mrzError = $("mrz-error");
 
-  const btnCopyOrig = copyBtn.textContent;
-  function updateDynFields() {
-    dynFields.querySelectorAll<HTMLElement>("[data-type]").forEach(field => {
-      field.hidden = field.dataset.type !== docType.value;
+  const updateDynFields = () => {
+    dynFields.querySelectorAll<HTMLElement>("[data-type]").forEach((f) => {
+      f.hidden = f.dataset.type !== docType.value;
     });
-  }
-
+  };
   docType.addEventListener("change", updateDynFields);
   updateDynFields();
 
-  function chk(str: string): string {
-    const w = [7, 3, 1];
-    let total = 0;
-    for (let i = 0; i < str.length; i++) {
-      const c = str[i];
-      let val = 0;
-      if (/[0-9]/.test(c)) val = parseInt(c, 10);
-      else if (/[A-Z]/.test(c)) val = c.charCodeAt(0) - 55;
-      total += val * w[i % 3];
-    }
-    return String(total % 10);
-  }
+  const weights = [7, 3, 1];
+  const chk = (str: string) =>
+    String(
+      Array.from(str).reduce((sum, c, i) => {
+        const val = /[0-9]/.test(c) ? +c : /[A-Z]/.test(c) ? c.charCodeAt(0) - 55 : 0;
+        return sum + val * weights[i % 3];
+      }, 0) % 10,
+    );
 
-  function fmt(v: string | null, l: number): string {
-    const s = String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '<');
-    if (s.length > l) throw new Error(tl("errors.exceeds"));
-    return s.padEnd(l, '<');
-  }
+  const fmt = (v: string, len: number) => {
+    const s = foldLatin(v)
+      .trim()
+      .toUpperCase()
+      .replace(/[^A-Z0-9]/g, "<");
+    if (s.length > len) throw new Error(t("mrz.errors.exceeds"));
+    return s.padEnd(len, "<");
+  };
 
-  function nameFmt(p: string | null, s: string | null, l: number): string {
-    const cl = (x: string | null) => String(x || '').toUpperCase().replace(/\s+/g, '<').replace(/[^A-Z<]/g, '');
-    const n = s ? `${cl(p)}<<${cl(s)}` : cl(p);
-    return n.substring(0, l).padEnd(l, '<');
-  }
+  const nameFmt = (p: string, s: string, len: number) => {
+    const primary = transliterateMrz(p);
+    const secondary = transliterateMrz(s);
+    return (secondary ? `${primary}<<${secondary}` : primary).slice(0, len).padEnd(len, "<");
+  };
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     mrzError.classList.add("hidden");
-
     try {
       const fd = new FormData(form);
-      const typ = fd.get("docType") as string;
-      
-      const kw = {
-        code: fd.get("code") as string,
-        state: fd.get("state") as string,
-        primary: fd.get("primary") as string,
-        secondary: fd.get("secondary") as string,
-        docNum: fd.get("docNum") as string,
-        nat: fd.get("nat") as string,
-        dob: fd.get("dob") as string,
-        sex: fd.get("sex") as string,
-        exp: fd.get("exp") as string,
-        pNum: fd.get("pNum") as string,
-        opt1: fd.get("opt1") as string,
-        opt2: fd.get("opt2") as string,
-        opt: fd.get("opt") as string,
-      };
+      const get = (k: string) => String(fd.get(k) || "");
+      const typ = get("docType");
+      const c = fmt(get("code") || (typ === "td3" ? "P" : "I"), 2);
+      const s = fmt(get("state"), 3);
+      const dn = fmt(get("docNum"), 9),
+        dnc = chk(dn);
+      const db = fmt(get("dob"), 6),
+        dbc = chk(db);
+      const sx = fmt(get("sex"), 1);
+      const ex = fmt(get("exp"), 6),
+        exc = chk(ex);
+      const na = fmt(get("nat"), 3);
 
-      const c = fmt(kw.code || (typ === 'td3' ? 'P' : 'I'), 2);
-      const s = fmt(kw.state, 3);
-      const dn = fmt(kw.docNum, 9);
-      const dnc = chk(dn);
-      const db = fmt(kw.dob, 6);
-      const dbc = chk(db);
-      const sx = fmt(kw.sex, 1);
-      const ex = fmt(kw.exp, 6);
-      const exc = chk(ex);
-      const na = fmt(kw.nat, 3);
-
-      let lines: string[] = [];
-
-      if (typ === 'td1') {
-        const o1 = fmt(kw.opt1, 15);
-        const o2 = fmt(kw.opt2, 11);
+      let lines: string[];
+      if (typ === "td1") {
+        const o1 = fmt(get("opt1"), 15),
+          o2 = fmt(get("opt2"), 11);
         lines = [
           `${c}${s}${dn}${dnc}${o1}`,
           `${db}${dbc}${sx}${ex}${exc}${na}${o2}${chk(`${dn}${dnc}${o1}${db}${dbc}${ex}${exc}${o2}`)}`,
-          nameFmt(kw.primary, kw.secondary, 30)
+          nameFmt(get("primary"), get("secondary"), 30),
         ];
       } else {
-        const nm = nameFmt(kw.primary, kw.secondary, typ === 'td2' ? 31 : 39);
-        if (typ === 'td2') {
-          const o = fmt(kw.opt, 7);
-          lines = [
-            `${c}${s}${nm}`,
-            `${dn}${dnc}${na}${db}${dbc}${sx}${ex}${exc}${o}${chk(`${dn}${dnc}${db}${dbc}${ex}${exc}${o}`)}`
-          ];
+        const nm = nameFmt(get("primary"), get("secondary"), typ === "td2" ? 31 : 39);
+        if (typ === "td2") {
+          const o = fmt(get("opt"), 7);
+          lines = [`${c}${s}${nm}`, `${dn}${dnc}${na}${db}${dbc}${sx}${ex}${exc}${o}${chk(`${dn}${dnc}${db}${dbc}${ex}${exc}${o}`)}`];
         } else {
-          const pn = fmt(kw.pNum, 14);
-          const pnc = chk(pn);
-          lines = [
-            `${c}${s}${nm}`,
-            `${dn}${dnc}${na}${db}${dbc}${sx}${ex}${exc}${pn}${pnc}${chk(`${dn}${dnc}${db}${dbc}${ex}${exc}${pn}${pnc}`)}`
-          ];
+          const pn = fmt(get("pNum"), 14),
+            pnc = chk(pn);
+          lines = [`${c}${s}${nm}`, `${dn}${dnc}${na}${db}${dbc}${sx}${ex}${exc}${pn}${pnc}${chk(`${dn}${dnc}${db}${dbc}${ex}${exc}${pn}${pnc}`)}`];
         }
       }
 
-      outputString.value = lines.join('\n');
+      outputString.value = lines.join("\n");
       outputString.rows = lines.length;
-
       resultContainer.classList.remove("hidden");
       void resultContainer.offsetWidth;
       resultContainer.classList.add("opacity-100");
@@ -290,11 +301,15 @@ const sexOptions = ["M", "F", "X", "<"];
 
   form.querySelector<HTMLButtonElement>('button[type="submit"]')!.disabled = false;
 
-  copyBtn.addEventListener("click", () => {
-    if (!outputString.value) return;
-    navigator.clipboard.writeText(outputString.value).then(() => {
-      copyBtn.textContent = document.documentElement.lang === "vi" ? "Đã chép!" : "Copied!";
-      setTimeout(() => { copyBtn.textContent = btnCopyOrig; }, 2000);
-    });
-  });
+  const origLabel = copyBtn.textContent;
+  bindCopyFeedback(
+    copyBtn,
+    () => outputString.value,
+    () => {
+      copyBtn.textContent = copyBtn.dataset.copied || "Copied!";
+      return () => {
+        copyBtn.textContent = origLabel;
+      };
+    },
+  );
 </script>
