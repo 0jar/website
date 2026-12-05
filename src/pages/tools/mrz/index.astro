@@ -2,6 +2,7 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import T from "@/components/ui/T.astro";
 import { t } from "@/i18n";
+import { icaoCountries } from "@/lib/constants/icao";
 
 const lang = Astro.locals.lang;
 const tl = (key: string) => t(lang, `mrz.${key}`);
@@ -26,7 +27,7 @@ const dynamicFields = [
         <T key="mrz.description" tag="p" class="text-lg text-muted-foreground" />
       </header>
 
-      <form id="mrz-form" class="bg-card border rounded-xl p-6 space-y-4">
+      <form id="mrz-form" class="space-y-4">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label for="docType" class="block text-sm font-medium"><T key="mrz.docType" /></label>
@@ -43,12 +44,15 @@ const dynamicFields = [
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label for="state" class="block text-sm font-medium"><T key="mrz.state" /></label>
-            <input type="text" id="state" name="state" required class={controlCls} maxlength="3" placeholder="UTO" />
+            <input type="text" id="state" name="state" list="icao-list" autocomplete="off" required class={controlCls} placeholder="UTO" />
           </div>
           <div>
             <label for="nat" class="block text-sm font-medium"><T key="mrz.nat" /></label>
-            <input type="text" id="nat" name="nat" required class={controlCls} maxlength="3" placeholder="UTO" />
+            <input type="text" id="nat" name="nat" list="icao-list" autocomplete="off" required class={controlCls} placeholder="UTO" />
           </div>
+          <datalist id="icao-list">
+            {icaoCountries.map(({ code, name }) => <option value={code}>{name}</option>)}
+          </datalist>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -122,7 +126,7 @@ const dynamicFields = [
         </div>
       </div>
 
-      <details class="mt-6 text-sm text-muted-foreground">
+      <details class="mt-8 pt-4 border-t text-sm text-muted-foreground">
         <T key="mrz.privacy.summary" tag="summary" class="cursor-pointer select-none font-medium text-foreground py-1" />
         <div class="mt-2 space-y-2 text-xs leading-relaxed">
           <T key="mrz.privacy.body" tag="p" />
@@ -136,7 +140,7 @@ const dynamicFields = [
 <script>
   import { t } from "@/i18n/client";
   import { bindCopyFeedback } from "@/lib/utils/clipboard";
-  import { foldLatin, sanitiseText } from "@/lib/utils/text";
+  import { foldLatin, normalizeSearch, sanitiseText } from "@/lib/utils/text";
 
   // ICAO Doc 9303 Part 3 transliteration for special Latin letters and Cyrillic.
   const icaoMap: Record<string, string> = {
@@ -249,6 +253,11 @@ const dynamicFields = [
     return (secondary ? `${primary}<<${secondary}` : primary).slice(0, len).padEnd(len, "<");
   };
 
+  const countryByName = new Map(
+    Array.from(document.querySelectorAll<HTMLOptionElement>("#icao-list option"), (opt) => [normalizeSearch(opt.textContent || ""), opt.value]),
+  );
+  const resolveCountry = (raw: string) => fmt(countryByName.get(normalizeSearch(raw)) ?? raw, 3);
+
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     mrzError.classList.add("hidden");
@@ -257,7 +266,7 @@ const dynamicFields = [
       const get = (k: string) => String(fd.get(k) || "");
       const typ = get("docType");
       const c = fmt(get("code") || (typ === "td3" ? "P" : "I"), 2);
-      const s = fmt(get("state"), 3);
+      const s = resolveCountry(get("state"));
       const dn = fmt(get("docNum"), 9),
         dnc = chk(dn);
       const db = fmt(get("dob"), 6),
@@ -265,7 +274,7 @@ const dynamicFields = [
       const sx = fmt(get("sex"), 1);
       const ex = fmt(get("exp"), 6),
         exc = chk(ex);
-      const na = fmt(get("nat"), 3);
+      const na = resolveCountry(get("nat"));
 
       let lines: string[];
       if (typ === "td1") {
