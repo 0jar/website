@@ -3,11 +3,10 @@ import { httpUrl } from "./url";
 
 export async function recentTrack() {
   if (/(^|\.)neocities\.org$/.test(location.hostname)) return;
-  const url = new URL(services.lastFm.apiUrl);
+  const url = new URL(services.libreFm.apiUrl);
   url.search = new URLSearchParams({
     method: "user.getrecenttracks",
-    user: author.lastFmUsername,
-    api_key: services.lastFm.apiKey,
+    user: author.libreFmUsername,
     limit: "1",
   }).toString();
 

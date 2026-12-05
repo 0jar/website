@@ -36,7 +36,7 @@ const coverClass = "w-11 h-11 rounded-md flex-shrink-0 object-cover";
   }
 </div>
 
-<template id="lastfm-card">
+<template id="librefm-card">
   <article class={compact ? "py-3.5" : "py-5"} data-category="listening">
     <div class="flex items-baseline justify-between gap-3 mb-1.5">
       <Heading class="text-sm font-semibold text-muted-foreground">
@@ -66,7 +66,7 @@ const coverClass = "w-11 h-11 rounded-md flex-shrink-0 object-cover";
   async function showRecentTrack() {
     const track = await recentTrack();
     if (!track) return;
-    const tpl = document.querySelector<HTMLTemplateElement>("#lastfm-card")!;
+    const tpl = document.querySelector<HTMLTemplateElement>("#librefm-card")!;
     const card = tpl.content.firstElementChild!.cloneNode(true) as HTMLElement;
     const link = card.querySelector("a")!;
     link.textContent = track.title;

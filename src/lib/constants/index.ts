@@ -33,7 +33,7 @@ export const author = {
   repoName: "website",
   country: "Vietnam/Estonia",
   category: "student",
-  lastFmUsername: "jerryvu",
+  libreFmUsername: "jarema",
   iMoodUsername: "jarema",
   statusCafeUsername: "jarema",
 } as const;
@@ -65,9 +65,8 @@ export const services = {
     microsubEndpoint: "https://aperture.p3k.io/microsub/1060",
     pingbackEndpoint: "https://webmention.io/jarema.me/xmlrpc",
   },
-  lastFm: {
-    apiUrl: "https://ws.audioscrobbler.com/2.0/",
-    apiKey: "c8526c48e3bd3c6f35e365480426f1be",
+  libreFm: {
+    apiUrl: "https://libre.fm/2.0/",
   },
   iMood: {
     profileUrl: "https://www.imood.com/users/jarema",
