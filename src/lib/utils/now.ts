@@ -22,12 +22,18 @@ export async function recentTrack() {
   const timestamp = Number(track?.querySelector("date")?.getAttribute("uts")) * 1000;
   const date = live ? new Date() : new Date(timestamp);
   if (!live && (!timestamp || !Number.isFinite(date.getTime()))) return;
+  const coverUrl = new URL(services.libreFm.coverUrl);
+  coverUrl.search = new URLSearchParams({
+    mbid: track?.querySelector("album")?.getAttribute("mbid")?.trim() ?? "",
+    album: text("album") ?? "",
+    artist,
+  }).toString();
   return {
     title,
     artist,
     live,
     date,
     url: httpUrl(text("url")),
-    image: httpUrl(text('image[size="large"]')),
+    image: httpUrl(text('image[size="large"]')) ?? coverUrl.toString(),
   };
 }

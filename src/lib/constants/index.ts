@@ -67,6 +67,7 @@ export const services = {
   },
   libreFm: {
     apiUrl: "https://libre.fm/2.0/",
+    coverUrl: "https://turtle.libre.fm/cover.php",
   },
   iMood: {
     profileUrl: "https://www.imood.com/users/jarema",
