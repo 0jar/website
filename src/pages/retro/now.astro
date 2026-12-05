@@ -1,5 +1,6 @@
 ---
 import RetroLayout from "@/layouts/RetroLayout.astro";
+import { pickLocalized } from "@/i18n";
 import { getData } from "@/lib/data";
 
 const nowItems = await getData("now");
@@ -40,7 +41,7 @@ import { author } from "@/lib/constants";
               <b>{item.category.charAt(0).toUpperCase() + item.category.slice(1)}</b>
             </font>
             <br />
-            <font size="2">{item.content.en}</font>
+            <font size="2">{pickLocalized(item.content)}</font>
             <br />
             <font size="1" color="#F4F4F5">
               <i>Updated: {new Date(item.date).toLocaleDateString("en-GB")}</i>

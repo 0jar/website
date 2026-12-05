@@ -1,6 +1,6 @@
 ---
 import type { NowItem } from "@/content.config";
-import { t } from "@/i18n";
+import { pickLocalized, t } from "@/i18n";
 import { dateFull, formatDate } from "@/lib/utils/timezone";
 
 interface Props {
@@ -27,8 +27,8 @@ const coverClass = "w-11 h-11 rounded-md flex-shrink-0 object-cover";
         <div class="flex items-center gap-3">
           {item.image && <img src={item.image} alt="" class={coverClass} loading="lazy" decoding="async" />}
           <div class="min-w-0 break-words">
-            <p class:list={[compact && "text-sm", item.contentSecondary && "font-medium"]}>{item.content[lang] || item.content.en}</p>
-            {item.contentSecondary && <p class="text-sm text-muted-foreground">{item.contentSecondary[lang] || item.contentSecondary.en}</p>}
+            <p class:list={[compact && "text-sm", item.contentSecondary && "font-medium"]}>{pickLocalized(item.content, lang)}</p>
+            {item.contentSecondary && <p class="text-sm text-muted-foreground">{pickLocalized(item.contentSecondary, lang)}</p>}
           </div>
         </div>
       </article>

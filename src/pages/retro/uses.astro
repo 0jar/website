@@ -1,5 +1,6 @@
 ---
 import RetroLayout from "@/layouts/RetroLayout.astro";
+import { pickLocalized } from "@/i18n";
 import { getData } from "@/lib/data";
 import { author } from "@/lib/constants";
 
@@ -49,7 +50,7 @@ const usesCategories = await getData("uses");
               </td>
               <td>
                 <font size="2">
-                  {typeof item.description === "string" ? item.description : (item.description?.en ?? "")}
+                  {typeof item.description === "string" ? item.description : item.description ? pickLocalized(item.description) : ""}
                   {item.link && (
                     <>
                       {" "}

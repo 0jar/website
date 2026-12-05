@@ -6,18 +6,15 @@ import { supportedLanguages, type SupportedLanguage } from "@/lib/constants";
 
 const localeCodes = supportedLanguages.map((l) => l.code);
 
-const i18nContent = z.object(Object.fromEntries(localeCodes.map((l) => [l, z.string()])) as Record<SupportedLanguage, z.ZodString>);
-
-const i18nContentOptional = z.object(
-  Object.fromEntries(localeCodes.map((l) => [l, l === "en" ? z.string() : z.string().optional()])) as { en: z.ZodString } & Record<
-    Exclude<SupportedLanguage, "en">,
-    z.ZodOptional<z.ZodString>
-  >,
-);
+const i18nContent = z
+  .object(Object.fromEntries(localeCodes.map((l) => [l, z.string().optional()])) as Record<SupportedLanguage, z.ZodOptional<z.ZodString>>)
+  .refine((obj) => Object.values(obj).some((v) => typeof v === "string" && v.trim().length > 0), {
+    message: "At least one language must be provided",
+  });
 
 const usesItem = z.object({
   name: z.string(),
-  description: z.union([z.string(), i18nContentOptional]).optional(),
+  description: z.union([z.string(), i18nContent]).optional(),
   link: z.string().optional(),
 });
 
@@ -27,7 +24,7 @@ const nowSchema = z.object({
   icon: z.string(),
   image: z.string().optional(),
   content: i18nContent,
-  contentSecondary: i18nContentOptional.optional(),
+  contentSecondary: i18nContent.optional(),
   date: z.string(),
 });
 
@@ -72,7 +69,7 @@ const scrapbook = defineCollection({
   schema: z.object({
     hash: z.string(),
     date: z.coerce.date(),
-    content: i18nContentOptional,
+    content: i18nContent,
   }),
 });
 
@@ -83,7 +80,7 @@ const aboutCommit = defineCollection({
     date: z.coerce.date(),
     tree: z.string().optional(),
     parent: z.string().optional(),
-    content: i18nContentOptional,
+    content: i18nContent,
     badges: z.array(z.string()).default([]),
   }),
 });
@@ -108,7 +105,7 @@ const aboutInterests = defineCollection({
   schema: z.object({
     id: z.string(),
     order: z.number(),
-    content: i18nContentOptional,
+    content: i18nContent,
   }),
 });
 

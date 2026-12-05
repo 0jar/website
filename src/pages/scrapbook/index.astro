@@ -5,7 +5,7 @@ import T from "@/components/ui/T.astro";
 import CommitTimeline from "@/components/widgets/CommitTimeline.astro";
 import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
-import { t } from "@/i18n";
+import { pickLocalized, t } from "@/i18n";
 import { author, socialLinks } from "@/lib/constants";
 import type { IconName } from "@/lib/constants/icons";
 import { formatDate, dateLong } from "@/lib/utils/timezone";
@@ -15,7 +15,7 @@ const commits = (await getCollection("scrapbook"))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .map((entry) => ({
     hash: entry.data.hash,
-    msg: entry.data.content[lang] || entry.data.content.en,
+    msg: pickLocalized(entry.data.content, lang),
     date: formatDate(entry.data.date, lang, dateLong),
     isoDate: entry.data.date.toISOString(),
     author: author.name,

@@ -3,15 +3,10 @@
   "category": "planning",
   "icon": "Lightbulb",
   "content": {
-    "en": "A research project on geoeconomics and how Vietnam leverages information sovereignty and cybersecurity as geoeconomic leverage in Vietnam's datacenter development race",
-    "vi": "Một dự án nghiên cứu về địa kinh tế và cách Việt Nam tận dụng chủ quyền thông tin và an ninh mạng làm đòn bẩy địa kinh tế trong cuộc đua phát triển trung tâm dữ liệu.",
-    "ru": "Исследовательский проект по геоэкономике и тому, как Вьетнам использует информационный суверенитет и кибербезопасность в качестве геоэкономического рычага в гонке развития дата-центров.",
-    "et": "Uurimisprojekt geomajandusest ja sellest, kuidas Vietnam kasutab infosuveräänsust ja küberturvalisust geomajandusliku hoovana oma andmekeskuste arendamise võidujooksus.",
-    "da": "Et forskningsprojekt om geoøkonomi, og hvordan Vietnam udnytter informationssuverænitet og cybersikkerhed som geoøkonomisk løftestang i Vietnams kapløb om udvikling af datacentre.",
-    "zh": "一项关于地缘经济学的研究项目，探讨越南如何在数据中心发展竞赛中利用信息主权和网络安全作为地缘经济杠杆。",
-    "pl": "Projekt badawczy dotyczący geoekonomii oraz tego, jak Wietnam wykorzystuje suwerenność informacyjną i cyberbezpieczeństwo jako dźwignię geoekonomiczną w wyścigu o rozwój centrów danych.",
-    "tok": "alasa sona pi mani ma, en nasin ni: ma Wije li kepeken lawa sona tawa wawa mani lon utala pi pali tomo ilo.",
-    "vi-Hani": "𠬠預案研究𧗱地經濟吧格越南盡用主權通信吧安寧數𫜵杶㔥地經濟𥪝局𨅮發展中心與料"
+    "en": "My end-of-year self-review to look back at what went well and what didn't",
+    "et": "Aastalõpu eneseanalüüs, et tagasi vaadata, mis läks hästi ja mis mitte",
+    "vi": "Tổng kết cuối năm cho chính mình để nhìn lại xem năm nay được gì và chưa được gì",
+    "ru": "Свой итоговый разбор года, чтобы оглянуться на то, что получилось, а что нет"
   },
-  "date": "2025-12-30T15:05:05+07:00"
+  "date": "2026-12-05T13:47:05+02:00"
 }

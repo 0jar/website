@@ -25,8 +25,13 @@ export const translations: Record<string, Record<string, unknown>> = {
 };
 
 import { getNestedValue, interpolate } from "@/i18n/utils";
+import type { SupportedLanguage } from "@/lib/constants";
 
 export function t(lang: string, key: string, params?: Record<string, string | number>): string {
   const value = getNestedValue(translations[lang] || translations.en, key) ?? (lang !== "en" ? getNestedValue(translations.en, key) : undefined);
   return value ? interpolate(value as string, params) : key;
+}
+
+export function pickLocalized(content: Partial<Record<SupportedLanguage, string>>, lang: SupportedLanguage = "en"): string {
+  return content[lang] || content.en || Object.values(content).find((v) => v !== undefined) || "";
 }

@@ -7,7 +7,7 @@ import T from "@/components/ui/T.astro";
 import { Image } from "astro:assets";
 import { author, authorTimezone, authorTimezoneLabel, services, siteUrl } from "@/lib/constants";
 import { localePath } from "@/i18n/routing";
-import { t } from "@/i18n";
+import { pickLocalized, t } from "@/i18n";
 import { getCollection } from "astro:content";
 import aboutData from "@/content/data/about.json";
 
@@ -25,7 +25,7 @@ const commits = (await getCollection("aboutCommit"))
     const isYearOnly = d.getMonth() === 0 && d.getDate() === 1;
     return {
       hash: c.data.hash,
-      msg: c.data.content[lang] || c.data.content.en,
+      msg: pickLocalized(c.data.content, lang),
       date: isYearOnly ? String(d.getFullYear()) : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }).replace(/,/g, ""),
       author: author.name,
       badges: c.data.badges,
@@ -92,7 +92,7 @@ const whoamiLines = [1, 2, 3, 4, 5, 6] as const;
       <Card class="flex flex-col justify-center md:col-span-2 lg:col-span-1" hover={false}>
         <h2 class="text-lg font-semibold mb-3">{t(lang, "about.interests.title")}</h2>
         <ul class="space-y-1.5 text-sm text-muted-foreground">
-          {interests.map((interest) => <li>{interest.content[lang] || interest.content.en}</li>)}
+          {interests.map((interest) => <li>{pickLocalized(interest.content, lang)}</li>)}
         </ul>
       </Card>
 

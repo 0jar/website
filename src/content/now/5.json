@@ -3,15 +3,10 @@
   "category": "coding",
   "icon": "Code",
   "content": {
-    "en": "Optimizing this website to rely less on React and migrate back to Astro",
-    "vi": "Tối ưu hóa trang web này để ít phụ thuộc vào React hơn và quay lại sử dụng Astro",
-    "ru": "Оптимизация сайта: снижаем зависимость от React и возвращаемся на Astro",
-    "et": "Veebisaidi täiustamine, et vähendada sõltuvust Reactist ja kolida tagasi Astrosse",
-    "da": "Forbedrer denne hjemmeside for at mindske afhængigheden af React og vender tilbage til Astro",
-    "zh": "改进此网站以减少对 React 的依赖并回归 Astro",
-    "pl": "Optymalizacja strony, zmniejszenie zależności od Reacta i powrót do Astro",
-    "tok": "mi pona e lipu ni. mi wile kepeken lili e ilo React. mi wile kepeken sin e ilo Astro",
-    "vi-Hani": "最優化張䇼尼抵𠃣附屬𠓨 React 欣吧𢮿吏使用 Astro"
+    "en": "Re-optimising this website again because I can never just leave it alone",
+    "et": "Selle veebisaidi uuesti optimeerimine, sest ma ei suuda seda lihtsalt rahule jätta",
+    "vi": "Lại tối ưu lại cái trang web này tại không để yên nó được ấy =))",
+    "ru": "Опять переделываю и оптимизирую этот сайт, просто не могу оставить его в покое"
   },
-  "date": "2026-03-28T18:09:36+00:00"
+  "date": "2026-12-05T14:23:17+02:00"
 }
