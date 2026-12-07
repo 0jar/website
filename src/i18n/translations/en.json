@@ -687,7 +687,7 @@
       "et": "Estonian",
       "zh": "Chinese",
       "ru": "Russian",
-      "custom": "Other / custom",
+      "custom": "Other or custom",
       "advanced": "Advanced settings"
     },
     "speed": {
@@ -720,23 +720,23 @@
     "items": {
       "text-counter": {
         "title": "Text counter",
-        "icon": "🔤",
         "description": "Count characters, words, sentences, paragraphs, and estimate reading/speaking time."
       },
       "vietqr": {
         "title": "VietQR generator",
-        "icon": "🏦",
         "description": "Generate bank transfer QR codes that conforms to VietQR standard."
       },
       "mrz": {
         "title": "MRZ generator",
-        "icon": "🛂",
         "description": "Generate Machine Readable Zones for passports and ID cards."
       },
       "recase": {
         "title": "Text converter",
-        "icon": "🔠",
         "description": "Convert text between different encodings, hashes, and case types."
+      },
+      "emvqr": {
+        "title": "EMV QR generator",
+        "description": "Generate payment QR codes for PromptPay, PayNow, FPS, Pix, KHQR, DuitNow, QR Ph and VietQR."
       }
     }
   },
@@ -834,6 +834,74 @@
       "sha1": "SHA-1",
       "sha256": "SHA-256",
       "sha512": "SHA-512"
+    }
+  },
+  "emvqr": {
+    "title": "EMV QR generator",
+    "description": "Generate merchant-presented payment QR codes for supported countries.",
+    "scheme": "Country or scheme",
+    "proxyType": "Proxy type",
+    "currency": "Currency",
+    "vietqrHint": "For the full Vietnamese bank dropdown, use the dedicated VietQR tool:",
+    "templateTag": "Template tag (26-51)",
+    "countryCode": "Country (alpha-2)",
+    "currencyNumeric": "Currency (ISO 4217)",
+    "guid": "GUID or AID (sub-tag 00)",
+    "secondary": "Institution or bank code",
+    "account": "Account or proxy ID",
+    "recipientName": "Recipient name",
+    "city": "City",
+    "amount": "Amount",
+    "reference": "Reference",
+    "descriptionField": "Description",
+    "expiry": "Expiry (YYYYMMDD)",
+    "mcc": "MCC (4 digits)",
+    "dynamic": "Dynamic QR code",
+    "editableAmount": "Allow payer to edit amount",
+    "optional": "(optional)",
+    "generate": "Generate QR",
+    "download": "Download QR",
+    "outputString": "QR string",
+    "copy": "Copy",
+    "tlvBreakdown": "TLV breakdown",
+    "errors": {
+      "invalidTag": "Invalid EMVCo tag: {{tag}}",
+      "fieldTooLong": "EMVCo field {{tag}} exceeds 99 bytes",
+      "amountDecimal": "Amount must be a positive decimal number",
+      "amountWhole": "Amount must be a whole number",
+      "amountPositive": "Amount must be greater than zero",
+      "amountDecimals": "Amount supports at most 2 decimal places",
+      "amountLength": "Amount exceeds 13 characters",
+      "invalidMcc": "MCC must be 4 digits",
+      "invalidBin": "Invalid 6-digit bank BIN",
+      "invalidAccount": "Invalid account number",
+      "thTax": "Thai National or Tax ID must be 13 digits",
+      "thEwallet": "PromptPay E-Wallet ID must be 15 digits",
+      "thMobile": "Thai mobile must be 10 digits (08x...) or 0066...",
+      "sgUen": "Invalid Singapore UEN",
+      "sgMobile": "Invalid PayNow mobile number",
+      "sgExpiry": "PayNow expiry must be a valid YYYYMMDD date",
+      "hkBank": "HK bank code must be 3 digits",
+      "hkMobile": "FPS mobile must be 8 digits or +852-XXXXXXXX",
+      "hkEmail": "Invalid email address",
+      "hkFpsId": "FPS ID must be 7 to 9 digits",
+      "brPixKey": "Invalid Pix key",
+      "khBakongId": "Invalid Bakong ID (e.g. user@bank)",
+      "myAcquirer": "DuitNow Acquirer ID must be 1 to 6 digits",
+      "myAccount": "Invalid DuitNow merchant or account ID",
+      "phBic": "QR Ph BIC must be 8 to 11 alphanumeric characters",
+      "phAccount": "Invalid QR Ph account or wallet number",
+      "customTag": "Template tag must be between 26 and 51",
+      "customGuid": "GUID or AID is required",
+      "customAccount": "Account or merchant ID is required",
+      "customCountry": "Country code must be 2 letters (ISO 3166-1 alpha-2)",
+      "customCurrency": "Currency code must be 3 digits (ISO 4217 numeric)"
+    },
+    "privacy": {
+      "summary": "Privacy",
+      "body": "This tool runs entirely in your browser. Your payment details are never sent anywhere.",
+      "technicalLabel": "Technical info:",
+      "technical": "To verify, open browser DevTools (F12) → Network tab, generate a code, and confirm no requests are made."
     }
   }
 }

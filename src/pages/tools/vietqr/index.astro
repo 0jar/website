@@ -81,7 +81,7 @@ const bankBins = [
 });
 ---
 
-<BaseLayout title={tl("title")} description={tl("description")}>
+<BaseLayout title={tl("title")} description={tl("description")} clientSections={["emvqr"]}>
   <div class="container mx-auto px-4 py-8 lg:py-12">
     <div class="max-w-2xl mx-auto">
       <header class="mb-8">
@@ -138,6 +138,7 @@ const bankBins = [
           <T key="vietqr.dynamic" class="text-sm font-medium" />
         </label>
 
+        <p id="vqr-error" role="alert" class="text-xs text-destructive hidden"></p>
         <noscript><p>Enable JavaScript to generate the QR code in your browser.</p></noscript>
         <div class="pt-2">
           <button disabled type="submit" class={btnCls}><T key="vietqr.generate" /></button>
@@ -179,11 +180,12 @@ const bankBins = [
 
 <script>
   import QRCode from "qrcode";
+  import { t } from "@/i18n/client";
   import { bindCopyFeedback } from "@/lib/utils/clipboard";
+  import { buildVietQr, EmvQrError } from "@/lib/utils/emvqr";
   import { toPrintableAscii } from "@/lib/utils/text";
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const encoder = new TextEncoder();
   const form = $<HTMLFormElement>("vqr-form");
   const bank = $<HTMLInputElement>("bank");
   const accountInput = $<HTMLInputElement>("account");
@@ -193,42 +195,12 @@ const bankBins = [
   const outputString = $<HTMLTextAreaElement>("output-string");
   const copyBtn = $<HTMLButtonElement>("copy-btn");
   const bankError = $("bank-error");
-
-  const tlv = (tag: string, val: string) => {
-    const len = encoder.encode(val).length;
-    if (len > 99) throw new Error(`EMVCo field ${tag} exceeds 99 bytes`);
-    return `${tag}${String(len).padStart(2, "0")}${val}`;
-  };
-
-  function crc16(data: string): string {
-    let crc = 0xffff;
-    for (const byte of encoder.encode(data)) {
-      crc ^= byte << 8;
-      for (let i = 0; i < 8; i++) crc = (crc & 0x8000 ? (crc << 1) ^ 0x1021 : crc << 1) & 0xffff;
-    }
-    return crc.toString(16).toUpperCase().padStart(4, "0");
-  }
-
-  function buildVietQR(bin: string, cleanAccount: string, isDyn: boolean, amt: string, note: string): string {
-    if (!/^\d{6}$/.test(bin)) throw new Error("Invalid BIN");
-    const cleanAmt = Math.trunc(Number(amt));
-    const cleanNote = toPrintableAscii(note).slice(0, 95);
-
-    let payload =
-      tlv("00", "01") +
-      tlv("01", isDyn ? "12" : "11") +
-      tlv("38", tlv("00", "A000000727") + tlv("01", tlv("00", bin) + tlv("01", cleanAccount)) + tlv("02", "QRIBFTTA")) +
-      tlv("53", "704") +
-      tlv("58", "VN");
-    if (Number.isFinite(cleanAmt) && cleanAmt > 0) payload += tlv("54", String(cleanAmt).slice(0, 13));
-    if (cleanNote) payload += tlv("62", tlv("08", cleanNote));
-    payload += "6304";
-    return payload + crc16(payload);
-  }
+  const vqrError = $("vqr-error");
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     bankError.classList.add("hidden");
+    vqrError.classList.add("hidden");
     bank.classList.remove("border-destructive");
     bank.removeAttribute("aria-invalid");
 
@@ -236,7 +208,13 @@ const bankBins = [
       const fd = new FormData(form);
       const validBins = new Set((bank.dataset.bins || "").split(","));
       const binCode = ((fd.get("bank") as string).match(/\d{6}/g) || []).find((b) => validBins.has(b)) || "";
-      if (!binCode) throw new Error("Invalid BIN");
+      if (!binCode) {
+        resultContainer.classList.add("hidden", "opacity-0");
+        bankError.classList.remove("hidden");
+        bank.classList.add("border-destructive");
+        bank.setAttribute("aria-invalid", "true");
+        return;
+      }
 
       const cleanAccount = toPrintableAscii(String(fd.get("account") || "")).replace(/[\s-]+/g, "");
       if (!cleanAccount || cleanAccount.length > 38) {
@@ -245,10 +223,12 @@ const bankBins = [
         return;
       }
 
-      const vqr = buildVietQR(binCode, cleanAccount, fd.has("dynamic"), String(fd.get("amount") || ""), String(fd.get("note") || ""));
+      const vqr = buildVietQr(binCode, cleanAccount, fd.has("dynamic"), String(fd.get("amount") || ""), String(fd.get("note") || ""));
       outputString.value = vqr;
 
       const canvas = document.createElement("canvas");
+      canvas.setAttribute("role", "img");
+      canvas.setAttribute("aria-label", "Generated VietQR payment code");
       await QRCode.toCanvas(canvas, vqr, { width: 300, margin: 2, color: { dark: "#000000", light: "#ffffff" } });
       qrContainer.replaceChildren(canvas);
       downloadQr.href = canvas.toDataURL("image/png");
@@ -256,10 +236,10 @@ const bankBins = [
       resultContainer.classList.remove("hidden");
       void resultContainer.offsetWidth;
       resultContainer.classList.add("opacity-100");
-    } catch {
-      bankError.classList.remove("hidden");
-      bank.classList.add("border-destructive");
-      bank.setAttribute("aria-invalid", "true");
+    } catch (err) {
+      resultContainer.classList.add("hidden", "opacity-0");
+      vqrError.textContent = err instanceof EmvQrError ? t(`emvqr.errors.${err.code}`, err.params) : err instanceof Error ? err.message : String(err);
+      vqrError.classList.remove("hidden");
     }
   });
 

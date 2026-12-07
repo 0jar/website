@@ -640,7 +640,7 @@
       "et": "爱沙尼亚语",
       "zh": "中文",
       "ru": "俄语",
-      "custom": "其他 / 自定义",
+      "custom": "其他或自定义",
       "advanced": "高级设置"
     },
     "speed": {
@@ -685,6 +685,10 @@
         "title": "文本转换器",
         "icon": "🔠",
         "description": "在不同编码、哈希和大小写类型之间转换文本。"
+      },
+      "emvqr": {
+        "title": "EMV QR 生成器",
+        "description": "为 PromptPay、PayNow、FPS、Pix、KHQR、DuitNow、QR Ph、VietQR 及自定义方案生成 EMVCo 支付二维码。"
       }
     }
   },
@@ -763,6 +767,74 @@
       "sha1": "SHA-1",
       "sha256": "SHA-256",
       "sha512": "SHA-512"
+    }
+  },
+  "emvqr": {
+    "title": "EMV QR 生成器",
+    "description": "生成符合各国标准的 EMVCo 商户出示模式支付二维码。",
+    "scheme": "国家或方案",
+    "proxyType": "代理标识类型",
+    "currency": "货币",
+    "vietqrHint": "如需完整的越南银行下拉列表，请使用专用 VietQR 工具：",
+    "templateTag": "模板标签 (26-51)",
+    "countryCode": "国家代码 (2 位字母)",
+    "currencyNumeric": "货币代码 (ISO 4217)",
+    "guid": "GUID 或 AID (子标签 00)",
+    "secondary": "机构或银行代码",
+    "account": "账号或代理 ID",
+    "recipientName": "收款人名称",
+    "city": "城市",
+    "amount": "金额",
+    "reference": "参考号",
+    "descriptionField": "说明",
+    "expiry": "有效期 (YYYYMMDD)",
+    "mcc": "MCC (4 位数字)",
+    "dynamic": "动态二维码",
+    "editableAmount": "允许付款人修改金额",
+    "optional": "（可选）",
+    "generate": "生成二维码",
+    "download": "下载二维码",
+    "outputString": "二维码字符串",
+    "copy": "复制",
+    "tlvBreakdown": "TLV 明细",
+    "errors": {
+      "invalidTag": "无效的 EMVCo 标签：{{tag}}",
+      "fieldTooLong": "EMVCo 字段 {{tag}} 超过 99 字节",
+      "amountDecimal": "金额必须为正十进制数",
+      "amountWhole": "金额必须为整数",
+      "amountPositive": "金额必须大于 0",
+      "amountDecimals": "金额最多支持 2 位小数",
+      "amountLength": "金额超过 13 个字符",
+      "invalidMcc": "MCC 必须为 4 位数字",
+      "invalidBin": "无效的 6 位银行 BIN",
+      "invalidAccount": "无效的账号",
+      "thTax": "泰国身份证号或税号必须为 13 位数字",
+      "thEwallet": "PromptPay 电子钱包 ID 必须为 15 位数字",
+      "thMobile": "泰国手机号必须为 10 位数字 (08x...) 或以 0066 开头",
+      "sgUen": "无效的新加坡 UEN",
+      "sgMobile": "无效的 PayNow 手机号",
+      "sgExpiry": "PayNow 有效期必须为有效的 YYYYMMDD 日期",
+      "hkBank": "香港银行代码必须为 3 位数字",
+      "hkMobile": "FPS 手机号必须为 8 位数字或 +852-XXXXXXXX 格式",
+      "hkEmail": "无效的电子邮箱地址",
+      "hkFpsId": "FPS ID 必须为 7 至 9 位数字",
+      "brPixKey": "无效的 Pix 密钥",
+      "khBakongId": "无效的 Bakong ID（例如 user@bank）",
+      "myAcquirer": "DuitNow 收单机构 ID 必须为 1 至 6 位数字",
+      "myAccount": "无效的 DuitNow 商户或账号 ID",
+      "phBic": "QR Ph BIC 必须为 8 至 11 位字母或数字",
+      "phAccount": "无效的 QR Ph 账号或钱包号",
+      "customTag": "模板标签必须在 26 至 51 之间",
+      "customGuid": "必须填写 GUID 或 AID",
+      "customAccount": "必须填写账号或商户 ID",
+      "customCountry": "国家代码必须为 2 位字母 (ISO 3166-1 alpha-2)",
+      "customCurrency": "货币代码必须为 3 位数字 (ISO 4217)"
+    },
+    "privacy": {
+      "summary": "隐私",
+      "body": "此工具完全在您的浏览器中运行。您的支付信息不会发送到任何地方。",
+      "technicalLabel": "技术信息：",
+      "technical": "要验证，请打开浏览器开发者工具 (F12) → 网络 (Network) 选项卡，生成二维码，然后确认没有发送任何请求。"
     }
   }
 }

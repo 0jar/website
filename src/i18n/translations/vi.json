@@ -680,7 +680,7 @@
       "et": "Tiếng Estonia",
       "zh": "Tiếng Trung",
       "ru": "Tiếng Nga",
-      "custom": "Khác / tùy chỉnh",
+      "custom": "Khác hoặc tùy chỉnh",
       "advanced": "Cài đặt nâng cao"
     },
     "speed": {
@@ -713,23 +713,23 @@
     "items": {
       "text-counter": {
         "title": "Trình đếm văn bản",
-        "icon": "🔤",
         "description": "Đếm ký tự, từ, câu, đoạn văn, ước tính thời gian đọc và nói."
       },
       "vietqr": {
         "title": "Tạo mã VietQR",
-        "icon": "🏦",
         "description": "Tạo mã QR chuyển khoản nhanh theo chuẩn VietQR."
       },
       "mrz": {
         "title": "Tạo mã MRZ",
-        "icon": "🛂",
         "description": "Tạo mã máy đọc (MRZ) cho hộ chiếu và thẻ căn cước."
       },
       "recase": {
         "title": "Chuyển đổi văn bản",
-        "icon": "🔠",
         "description": "Chuyển đổi văn bản giữa các loại mã hóa, mã băm và kiểu chữ khác nhau."
+      },
+      "emvqr": {
+        "title": "Tạo mã EMV QR",
+        "description": "Tạo mã QR thanh toán chuẩn EMVCo cho PromptPay, PayNow, FPS, Pix, KHQR, DuitNow, QR Ph, VietQR và tùy chỉnh."
       }
     }
   },
@@ -831,6 +831,74 @@
       "sha1": "SHA-1",
       "sha256": "SHA-256",
       "sha512": "SHA-512"
+    }
+  },
+  "emvqr": {
+    "title": "Tạo mã EMV QR",
+    "description": "Tạo mã QR thanh toán theo chuẩn EMVCo cho các hệ thống thanh toán quốc gia.",
+    "scheme": "Quốc gia hoặc chuẩn",
+    "proxyType": "Loại định danh",
+    "currency": "Tiền tệ",
+    "vietqrHint": "Để chọn nhanh từ danh sách đầy đủ ngân hàng Việt Nam, dùng trang VietQR riêng:",
+    "templateTag": "Thẻ mẫu (26-51)",
+    "countryCode": "Mã quốc gia (2 chữ)",
+    "currencyNumeric": "Mã tiền tệ (ISO 4217)",
+    "guid": "GUID hoặc AID (thẻ con 00)",
+    "secondary": "Mã ngân hàng hoặc tổ chức",
+    "account": "Tài khoản hoặc mã định danh",
+    "recipientName": "Tên người nhận",
+    "city": "Thành phố",
+    "amount": "Số tiền",
+    "reference": "Mã tham chiếu",
+    "descriptionField": "Mô tả",
+    "expiry": "Hết hạn (YYYYMMDD)",
+    "mcc": "Mã MCC (4 số)",
+    "dynamic": "Mã QR động",
+    "editableAmount": "Cho phép người trả sửa số tiền",
+    "optional": "(không bắt buộc)",
+    "generate": "Tạo QR",
+    "download": "Tải mã QR",
+    "outputString": "Chuỗi QR",
+    "copy": "Sao chép",
+    "tlvBreakdown": "Chi tiết thẻ TLV",
+    "errors": {
+      "invalidTag": "Thẻ EMVCo không hợp lệ: {{tag}}",
+      "fieldTooLong": "Trường EMVCo {{tag}} vượt quá 99 byte",
+      "amountDecimal": "Số tiền phải là số thập phân dương",
+      "amountWhole": "Số tiền phải là số nguyên",
+      "amountPositive": "Số tiền phải lớn hơn 0",
+      "amountDecimals": "Số tiền chỉ hỗ trợ tối đa 2 chữ số thập phân",
+      "amountLength": "Số tiền vượt quá 13 ký tự",
+      "invalidMcc": "Mã MCC phải gồm 4 chữ số",
+      "invalidBin": "Mã BIN ngân hàng 6 chữ số không hợp lệ",
+      "invalidAccount": "Số tài khoản không hợp lệ",
+      "thTax": "Số căn cước hoặc mã số thuế Thái Lan phải gồm 13 chữ số",
+      "thEwallet": "Mã ví điện tử PromptPay phải gồm 15 chữ số",
+      "thMobile": "Số di động Thái Lan phải gồm 10 chữ số (08x...) hoặc bắt đầu bằng 0066",
+      "sgUen": "Mã UEN Singapore không hợp lệ",
+      "sgMobile": "Số di động PayNow không hợp lệ",
+      "sgExpiry": "Ngày hết hạn PayNow phải hợp lệ theo định dạng YYYYMMDD",
+      "hkBank": "Mã ngân hàng Hồng Kông phải gồm 3 chữ số",
+      "hkMobile": "Số di động FPS phải gồm 8 chữ số hoặc theo dạng +852-XXXXXXXX",
+      "hkEmail": "Địa chỉ email không hợp lệ",
+      "hkFpsId": "Mã FPS phải gồm từ 7 đến 9 chữ số",
+      "brPixKey": "Khóa Pix không hợp lệ",
+      "khBakongId": "Mã Bakong không hợp lệ (ví dụ: user@bank)",
+      "myAcquirer": "Mã đơn vị thu hộ DuitNow phải gồm từ 1 đến 6 chữ số",
+      "myAccount": "Mã đơn vị hoặc tài khoản DuitNow không hợp lệ",
+      "phBic": "Mã BIC của QR Ph phải gồm 8 đến 11 ký tự chữ và số",
+      "phAccount": "Số tài khoản hoặc ví QR Ph không hợp lệ",
+      "customTag": "Thẻ mẫu phải nằm trong khoảng từ 26 đến 51",
+      "customGuid": "Cần nhập mã GUID hoặc AID",
+      "customAccount": "Cần nhập số tài khoản hoặc mã đơn vị",
+      "customCountry": "Mã quốc gia phải gồm 2 chữ cái (ISO 3166-1 alpha-2)",
+      "customCurrency": "Mã tiền tệ phải gồm 3 chữ số (ISO 4217)"
+    },
+    "privacy": {
+      "summary": "Thông tin về quyền riêng tư",
+      "body": "Công cụ này chạy hoàn toàn trong trình duyệt. Thông tin thanh toán của bạn không được gửi đi bất cứ đâu.",
+      "technicalLabel": "Phương pháp xác minh kỹ thuật:",
+      "technical": "Để xác minh, hãy mở DevTools của trình duyệt (F12) → tab Mạng (Network), tạo mã và xác nhận không có yêu cầu nào được gửi đi."
     }
   }
 }

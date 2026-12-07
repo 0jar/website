@@ -1,0 +1,547 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Switch from "@/components/ui/Switch.astro";
+import T from "@/components/ui/T.astro";
+import { t } from "@/i18n";
+import { localePath } from "@/i18n/routing";
+
+const lang = Astro.locals.lang;
+const tl = (key: string) => t(lang, `emvqr.${key}`);
+const controlCls = "mt-1 w-full px-3 py-2 text-sm rounded-md border bg-background text-foreground";
+const btnCls = "w-full sm:w-auto py-2 px-6 rounded-md font-medium transition-colors bg-primary text-primary-foreground hover:bg-primary/90";
+
+const schemes = [
+  { id: "th", label: "Thailand: PromptPay (THB)" },
+  { id: "sg", label: "Singapore: PayNow (SGD)" },
+  { id: "hk", label: "Hong Kong: FPS (HKD, CNY)" },
+  { id: "br", label: "Brazil: Pix (BRL)" },
+  { id: "kh", label: "Cambodia: Bakong KHQR (KHR, USD)" },
+  { id: "my", label: "Malaysia: DuitNow QR (MYR)" },
+  { id: "ph", label: "Philippines: QR Ph P2P (PHP)" },
+  { id: "vn", label: "Vietnam: VietQR (VND)" },
+  { id: "custom", label: "Custom EMVCo MPM" },
+] as const;
+
+const phBics = [
+  "GXCHPHM2XXX:GCash",
+  "PAPHPHM1XXX:Maya",
+  "BOPIPHMMXXX:BPI",
+  "BNORPHMMXXX:BDO Unibank",
+  "UBPHPHMMXXX:UnionBank",
+  "MBTCPHMMXXX:Metrobank",
+  "TLBPPHMMXXX:LandBank",
+  "RCBCPHMMXXX:RCBC",
+  "SETCPHMMXXX:Security Bank",
+  "GOTYPHM2XXX:GoTyme Bank",
+  "LAUIPHMMXXX:SeaBank",
+].map((entry) => {
+  const [bic, name] = entry.split(":");
+  return { bic, name };
+});
+---
+
+<BaseLayout title={tl("title")} description={tl("description")} clientSections={["emvqr"]}>
+  <div class="container mx-auto px-4 py-8 lg:py-12">
+    <div class="max-w-2xl mx-auto">
+      <header class="mb-8">
+        <T key="emvqr.title" tag="h1" class="text-4xl font-bold mb-3" />
+        <T key="emvqr.description" tag="p" class="text-lg text-muted-foreground" />
+      </header>
+
+      <form id="emv-form" class="space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="scheme" class="block text-sm font-medium"><T key="emvqr.scheme" /></label>
+            <select id="scheme" name="scheme" class={controlCls}>
+              {schemes.map((s) => <option value={s.id}>{s.label}</option>)}
+            </select>
+          </div>
+
+          <div id="wrap-proxy-type">
+            <label for="proxyType" class="block text-sm font-medium"><T key="emvqr.proxyType" /></label>
+            <select id="proxyType" name="proxyType" class={controlCls}></select>
+          </div>
+
+          <div id="wrap-currency" hidden>
+            <label for="currency" class="block text-sm font-medium"><T key="emvqr.currency" /></label>
+            <select id="currency" name="currency" class={controlCls}></select>
+          </div>
+        </div>
+
+        <p id="vn-hint" hidden class="text-xs text-muted-foreground">
+          <T key="emvqr.vietqrHint" />{" "}
+          <a href={localePath(lang, "/tools/vietqr/")} class="text-primary hover:underline">/tools/vietqr/</a>
+        </p>
+
+        <div id="wrap-custom-meta" hidden class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label for="tag" class="block text-sm font-medium"><T key="emvqr.templateTag" /></label>
+            <input type="number" id="tag" name="tag" min="26" max="51" value="26" inputmode="numeric" class={controlCls} />
+          </div>
+          <div>
+            <label for="country" class="block text-sm font-medium"><T key="emvqr.countryCode" /></label>
+            <input type="text" id="country" name="country" maxlength="2" autocapitalize="characters" placeholder="ID" class={controlCls} />
+          </div>
+          <div>
+            <label for="customCurrency" class="block text-sm font-medium"><T key="emvqr.currencyNumeric" /></label>
+            <input type="text" id="customCurrency" name="customCurrency" maxlength="3" inputmode="numeric" placeholder="360" class={controlCls} />
+          </div>
+        </div>
+
+        <div id="wrap-guid" hidden>
+          <label for="guid" class="block text-sm font-medium"><T key="emvqr.guid" /></label>
+          <input type="text" id="guid" name="guid" maxlength="32" placeholder="ID.CO.QRIS.WWW" class={controlCls} />
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div id="wrap-secondary" hidden>
+            <label for="secondary" class="block text-sm font-medium">
+              <span id="label-secondary"><T key="emvqr.secondary" /></span>
+              <span id="opt-secondary" hidden class="text-muted-foreground font-normal"><T key="emvqr.optional" /></span>
+            </label>
+            <input type="text" id="secondary" name="secondary" autocomplete="off" class={controlCls} />
+            <datalist id="ph-bic-list">
+              {phBics.map((b) => <option value={b.bic}>{b.name}</option>)}
+            </datalist>
+          </div>
+
+          <div id="wrap-account" class="md:col-span-2">
+            <label for="account" class="block text-sm font-medium" id="label-account"><T key="emvqr.account" /></label>
+            <input type="text" id="account" name="account" required autocomplete="off" class={controlCls} placeholder="0812345678" />
+          </div>
+        </div>
+
+        <div id="wrap-merchant" hidden class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="name" class="block text-sm font-medium">
+              <T key="emvqr.recipientName" />
+              <span class="text-muted-foreground font-normal"><T key="emvqr.optional" /></span>
+            </label>
+            <input type="text" id="name" name="name" maxlength="25" class={controlCls} />
+          </div>
+          <div>
+            <label for="city" class="block text-sm font-medium">
+              <T key="emvqr.city" />
+              <span class="text-muted-foreground font-normal"><T key="emvqr.optional" /></span>
+            </label>
+            <input type="text" id="city" name="city" maxlength="15" class={controlCls} />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="amount" class="block text-sm font-medium">
+              <span id="label-amount"><T key="emvqr.amount" /></span>
+              <span class="text-muted-foreground font-normal"><T key="emvqr.optional" /></span>
+            </label>
+            <input type="number" id="amount" name="amount" min="0.01" step="0.01" class={controlCls} placeholder="100.00" />
+          </div>
+
+          <div id="wrap-reference" hidden>
+            <label for="reference" class="block text-sm font-medium">
+              <span id="label-reference"><T key="emvqr.reference" /></span>
+              <span class="text-muted-foreground font-normal"><T key="emvqr.optional" /></span>
+            </label>
+            <input type="text" id="reference" name="reference" maxlength="25" class={controlCls} />
+          </div>
+        </div>
+
+        <div id="wrap-extra" hidden class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div id="wrap-pix-desc" hidden>
+            <label for="extra" class="block text-sm font-medium">
+              <T key="emvqr.descriptionField" />
+              <span class="text-muted-foreground font-normal"><T key="emvqr.optional" /></span>
+            </label>
+            <input type="text" id="extra" name="extra" maxlength="40" class={controlCls} placeholder="Coffee" />
+          </div>
+
+          <div id="wrap-expiry" hidden>
+            <label for="expiry" class="block text-sm font-medium">
+              <T key="emvqr.expiry" />
+              <span class="text-muted-foreground font-normal"><T key="emvqr.optional" /></span>
+            </label>
+            <input type="text" id="expiry" name="expiry" maxlength="8" pattern="\d{8}" inputmode="numeric" placeholder="20261231" class={controlCls} />
+          </div>
+
+          <div id="wrap-mcc" hidden>
+            <label for="mcc" class="block text-sm font-medium">
+              <T key="emvqr.mcc" />
+              <span class="text-muted-foreground font-normal"><T key="emvqr.optional" /></span>
+            </label>
+            <input type="text" id="mcc" name="mcc" maxlength="4" pattern="\d{4}" inputmode="numeric" placeholder="0000" class={controlCls} />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-6 pt-1">
+          <label for="dynamic" class="flex items-center gap-3 cursor-pointer">
+            <Switch as="input" id="dynamic" name="dynamic" />
+            <T key="emvqr.dynamic" class="text-sm font-medium" />
+          </label>
+
+          <label id="wrap-editable" hidden for="editable" class="flex items-center gap-3 cursor-pointer">
+            <Switch as="input" id="editable" name="editable" checked={true} />
+            <T key="emvqr.editableAmount" class="text-sm font-medium" />
+          </label>
+        </div>
+
+        <p id="emv-error" role="alert" hidden class="text-xs text-destructive"></p>
+        <noscript><p>Enable JavaScript to generate the QR code in your browser.</p></noscript>
+        <div class="pt-2">
+          <button disabled type="submit" class={btnCls}><T key="emvqr.generate" /></button>
+        </div>
+      </form>
+
+      <div id="result-container" hidden class="mt-6 bg-card border rounded-xl p-6 opacity-0 transition-opacity duration-300">
+        <div class="flex flex-col items-center mb-6">
+          <div id="qrcode" class="p-3 bg-white rounded-md mb-3 min-w-[250px] min-h-[250px] flex items-center justify-center"></div>
+          <a id="download-qr" download="emvqr.png" class="text-sm text-primary hover:underline" href="#">
+            <T key="emvqr.download" />
+          </a>
+        </div>
+
+        <div>
+          <label for="output-string" class="block text-sm font-medium mb-1"><T key="emvqr.outputString" /></label>
+          <div class="relative">
+            <textarea id="output-string" readonly rows="4" class={`${controlCls} font-monaspice text-xs break-all resize-none bg-muted`}></textarea>
+            <button
+              id="copy-btn"
+              type="button"
+              data-copied={t(lang, "recase.copied")}
+              class="absolute top-2 right-2 text-xs px-2 py-1 rounded bg-background border text-foreground hover:bg-muted transition-colors"
+            >
+              <T key="emvqr.copy" />
+            </button>
+          </div>
+        </div>
+
+        <details class="mt-4 text-xs text-muted-foreground">
+          <summary class="cursor-pointer select-none font-medium text-foreground py-1"><T key="emvqr.tlvBreakdown" /></summary>
+          <dl id="tlv-list" class="mt-2 space-y-1 font-monaspice break-all"></dl>
+        </details>
+      </div>
+
+      <details class="mt-8 pt-4 border-t text-sm text-muted-foreground">
+        <T key="emvqr.privacy.summary" tag="summary" class="cursor-pointer select-none font-medium text-foreground py-1" />
+        <div class="mt-2 space-y-2 text-xs leading-relaxed">
+          <T key="emvqr.privacy.body" tag="p" />
+          <p><T key="emvqr.privacy.technicalLabel" class="font-medium text-foreground" /> <T key="emvqr.privacy.technical" /></p>
+        </div>
+      </details>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  [hidden] {
+    display: none !important;
+  }
+</style>
+
+<script>
+  import QRCode from "qrcode";
+  import { t } from "@/i18n/client";
+  import { bindCopyFeedback } from "@/lib/utils/clipboard";
+  import { buildEmvQr, EmvQrError, parseTlv, type EmvScheme } from "@/lib/utils/emvqr";
+
+  type ExtraFlag = "pixDesc" | "expiry" | "mcc" | "editable" | "custom" | "vnHint";
+
+  interface SchemeUi {
+    proxies?: [value: string, label: string, placeholder: string][];
+    currencies?: [code: string, label: string][];
+    account: { label: string; placeholder: string };
+    secondary?: { label: string; placeholder: string; optional?: boolean; list?: string };
+    amount: { label: string; placeholder: string; integer?: boolean };
+    merchant?: { name: string; city: string } | false;
+    ref?: { label: string; placeholder: string; max?: number };
+    extras?: ExtraFlag[];
+  }
+
+  const schemeUi: Record<EmvScheme, SchemeUi> = {
+    th: {
+      proxies: [
+        ["mobile", "Mobile number", "0812345678"],
+        ["tax", "National or Tax ID (13 digits)", "1234567890123"],
+        ["ewallet", "E-Wallet ID (15 digits)", "123456789012345"],
+      ],
+      account: { label: "PromptPay ID", placeholder: "0812345678" },
+      amount: { label: "Amount (THB)", placeholder: "100.00" },
+      merchant: false,
+    },
+    sg: {
+      proxies: [
+        ["mobile", "Mobile number", "+6591234567"],
+        ["uen", "UEN (company or entity)", "201234567A"],
+      ],
+      account: { label: "PayNow proxy", placeholder: "+6591234567" },
+      amount: { label: "Amount (SGD)", placeholder: "25.00" },
+      merchant: { name: "NA", city: "Singapore" },
+      ref: { label: "Bill or reference", placeholder: "INV-001" },
+      extras: ["expiry", "editable"],
+    },
+    hk: {
+      proxies: [
+        ["fps", "FPS ID (7-9 digits)", "123456789"],
+        ["mobile", "Mobile number", "+852-91234567"],
+        ["email", "Email address", "you@example.com"],
+      ],
+      currencies: [
+        ["344", "HKD (344)"],
+        ["156", "CNY (156)"],
+      ],
+      account: { label: "FPS proxy", placeholder: "123456789" },
+      secondary: { label: "Bank code (3 digits)", placeholder: "004", optional: true },
+      amount: { label: "Amount", placeholder: "50.00" },
+      merchant: { name: "NA", city: "HK" },
+      ref: { label: "Bill or reference", placeholder: "REF001" },
+    },
+    br: {
+      account: { label: "Pix key (CPF, CNPJ, email, +55 phone, or EVP)", placeholder: "you@example.com" },
+      amount: { label: "Amount (BRL)", placeholder: "20.00" },
+      merchant: { name: "JOAO DA SILVA", city: "SAO PAULO" },
+      ref: { label: "Transaction ID (txid)", placeholder: "***" },
+      extras: ["pixDesc"],
+    },
+    kh: {
+      currencies: [
+        ["116", "KHR (116)"],
+        ["840", "USD (840)"],
+      ],
+      account: { label: "Bakong account ID", placeholder: "name@bank" },
+      amount: { label: "Amount", placeholder: "10000", integer: true },
+      merchant: { name: "Sok Dara", city: "Phnom Penh" },
+      ref: { label: "Bill number", placeholder: "INV001" },
+    },
+    my: {
+      account: { label: "Merchant or account ID", placeholder: "123456789" },
+      secondary: { label: "Acquirer ID (up to 6 digits)", placeholder: "501664" },
+      amount: { label: "Amount (MYR)", placeholder: "15.00" },
+      merchant: { name: "Kedai Kopi", city: "Kuala Lumpur" },
+      ref: { label: "Bill or reference", placeholder: "REF001" },
+      extras: ["mcc"],
+    },
+    ph: {
+      account: { label: "Account or mobile wallet number", placeholder: "09171234567" },
+      secondary: { label: "Institution BIC (InstaPay)", placeholder: "GXCHPHM2XXX", list: "ph-bic-list" },
+      amount: { label: "Amount (PHP)", placeholder: "250.00" },
+      merchant: { name: "Juan Dela Cruz", city: "Manila" },
+      ref: { label: "Reference", placeholder: "REF001" },
+    },
+    vn: {
+      account: { label: "Account number or alias", placeholder: "123456789" },
+      secondary: { label: "Bank BIN (6 digits)", placeholder: "970436" },
+      amount: { label: "Amount (VND)", placeholder: "50000", integer: true },
+      merchant: false,
+      ref: { label: "Transfer note", placeholder: "Transfer description", max: 95 },
+      extras: ["vnHint"],
+    },
+    custom: {
+      account: { label: "Sub-tag 01 (account or merchant ID)", placeholder: "ID123456789" },
+      secondary: { label: "Sub-tag 02", placeholder: "Optional sub-tag", optional: true },
+      amount: { label: "Amount", placeholder: "10.00" },
+      merchant: { name: "Merchant Name", city: "City" },
+      ref: { label: "Reference (tag 62.05)", placeholder: "REF001" },
+      extras: ["mcc", "custom"],
+    },
+  };
+
+  const tagLabels: Record<string, string> = {
+    "00": "Format",
+    "01": "Mode",
+    "52": "MCC",
+    "53": "Currency",
+    "54": "Amount",
+    "58": "Country",
+    "59": "Name",
+    "60": "City",
+    "62": "Extra",
+    "63": "CRC",
+    "99": "Timestamp",
+  };
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const form = $<HTMLFormElement>("emv-form");
+  const schemeSel = $<HTMLSelectElement>("scheme");
+  const proxySel = $<HTMLSelectElement>("proxyType");
+  const currencySel = $<HTMLSelectElement>("currency");
+  const accountInput = $<HTMLInputElement>("account");
+  const secondaryInput = $<HTMLInputElement>("secondary");
+  const amountInput = $<HTMLInputElement>("amount");
+  const refInput = $<HTMLInputElement>("reference");
+  const errorEl = $("emv-error");
+  const resultContainer = $("result-container");
+  const qrContainer = $("qrcode");
+  const downloadQr = $<HTMLAnchorElement>("download-qr");
+  const outputString = $<HTMLTextAreaElement>("output-string");
+  const copyBtn = $<HTMLButtonElement>("copy-btn");
+  const tlvList = $("tlv-list");
+
+  function hideResult() {
+    resultContainer.hidden = true;
+    resultContainer.classList.remove("opacity-100");
+  }
+
+  function setSection(id: string, show: boolean) {
+    const el = $(id);
+    el.hidden = !show;
+    el.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input, select").forEach((c) => (c.disabled = !show));
+  }
+
+  function syncProxyPlaceholder() {
+    const match = schemeUi[schemeSel.value as EmvScheme].proxies?.find(([val]) => val === proxySel.value);
+    if (match) accountInput.placeholder = match[2];
+  }
+
+  function syncAmountStep() {
+    const { amount } = schemeUi[schemeSel.value as EmvScheme];
+    const isInt = schemeSel.value === "kh" ? currencySel.value === "116" : Boolean(amount.integer);
+    amountInput.step = isInt ? "1" : "0.01";
+    amountInput.min = isInt ? "1" : "0.01";
+    amountInput.placeholder = schemeSel.value === "kh" && !isInt ? "5.00" : amount.placeholder;
+  }
+
+  function syncScheme() {
+    const cfg = schemeUi[schemeSel.value as EmvScheme];
+    const has = (flag: ExtraFlag) => Boolean(cfg.extras?.includes(flag));
+
+    setSection("wrap-proxy-type", Boolean(cfg.proxies));
+    if (cfg.proxies) proxySel.replaceChildren(...cfg.proxies.map(([val, label]) => new Option(label, val)));
+
+    setSection("wrap-currency", Boolean(cfg.currencies));
+    if (cfg.currencies) currencySel.replaceChildren(...cfg.currencies.map(([val, label]) => new Option(label, val)));
+
+    const isCustom = has("custom");
+    setSection("wrap-custom-meta", isCustom);
+    setSection("wrap-guid", isCustom);
+    $("vn-hint").hidden = !has("vnHint");
+    for (const id of ["guid", "country", "customCurrency"]) $<HTMLInputElement>(id).required = isCustom;
+
+    const sec = cfg.secondary;
+    setSection("wrap-secondary", Boolean(sec));
+    $("wrap-account").classList.toggle("md:col-span-2", !sec);
+    secondaryInput.required = Boolean(sec && !sec.optional);
+    $("opt-secondary").hidden = !sec?.optional;
+    if (sec) {
+      $("label-secondary").textContent = sec.label;
+      secondaryInput.placeholder = sec.placeholder;
+      if (sec.list) secondaryInput.setAttribute("list", sec.list);
+      else secondaryInput.removeAttribute("list");
+    }
+
+    $("label-account").textContent = cfg.account.label;
+    accountInput.placeholder = cfg.account.placeholder;
+    syncProxyPlaceholder();
+
+    setSection("wrap-merchant", cfg.merchant !== false);
+    if (cfg.merchant) {
+      $<HTMLInputElement>("name").placeholder = cfg.merchant.name;
+      $<HTMLInputElement>("city").placeholder = cfg.merchant.city;
+    }
+
+    $("label-amount").textContent = cfg.amount.label;
+    syncAmountStep();
+
+    setSection("wrap-reference", Boolean(cfg.ref));
+    if (cfg.ref) {
+      $("label-reference").textContent = cfg.ref.label;
+      refInput.placeholder = cfg.ref.placeholder;
+      refInput.maxLength = cfg.ref.max ?? 25;
+    }
+
+    const showPix = has("pixDesc");
+    const showExp = has("expiry");
+    const showMcc = has("mcc");
+    setSection("wrap-pix-desc", showPix);
+    setSection("wrap-expiry", showExp);
+    setSection("wrap-mcc", showMcc);
+    $("wrap-extra").hidden = !(showPix || showExp || showMcc);
+    setSection("wrap-editable", has("editable"));
+
+    errorEl.hidden = true;
+    hideResult();
+  }
+
+  function renderTlv(payload: string) {
+    const frag = document.createDocumentFragment();
+    for (const { tag, len, value } of parseTlv(payload)) {
+      const row = document.createElement("div");
+      row.className = "flex gap-2";
+      const dt = document.createElement("dt");
+      dt.className = "text-primary shrink-0";
+      const label = tagLabels[tag] ?? (+tag >= 26 && +tag <= 51 ? "Account" : "Tag");
+      dt.textContent = `${tag} ${label} (${String(len).padStart(2, "0")})`;
+      const dd = document.createElement("dd");
+      dd.className = "text-foreground";
+      dd.textContent = value;
+      row.append(dt, dd);
+      frag.append(row);
+    }
+    tlvList.replaceChildren(frag);
+  }
+
+  schemeSel.addEventListener("change", syncScheme);
+  proxySel.addEventListener("change", syncProxyPlaceholder);
+  currencySel.addEventListener("change", syncAmountStep);
+  syncScheme();
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    errorEl.hidden = true;
+    try {
+      const fd = new FormData(form);
+      const get = (k: string) => String(fd.get(k) || "");
+      const scheme = get("scheme") as EmvScheme;
+      const payload = buildEmvQr({
+        scheme,
+        dynamic: fd.has("dynamic"),
+        editable: fd.has("editable"),
+        proxyType: get("proxyType"),
+        currency: scheme === "custom" ? get("customCurrency") : get("currency"),
+        account: get("account"),
+        secondary: get("secondary"),
+        extra: get("extra"),
+        name: get("name"),
+        city: get("city"),
+        amount: get("amount"),
+        reference: get("reference"),
+        expiry: get("expiry"),
+        mcc: get("mcc"),
+        country: get("country"),
+        tag: get("tag"),
+        guid: get("guid"),
+      });
+
+      outputString.value = payload;
+      renderTlv(payload);
+
+      const canvas = document.createElement("canvas");
+      canvas.setAttribute("role", "img");
+      canvas.setAttribute("aria-label", `Generated ${scheme.toUpperCase()} EMVCo payment QR code`);
+      await QRCode.toCanvas(canvas, payload, { width: 300, margin: 2, color: { dark: "#000000", light: "#ffffff" } });
+      qrContainer.replaceChildren(canvas);
+      downloadQr.download = `emvqr-${scheme}.png`;
+      downloadQr.href = canvas.toDataURL("image/png");
+
+      resultContainer.hidden = false;
+      void resultContainer.offsetWidth;
+      resultContainer.classList.add("opacity-100");
+    } catch (err) {
+      hideResult();
+      errorEl.textContent = err instanceof EmvQrError ? t(`emvqr.errors.${err.code}`, err.params) : err instanceof Error ? err.message : String(err);
+      errorEl.hidden = false;
+    }
+  });
+
+  form.querySelector<HTMLButtonElement>('button[type="submit"]')!.disabled = false;
+
+  const origLabel = copyBtn.textContent;
+  bindCopyFeedback(
+    copyBtn,
+    () => outputString.value,
+    () => {
+      copyBtn.textContent = copyBtn.dataset.copied || "Copied!";
+      return () => {
+        copyBtn.textContent = origLabel;
+      };
+    },
+  );
+</script>

@@ -35,7 +35,7 @@ export const author = {
   category: "student",
   libreFmUsername: "jarema",
   iMoodUsername: "jarema",
-  statusCafeUsername: "jarema",
+  statusCafeUsername: "jar",
 } as const;
 
 export const socialLinks = {
