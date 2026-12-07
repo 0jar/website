@@ -299,6 +299,8 @@
     [class*="bg-[#"],
     [class*="bg-black"],
     [class*="bg-background/"],
+    [class*="bg-card/"],
+    [class*="bg-muted/"],
     [class*="bg-gradient-"],
     [class*="hover:bg-"]:hover
   ) {
@@ -379,6 +381,32 @@
   }
   .ui-segmented-btn:is([aria-checked="true"], [aria-pressed="true"]) {
     @apply bg-primary text-primary-foreground shadow-sm;
+  }
+
+  .tree-list > * {
+    position: relative;
+    padding: var(--tree-py, 0.2rem) 0 var(--tree-py, 0.2rem) 1.15rem;
+  }
+  .tree-list > *::before,
+  .tree-list > *::after {
+    content: "";
+    position: absolute;
+    left: 0.25rem;
+    background-color: var(--tree-color, hsl(var(--primary) / 0.55));
+  }
+  .tree-list > *::before {
+    top: 0;
+    bottom: 0;
+    width: 1px;
+  }
+  .tree-list > *:last-child::before {
+    bottom: auto;
+    height: calc(var(--tree-py, 0.2rem) + 0.72em + 1px);
+  }
+  .tree-list > *::after {
+    top: calc(var(--tree-py, 0.2rem) + 0.72em);
+    width: 0.6rem;
+    height: 1px;
   }
 }
 
@@ -482,7 +510,7 @@
   font-family: "OpenDyslexic", sans-serif !important;
 }
 .personal-fonts :is(h1, h2, h3, h4, h5, h6) {
-  font-family: var(--font-personal-heading) !important;
+  font-family: var(--font-personal-heading);
 }
 :is(.personal-fonts, .personal-fonts :is(p, span, li, a, button)) {
   font-family: var(--font-personal-body);
