@@ -119,7 +119,7 @@ export function getActions(): Action[] {
   }
 
   const sections: Record<string, string> = {
-    [routes.about]: "main article",
+    [routes.about]: "main section[id]",
     [routes.now]: "#now-items-container article",
     [routes.uses]: "main section[id]",
     [routes.colophon]: "main section[id]",

@@ -1,0 +1,369 @@
+hardcoverUrl: https://hardcover.app/@jar
+
+languages:
+  - langKey: vi
+    level: native
+  - langKey: en
+    level: c2
+  - langKey: et
+    level: b2
+  - langKey: ru
+    level: b2
+dabblingLanguages:
+  - da
+  - tr
+  - zh
+mrz:
+  - P<JARJAREMA<<JAR<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+  - KS50505696EST0506018M991231550506010569<<<96
+fastfetch:
+  - id: system
+    title: System
+    rows:
+      - label: OS
+        value: Fedora Linux
+      - label: Host
+        value: jarema.me
+      - label: Uptime
+        value: 99.99%
+      - label: Locale
+        value: et_EE.UTF-8
+  - id: desktop
+    title: Desktop
+    rows:
+      - label: DE
+        value: GNOME (Mutter, Wayland)
+      - label: Theme
+        value: Starry Space [Jarema]
+      - label: Font
+        value: Lexend
+      - label: Cursor
+        value: Kitty
+  - id: terminal
+    title: Terminal
+    rows:
+      - label: Terminal
+        value: Ptyxis
+      - label: Font
+        value: MonaspiceNe Nerd Font
+      - label: Shell
+        value: bash
+      - label: Editor
+        value: nano
+  - id: hardware
+    title: Hardware
+    rows:
+      - label: CPU
+        i18nKey: about.terminal.fastfetch.cpu
+      - label: GPU
+        value: Astro + Tailwind
+      - label: Memory
+        value: 16 GiB
+      - label: Disk
+        value: btrfs
+terminalSwatches:
+  - '#24283b'
+  - '#e63946'
+  - '#52d13d'
+  - '#f77f00'
+  - '#1982c4'
+  - '#b5179e'
+  - '#c8c6ff'
+  - '#f8f9fa'
+elsewhere:
+  - now
+  - colophon
+  - tools
+  - blog
+  - contact
+  - guestbook
+interests:
+  - id: linguistics
+    content:
+      en: Linguistics
+      vi: Ngôn ngữ học
+      da: Lingvistik
+      et: Keeleteadus
+      pl: Językoznawstwo
+      ru: Лингвистика
+      tok: sona toki
+      zh: 语言学
+  - id: geopolitics
+    content:
+      en: Geopolitics
+      vi: Địa chính trị
+      da: Geopolitik
+      et: Geopoliitika
+      pl: Geopolityka
+      ru: Геополитика
+      tok: nasin pi ma ale
+      zh: 地缘政治
+  - id: internationalEconomics
+    content:
+      en: International economics
+      vi: Kinh tế quốc tế
+      da: International økonomi
+      et: Rahvusvaheline majandus
+      pl: Ekonomia międzynarodowa
+      ru: Международная экономика
+      tok: nasin mani pi ma ale
+      zh: 国际经济
+  - id: privacy
+    content:
+      en: Privacy
+      vi: Quyền riêng tư
+      da: Privatliv
+      et: Privaatsus
+      pl: Prywatność
+      ru: Приватность
+      tok: awen pi sona len
+      zh: 隐私保护
+  - id: security
+    content:
+      en: Security
+      vi: Bảo mật
+      da: Sikkerhed
+      et: Turvalisus
+      pl: Bezpieczeństwo
+      ru: Безопасность
+      tok: awen pi ilo sona
+      zh: 信息安全
+  - id: openSource
+    content:
+      en: Open source
+      vi: Mã nguồn mở
+      da: Open source
+      et: Avatud lähtekood
+      pl: Open source
+      ru: Open source
+      tok: ilo pi nasin open
+      zh: 开源
+  - id: selfHosting
+    content:
+      en: Self-hosting
+      vi: Tự host
+      da: Self-hosting
+      et: Ise hostimine
+      pl: Self-hosting
+      ru: Селфхостинг
+      tok: ilo kulupu pi tomo mi
+      zh: 自托管
+  - id: indieWeb
+    content:
+      en: Indie web
+      vi: Indie web
+      da: Indie web
+      et: Indie-veeb
+      pl: Indie web
+      ru: Инди-веб
+      tok: linluwi jan
+      zh: 独立网络
+  - id: digitalIdentity
+    content:
+      en: Digital identity
+      vi: Danh tính số
+      da: Digital identitet
+      et: Digitaalne identiteet
+      pl: Tożsamość cyfrowa
+      ru: Цифровая идентичность
+      tok: nimi lon linluwi
+      zh: 数字身份
+  - id: linux
+    content:
+      en: Linux
+      vi: Linux
+      da: Linux
+      et: Linux
+      pl: Linux
+      ru: Linux
+      tok: Linu
+      zh: Linux
+  - id: writing
+    content:
+      en: Writing
+      vi: Viết lách
+      da: Skrivning
+      et: Kirjutamine
+      pl: Pisanie
+      ru: Письмо и тексты
+      tok: sitelen toki
+      zh: 写作
+  - id: typography
+    content:
+      en: Typography
+      vi: Kiểu chữ
+      da: Typografi
+      et: Tüpograafia
+      pl: Typografia
+      ru: Типографика
+      tok: nasin sitelen
+      zh: 字体排印
+  - id: mapsAndFlags
+    content:
+      en: Maps & flags
+      vi: Bản đồ và cờ
+      da: Kort og flag
+      et: Kaardid ja lipud
+      pl: Mapy i flagi
+      ru: Карты и флаги
+      tok: sitelen ma en len ma
+      zh: 地图与旗帜
+  - id: music
+    content:
+      en: Music
+      vi: Âm nhạc
+      da: Musik
+      et: Muusika
+      pl: Muzyka
+      ru: Музыка
+      tok: kalama musi
+      zh: 音乐
+  - id: randomTrivia
+    content:
+      en: Random trivia
+      vi: Kiến thức linh tinh
+      da: Tilfældig paratviden
+      et: Suvalised faktid
+      pl: Losowe ciekawostki
+      ru: Случайные факты
+      tok: sona lili nasa
+      zh: 冷知识
+commits:
+  - hash: f07a4dd32795d2ce8162e15a4232201fb7df37f8
+    date: "2026-01-07T00:00:00.000Z"
+    tree: 74821dee3f456909642340e936cc3c9976039279
+    parent: 3f8063fca565dd8559d2c56b92ddc8335bdc6d45
+    content:
+      en: came back to Astro and pretended Next.js never happened
+      vi: quay lại với Astro và coi như Next.js chưa từng tồn tại
+    badges:
+      - HEAD
+      - main
+      - site
+  - hash: 3f8063fca565dd8559d2c56b92ddc8335bdc6d45
+    date: "2025-09-10T00:00:00.000Z"
+    tree: 74821dee3f456909642340e936cc3c9976039279
+    parent: 1db591f0f2012b211fd97e447fff3a626154d016
+    content:
+      en: got distracted by Next.js for a sec
+      vi: bị Next.js làm xao nhãng một tẹo
+    badges:
+      - site
+  - hash: 1db591f0f2012b211fd97e447fff3a626154d016
+    date: "2024-06-25T00:00:00.000Z"
+    tree: 74821dee3f456909642340e936cc3c9976039279
+    parent: 75d7059f319542b680e338a5e3dcbf222c411524
+    content:
+      en: Astro site, oh boy it actually flies
+      vi: web sang nền Astro, ôi nó lên nhanh vãi chưởng
+    badges:
+      - site
+  - hash: 75d7059f319542b680e338a5e3dcbf222c411524
+    date: "2024-01-10T00:00:00.000Z"
+    tree: 74821dee3f456909642340e936cc3c9976039279
+    parent: 86ecbe40835d22715da47c200a254654db9bd267
+    content:
+      en: moved to Carrd, it was fast
+      vi: chuyển sang Carrd, cũng nhanh phết đó chứ
+    badges:
+      - site
+  - hash: 86ecbe40835d22715da47c200a254654db9bd267
+    date: "2023-06-20T00:00:00.000Z"
+    tree: 74821dee3f456909642340e936cc3c9976039279
+    parent: 30a3efac2b2f162616c5e6ca59978396babd6049
+    content:
+      en: economics at a diplomacy uni, idk how baby
+      vi: học kinh tế trường ngoại giao, chả hiểu sao luôn
+    badges:
+      - self
+  - hash: 30a3efac2b2f162616c5e6ca59978396babd6049
+    date: "2021-01-01T00:00:00.000Z"
+    tree: 74821dee3f456909642340e936cc3c9976039279
+    parent: c1a1deb40f178fe3b7db812dc1d6736c8355a8c9
+    content:
+      en: first site on WordPress, it was quite bad
+      vi: trang web đầu tiên bằng WordPress, thôi đừng nhắc đến nó nữa
+    badges:
+      - site
+  - hash: c1a1deb40f178fe3b7db812dc1d6736c8355a8c9
+    date: "2019-01-01T00:00:00.000Z"
+    tree: 74821dee3f456909642340e936cc3c9976039279
+    parent: d9b1f5292b83ad40f89f2415657f20b4e9d35846
+    content:
+      en: fell in love with Linux, broke everything, kept going
+      vi: lỡ phải lòng Linux, lỡ nghịch ngu phá máy nhưng vẫn dùng tiếp
+    badges:
+      - self
+  - hash: d9b1f5292b83ad40f89f2415657f20b4e9d35846
+    date: "2018-06-01T00:00:00.000Z"
+    tree: 74821dee3f456909642340e936cc3c9976039279
+    parent: fe4c07a5b05f50e43a8941f97aa7ed53a9074d40
+    content:
+      en: another rabbit hole, another community, this one I never left
+      vi: lại vào một cộng đồng khác, lần này thì ở lại luôn
+    badges:
+      - self
+  - hash: fe4c07a5b05f50e43a8941f97aa7ed53a9074d40
+    date: "2018-01-01T00:00:00.000Z"
+    tree: 74821dee3f456909642340e936cc3c9976039279
+    parent: a3f2c91b847d6e0f5c2a1d4b9e7f3082c6d5a1e8
+    content:
+      en: chemistry class genuinely changed how I see the world
+      vi: môn Hóa học thực sự đã thay đổi đời tôi
+    badges:
+      - self
+  - hash: a3f2c91b847d6e0f5c2a1d4b9e7f3082c6d5a1e8
+    date: "2017-01-01T00:00:00.000Z"
+    tree: 74821dee3f456909642340e936cc3c9976039279
+    parent: 8f6d28ab534fdef8a1309f61c4ce241e6013dd64
+    content:
+      en: found Polandball, learned more geopolitics than school ever taught me
+      vi: tìm ra Polandball và tôi học được nhiều địa chính trị hơn hẳn ở trường
+    badges:
+      - self
+  - hash: 8f6d28ab534fdef8a1309f61c4ce241e6013dd64
+    date: "2015-01-01T00:00:00.000Z"
+    tree: 74821dee3f456909642340e936cc3c9976039279
+    parent: 4bd52ba8a87b6b9d6eddb5751127eafa29053b50
+    content:
+      en: moved places and no one told me life would be a play
+      vi: chuyển chỗ ở và chẳng ai bảo tôi rằng đời sẽ thành vở kịch
+    badges:
+      - self
+  - hash: 4bd52ba8a87b6b9d6eddb5751127eafa29053b50
+    date: "2013-01-01T00:00:00.000Z"
+    tree: 74821dee3f456909642340e936cc3c9976039279
+    parent: 4321c9ca36011060da3eac01332f3306cd0cfc0d
+    content:
+      en: went quiet, English became the comfort language
+      vi: tôi bắt đầu trầm tính và tiếng Anh thành ngôn ngữ trú ngụ
+    badges:
+      - self
+  - hash: 4321c9ca36011060da3eac01332f3306cd0cfc0d
+    date: "2011-01-01T00:00:00.000Z"
+    tree: 74821dee3f456909642340e936cc3c9976039279
+    parent: e1a053f47845cef67fea19d866a2293bb7d5967d
+    content:
+      en: computers were more interesting than people
+      vi: nghịch máy tính thích hơn đối mặt với con người
+    badges:
+      - self
+  - hash: e1a053f47845cef67fea19d866a2293bb7d5967d
+    date: "2009-01-01T00:00:00.000Z"
+    tree: 74821dee3f456909642340e936cc3c9976039279
+    parent: 682f8b5eb19fff888bff1119c8e6867270e69190
+    content:
+      en: learned to read, enjoyed news feeds
+      vi: bắt đầu biết đọc và thích xem tin tức luôn
+    badges:
+      - self
+  - hash: 682f8b5eb19fff888bff1119c8e6867270e69190
+    date: "2005-06-25T23:00:00.000Z"
+    tree: 74821dee3f456909642340e936cc3c9976039279
+    parent: 22655d641ea59ef0a359a108cd54055975d02226
+    content:
+      en: born in Hanoi, i was the quiet kid
+      vi: sinh ra ở Hà Nội, tôi từng là một đứa trẻ ít nói
+    badges:
+      - root
+      - self

@@ -57,7 +57,10 @@
     "en": "Tiếng Anh",
     "vi": "Tiếng Việt",
     "et": "Tiếng Estonia",
-    "ru": "Tiếng Nga"
+    "ru": "Tiếng Nga",
+    "da": "Tiếng Đan Mạch",
+    "tr": "Tiếng Thổ Nhĩ Kỳ",
+    "zh": "Tiếng Trung"
   },
   "home": {
     "heading": "chào bạn, mình là Jarema",
@@ -99,22 +102,21 @@
   },
   "about": {
     "title": "Về mình",
-    "description": "Vài thông tin cơ bản về mình, gom lại trong một bảng bento.",
-    "stats": {
-      "self": "con người",
-      "languages": "ngôn ngữ",
-      "siteVersions": "phiên bản web",
-      "yearsOnline": "năm online"
+    "description": "Vài thông tin cơ bản về mình.",
+    "card": {
+      "map": "Bản đồ"
+    },
+    "bio": {
+      "title": "Giới thiệu ngắn",
+      "p1": "Chào nha, mình là Jarema, 21 tuổi, đang học kinh tế quốc tế ở một học viện chuyên ngoại giao, còn Tartu (Estonia) là nơi mình gọi là nhà. Tuỳ vào nơi bạn quen mình mà bạn có thể biết đến mình bằng mấy cái tên khác nữa, nhưng cái đó thì để bạn tự tìm hiểu nha. Người ta cứ hay bảo nhìn mình giống dân IT hoặc truyền thông dù mình không học ngành đó, nhưng thật lòng mà nói thì mình vẫn coi đó là một lời khen.",
+      "p2Before": "Phần lớn thời gian rảnh mình dành để vọc Linux, tự host mấy thứ chắc mình cũng chẳng cần tự host đâu, đọc về ngôn ngữ với địa chính trị (ghé ",
+      "p2Link": "trang Hardcover",
+      "p2After": " của mình nha!), rồi làm mấy công cụ web hoặc Python nhỏ nhỏ lúc rảnh. Trang web này trước hết là cho bản thân mình, mình thích làm gì, viết gì, xây gì hay sưu tầm gì thì bỏ lên đây thôi. Rất vui vì bạn đã ghé chơi!"
     },
     "terminal": {
       "fastfetch": {
-        "os": "Fedora Linux",
-        "host": "jarema.me",
-        "uptime": "99,99%",
-        "shell": "bash",
-        "theme": "Starry Space [Jarema]",
         "cpu": "1 mẩu não người + não mèo",
-        "gpu": "Astro + Tailwind"
+        "fullSetup": "Đồ dùng đầy đủ"
       },
       "whoami": {
         "line1": "Cậu nhóc kỳ lạ hay mơ mộng thất thường",
@@ -128,14 +130,32 @@
     "interests": {
       "title": "Quan tâm",
       "languagesTitle": "Ngôn ngữ",
+      "dabbling": "Biết sơ sơ {{languages}}.",
       "levels": {
         "native": "Tiếng mẹ đẻ",
         "c2": "C2",
         "b2": "B2"
       }
     },
+    "vibes": {
+      "likesTitle": "Mấy thứ mình mê",
+      "likes1": "Mèo, mèo, mèo, meooooo",
+      "likes2": "Internet thời cũ",
+      "likes3": "Tìm hiểu xem mọi thứ vận hành ra sao",
+      "likes4": "Lạc lối vào mấy hố sâu xàm xàm trên Wikipedia",
+      "likes5": "Ngắm sao (những hôm trời Hà Nội đỡ ô nhiễm)",
+      "hillsTitle": "Quan điểm mình giữ tới cùng",
+      "hills1": "Web cá nhân lúc nào cũng hơn mạng xã hội",
+      "hills2": "Nói không với thuật toán",
+      "hills3": "Phần lớn các trang web chẳng cần tới 4 MB JavaScript",
+      "hills4": "Thẳng thắn thật lòng vẫn tử tế hơn xã giao màu mè",
+      "hills5": "Giao diện trời đêm đầy sao là đỉnh cao thiết kế web :3"
+    },
     "timeline": {
       "copyHash": "Sao chép hash"
+    },
+    "elsewhere": {
+      "title": "Góc khác trên trang"
     }
   },
   "blog": {

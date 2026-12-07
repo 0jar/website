@@ -1,162 +1,229 @@
 ---
 import Clock from "@/components/ui/Clock.astro";
+import Icon from "@/components/ui/Icon.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import CommitTimeline from "@/components/widgets/CommitTimeline.astro";
-import Card from "@/components/ui/Card.astro";
 import T from "@/components/ui/T.astro";
 import { Image } from "astro:assets";
-import { author, authorTimezone, authorTimezoneLabel, services, siteUrl } from "@/lib/constants";
+import { author, authorTimezone, authorTimezoneLabel, routes, services, siteUrl } from "@/lib/constants";
 import { localePath } from "@/i18n/routing";
 import { pickLocalized, t } from "@/i18n";
-import { getCollection } from "astro:content";
-import aboutData from "@/content/data/about.json";
+import { getSingle } from "@/lib/data";
+import { dateLong, formatDate } from "@/lib/utils/timezone";
 
 const lang = Astro.locals.lang;
 const hostname = new URL(siteUrl).hostname;
-const hostPrefix = hostname.split(".")[0];
-const prompt = `${author.repoOwner}@${hostPrefix}:~/gits/${author.repoName}`;
+const aboutData = await getSingle("about");
 
-const interests = (await getCollection("aboutInterests")).sort((a, b) => a.data.order - b.data.order).map((i) => i.data);
-
-const commits = (await getCollection("aboutCommit"))
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+const commits = [...aboutData.commits]
+  .sort((a, b) => b.date.getTime() - a.date.getTime())
   .map((c) => {
-    const d = c.data.date;
+    const d = c.date;
     const isYearOnly = d.getMonth() === 0 && d.getDate() === 1;
     return {
-      hash: c.data.hash,
-      msg: pickLocalized(c.data.content, lang),
-      date: isYearOnly ? String(d.getFullYear()) : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }).replace(/,/g, ""),
+      hash: c.hash,
+      msg: pickLocalized(c.content, lang),
+      date: isYearOnly ? String(d.getFullYear()) : formatDate(d, lang, dateLong),
       author: author.name,
-      badges: c.data.badges,
+      badges: c.badges,
     };
   });
 
-const fastfetchRows = [
-  ["OS", "os"],
-  ["Host", "host"],
-  ["Uptime", "uptime"],
-  ["Shell", "shell"],
-  ["Theme", "theme"],
-  ["CPU", "cpu"],
-  ["GPU", "gpu"],
-] as const;
+const fastfetchColors: Record<string, string> = {
+  system: "text-sky-600 dark:text-sky-400",
+  desktop: "text-purple-600 dark:text-purple-400",
+  terminal: "text-emerald-600 dark:text-emerald-400",
+  hardware: "text-amber-600 dark:text-amber-400",
+};
 
 const whoamiLines = [1, 2, 3, 4, 5, 6] as const;
+const vibeLists = [
+  { id: "soft-spots", titleKey: "about.vibes.likesTitle", prefix: "likes", count: 5 },
+  { id: "hills", titleKey: "about.vibes.hillsTitle", prefix: "hills", count: 5 },
+] as const;
+const dabblingList = aboutData.dabblingLanguages.map((code) => t(lang, `language.${code}`)).join(", ");
+const sectionHeading = "text-base font-semibold pb-2 mb-3.5 border-b border-border/60";
 ---
 
 <BaseLayout title={t(lang, "about.title")} description={t(lang, "about.description")}>
-  <div id="top" class="container mx-auto px-4 py-8 max-w-6xl">
-    <header class="text-center mb-10">
-      <T key="about.title" tag="h1" class="text-4xl font-bold mb-3" />
-      <T key="about.description" tag="p" class="text-muted-foreground text-lg mx-auto" />
+  <div id="top" class="container mx-auto px-4 py-8 lg:py-12 max-w-5xl">
+    <header class="pb-6 mb-8 border-b border-dashed">
+      <T key="about.title" tag="h1" class="text-4xl font-bold mb-2" />
+      <T key="about.description" tag="p" class="text-muted-foreground text-lg" />
     </header>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 auto-rows-max gap-4">
-      <Card class="h-card md:col-span-2 flex flex-col sm:flex-row items-center justify-center gap-6" hover={false}>
-        <Image src={author.image} alt={author.name} width={112} height={112} class="u-photo rounded-full shrink-0" />
-        <div class="text-center sm:text-left">
-          <h2 class="p-name text-2xl font-bold">{author.name}</h2>
-          <p class="p-note mt-2 text-muted-foreground">{author.note}</p>
-          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-4 mt-3 text-sm">
-            <a href={localePath(lang, "/")} class="u-url u-uid text-primary hover:underline">{hostname}</a>
-            <a class="u-email text-primary hover:underline" href={`mailto:${author.email}`}>{author.email}</a>
+    <div class="grid grid-cols-1 lg:grid-cols-[22.5rem_minmax(0,1fr)] gap-10 items-start">
+      <aside class="h-card lg:sticky lg:top-24 border border-dashed rounded-lg overflow-hidden bg-card text-sm">
+        <div class="p-5 border-b border-dashed">
+          <div class="flex items-center gap-4">
+            <Image src={author.image} alt={author.name} width={80} height={80} class="u-photo w-20 h-20 rounded-md object-cover border shrink-0" />
+            <div class="min-w-0">
+              <p class="p-name text-2xl font-bold leading-tight">{author.name}</p>
+              <div class="mt-1.5 space-y-0.5">
+                <a href={localePath(lang, "/")} class="u-url u-uid block text-primary hover:underline truncate">{hostname}</a>
+                <a class="u-email block text-muted-foreground hover:text-primary hover:underline truncate" href={`mailto:${author.email}`}>{author.email}</a>
+              </div>
+            </div>
+          </div>
+          <p class="p-note mt-4 text-muted-foreground leading-relaxed">{author.note}</p>
+          <div class="mt-3 flex items-center gap-2 text-muted-foreground">
+            <a href={localePath(lang, routes.contact)} class="text-primary hover:underline"><T key="nav.contact" /></a>
+            <span aria-hidden="true">·</span>
+            <a href="/keys/pgp" class="hover:text-primary hover:underline"><T key="contact.links.pgpKey" /></a>
           </div>
           <span class="p-category hidden">{author.category}</span>
         </div>
-      </Card>
 
-      <Card class="flex flex-col justify-center items-center text-center" hover={false}>
-        <dl class="grid grid-cols-2 gap-4 w-full">
+        <div class="divide-y divide-dashed px-5">
+          <dl class="py-4 flex items-baseline justify-between gap-3">
+            <dt class="text-muted-foreground">
+              <T key="home.myTime" /> ({authorTimezoneLabel})
+            </dt>
+            <dd class="shrink-0">
+              <Clock id="author-time" class="font-semibold text-primary tabular-nums" timezone={authorTimezone} />
+            </dd>
+          </dl>
+
+          <div class="py-4">
+            <p class="font-semibold text-muted-foreground mb-2.5">{t(lang, "about.interests.languagesTitle")}</p>
+            <dl class="space-y-2">
+              {
+                aboutData.languages.map(({ langKey, level }) => (
+                  <div class="flex justify-between items-baseline gap-2">
+                    <dt class="font-medium">{t(lang, `language.${langKey}`)}</dt>
+                    <dd class="text-muted-foreground">{t(lang, `about.interests.levels.${level}`)}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+            <p class="mt-3 text-muted-foreground">{t(lang, "about.interests.dabbling", { languages: dabblingList })}</p>
+          </div>
+
+          <details class="py-4 group">
+            <summary
+              class="flex items-center justify-between gap-2 font-semibold text-muted-foreground hover:text-foreground cursor-pointer list-none [&::-webkit-details-marker]:hidden"
+            >
+              <span>{t(lang, "about.card.map")} ({authorTimezoneLabel})</span>
+              <Icon name="chevron-down" size={16} class="transition-transform duration-200 group-open:rotate-180" />
+            </summary>
+            <iframe
+              width="100%"
+              height="180"
+              src={services.mapTiler.embedUrl}
+              title={`Map showing ${author.name}'s location`}
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              class="w-full h-44 rounded-md border mt-3"></iframe>
+          </details>
+        </div>
+
+        <div class="px-4 py-3.5 border-t border-dashed bg-muted/40 flex justify-center overflow-x-auto" aria-hidden="true">
+          <pre class="font-monaspice text-[11px] leading-[1.5] tracking-[0.03em] text-muted-foreground/85 select-all">{aboutData.mrz.join("\n")}</pre>
+        </div>
+      </aside>
+
+      <div class="min-w-0 space-y-8 text-sm">
+        <section id="bio" class="scroll-mt-24">
+          <h2 class={sectionHeading}>{t(lang, "about.bio.title")}</h2>
+          <div class="space-y-3 leading-relaxed text-muted-foreground">
+            <p>{t(lang, "about.bio.p1")}</p>
+            <p>
+              {t(lang, "about.bio.p2Before")}<a href={aboutData.hardcoverUrl} target="_blank" rel="noopener noreferrer" class="text-primary hover:underline"
+                >{t(lang, "about.bio.p2Link")}</a
+              >{t(lang, "about.bio.p2After")}
+            </p>
+          </div>
+        </section>
+
+        <section id="whoami" class="scroll-mt-24">
+          <h2 class={`${sectionHeading} font-monaspice text-muted-foreground`}><span class="text-primary">$</span> whoami</h2>
+          <ul class="tree-list leading-relaxed">
+            {whoamiLines.map((n) => <li>{t(lang, `about.terminal.whoami.line${n}`)}</li>)}
+          </ul>
+        </section>
+
+        <section id="interests" class="scroll-mt-24">
+          <h2 class={sectionHeading}>{t(lang, "about.interests.title")}</h2>
+          <ul class="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-2 text-muted-foreground">
+            {aboutData.interests.map((interest) => <li>{pickLocalized(interest.content, lang)}</li>)}
+          </ul>
+        </section>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
           {
-            aboutData.stats.map((stat) => (
-              <div class="flex flex-col-reverse">
-                <dt class="text-xs text-muted-foreground mt-1">{t(lang, stat.labelKey)}</dt>
-                <dd class="text-3xl font-bold text-primary tabular-nums">{stat.value}</dd>
-              </div>
+            vibeLists.map(({ id, titleKey, prefix, count }) => (
+              <section id={id} class="scroll-mt-24">
+                <h2 class={sectionHeading}>{t(lang, titleKey)}</h2>
+                <ul class="tree-list leading-relaxed text-muted-foreground">
+                  {Array.from({ length: count }, (_, i) => (
+                    <li>{t(lang, `about.vibes.${prefix}${i + 1}`)}</li>
+                  ))}
+                </ul>
+              </section>
             ))
           }
-        </dl>
-      </Card>
-
-      <Card class="flex flex-col justify-center items-center" aria-labelledby="timezone-heading" hover={false}>
-        <T key="home.time" tag="h2" id="timezone-heading" class="text-lg font-bold mb-2 text-center" />
-        <div class="text-center w-full">
-          <Clock id="author-time" class="text-2xl font-bold text-primary tabular-nums" timezone={authorTimezone} />
-          <p class="text-xs text-muted-foreground mt-1">
-            <T key="home.myTime" /> ({authorTimezoneLabel})
-          </p>
         </div>
-      </Card>
 
-      <Card class="flex flex-col justify-center md:col-span-2 lg:col-span-1" hover={false}>
-        <h2 class="text-lg font-semibold mb-3">{t(lang, "about.interests.title")}</h2>
-        <ul class="space-y-1.5 text-sm text-muted-foreground">
-          {interests.map((interest) => <li>{pickLocalized(interest.content, lang)}</li>)}
-        </ul>
-      </Card>
-
-      <Card class="!bg-[#0c0c0c] text-neutral-100 font-monaspice md:col-span-2 md:row-span-2 overflow-x-auto text-sm" hover={false}>
-        <p class="mb-2"><span class="text-primary">{prompt}</span>$ fastfetch</p>
-        <div class="flex gap-4">
-          <div class="hidden sm:block mt-2 text-primary font-bold whitespace-pre" aria-hidden="true">
-            {"\u200b  o  \u200b\n     \u200b\no   o"}
+        <section id="fastfetch" class="scroll-mt-24">
+          <div class="flex items-baseline justify-between gap-4 pb-2 mb-3.5 border-b border-border/60">
+            <h2 class="text-base font-semibold font-monaspice text-muted-foreground"><span class="text-primary">$</span> fastfetch</h2>
+            <a
+              href={localePath(lang, routes.uses)}
+              class="group inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary transition-colors"
+            >
+              <T key="about.terminal.fastfetch.fullSetup" />
+              <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+            </a>
           </div>
-          <div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 font-monaspice">
             {
-              fastfetchRows.map(([label, key], i) => (
-                <p>
-                  <span class="text-primary font-bold">
-                    {i === fastfetchRows.length - 1 ? "└─" : "├─"} {label}:{" "}
-                  </span>
-                  {t(lang, `about.terminal.fastfetch.${key}`)}
-                </p>
-              ))
+              aboutData.fastfetch.map(({ id, title, rows }) => {
+                const color = fastfetchColors[id] ?? "text-primary";
+                return (
+                  <div class={color}>
+                    <p class="font-semibold mb-1">{title}</p>
+                    <dl class="tree-list" style="--tree-py: 0.125rem; --tree-color: color-mix(in srgb, currentColor 55%, transparent);">
+                      {rows.map((row) => (
+                        <div class="flex items-baseline gap-2">
+                          <dt class="shrink-0">{row.label}:</dt>
+                          <dd class="text-muted-foreground break-words">{row.i18nKey ? t(lang, row.i18nKey) : row.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                );
+              })
             }
           </div>
-        </div>
-        <p class="mt-2 mb-2"><span class="text-primary">{prompt}</span>$ whoami</p>
-        <div>
-          <p><span class="text-primary font-bold">{author.repoOwner}</span>@{hostPrefix}</p>
-          {
-            whoamiLines.map((n, i) => (
-              <p>
-                <span class="text-primary font-bold">{i === whoamiLines.length - 1 ? "└─ " : "├─ "}</span>
-                {t(lang, `about.terminal.whoami.line${n}`)}
-              </p>
-            ))
-          }
-        </div>
-        <p class="mt-2">
-          <span class="text-primary">{prompt}</span>$ <span class="animate-blink" aria-hidden="true">_</span>
-        </p>
-      </Card>
-
-      <Card class="md:row-span-2 relative min-h-[240px]" padding="none" hover={false}>
-        <iframe
-          width="100%"
-          height="100%"
-          src={services.mapTiler.embedUrl}
-          title={`Map showing ${author.name}'s location`}
-          loading="lazy"
-          class="absolute inset-0 border-0"></iframe>
-      </Card>
-
-      <Card class="flex flex-col justify-center md:col-span-3 lg:col-span-1" hover={false}>
-        <h2 class="text-lg font-semibold mb-3">{t(lang, "about.interests.languagesTitle")}</h2>
-        <dl class="divide-y text-sm">
-          {
-            aboutData.languages.map(({ langKey, level }) => (
-              <div class="flex justify-between items-baseline py-2 first:pt-0 last:pb-0">
-                <dt class="font-medium">{t(lang, `language.${langKey}`)}</dt>
-                <dd class="text-xs text-muted-foreground">{t(lang, `about.interests.levels.${level}`)}</dd>
-              </div>
-            ))
-          }
-        </dl>
-      </Card>
+          <div class="mt-4 flex items-center gap-0.5" aria-hidden="true">
+            {aboutData.terminalSwatches.map((hex) => <span class="h-3 w-4 first:rounded-l-sm last:rounded-r-sm" style={`background-color: ${hex}`} />)}
+          </div>
+        </section>
+      </div>
     </div>
 
-    <CommitTimeline commits={commits} />
+    <section id="history" class="mt-12 pt-8 border-t border-dashed scroll-mt-24">
+      <h2 class="font-monaspice text-base font-semibold text-muted-foreground mb-4"><span class="text-primary">$</span> git log --oneline</h2>
+      <CommitTimeline commits={commits} />
+    </section>
+
+    <section id="elsewhere" class="mt-12 pt-8 border-t border-dashed scroll-mt-24 text-sm">
+      <h2 class="text-base font-semibold mb-4">{t(lang, "about.elsewhere.title")}</h2>
+      <nav aria-label={t(lang, "about.elsewhere.title")} class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5">
+        {
+          aboutData.elsewhere.map((key) => (
+            <a href={localePath(lang, routes[key])} class="group block">
+              <span class="font-semibold group-hover:text-primary transition-colors inline-flex items-center gap-1">
+                <span>{t(lang, `nav.${key}`)}</span>
+                <span class="text-muted-foreground group-hover:text-primary transition-transform group-hover:translate-x-0.5" aria-hidden="true">
+                  →
+                </span>
+              </span>
+              <p class="text-muted-foreground mt-0.5 leading-relaxed">{t(lang, `${key}.description`)}</p>
+            </a>
+          ))
+        }
+      </nav>
+    </section>
   </div>
 </BaseLayout>

@@ -58,7 +58,10 @@
     "en": "English",
     "vi": "Vietnamese",
     "ru": "Russian",
-    "et": "Estonian"
+    "et": "Estonian",
+    "da": "Danish",
+    "tr": "Turkish",
+    "zh": "Chinese"
   },
   "home": {
     "heading": "hi there, i'm Jarema",
@@ -100,22 +103,21 @@
   },
   "about": {
     "title": "About me",
-    "description": "Basic facts about me, in a bento board.",
-    "stats": {
-      "self": "self",
-      "languages": "languages",
-      "siteVersions": "site versions",
-      "yearsOnline": "years online"
+    "description": "Basic facts about me.",
+    "card": {
+      "map": "Map"
+    },
+    "bio": {
+      "title": "The short version",
+      "p1": "Hi, I'm Jarema, a 21-year-old studying international economics at a diplomatic university, though I call Tartu (Estonia) my home. Depending on where you know me from, I also have other names, but I'll let you find that out yourself. People keep telling me I look like an IT or communications guy despite my major, which to be honest I take as a compliment.",
+      "p2Before": "Most of my free time goes into tinkering with Linux, self-hosting things I probably don't need to self-host, reading up on languages and geopolitics (check out my ",
+      "p2Link": "Hardcover profile",
+      "p2After": " too!), and building small web or Python tools whenever. This site is for myself first and foremost, it's whatever I feel like doing, writing, building or collecting. Happy to have you come by!"
     },
     "terminal": {
       "fastfetch": {
-        "os": "Fedora Linux",
-        "host": "jarema.me",
-        "uptime": "99.99%",
-        "shell": "bash",
-        "theme": "Starry Space [Jarema]",
         "cpu": "1 human brain cell + cat brain",
-        "gpu": "Astro + Tailwind"
+        "fullSetup": "Full setup"
       },
       "whoami": {
         "line1": "That one weird dreamy moody boy",
@@ -129,14 +131,32 @@
     "interests": {
       "title": "Interests",
       "languagesTitle": "Languages",
+      "dabbling": "Dabbling in {{languages}}.",
       "levels": {
         "native": "Native",
         "c2": "C2",
         "b2": "B2"
       }
     },
+    "vibes": {
+      "likesTitle": "Soft spots",
+      "likes1": "Cats, cats, cats, mrowww",
+      "likes2": "The old internet",
+      "likes3": "How something and anything works",
+      "likes4": "Falling down random rabbit holes on Wikipedia",
+      "likes5": "Stargazing (when Hanoi air isn't polluted)",
+      "hillsTitle": "Hills I'll die on",
+      "hills1": "Personal websites are better than social media",
+      "hills2": "Reject the algorithm",
+      "hills3": "Most websites don't need 4 MB of JavaScript",
+      "hills4": "Direct honesty is kinder than polite fluff",
+      "hills5": "Night starry skies theme is peak web design"
+    },
     "timeline": {
       "copyHash": "Copy hash"
+    },
+    "elsewhere": {
+      "title": "Elsewhere on this site"
     }
   },
   "blog": {

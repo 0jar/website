@@ -76,19 +76,30 @@ def collect_keys(en_keys):
       for sec in re.findall(r"""["']([^"']+)["']""", m.group(1)):
         client_sections.add(sec)
 
-  about_data = json.loads((root / "content/data/about.json").read_text())
-  for stat in about_data["stats"]:
-    required.add(stat["labelKey"])
-  for item in about_data["languages"]:
-    required.add(f"language.{item['langKey']}")
-    required.add(f"about.interests.levels.{item['level']}")
+  about_yaml = (root / "content/data/about.yaml").read_text()
+  for lang_key in re.findall(r"^\s*-?\s*langKey:\s*([A-Za-z0-9_-]+)", about_yaml, re.M):
+    required.add(f"language.{lang_key}")
+  dabbling_block = re.search(r"^dabblingLanguages:\s*\n((?:\s*-\s*\S+\n?)+)", about_yaml, re.M)
+  if dabbling_block:
+    for lang_key in re.findall(r"-\s*([A-Za-z0-9_-]+)", dabbling_block.group(1)):
+      required.add(f"language.{lang_key}")
+  elsewhere_block = re.search(r"^elsewhere:\s*\n((?:\s*-\s*\S+\n?)+)", about_yaml, re.M)
+  if elsewhere_block:
+    for page_key in re.findall(r"-\s*([A-Za-z0-9_-]+)", elsewhere_block.group(1)):
+      required.add(f"nav.{page_key}")
+      required.add(f"{page_key}.description")
+  for level in re.findall(r"^\s*-?\s*level:\s*([A-Za-z0-9_-]+)", about_yaml, re.M):
+    required.add(f"about.interests.levels.{level}")
+  for key in re.findall(r"^\s*-?\s*i18nKey:\s*([A-Za-z0-9_.-]+)", about_yaml, re.M):
+    required.add(key)
 
   about_astro = (root / "pages/about/index.astro").read_text()
-  ff_block = re.search(r"const fastfetchRows\s*=\s*\[(.*?)\]\s*as const", about_astro, re.S).group(1)
-  for key in re.findall(r'\[\s*"[^"]+"\s*,\s*"([^"]+)"\s*\]', ff_block):
-    required.add(f"about.terminal.fastfetch.{key}")
   for n in re.findall(r"\d+", re.search(r"whoamiLines\s*=\s*\[([^\]]+)\]", about_astro).group(1)):
     required.add(f"about.terminal.whoami.line{n}")
+  for title_key, prefix, count in re.findall(r'titleKey:\s*"([^"]+)",\s*prefix:\s*"(\w+)",\s*count:\s*(\d+)', about_astro):
+    required.add(title_key)
+    for n in range(1, int(count) + 1):
+      required.add(f"about.vibes.{prefix}{n}")
 
   badges_astro = (root / "pages/badges/index.astro").read_text()
   for cat in re.findall(r"""["']([^"']+)["']""", re.search(r"const categories\s*=\s*\[([^\]]+)\]", badges_astro).group(1)):

@@ -73,18 +73,6 @@ const scrapbook = defineCollection({
   }),
 });
 
-const aboutCommit = defineCollection({
-  loader: glob({ pattern: "**/*.json", base: "src/content/about/logs" }),
-  schema: z.object({
-    hash: z.string(),
-    date: z.coerce.date(),
-    tree: z.string().optional(),
-    parent: z.string().optional(),
-    content: i18nContent,
-    badges: z.array(z.string()).default([]),
-  }),
-});
-
 const now = defineCollection({
   loader: glob({ pattern: "**/*.json", base: "src/content/now" }),
   schema: nowSchema,
@@ -100,23 +88,43 @@ const webrings = defineCollection({
   schema: webringsSchema,
 });
 
-const aboutInterests = defineCollection({
-  loader: glob({ pattern: "**/*.json", base: "src/content/about/interests" }),
+const about = defineCollection({
+  loader: glob({ pattern: "about.yaml", base: "src/content/data" }),
   schema: z.object({
-    id: z.string(),
-    order: z.number(),
-    content: i18nContent,
+    hardcoverUrl: z.string(),
+    languages: z.array(z.object({ langKey: z.string(), level: z.string() })),
+    dabblingLanguages: z.array(z.string()),
+    mrz: z.array(z.string()),
+    fastfetch: z.array(
+      z.object({
+        id: z.string(),
+        title: z.string(),
+        rows: z.array(z.object({ label: z.string(), value: z.string().optional(), i18nKey: z.string().optional() })),
+      }),
+    ),
+    terminalSwatches: z.array(z.string()),
+    elsewhere: z.array(z.enum(["now", "colophon", "tools", "blog", "contact", "guestbook"])),
+    interests: z.array(z.object({ id: z.string(), content: i18nContent })),
+    commits: z.array(
+      z.object({
+        hash: z.string(),
+        date: z.coerce.date(),
+        tree: z.string().optional(),
+        parent: z.string().optional(),
+        content: i18nContent,
+        badges: z.array(z.string()).default([]),
+      }),
+    ),
   }),
 });
 
 export const collections = {
   blog,
   scrapbook,
-  aboutCommit,
+  about,
   now,
   uses,
   webrings,
-  aboutInterests,
 };
 
 export type NowItem = z.infer<typeof nowSchema>;
