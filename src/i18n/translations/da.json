@@ -640,7 +640,7 @@
       "et": "Estisk",
       "zh": "Kinesisk",
       "ru": "Russisk",
-      "custom": "Andet / tilpasset",
+      "custom": "Andet eller tilpasset",
       "advanced": "Avancerede indstillinger"
     },
     "speed": {
@@ -685,6 +685,10 @@
         "title": "Tekstkonvertering",
         "icon": "🔠",
         "description": "Konverter tekst mellem forskellige kodninger, hashes og store/små bogstaver."
+      },
+      "emvqr": {
+        "title": "EMV QR-generator",
+        "description": "Generer EMVCo-betalings-QR-koder til PromptPay, PayNow, FPS, Pix, KHQR, DuitNow, QR Ph, VietQR og brugerdefinerede skemaer."
       }
     }
   },

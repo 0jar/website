@@ -640,7 +640,7 @@
       "et": "Eesti",
       "zh": "Hiina",
       "ru": "Vene",
-      "custom": "Muu / kohandatud",
+      "custom": "Muu või kohandatud",
       "advanced": "Täpsemad seaded"
     },
     "speed": {
@@ -685,6 +685,10 @@
         "title": "Teksti teisendaja",
         "icon": "🔠",
         "description": "Teisenda teksti erinevate kodeeringute, räsifunktsioonide ja tähesuuruste vahel."
+      },
+      "emvqr": {
+        "title": "EMV QR-generaator",
+        "description": "Loo EMVCo makse-QR-koode PromptPay, PayNow, FPS, Pix, KHQR, DuitNow, QR Ph, VietQR ja kohandatud skeemide jaoks."
       }
     }
   },

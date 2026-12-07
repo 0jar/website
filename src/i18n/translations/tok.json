@@ -685,6 +685,10 @@
         "title": "ilo pi ante nimi",
         "icon": "🔠",
         "description": "o ante e nasin sitelen pi nimi sina."
+      },
+      "emvqr": {
+        "title": "ilo pi sitelen mani EMV",
+        "description": "o pali e sitelen mani EMVCo tawa ma mute."
       }
     }
   },

@@ -640,7 +640,7 @@
       "et": "Estoński",
       "zh": "Chiński",
       "ru": "Rosyjski",
-      "custom": "Inny / niestandardowy",
+      "custom": "Inny lub niestandardowy",
       "advanced": "Ustawienia zaawansowane"
     },
     "speed": {
@@ -685,6 +685,10 @@
         "title": "Konwerter tekstu",
         "icon": "🔠",
         "description": "Konwertuj tekst między różnymi kodowaniami, funkcjami skrótu i wielkością liter."
+      },
+      "emvqr": {
+        "title": "Generator EMV QR",
+        "description": "Generuj kody QR płatności EMVCo dla PromptPay, PayNow, FPS, Pix, KHQR, DuitNow, QR Ph, VietQR i własnych schematów."
       }
     }
   },
