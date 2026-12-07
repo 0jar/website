@@ -7,10 +7,10 @@
   },
   "2048": {
     "title": "2048",
-    "description": "Join the tiles, get to 2048!",
+    "description": "Merge matching tiles until you hit 2048.",
     "score": "Score",
     "best": "Best",
-    "gameOver": "Game Over!",
+    "gameOver": "Game over",
     "finalScore": "Final score",
     "tryAgain": "Try again",
     "youWin": "You win!",
@@ -18,16 +18,16 @@
     "keepPlaying": "Keep playing",
     "newGame": "New game",
     "howToPlay": "How to play",
-    "instructions1": "Use your arrow keys or WASD to move the tiles. When two tiles with the same number touch, they merge into one!",
-    "instructions2": "After each move, a new tile appears (either 2 or 4).",
-    "instructions3": "Create a tile with the number 2048 to win the game!",
-    "instructions4": "After reaching 2048, you can continue playing to achieve even higher scores!",
+    "instructions1": "Move the tiles with your arrow keys or WASD. Two matching tiles merge into one.",
+    "instructions2": "Every move drops a new 2 or 4 onto the board.",
+    "instructions3": "Reach the 2048 tile to win.",
+    "instructions4": "Hit 2048 and you can still keep going for a higher score.",
     "controls": "Controls",
     "moveLeft": "Move left",
     "moveRight": "Move right",
     "moveUp": "Move up",
     "moveDown": "Move down",
-    "touchInstructions": "On mobile devices, use the on-screen controls to move tiles.",
+    "touchInstructions": "On mobile, use the buttons below the board.",
     "undo": "Undo"
   },
   "nav": {
@@ -48,7 +48,7 @@
     "tools": "Tools"
   },
   "languageNotice": {
-    "message": "Translations for this language are still under construction. Some content may be incomplete or missing.",
+    "message": "This translation is still a work in progress, so some bits might be missing or still in English.",
     "dismiss": "Dismiss"
   },
   "language": {
@@ -79,7 +79,7 @@
   },
   "guestbook": {
     "title": "Guestbook",
-    "description": "Leave a message on my guestbook!",
+    "description": "Sign the guestbook, say hi, or drop whatever's on your mind really.",
     "socialMedia": "Social media handle",
     "whereAreYouFrom": "Where are you from?",
     "howDidYouGetHere": "How did you get here?",
@@ -88,15 +88,15 @@
     "website": "Website",
     "optional": "(optional)",
     "optionalEmail": "(optional, won't be published)",
-    "additionalInfo": "Additional optional info (socials, location, etc.)",
+    "additionalInfo": "Extra optional stuff",
     "show": "Show",
     "hide": "Hide",
     "message": "Message",
-    "leaveMessage": "Leave a message...",
+    "leaveMessage": "Write something...",
     "submit": "Submit",
     "messages": "Messages",
-    "noMessages": "No messages yet. Be the first to sign!",
-    "botField": "Don’t fill this out if you're human:"
+    "noMessages": "Nothing here yet. You could be the first :D",
+    "botField": "Don't fill this out if you're human:"
   },
   "about": {
     "title": "About me",
@@ -145,7 +145,7 @@
     "language": "Language",
     "category": "Category",
     "sort": "Sort posts",
-    "noPosts": "No posts yet. Check back soon!",
+    "noPosts": "Nothing posted yet. Give me a bit.",
     "search": "Search posts...",
     "sortNew": "Newest first",
     "sortOld": "Oldest first",
@@ -153,7 +153,7 @@
     "sortABC": "Alphabetical",
     "filter": "Filter",
     "activeFilter": "Active filters:",
-    "filterNoMatch": "No posts match your filters. Try adjusting your search criteria.",
+    "filterNoMatch": "Nothing matches those filters. Try clearing a few.",
     "clearFilter": "Clear all filters",
     "mood": "Mood",
     "cat": "Cat approved",
@@ -167,13 +167,13 @@
     "subscribeRSS": "Subscribe via RSS",
     "allPosts": "Feed of all posts",
     "languageFeeds": "Language-specific feeds",
-    "rssDescription": "Subscribe to my RSS feeds in your favorite RSS reader to get notified about new posts.",
+    "rssDescription": "Drop these into your favourite RSS reader if you want my new posts to show up there.",
     "atom": "Atom feed",
     "subscribeAtom": "Subscribe via Atom",
-    "atomDescription": "Subscribe to my Atom feeds in your favorite RSS reader to get notified about new posts.",
-    "availableIn": "This page is also available in",
+    "atomDescription": "Drop these into your favourite feed reader if you prefer Atom over RSS.",
+    "availableIn": "Also available in",
     "webmentions": "Webmentions",
-    "webmentionsNone": "No webmentions yet. Be the first to respond!",
+    "webmentionsNone": "No webmentions yet. Nobody's linked this one so far.",
     "webmentionLike": "liked this",
     "webmentionRepost": "reposted this",
     "webmentionReply": "replied",
@@ -220,7 +220,7 @@
     "description": "What I'm doing, thinking about, and focusing on right now.",
     "lastUpdated": "Last updated",
     "whatIsNow": "What is a /now page?",
-    "whatIsNowDescription": "A now page is a page on a personal website that tells you what a person is focused on at the current time, day, or very recently. You can learn more at",
+    "whatIsNowDescription": "A /now page is a quick snapshot of what someone is actually up to lately. More on the idea at",
     "categories": {
       "reading": "Reading",
       "coding": "Coding",
@@ -233,8 +233,8 @@
   },
   "uses": {
     "title": "Uses",
-    "description": "All the things I use on a daily basis. Also available on",
-    "websiteDescription": "a website where people share the stuff they use.",
+    "description": "Stuff I use day to day. Also listed on",
+    "websiteDescription": "people post their setups there.",
     "categories": {
       "hardware": "Hardware",
       "mobile": "Mobile",
@@ -257,9 +257,9 @@
   },
   "contact": {
     "title": "Contact",
-    "description": "Ways to reach out and connect with me.",
-    "message": "don't be shy. say hi. or book a 1:1 if you're feeling professional :)",
-    "disclaimer": "i do respond to emails. probably. unless i get distracted by a bird or something idk",
+    "description": "Where to find me and how to reach me.",
+    "message": "don't be shy. say hi, or book a 1:1 if you're feeling professional :d",
+    "disclaimer": "i do respond to emails, probably. unless i get distracted by a cat or something idk",
     "sectionTitles": {
       "contactMe": "Contact me",
       "socialMedia": "Me on social media",
@@ -278,7 +278,7 @@
   },
   "tetris": {
     "title": "Tetris",
-    "description": "A classic game of falling blocks and disappearing lines",
+    "description": "Falling blocks, clearing lines, same old Tetris.",
     "gameInfo": "Game info",
     "score": "Score",
     "level": "Level",
@@ -306,7 +306,7 @@
     "spacebar": "Space"
   },
   "scrapbook": {
-    "description": "Some development logs when I was building this site.",
+    "description": "Devlog notes from building and tinkering with this site.",
     "noEntries": "No entries yet.",
     "code": "Code",
     "issues": "Issues",
@@ -326,8 +326,8 @@
   },
   "chat": {
     "title": "Public chat",
-    "description": "Feel free to drop a message!",
-    "noscript": "The chat requires JavaScript to be enabled."
+    "description": "Drop a message and say hi.",
+    "noscript": "This chat needs JavaScript to load."
   },
   "settings": {
     "title": "Settings",
@@ -347,39 +347,39 @@
   },
   "slashes": {
     "title": "Slashes",
-    "description": "A list of all main pages on this site."
+    "description": "Every main page on this site."
   },
   "webrings": {
     "title": "Webrings",
-    "description": "Webrings I'm part of. Discover more independent websites and personal blogs.",
-    "intro1": "A webring is a collection of websites made by like-minded folks, usually centered around a topic, aesthetic, or common interest. (from the safonts webring)",
-    "intro2": "This website is part of these webrings. Click on the links to visit my neighbors' sites, and other members', if that webring has random functionality. Choose any ring you like!",
+    "description": "Webrings this site is in, plus other personal sites worth clicking around.",
+    "intro1": "A webring is a group of websites made by like-minded folks, usually centred around a topic, aesthetic or common interest.",
+    "intro2": "This site is part of the rings below. Click through to check out my neighbours, or hit random if the ring has one.",
     "pending": {
       "title": "Pending approval",
-      "description": "These are webrings I've applied to join and am waiting for approval."
+      "description": "Rings I've applied to and am still waiting to hear back from."
     }
   },
   "badges": {
-    "description": "A collection of classic web badges and buttons used on my website.",
+    "description": "88x31 web badges and buttons I've collected.",
     "pageTitle": "Classic web badges collection",
     "pageDescription": "I've collected these 88x31 badges to show what I and this site actually care about. They're a throwback to the Geocities era when the internet was less corporate/AI slop. If you have a badge you'd like me to add here, just ask me.",
     "myBadgeTitle": "My badge (click to expand)",
     "myBadgeIntro": "Use this badge to link to my website:",
-    "hotlinkUrl": "Hotlink URL:",
+    "hotlinkUrl": "Hotlinking is fine! Here's the URL:",
     "htmlCodeTitle": "HTML code",
-    "embeddingSuggestionsTitle": "Suggestions for embedding",
+    "embeddingSuggestionsTitle": "Embedding tips",
     "suggestion1": "Use",
-    "suggestion1b": "in your CSS to preserve the pixel art style.",
-    "suggestion2": "Link directly to my homepage at",
-    "suggestion3": "The badge is 88x31 pixels, double the width and height in your HTML to",
-    "suggestion3b": "to make them easier to read on higher-resolution screens.",
+    "suggestion1b": "in your CSS to keep the pixel art crisp.",
+    "suggestion2": "Link the button to my homepage at",
+    "suggestion3": "The button is 88x31, so double it in HTML to",
+    "suggestion3b": "so it stays readable on high-DPI screens.",
     "collectionHeading": "Badges collection",
     "search": "Search badges...",
     "verboseView": "Verbose",
     "badgeOnlyView": "Badge only",
     "showingCount": "Showing {{count}} badges",
     "showingFiltered": "Showing {{filtered}} of {{total}} badges",
-    "noResults": "No badges found matching your search criteria",
+    "noResults": "No badges match that search.",
     "categories": {
       "all": "All",
       "personal": "Personal",
@@ -393,7 +393,7 @@
   },
   "brand": {
     "pageTitle": "Brand",
-    "pageDescription": "Visual identity and brand elements. Use these if you want to reference or link to this site.",
+    "pageDescription": "My logo, colours, fonts and badge. Grab whatever you need if you're linking to or mentioning this site.",
     "name": {
       "title": "Name",
       "nameLabel": "Name",
@@ -404,8 +404,8 @@
       "title": "Logo",
       "faceOnly": "Face only",
       "faceAndBody": "Face and body",
-      "dimensions1": "384×384px (or its multiples)",
-      "dimensions2": "512×512px (or its multiples)",
+      "dimensions1": "384x384px (or its multiples)",
+      "dimensions2": "512x512px (or its multiples)",
       "formats": {
         "png": "PNG",
         "svg": "SVG"
@@ -417,7 +417,7 @@
       "htmlLabel": "HTML code"
     },
     "colors": {
-      "title": "Colors",
+      "title": "Colours",
       "names": {
         "primary": "Primary",
         "background": "Background",
@@ -427,10 +427,10 @@
         "border": "Border"
       },
       "descriptions": {
-        "primary": "Main accent color",
+        "primary": "Main accent colour",
         "background": "Page background",
         "card": "Card background",
-        "foreground": "Main text color",
+        "foreground": "Main text colour",
         "muted": "Muted elements",
         "border": "Borders and dividers"
       },
@@ -489,7 +489,7 @@
     "source": "Browse the source on Codeberg",
     "technology": {
       "title": "How it's built",
-      "build": "Astro builds the pages into static HTML. Tailwind does most of the styling, and bits of TypeScript and Preact handle the games. You can read the blog with JavaScript off, but not so much with Tetris.",
+      "build": "Astro builds the pages into static HTML. Tailwind handles most of the styling, plain TypeScript runs the games and tools. You can read the blog with JavaScript off, though Tetris obviously won't get very far.",
       "history": "The first version was WordPress on some sketchy free hosting. Then came Carrd, Astro, then a stint with Next.js, during which I gave a personal website more architecture than it knew what to do with. I moved back to Astro for version 5 in April 2026. Turns out I mostly wanted to write some words and put them on the internet after all.",
       "hosting": "Netlify serves the main site, Vercel serves the backup at z.is-a.dev, there's a simple copy on Neocities too. Cloudflare handles DNS and proxies the main domain. Being able to take the same site somewhere else is a big part of why I like building it this way.",
       "migration": "How I moved back to Astro"
@@ -523,7 +523,7 @@
       "body": "The code is under the AGPL, version 3 or later. My writing and other original non-code content are under CC BY 4.0. If you reuse my work, please credit me and link back. Other people’s fonts, cursors, badges, and images keep their own terms.",
       "fonts": "Font licenses",
       "cursors": "Cursor credits",
-      "badges": "88×31 badges and their sources"
+      "badges": "88x31 badges and their sources"
     },
     "inspiration": {
       "title": "Colophons I borrowed the idea from",
@@ -579,8 +579,8 @@
   },
   "textCounter": {
     "title": "Text counter",
-    "description": "Count characters, words, sentences, paragraphs, and calculate speaking/reading time.",
-    "placeholder": "Start typing or paste your text here...",
+    "description": "Count characters, words, sentences and paragraphs, plus reading and speaking time.",
+    "placeholder": "Type or paste your text here...",
     "clear": "Clear",
     "stats": {
       "characters": "Characters",
@@ -610,41 +610,41 @@
       "custom": "Custom",
       "readingWpm": "Reading (WPM)",
       "speakingWpm": "Speaking (WPM)",
-      "englishDefaultsWarning": "The time estimators are currently using English default speeds. Switch to \"Custom\" to input exact values."
+      "englishDefaultsWarning": "Time estimates are using English default speeds right now. Switch to \"Custom\" if you want to set your WPM."
     },
     "advanced": {
       "title": "Advanced settings",
       "disableWords": "Disable word count",
-      "disableWordsDesc": "For logographic and Brahmic languages, spaces don't separate words.",
+      "disableWordsDesc": "For logographic and Brahmic scripts where spaces don't separate words.",
       "newlineAsParagraph": "Treat each line as a paragraph",
-      "newlineAsParagraphDesc": "Count single newlines as paragraph breaks instead of requiring blank lines. The line counter will be hidden."
+      "newlineAsParagraphDesc": "Count every newline as a paragraph break instead of needing blank lines. This hides the line counter."
     },
     "privacy": {
       "summary": "Privacy",
-      "body": "This tool runs entirely in your browser. You can disconnect from the internet and it will still work, your text is never sent anywhere.",
-      "technicalLabel": "Technical info:",
-      "technical": "To verify, open browser DevTools (F12) → Network tab, then type in the text area and confirm no requests are made after the page finishes loading."
+      "body": "Everything runs locally in your browser. Turn off your Wi-Fi and it'll still work, your text never leaves the page.",
+      "technicalLabel": "How to check:",
+      "technical": "Open DevTools (F12) → Network, type something in, and you'll see zero requests go out after the page loads."
     }
   },
   "tools": {
     "title": "Tools",
-    "description": "Some handy utilities. Well, because I couldn't find any that really fit my needs.",
+    "description": "Small utilities I made because I couldn't find ones that worked the way I wanted.",
     "items": {
       "text-counter": {
         "title": "Text counter",
-        "description": "Count characters, words, sentences, paragraphs, and estimate reading/speaking time."
+        "description": "Count characters, words, sentences and paragraphs, plus reading and speaking time."
       },
       "vietqr": {
         "title": "VietQR generator",
-        "description": "Generate bank transfer QR codes that conforms to VietQR standard."
+        "description": "Generate bank transfer QR codes following the VietQR standard."
       },
       "mrz": {
         "title": "MRZ generator",
-        "description": "Generate Machine Readable Zones for passports and ID cards."
+        "description": "Generate machine-readable zones for passports and ID cards."
       },
       "recase": {
         "title": "Text converter",
-        "description": "Convert text between different encodings, hashes, and case types."
+        "description": "Convert text between case styles, encodings and hashes."
       },
       "emvqr": {
         "title": "EMV QR generator",
@@ -654,8 +654,8 @@
   },
   "vietqr": {
     "title": "VietQR generator",
-    "description": "Generate bank transfer QR codes that conforms to VietQR standard.",
-    "bank": "Bank/BIN",
+    "description": "Generate bank transfer QR codes following the VietQR standard.",
+    "bank": "Bank or BIN",
     "account": "Account number or alias",
     "amount": "Amount (VND)",
     "note": "Transfer note",
@@ -666,17 +666,17 @@
     "copy": "Copy",
     "privacy": {
       "summary": "Privacy",
-      "body": "This tool runs entirely in your browser. Your banking details are not sent anywhere.",
-      "technicalLabel": "Technical info:",
-      "technical": "To verify, open browser DevTools (F12) → Network tab, generate a code, and confirm no requests are made."
+      "body": "Runs completely in your browser. Your bank details never leave your device.",
+      "technicalLabel": "How to check:",
+      "technical": "Open DevTools (F12) → Network, generate a QR, and you'll see zero requests go out."
     },
     "errors": {
-      "invalidBin": "Invalid bank short code or BIN"
+      "invalidBin": "Invalid bank code or BIN"
     }
   },
   "mrz": {
     "title": "MRZ generator",
-    "description": "Generate ICAO Doc 9303 compliant Machine Readable Zones for identity documents.",
+    "description": "Generate ICAO Doc 9303 machine-readable zones for passports and ID cards.",
     "docType": "Document type",
     "td1": "ID card (TD1)",
     "td2": "ID card (TD2)",
@@ -699,17 +699,17 @@
     "copy": "Copy",
     "privacy": {
       "summary": "Privacy",
-      "body": "This tool runs entirely in your browser. The data you enter is not sent anywhere.",
-      "technicalLabel": "Technical info:",
-      "technical": "To verify, open browser DevTools (F12) → Network tab, generate an MRZ, and confirm no requests are made."
+      "body": "Runs completely in your browser. Nothing you enter leaves your device.",
+      "technicalLabel": "How to check:",
+      "technical": "Open DevTools (F12) → Network, generate an MRZ, and you'll see zero requests go out."
     },
     "errors": {
-      "exceeds": "Value exceeds maximum length"
+      "exceeds": "Value is longer than the field allows"
     }
   },
   "recase": {
     "title": "Text converter",
-    "description": "Convert text between various case styles, encodings, and hashes. Runs entirely in your browser.",
+    "description": "Convert text between case styles, encodings and hashes. Runs entirely in your browser.",
     "input": "Input text",
     "output": "Output text",
     "copy": "Copy",
@@ -748,11 +748,11 @@
   },
   "emvqr": {
     "title": "EMV QR generator",
-    "description": "Generate merchant-presented payment QR codes for supported countries.",
+    "description": "Generate EMVCo payment QR codes for supported countries.",
     "scheme": "Country or scheme",
     "proxyType": "Proxy type",
     "currency": "Currency",
-    "vietqrHint": "For the full Vietnamese bank dropdown, use the dedicated VietQR tool:",
+    "vietqrHint": "There are way too many banks in Vietnam so I have a separate page for it. Use the VietQR page instead if you need a full list:",
     "templateTag": "Template tag (26-51)",
     "countryCode": "Country (alpha-2)",
     "currencyNumeric": "Currency (ISO 4217)",
@@ -776,42 +776,42 @@
     "tlvBreakdown": "TLV breakdown",
     "errors": {
       "invalidTag": "Invalid EMVCo tag: {{tag}}",
-      "fieldTooLong": "EMVCo field {{tag}} exceeds 99 bytes",
-      "amountDecimal": "Amount must be a positive decimal number",
-      "amountWhole": "Amount must be a whole number",
-      "amountPositive": "Amount must be greater than zero",
-      "amountDecimals": "Amount supports at most 2 decimal places",
-      "amountLength": "Amount exceeds 13 characters",
-      "invalidMcc": "MCC must be 4 digits",
-      "invalidBin": "Invalid 6-digit bank BIN",
+      "fieldTooLong": "Field {{tag}} is over the 99-byte limit",
+      "amountDecimal": "Amount needs to be a positive decimal number",
+      "amountWhole": "Amount needs to be a whole number",
+      "amountPositive": "Amount has to be greater than zero",
+      "amountDecimals": "Amount can have at most 2 decimal places",
+      "amountLength": "Amount can't be longer than 13 characters",
+      "invalidMcc": "MCC needs to be 4 digits",
+      "invalidBin": "Bank BIN needs to be 6 digits",
       "invalidAccount": "Invalid account number",
-      "thTax": "Thai National or Tax ID must be 13 digits",
-      "thEwallet": "PromptPay E-Wallet ID must be 15 digits",
-      "thMobile": "Thai mobile must be 10 digits (08x...) or 0066...",
+      "thTax": "Thai National or Tax ID needs to be 13 digits",
+      "thEwallet": "PromptPay E-Wallet ID needs to be 15 digits",
+      "thMobile": "Thai mobile needs to be 10 digits (08x...) or start with 0066",
       "sgUen": "Invalid Singapore UEN",
       "sgMobile": "Invalid PayNow mobile number",
-      "sgExpiry": "PayNow expiry must be a valid YYYYMMDD date",
-      "hkBank": "HK bank code must be 3 digits",
-      "hkMobile": "FPS mobile must be 8 digits or +852-XXXXXXXX",
+      "sgExpiry": "PayNow expiry needs to be a valid YYYYMMDD date",
+      "hkBank": "HK bank code needs to be 3 digits",
+      "hkMobile": "FPS mobile needs to be 8 digits or +852-XXXXXXXX",
       "hkEmail": "Invalid email address",
-      "hkFpsId": "FPS ID must be 7 to 9 digits",
+      "hkFpsId": "FPS ID needs to be 7 to 9 digits",
       "brPixKey": "Invalid Pix key",
       "khBakongId": "Invalid Bakong ID (e.g. user@bank)",
-      "myAcquirer": "DuitNow Acquirer ID must be 1 to 6 digits",
+      "myAcquirer": "DuitNow Acquirer ID needs to be 1 to 6 digits",
       "myAccount": "Invalid DuitNow merchant or account ID",
-      "phBic": "QR Ph BIC must be 8 to 11 alphanumeric characters",
+      "phBic": "QR Ph BIC needs to be 8 to 11 alphanumeric characters",
       "phAccount": "Invalid QR Ph account or wallet number",
-      "customTag": "Template tag must be between 26 and 51",
+      "customTag": "Template tag needs to be between 26 and 51",
       "customGuid": "GUID or AID is required",
       "customAccount": "Account or merchant ID is required",
-      "customCountry": "Country code must be 2 letters (ISO 3166-1 alpha-2)",
-      "customCurrency": "Currency code must be 3 digits (ISO 4217 numeric)"
+      "customCountry": "Country code needs to be 2 letters (ISO 3166-1 alpha-2)",
+      "customCurrency": "Currency code needs to be 3 digits (ISO 4217 numeric)"
     },
     "privacy": {
       "summary": "Privacy",
-      "body": "This tool runs entirely in your browser. Your payment details are never sent anywhere.",
-      "technicalLabel": "Technical info:",
-      "technical": "To verify, open browser DevTools (F12) → Network tab, generate a code, and confirm no requests are made."
+      "body": "Runs completely in your browser. Your payment details never leave your device.",
+      "technicalLabel": "How to check:",
+      "technical": "Open DevTools (F12) → Network, generate a QR, and you'll see zero requests go out."
     }
   }
 }

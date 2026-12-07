@@ -7,27 +7,27 @@
   },
   "2048": {
     "title": "2048",
-    "description": "Kết hợp các ô để đạt đến số 2048",
+    "description": "Gộp mấy ô giống nhau cho tới khi ra 2048.",
     "score": "Điểm",
     "best": "Cao nhất",
-    "gameOver": "Trò chơi kết thúc!",
-    "finalScore": "Điểm cuối cùng",
+    "gameOver": "Hết nước đi rồi",
+    "finalScore": "Điểm cuối",
     "tryAgain": "Chơi lại",
-    "youWin": "Bạn đã thắng!",
+    "youWin": "Thắng rồi!",
     "currentScore": "Điểm hiện tại",
-    "keepPlaying": "Tiếp tục chơi",
-    "newGame": "Chơi ván mới",
+    "keepPlaying": "Chơi tiếp",
+    "newGame": "Ván mới",
     "howToPlay": "Cách chơi",
-    "instructions1": "Sử dụng phím mũi tên hoặc WASD để di chuyển các ô. Khi hai ô có cùng số được gộp vào nhau, chúng sẽ kết hợp thành số tổng của hai số đó.",
-    "instructions2": "Sau mỗi lượt di chuyển, một ô mới (số 2 hoặc 4) xuất hiện.",
-    "instructions3": "Hãy tạo một ô với số 2048 để thắng trò chơi nhé!",
-    "instructions4": "Sau khi đạt được 2048, bạn có thể tiếp tục chơi để đạt điểm cao hơn!",
+    "instructions1": "Dùng phím mũi tên hoặc WASD để đẩy các ô. Hai ô cùng số chạm nhau sẽ gộp thành một.",
+    "instructions2": "Mỗi nước đi sẽ hiện thêm một ô 2 hoặc 4 mới.",
+    "instructions3": "Ghép được ô 2048 là thắng.",
+    "instructions4": "Lên tới 2048 rồi vẫn có thể chơi tiếp để cày điểm cao hơn.",
     "controls": "Điều khiển",
-    "moveLeft": "Di chuyển sang trái",
-    "moveRight": "Di chuyển sang phải",
-    "moveUp": "Di chuyển lên",
-    "moveDown": "Di chuyển xuống",
-    "touchInstructions": "Trên điện thoại, hãy sử dụng các nút điều khiển trên màn hình để di chuyển các ô.",
+    "moveLeft": "Sang trái",
+    "moveRight": "Sang phải",
+    "moveUp": "Lên trên",
+    "moveDown": "Xuống dưới",
+    "touchInstructions": "Trên điện thoại thì dùng mấy nút bên dưới bảng nhé.",
     "undo": "Hoàn tác"
   },
   "nav": {
@@ -47,7 +47,7 @@
     "tools": "Công cụ"
   },
   "languageNotice": {
-    "message": "Bản dịch cho ngôn ngữ này vẫn đang được xây dựng. Một số nội dung có thể chưa hoàn chỉnh hoặc bị thiếu.",
+    "message": "Bản dịch ngôn ngữ này vẫn đang làm dở nên vài chỗ có thể còn thiếu hoặc vẫn để tiếng Anh.",
     "dismiss": "Đóng"
   },
   "language": {
@@ -71,35 +71,35 @@
     "currentMood": "Tâm trạng hiện tại",
     "currentStatus": "Trạng thái hiện tại",
     "time": "Thời gian hiện tại",
-    "yourTime": "Thời gian của bạn",
-    "myTime": "Thời gian của mình",
+    "yourTime": "Giờ của bạn",
+    "myTime": "Giờ của mình",
     "viewAllWebrings": "Xem tất cả webring",
     "checkOutSites": "Xem thêm các trang này nhé!"
   },
   "guestbook": {
     "title": "Sổ lưu bút",
-    "description": "Hãy để lại lời nhắn cho mình nhé!",
+    "description": "Ghé qua thì ký sổ lưu bút, chào một câu hay nhắn gì đó cũng được nha.",
     "socialMedia": "Handle mạng xã hội",
     "whereAreYouFrom": "Bạn đến từ đâu?",
-    "howDidYouGetHere": "Bạn biết đến trang này qua đâu?",
+    "howDidYouGetHere": "Bạn lạc vào đây kiểu gì thế?",
     "name": "Tên",
     "email": "Email",
     "website": "Trang web",
     "optional": "(không bắt buộc)",
-    "optionalEmail": "(không bắt buộc, sẽ không hiển thị công khai)",
-    "additionalInfo": "Thông tin thêm (mạng xã hội, vị trí,...)",
+    "optionalEmail": "(không bắt buộc, sẽ không hiện công khai)",
+    "additionalInfo": "Thông tin thêm (mạng xã hội, địa điểm của bạn,...)",
     "show": "Hiện",
     "hide": "Ẩn",
     "message": "Lời nhắn",
-    "leaveMessage": "Để lại lời nhắn nhé...",
+    "leaveMessage": "Viết gì đó đi...",
     "submit": "Gửi",
     "messages": "Lời nhắn",
-    "noMessages": "Chưa có ai để lại lời nhắn. Hãy là người đầu tiên ký vào nhé!",
+    "noMessages": "Chưa có ai ký hết. Bạn mở hàng luôn đi :D",
     "botField": "Đừng điền vào đây nếu bạn là con người:"
   },
   "about": {
     "title": "Về mình",
-    "description": "Giới thiệu mình là ai, mình đến từ đâu, đam mê của mình là gì, và mình đang hướng tới điều gì.",
+    "description": "Vài thông tin cơ bản về mình, gom lại trong một bảng bento.",
     "stats": {
       "self": "con người",
       "languages": "ngôn ngữ",
@@ -140,39 +140,39 @@
   },
   "blog": {
     "title": "Blog",
-    "description": "Vài dòng suy nghĩ, vài lời tâm trạng, và thỉnh thoảng là vài lời kêu ca. Giờ nào cũng viết, cảm xúc nào cũng có.",
+    "description": "Vài dòng suy nghĩ, vài lời tâm trạng và thỉnh thoảng là vài lời kêu ca. Giờ nào cũng viết, cảm xúc nào cũng có.",
     "language": "Ngôn ngữ",
     "sort": "Sắp xếp bài",
     "category": "Thể loại",
-    "noPosts": "Chưa có bài viết nào ở đây cả. Quay lại sau nhé!",
-    "search": "Tìm kiếm bài viết...",
+    "noPosts": "Chưa đăng bài nào cả. Đợi mình chút nhé.",
+    "search": "Tìm bài viết...",
     "sortNew": "Mới nhất trước",
     "sortOld": "Cũ nhất trước",
     "sortReadTime": "Theo thời gian đọc",
     "sortABC": "Theo bảng chữ cái",
     "filter": "Lọc",
     "activeFilter": "Đang lọc theo:",
-    "filterNoMatch": "Không có bài nào phù hợp với bộ lọc. Thử điều chỉnh tìm kiếm nhé!",
-    "clearFilter": "Xoá tất cả bộ lọc",
+    "filterNoMatch": "Không có bài nào khớp mấy bộ lọc đó. Thử bỏ bớt vài cái xem.",
+    "clearFilter": "Xóa hết bộ lọc",
     "mood": "Tâm trạng",
-    "cat": "Được mèo phê duyệt",
+    "cat": "Được mèo duyệt",
     "catAlwaysApproves": "Mèo lúc nào cũng duyệt, vì mình là mèo mà :3",
     "prev": "Bài trước",
     "next": "Bài sau",
     "back": "Quay lại danh sách blog",
-    "showingPosts": "Đang hiển thị {{current}} trên tổng số {{total}} bài viết",
+    "showingPosts": "Đang hiện {{current}} trên {{total}} bài",
     "minRead": "phút đọc",
-    "rss": "Nguồn cấp tin RSS",
+    "rss": "RSS feed",
     "subscribeRSS": "Đăng ký qua RSS",
-    "allPosts": "Nguồn cho tất cả bài viết",
-    "languageFeeds": "Nguồn cấp tin theo ngôn ngữ",
-    "rssDescription": "Đăng ký nguồn tin RSS của mình trên trình đọc bạn thích để nhận thông báo về bài viết mới.",
-    "atom": "Nguồn cấp tin Atom",
+    "allPosts": "Feed tất cả bài viết",
+    "languageFeeds": "Feed theo từng ngôn ngữ",
+    "rssDescription": "Dán link RSS này vào trình đọc bạn hay dùng nếu muốn bài mới tự hiện lên.",
+    "atom": "Atom feed",
     "subscribeAtom": "Đăng ký qua Atom",
-    "atomDescription": "Đăng ký nguồn tin Atom của mình trên trình đọc bạn thích để nhận thông báo về bài viết mới.",
-    "availableIn": "Trang này cũng được viết trong",
+    "atomDescription": "Dán link Atom này vào trình đọc bạn hay dùng nếu thích Atom hơn RSS.",
+    "availableIn": "Trang này còn có bản",
     "webmentions": "Webmention",
-    "webmentionsNone": "Chưa có webmention nào. Hãy là người đầu tiên phản hồi!",
+    "webmentionsNone": "Chưa có webmention nào. Chưa thấy ai nhắc tới bài này cả.",
     "webmentionLike": "đã thích bài này",
     "webmentionRepost": "đã chia sẻ lại bài này",
     "webmentionReply": "đã trả lời",
@@ -216,10 +216,10 @@
   },
   "now": {
     "title": "Hiện tại",
-    "description": "Những thứ mình đang làm, đang nghĩ, và đang ngâm.",
+    "description": "Những thứ mình đang làm, đang nghĩ và đang ngâm dạo này.",
     "lastUpdated": "Cập nhật lần cuối",
     "whatIsNow": "Trang /now là gì?",
-    "whatIsNowDescription": "Trang /now là một trang cho bạn biết người chủ website đang tập trung vào điều gì vào lúc này hoặc gần đây. Bạn có thể tìm hiểu thêm tại",
+    "whatIsNowDescription": "Trang /now là một trang tóm tắt nhanh xem dạo này chủ trang web đang tập trung vào chuyện gì. Bạn có thể tìm hiểu thêm về ý tưởng này tại",
     "categories": {
       "reading": "Đang đọc",
       "coding": "Đang code",
@@ -232,8 +232,8 @@
   },
   "uses": {
     "title": "Công cụ",
-    "description": "Tổng hợp mọi thứ mình sử dụng hàng ngày. Trang này lấy cảm hứng từ",
-    "websiteDescription": "trang web nơi mọi người chia sẻ những thứ họ sử dụng hàng ngày trong công việc cũng như đời thường.",
+    "description": "Mấy thứ mình dùng hàng ngày. Cũng có mặt trên",
+    "websiteDescription": "ở đó mọi người khoe đồ nghề của họ.",
     "categories": {
       "hardware": "Thiết bị",
       "mobile": "Đồ di động",
@@ -256,7 +256,7 @@
   },
   "contact": {
     "title": "Liên hệ",
-    "description": "Các phương thức liên lạc với mình.",
+    "description": "Chỗ để tìm mình và cách liên lạc với mình.",
     "message": "đừng ngại mình, hãy vào chào một câu nhé. hoặc cũng có thể đặt lịch 1:1 nếu bạn muốn chuyên nghiệp tí =))",
     "disclaimer": "mình có trả lời email nha. ờm, chắc thế. trừ khi mình bị mèo hay gì đó làm phân tâm thôi :v",
     "sectionTitles": {
@@ -277,7 +277,7 @@
   },
   "tetris": {
     "title": "Tetris",
-    "description": "Trò chơi xếp hình cổ điển gắn liền với tuổi thơ của bao thế hệ.",
+    "description": "Xếp gạch, ăn hàng, vẫn là Tetris như mọi khi thôi.",
     "gameInfo": "Thông tin màn chơi",
     "score": "Điểm",
     "level": "Cấp độ",
@@ -305,7 +305,7 @@
     "spacebar": "Phím cách"
   },
   "scrapbook": {
-    "description": "Một vài nhật ký phát triển khi tôi tạo ra trang web này.",
+    "description": "Vài dòng ghi chép lúc mình ngồi dựng và nghịch trang web này.",
     "noEntries": "Chưa có mục nào.",
     "code": "Mã nguồn",
     "issues": "Vấn đề",
@@ -325,8 +325,8 @@
   },
   "chat": {
     "title": "Trò chuyện công khai",
-    "description": "Cứ thoải mái để lại lời nhắn cho tôi nhé!",
-    "noscript": "Tính năng trò chuyện yêu cầu JavaScript nha."
+    "description": "Nhắn gì đó chào nhau một câu đi.",
+    "noscript": "Khung chat này cần bật JavaScript mới tải được."
   },
   "settings": {
     "title": "Cài đặt",
@@ -335,6 +335,9 @@
     "stars": "Sao lấp lánh",
     "reduceMotion": "Giảm chuyển động",
     "highContrast": "Tương phản cao",
+    "fontFamily": "Phông chữ",
+    "fontSystem": "Hệ thống",
+    "fontPersonal": "Mặc định",
     "timezone": "Múi giờ",
     "tzYours": "Của bạn",
     "tzAuthor": "Của Jarema",
@@ -343,35 +346,35 @@
   },
   "webrings": {
     "title": "Webring",
-    "description": "Các webring mình đang tham gia. Khám phá thêm những website và blog cá nhân khác nhé.",
-    "intro1": "Webring là tập hợp các trang web được tạo bởi những người cùng chí hướng, thường xoay quanh một chủ đề, gu thẩm mỹ hoặc sở thích chung. (từ safonts webring)",
-    "intro2": "Trang web này là một phần của các webring dưới đây. Nhấn vào link để ghé thăm nhà hàng xóm của mình, hoặc các thành viên khác nếu webring đó có chức năng random. Cứ chọn bất kỳ vòng nào bạn thích nha!",
+    "description": "Mấy webring trang này đang tham gia, kèm theo nhiều trang cá nhân khác đáng ghé thử.",
+    "intro1": "Webring (tạm dịch: vòng các trang web) là tập hợp các trang web của những người cùng sở thích hay chí hướng, thường xoay quanh một chủ đề hoặc gu thẩm mỹ hay ý tưởng chung.",
+    "intro2": "Trang này nằm trong mấy vòng web dưới đây. Bấm qua xem nhà hàng xóm của mình, hoặc xem ngẫu nhiên một trang nếu vòng đó có hỗ trợ.",
     "pending": {
       "title": "Đang chờ duyệt",
-      "description": "Những webring mình đã đăng ký tham gia và đang chờ phê duyệt."
+      "description": "Mấy webring mình đã đăng ký và vẫn đang chờ họ trả lời."
     }
   },
   "badges": {
-    "description": "Một bộ sưu tập các huy hiệu và nút web cổ điển được sử dụng trên website của mình.",
+    "description": "Mấy cái huy hiệu và nút web 88x31 mình gom về.",
     "pageTitle": "Bộ sưu tập huy hiệu web cổ điển",
     "pageDescription": "Mình đã sưu tập những huy hiệu 88x31 này để thể hiện những gì mình và trang web này thực sự quan tâm. Chúng được tạo nên từ thời kỳ Geocities, hồi đó internet chưa bị ngập tràn bởi những cái AI slop. Nếu bạn có một huy hiệu muốn mình thêm vào đây, cứ ới mình nhé.",
     "myBadgeTitle": "Huy hiệu của mình (bấm để mở rộng)",
     "myBadgeIntro": "Dùng huy hiệu này để dẫn link về website của mình:",
-    "hotlinkUrl": "URL Hotlink:",
+    "hotlinkUrl": "Bạn có thể link trực tiếp cũng không sao cả đâu! URL Hotlink đây:",
     "htmlCodeTitle": "Mã HTML",
-    "embeddingSuggestionsTitle": "Gợi ý khi nhúng mã",
-    "suggestion1": "Sử dụng",
-    "suggestion1b": "trong CSS của bạn để giữ nguyên phong cách pixel art.",
-    "suggestion2": "Link trực tiếp về trang chủ của mình tại",
-    "suggestion3": "Huy hiệu có kích thước 88x31 pixel, hãy nhân đôi chiều rộng và chiều cao trong HTML lên",
-    "suggestion3b": "để dễ đọc hơn trên các màn hình độ phân giải cao.",
+    "embeddingSuggestionsTitle": "Mẹo khi nhúng",
+    "suggestion1": "Thêm",
+    "suggestion1b": "vào CSS để giữ nét pixel art cho sắc.",
+    "suggestion2": "Hãy trỏ nút này về trang chủ của mình tại",
+    "suggestion3": "Huy hiệu gốc cỡ 88x31, nên nhân đôi trong HTML lên",
+    "suggestion3b": "cho dễ nhìn trên màn hình độ phân giải cao nhé.",
     "collectionHeading": "Bộ sưu tập huy hiệu",
     "search": "Tìm huy hiệu...",
     "verboseView": "Chi tiết",
     "badgeOnlyView": "Chỉ hiện huy hiệu",
     "showingCount": "Đang hiện {{count}} huy hiệu",
     "showingFiltered": "Đang hiện {{filtered}} trong tổng số {{total}} huy hiệu",
-    "noResults": "Không tìm thấy huy hiệu nào khớp với tìm kiếm",
+    "noResults": "Không có huy hiệu nào khớp với từ khóa đó.",
     "categories": {
       "all": "Tất cả",
       "personal": "Cá nhân",
@@ -385,7 +388,7 @@
   },
   "brand": {
     "pageTitle": "Bộ nhận diện",
-    "pageDescription": "Bộ nhận diện của trang web của mình. Hãy dùng mấy cái này nếu bạn muốn nhắc đến hoặc dẫn link tới trang này nhé.",
+    "pageDescription": "Logo, màu sắc, phông chữ và huy hiệu của trang này. Cứ lấy cái nào bạn cần nếu muốn nhắc tới hay dẫn link về đây.",
     "name": {
       "title": "Tên",
       "nameLabel": "Tên",
@@ -396,8 +399,8 @@
       "title": "Logo",
       "faceOnly": "Chỉ mặt",
       "faceAndBody": "Mặt và thân trên",
-      "dimensions1": "384×384px (hoặc bội số to hoặc nhỏ hơn của nó đều được)",
-      "dimensions2": "512×512px (hoặc bội số to hoặc nhỏ hơn của nó đều được)",
+      "dimensions1": "384x384px (hoặc bội số to hoặc nhỏ hơn của nó đều được)",
+      "dimensions2": "512x512px (hoặc bội số to hoặc nhỏ hơn của nó đều được)",
       "formats": {
         "png": "PNG",
         "svg": "SVG"
@@ -477,13 +480,13 @@
   "colophon": {
     "title": "Thông tin trang web",
     "description": "Mình làm trang này thế nào và viết bài bằng gì.",
-    "intro": "Mình đăng ký tên miền vào cuối năm 2023, rồi chẳng hiểu sao từ một trang cá nhân đơn giản lại thành chỗ để viết về kinh tế và đăng mèo. Cứ thấy chỗ nào có thể làm cho ngon hơn một chút là mình lại nghịch ngihch sửa. Mà chuyện đó xảy ra suốt.",
+    "intro": "Mình đăng ký tên miền vào cuối năm 2023, rồi chẳng hiểu sao từ một trang cá nhân đơn giản lại thành chỗ để viết về kinh tế và đăng mèo. Cứ thấy chỗ nào có thể làm cho ngon hơn một chút là mình lại nghịch sửa. Mà chuyện đó xảy ra suốt.",
     "source": "Xem mã nguồn trên Codeberg",
     "technology": {
       "title": "Mình dựng trang thế nào",
-      "build": "Astro dựng các trang thành HTML tĩnh. Tailwind lo phần lớn giao diện, còn chút TypeScript với Preact lo phần trò chơi. Tắt JavaScript vẫn đọc blog được, chứ chơi Tetris thì không ổn lắm.",
+      "build": "Astro dựng các trang thành HTML tĩnh. Tailwind lo phần lớn giao diện, còn TypeScript thuần lo phần trò chơi và công cụ. Tắt JavaScript vẫn đọc blog bình thường, chứ chơi Tetris thì chắc hơi khó.",
       "history": "Bản đầu tiên là WordPress trên một cái hosting miễn phí hơi ba chấm. Rồi tới Carrd, Astro, xong có một thời dùng Next.js, dạo đó mình nhét nhiều thứ vào trang đến mức nó chẳng biết dùng vào đâu. Mình quay lại Astro với bản thứ 5 hồi tháng 4 năm 2026. Hoá ra cuối cùng mình cũng chỉ chủ yếu muốn viết vài dòng rồi đăng lên mạng cho vui thôi.",
-      "hosting": "Trang chính chạy trên Netlify, bản dự phòng ở z.is-a.dev chạy trên Vercel, và còn có một bản sao đơn giản hơn trên Neocities. Cloudflare lo DNS và làm proxy cho tên miền chính. Bê nguyên cái trang đi chỗ khác được là một trong những lý do chính mình thích làm theo cách này.",
+      "hosting": "Trang chính chạy trên Netlify, bản dự phòng ở z.is-a.dev chạy trên Vercel và còn có một bản sao đơn giản hơn trên Neocities. Cloudflare lo DNS và làm proxy cho tên miền chính. Bê nguyên cái trang đi chỗ khác được là một trong những lý do chính mình thích làm theo cách này.",
       "migration": "Mình quay lại Astro như thế nào"
     },
     "writing": {
@@ -515,7 +518,7 @@
       "body": "Mã nguồn dùng AGPL phiên bản 3 trở lên. Bài viết và nội dung khác do mình làm dùng CC BY 4.0. Nếu dùng lại thì ghi tên mình và dẫn link về bản gốc nhé. Phông chữ, con trỏ, badge và hình ảnh của người khác vẫn theo điều khoản riêng của họ.",
       "fonts": "Giấy phép phông chữ",
       "cursors": "Tác giả bộ con trỏ",
-      "badges": "Badge 88×31 và nguồn"
+      "badges": "Badge 88x31 và nguồn"
     },
     "inspiration": {
       "title": "Mình mượn ý tưởng từ đâu",
@@ -571,8 +574,8 @@
   },
   "textCounter": {
     "title": "Công cụ đếm văn bản",
-    "description": "Đếm ký tự, từ, câu, đoạn văn, tính thời gian đọc và nói.",
-    "placeholder": "Bắt đầu nhập hoặc dán văn bản của bạn vào đây...",
+    "description": "Đếm ký tự, từ, câu, đoạn văn cùng thời gian đọc và nói.",
+    "placeholder": "Gõ hoặc dán văn bản vào đây...",
     "clear": "Xóa",
     "stats": {
       "characters": "Ký tự",
@@ -602,53 +605,53 @@
       "custom": "Tùy chỉnh",
       "readingWpm": "Đọc (từ/phút)",
       "speakingWpm": "Nói (từ/phút)",
-      "englishDefaultsWarning": "Mục tùy chỉnh đang sử dụng tốc độ mặc định của tiếng Anh. Hãy chuyển tốc độ sang \"Tùy chỉnh\" để chỉnh sang giá trị chính xác bạn muốn."
+      "englishDefaultsWarning": "Bộ ước tính đang dùng tốc độ mặc định của tiếng Anh. Chuyển sang \"Tùy chỉnh\" nếu bạn muốn tự nhập WPM."
     },
     "advanced": {
       "title": "Cài đặt nâng cao",
       "disableWords": "Tắt đếm từ",
-      "disableWordsDesc": "Dành cho các ngôn ngữ sử dụng chữ viết tượng hình không phân cách các từ bằng dấu cách.",
+      "disableWordsDesc": "Dành cho mấy hệ chữ tượng hình hoặc chữ viết không tách từ bằng dấu cách.",
       "newlineAsParagraph": "Coi mỗi lần xuống dòng là một đoạn văn",
-      "newlineAsParagraphDesc": "Đếm mỗi lần xuống dòng là một đoạn văn, không bắt buộc phải có dòng trống giữa hai đoạn văn. Bộ đếm dòng sẽ bị ẩn."
+      "newlineAsParagraphDesc": "Cứ xuống dòng là tính thành một đoạn mới, không cần dòng trống. Bộ đếm dòng sẽ được ẩn đi."
     },
     "privacy": {
-      "summary": "Thông tin về quyền riêng tư",
-      "body": "Công cụ này chạy hoàn toàn trong trình duyệt của bạn. Bạn có thể ngắt kết nối internet và nó vẫn sẽ hoạt động, văn bản của bạn hoàn toàn không bị gửi đi bất cứ đâu.",
-      "technicalLabel": "Phương pháp xác minh kỹ thuật:",
-      "technical": "Để xác minh, hãy mở DevTools của trình duyệt (F12) → tab Mạng (Network), sau đó nhập vào vùng văn bản và xác nhận rằng không có yêu cầu mới nào được thực hiện sau khi trang hoàn tất tải."
+      "summary": "Quyền riêng tư",
+      "body": "Mọi thứ chạy ngay trong trình duyệt của bạn. Tắt mạng đi vẫn chạy bình thường, văn bản bạn nhập không đi đâu hết.",
+      "technicalLabel": "Cách tự kiểm tra:",
+      "technical": "Mở DevTools (F12) → tab Mạng (Network), gõ thử vài chữ là thấy không có request nào gửi đi sau khi trang tải xong."
     }
   },
   "tools": {
     "title": "Công cụ",
-    "description": "Một số tiện ích hữu ích.",
+    "description": "Vài công cụ nhỏ mình tự làm vì mấy cái có sẵn không vừa ý lắm.",
     "items": {
       "text-counter": {
         "title": "Trình đếm văn bản",
-        "description": "Đếm ký tự, từ, câu, đoạn văn, ước tính thời gian đọc và nói."
+        "description": "Đếm ký tự, từ, câu, đoạn văn cùng thời gian đọc và nói."
       },
       "vietqr": {
         "title": "Tạo mã VietQR",
-        "description": "Tạo mã QR chuyển khoản nhanh theo chuẩn VietQR."
+        "description": "Tạo mã QR chuyển khoản ngân hàng theo chuẩn VietQR."
       },
       "mrz": {
         "title": "Tạo mã MRZ",
-        "description": "Tạo mã máy đọc (MRZ) cho hộ chiếu và thẻ căn cước."
+        "description": "Tạo vùng máy đọc (MRZ) cho hộ chiếu và thẻ căn cước."
       },
       "recase": {
         "title": "Chuyển đổi văn bản",
-        "description": "Chuyển đổi văn bản giữa các loại mã hóa, mã băm và kiểu chữ khác nhau."
+        "description": "Chuyển đổi văn bản giữa các kiểu chữ, mã hóa và mã băm."
       },
       "emvqr": {
         "title": "Tạo mã EMV QR",
-        "description": "Tạo mã QR thanh toán chuẩn EMVCo cho PromptPay, PayNow, FPS, Pix, KHQR, DuitNow, QR Ph, VietQR và tùy chỉnh."
+        "description": "Tạo mã QR thanh toán chuẩn quốc tế (EMVCo) cho PromptPay, PayNow, FPS, Pix, KHQR, DuitNow, QR Ph, VietQR và tùy chỉnh."
       }
     }
   },
   "vietqr": {
     "title": "Tạo mã VietQR",
-    "description": "Tạo mã QR chuyển khoản nhanh theo chuẩn VietQR.",
-    "bank": "Ngân hàng",
-    "account": "Số tài khoản hoặc nickname/alias",
+    "description": "Tạo mã QR chuyển khoản ngân hàng theo chuẩn VietQR.",
+    "bank": "Ngân hàng hoặc BIN",
+    "account": "Số tài khoản hoặc biệt danh",
     "amount": "Số tiền (VND)",
     "note": "Nội dung chuyển khoản",
     "dynamic": "Mã QR động",
@@ -657,10 +660,10 @@
     "outputString": "Chuỗi QR",
     "copy": "Sao chép",
     "privacy": {
-      "summary": "Thông tin về quyền riêng tư",
-      "body": "Công cụ này chạy hoàn toàn trong trình duyệt. Thông tin ngân hàng của bạn không được gửi đi bất cứ đâu.",
-      "technicalLabel": "Phương pháp xác minh kỹ thuật:",
-      "technical": "Để xác minh, hãy mở DevTools của trình duyệt (F12) → tab Mạng (Network), tạo mã và xác nhận rằng không có yêu cầu nào được gửi đi."
+      "summary": "Quyền riêng tư",
+      "body": "Chạy hoàn toàn trên trình duyệt. Thông tin ngân hàng của bạn không rời khỏi máy.",
+      "technicalLabel": "Cách tự kiểm tra:",
+      "technical": "Mở DevTools (F12) → tab Mạng (Network), tạo thử mã QR là thấy không có request nào gửi đi."
     },
     "errors": {
       "invalidBin": "Mã ngân hàng hoặc số BIN không hợp lệ"
@@ -668,7 +671,7 @@
   },
   "mrz": {
     "title": "Tạo mã MRZ",
-    "description": "Tạo mã máy đọc (MRZ) theo chuẩn ICAO Doc 9303 cho các loại giấy tờ tùy thân.",
+    "description": "Tạo vùng máy đọc (MRZ) chuẩn ICAO Doc 9303 cho hộ chiếu và thẻ căn cước.",
     "docType": "Loại giấy tờ",
     "td1": "Thẻ căn cước (TD1)",
     "td2": "Thẻ căn cước (TD2)",
@@ -690,22 +693,22 @@
     "outputString": "Chuỗi MRZ",
     "copy": "Sao chép",
     "privacy": {
-      "summary": "Thông tin về quyền riêng tư",
-      "body": "Công cụ này chạy hoàn toàn trong trình duyệt. Thông tin bạn nhập không được gửi đi bất cứ đâu.",
-      "technicalLabel": "Phương pháp xác minh kỹ thuật:",
-      "technical": "Để xác minh, hãy mở DevTools của trình duyệt (F12) → tab Mạng (Network), tạo MRZ và xác nhận rằng không có yêu cầu nào được gửi đi."
+      "summary": "Quyền riêng tư",
+      "body": "Chạy hoàn toàn trên trình duyệt. Những gì bạn nhập không rời khỏi máy.",
+      "technicalLabel": "Cách tự kiểm tra:",
+      "technical": "Mở DevTools (F12) → tab Mạng (Network), tạo thử MRZ là thấy không có request nào gửi đi."
     },
     "errors": {
-      "exceeds": "Giá trị vượt quá độ dài tối đa"
+      "exceeds": "Giá trị dài hơn mức ô này cho phép"
     }
   },
   "slashes": {
     "title": "Slashes",
-    "description": "Danh sách tất cả các trang chính trên trang web này."
+    "description": "Mọi trang chính trên web này, gom vào một chỗ."
   },
   "recase": {
     "title": "Chuyển đổi văn bản",
-    "description": "Chuyển đổi văn bản giữa các kiểu chữ, mã hóa và mã băm. Hoạt động hoàn toàn trên trình duyệt.",
+    "description": "Đổi văn bản qua lại giữa các kiểu chữ, mã hóa và mã băm. Chạy hoàn toàn trên trình duyệt.",
     "input": "Văn bản đầu vào",
     "output": "Văn bản đầu ra",
     "copy": "Sao chép",
@@ -744,11 +747,11 @@
   },
   "emvqr": {
     "title": "Tạo mã EMV QR",
-    "description": "Tạo mã QR thanh toán theo chuẩn EMVCo cho các hệ thống thanh toán quốc gia.",
+    "description": "Tạo mã QR thanh toán theo chuẩn quốc tế (EMVCo) cho các hệ thống thanh toán quốc gia có hỗ trợ.",
     "scheme": "Quốc gia hoặc chuẩn",
     "proxyType": "Loại định danh",
     "currency": "Tiền tệ",
-    "vietqrHint": "Để chọn nhanh từ danh sách đầy đủ ngân hàng Việt Nam, dùng trang VietQR riêng:",
+    "vietqrHint": "Việt Nam mình có quá nhiều ngân hàng nên mình không để danh sách ngân hàng ở đây, nếu bạn cần danh sách đầy đủ thì qua trang riêng cho VietQR nhé:",
     "templateTag": "Thẻ mẫu (26-51)",
     "countryCode": "Mã quốc gia (2 chữ)",
     "currencyNumeric": "Mã tiền tệ (ISO 4217)",
@@ -772,42 +775,42 @@
     "tlvBreakdown": "Chi tiết thẻ TLV",
     "errors": {
       "invalidTag": "Thẻ EMVCo không hợp lệ: {{tag}}",
-      "fieldTooLong": "Trường EMVCo {{tag}} vượt quá 99 byte",
+      "fieldTooLong": "Trường {{tag}} vượt quá giới hạn 99 byte",
       "amountDecimal": "Số tiền phải là số thập phân dương",
       "amountWhole": "Số tiền phải là số nguyên",
       "amountPositive": "Số tiền phải lớn hơn 0",
-      "amountDecimals": "Số tiền chỉ hỗ trợ tối đa 2 chữ số thập phân",
-      "amountLength": "Số tiền vượt quá 13 ký tự",
+      "amountDecimals": "Số tiền chỉ nhập được tối đa 2 chữ số thập phân",
+      "amountLength": "Số tiền không được dài quá 13 ký tự",
       "invalidMcc": "Mã MCC phải gồm 4 chữ số",
-      "invalidBin": "Mã BIN ngân hàng 6 chữ số không hợp lệ",
+      "invalidBin": "Mã BIN ngân hàng phải gồm 6 chữ số",
       "invalidAccount": "Số tài khoản không hợp lệ",
       "thTax": "Số căn cước hoặc mã số thuế Thái Lan phải gồm 13 chữ số",
       "thEwallet": "Mã ví điện tử PromptPay phải gồm 15 chữ số",
       "thMobile": "Số di động Thái Lan phải gồm 10 chữ số (08x...) hoặc bắt đầu bằng 0066",
       "sgUen": "Mã UEN Singapore không hợp lệ",
       "sgMobile": "Số di động PayNow không hợp lệ",
-      "sgExpiry": "Ngày hết hạn PayNow phải hợp lệ theo định dạng YYYYMMDD",
+      "sgExpiry": "Ngày hết hạn PayNow phải là ngày YYYYMMDD hợp lệ",
       "hkBank": "Mã ngân hàng Hồng Kông phải gồm 3 chữ số",
       "hkMobile": "Số di động FPS phải gồm 8 chữ số hoặc theo dạng +852-XXXXXXXX",
       "hkEmail": "Địa chỉ email không hợp lệ",
-      "hkFpsId": "Mã FPS phải gồm từ 7 đến 9 chữ số",
+      "hkFpsId": "Mã FPS phải gồm 7 đến 9 chữ số",
       "brPixKey": "Khóa Pix không hợp lệ",
       "khBakongId": "Mã Bakong không hợp lệ (ví dụ: user@bank)",
-      "myAcquirer": "Mã đơn vị thu hộ DuitNow phải gồm từ 1 đến 6 chữ số",
+      "myAcquirer": "Mã đơn vị thu hộ DuitNow phải gồm 1 đến 6 chữ số",
       "myAccount": "Mã đơn vị hoặc tài khoản DuitNow không hợp lệ",
       "phBic": "Mã BIC của QR Ph phải gồm 8 đến 11 ký tự chữ và số",
       "phAccount": "Số tài khoản hoặc ví QR Ph không hợp lệ",
-      "customTag": "Thẻ mẫu phải nằm trong khoảng từ 26 đến 51",
+      "customTag": "Thẻ mẫu phải nằm trong khoảng 26 đến 51",
       "customGuid": "Cần nhập mã GUID hoặc AID",
       "customAccount": "Cần nhập số tài khoản hoặc mã đơn vị",
       "customCountry": "Mã quốc gia phải gồm 2 chữ cái (ISO 3166-1 alpha-2)",
       "customCurrency": "Mã tiền tệ phải gồm 3 chữ số (ISO 4217)"
     },
     "privacy": {
-      "summary": "Thông tin về quyền riêng tư",
-      "body": "Công cụ này chạy hoàn toàn trong trình duyệt. Thông tin thanh toán của bạn không được gửi đi bất cứ đâu.",
-      "technicalLabel": "Phương pháp xác minh kỹ thuật:",
-      "technical": "Để xác minh, hãy mở DevTools của trình duyệt (F12) → tab Mạng (Network), tạo mã và xác nhận không có yêu cầu nào được gửi đi."
+      "summary": "Quyền riêng tư",
+      "body": "Trang này chạy hoàn toàn trên trình duyệt. Thông tin thanh toán của bạn không rời khỏi máy.",
+      "technicalLabel": "Cách tự kiểm tra:",
+      "technical": "Mở DevTools (F12) → tab Mạng (Network), tạo thử mã QR là thấy không có request nào gửi đi."
     }
   }
 }
