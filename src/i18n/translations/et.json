@@ -3,8 +3,7 @@
     "title": "Sa oled kaardilt välja rännanud",
     "description": "Kass isegi ei tea seda kohta.",
     "button": "Mine tagasi koju",
-    "sitemap": "Vaata saidikaarti",
-    "enjoycat": "Seni, kuni sa kadunud oled, naudi seda kassi:"
+    "sitemap": "Vaata saidikaarti"
   },
   "2048": {
     "description": "Ühenda klotsid, jõua 2048-ni!",
@@ -53,27 +52,14 @@
   },
   "language": {
     "main": "Põhikeeled",
-    "beta": "Keeled beetaversioonis",
     "other": "Teised keeled",
-    "auto": "Auto (brauseri keel)",
     "search": "Otsi keeli...",
     "en": "Inglise",
     "vi": "Vietnami",
     "et": "Eesti",
-    "ru": "Vene",
-    "da": "Taani",
-    "tr": "Türgi",
-    "zh": "Hiina",
-    "pl": "Poola",
-    "sv": "Rootsi",
-    "fi": "Soome",
-    "tok": "Toki Pona"
+    "ru": "Vene"
   },
   "home": {
-    "buttons": {
-      "about": "Minust"
-    },
-    "footer": "Tere tulemast minu digiaeda. Uuri vabalt ringi.",
     "heading": "tere, mina olen Jarema",
     "subheading": "Majandusteaduse tudeng, vahel koodija, enamasti kasside sosistaja.",
     "contactButton": "Võta ühendust",
@@ -88,14 +74,12 @@
     "yourTime": "Sinu aeg",
     "myTime": "Minu aeg",
     "viewAllWebrings": "Vaata kõiki veebiringid",
-    "checkOutSites": "Vaata neid saite!",
-    "androidCountdown": "Android muutub X päeva jooksul suletud operatsioonisüsteemiks"
+    "checkOutSites": "Vaata neid saite!"
   },
   "guestbook": {
     "title": "Külalisraamat",
     "description": "Jäta mulle sõnum!",
     "socialMedia": "Sotsiaalmeedia kasutajanimi",
-    "websiteLink": "Link",
     "whereAreYouFrom": "Kust sa pärit oled?",
     "howDidYouGetHere": "Kust sa selle lehe leidsid?",
     "name": "Nimi",
@@ -107,15 +91,11 @@
     "show": "Näita",
     "hide": "Peida",
     "message": "Sõnum",
-    "write": "Kirjuta",
-    "preview": "Eelvaade",
     "leaveMessage": "Jäta sõnum...",
-    "markdownSupported": "Markdown on toetatud: **rasvane**, *kursiiv*, [link](url), `kood`, > tsitaat",
     "submit": "Saada",
     "messages": "Sõnumid",
     "noMessages": "Keegi pole veel kirjutanud. Ole esimene!",
-    "botField": "Ära täida seda välja, kui oled inimene:",
-    "nothingToPreview": "Pole midagi eelvaateks"
+    "botField": "Ära täida seda välja, kui oled inimene:"
   },
   "about": {
     "title": "Minust",
@@ -125,8 +105,6 @@
     "title": "Blogi",
     "description": "Mõtteid, mõtisklusi ja aeg-ajalt ka pahameelehooge. Sündinud eri hetkedel ja meeleoludes.",
     "language": "Keel",
-    "languageFilter": "Filtreeri keele järgi",
-    "tag": "Märksõnad",
     "sort": "Sorteeri postitusi",
     "category": "Kategooria",
     "noPosts": "Blogipostitusi veel pole. Vaata varsti uuesti!",
@@ -136,7 +114,6 @@
     "sortReadTime": "Lugemisaja järgi (lühemad ees)",
     "sortABC": "Tähestikuline järjestus (A-Z)",
     "filter": "Filtrid",
-    "filterDescription": "Filtreeri blogipostitusi",
     "activeFilter": "Aktiivsed filtrid:",
     "filterNoMatch": "Sinu filtrid ei andnud tulemusi. Proovi mõnd filtrit muuta või eemaldada.",
     "clearFilter": "Tühjenda kõik filtrid",
@@ -145,7 +122,6 @@
     "catAlwaysApproves": "Kass kiidab alati heaks, sest mina olengi see kass :3",
     "prev": "Eelmine blogipostitus",
     "next": "Järgmine blogipostitus",
-    "jumpToPost": "Hüppa postitusse",
     "back": "Tagasi blogi nimekirja",
     "showingPosts": "Kuvatakse {{current}} blogipostitust {{total}}-st",
     "minRead": "minutit lugemist",
@@ -158,7 +134,6 @@
     "subscribeAtom": "Telli Atomi kaudu",
     "atomDescription": "Telli minu Atomi vood oma lemmiklugejas, et saada teavitusi uutest postitustest.",
     "availableIn": "Lehte saab lugeda ka keeltes",
-    "comments": "Kommentaarid",
     "webmentions": "Veebiviited",
     "webmentionsNone": "Veebiviiteid veel pole. Ole esimene, kes vastab!",
     "webmentionLike": "meeldis see",
@@ -225,7 +200,6 @@
     "categories": {
       "hardware": "Riistvara",
       "mobile": "Mobiil",
-      "audio": "Heli",
       "os": "Operatsioonisüsteem ja brauserid",
       "development": "Arendustööriistad",
       "email": "E-post ja produktiivsus",
@@ -233,15 +207,7 @@
       "mobile_tools": "Mobiilseadmete tarkvaratööriistad",
       "mapping": "Kaardistamine",
       "gaming": "Mängimine",
-      "multimedia": "Multimeedia",
       "design": "Disain ja illustratsioon",
-      "photo": "Fototöötlus",
-      "video": "Video ja heli",
-      "media": "Voogedastusteenused"
-    },
-    "subsections": {
-      "design": "Disain ja illustratsioon",
-      "photo": "Fototöötlus",
       "video": "Video ja heli",
       "media": "Voogedastusteenused"
     },
@@ -256,11 +222,6 @@
     "description": "Võimalused minuga ühendust võtta ja ühendust luua.",
     "message": "ära ole häbelik. ütle tere. või broneeri 1:1, kui tunned end professionaalselt :)",
     "disclaimer": "vastan meilidele küll. tõenäoliselt. kui mind just mõni lind vms ei hauta",
-    "sections": {
-      "contactMe": "Võtke minuga ühendust",
-      "socialMedia": "Mina sotsiaalmeedias",
-      "otherPlatforms": "Mina teistel platvormidel"
-    },
     "sectionTitles": {
       "contactMe": "Võtke minuga ühendust",
       "socialMedia": "Mina sotsiaalmeedias",
@@ -268,16 +229,12 @@
       "keys": "Avalikud võtmed"
     },
     "links": {
-      "universityEmail": "Ülikooli e-post",
-      "bookMeeting": "Broneeri minuga kohtumine",
-      "messengerNote": "Olen Facebookis ja Messengeris väga passiivne. Vastan parima võimaluse piires.",
       "pgpKey": "PGP avalik võti",
       "sshKey": "SSH avalik võti"
     }
   },
   "moodCat": {
     "title": "Päeva kass",
-    "hover": "hindab sind pehmelt",
     "refresh": "Uus kass, kes see?",
     "seeMore": "Vaata rohkem liiva"
   },
@@ -311,7 +268,6 @@
     "spacebar": "Tühik"
   },
   "scrapbook": {
-    "title": "Devlogi",
     "description": "Mõned arenduslogid sellest ajast, kui ma seda lehte ehitasin.",
     "noEntries": "Sissekandeid veel pole.",
     "code": "Kood",
@@ -324,12 +280,10 @@
     "main": "main",
     "commitGraph": "Sissekannete graafik",
     "searchCommits": "Otsi sissekandeid...",
-    "thisBranch": "See haru",
     "author": "Autor",
     "sha1": "SHA1",
     "message": "Sõnum",
     "date": "Kuupäev",
-    "verifiedCommit": "Kinnitatud sissekanne",
     "viewCommit": "Vaata sissekannet"
   },
   "chat": {
@@ -341,12 +295,9 @@
     "title": "Seaded",
     "theme": "Teema",
     "themeAuto": "Automaatne",
-    "themeLight": "Hele teema",
-    "themeDark": "Tume teema",
     "stars": "Vilkuvad tähed",
     "reduceMotion": "Vähenda liikumist",
     "highContrast": "Kõrge kontrastsus",
-    "dyslexiaFont": "Düsleksiasõbralik font",
     "timezone": "Ajavöönd",
     "tzYours": "Sinu",
     "tzAuthor": "Jarema",
@@ -358,20 +309,12 @@
     "description": "Veebiringid, kuhu ma kuulun. Avasta rohkem iseseisvaid veebilehti ja isiklikke blogisid.",
     "intro1": "Veebiring on sarnaselt mõtlevate inimeste loodud veebilehtede kogumik, mis on tavaliselt koondunud mingi teema, esteetika või ühise huvi ümber. (safonts veebiringilt)",
     "intro2": "See veebileht on osa neist veebiringidest. Klõpsa linkidel, et külastada mu naabrite lehti, ja teisi liikmeid, kui sellel ringil on juhuslikkuse funktsioon. Vali milline tahes ring!",
-    "previous": "Eelmine",
-    "random": "Juhuslik",
-    "next": "Järgmine",
-    "previousAria": "Eelmine leht ringis {{name}}",
-    "randomAria": "Juhuslik leht ringis {{name}}",
-    "nextAria": "Järgmine leht ringis {{name}}",
     "pending": {
       "title": "Ootel kinnitust",
-      "description": "Need on veebiringid, millega ma olen liitumiseks kandideerinud ja ootan kinnitust.",
-      "badge": "Ootel"
+      "description": "Need on veebiringid, millega ma olen liitumiseks kandideerinud ja ootan kinnitust."
     }
   },
   "badges": {
-    "title": "Veebimärkide kogu",
     "description": "Klassikaliste veebimärkide ja nuppude kogu, mida kasutan oma veebilehel.",
     "pageTitle": "Klassikaline veebimärkide kogu",
     "pageDescription": "Olen kogunud need 88x31 märgid, et näidata, millest mina ja see leht tegelikult hoolime. Need on tagasivaade Geocities'i ajastule, kui internet oli vähem täis korporatiivset ja tehisintellekti saasta. Kui sul on märk, mida sooviksid siia lisada, anna mulle lihtsalt teada.",
@@ -387,7 +330,6 @@
     "suggestion3b": "et teha need kõrge resolutsiooniga ekraanidel paremini loetavaks.",
     "collectionHeading": "Märkide kogu",
     "search": "Otsi märke...",
-    "filterByCategory": "Filtreeri kategooria järgi",
     "verboseView": "Üksikasjalik",
     "badgeOnlyView": "Ainult märk",
     "showingCount": "Kuvatud {{count}} märki",
@@ -550,73 +492,45 @@
     "uptime": "Ülekoormus"
   },
   "keyboardShortcuts": {
-    "2048": "2048",
     "title": "Kiirklahvid",
     "navigation": "Navigatsioon",
-    "actions": "Toimingud",
     "close": "Sule",
-    "home": "Avaleht",
-    "about": "Minust",
-    "blog": "Blogi",
-    "now": "Praegu",
-    "uses": "Kasutab",
-    "contact": "Kontakt",
-    "colophon": "Kolofoon",
-    "slashes": "Sisukaart",
-    "scrapbook": "Devlogi",
-    "tetris": "Tetris",
-    "cycleLanguage": "Keelte vahel liikumine",
-    "cycleTheme": "Heledate/tumedate teemade vaheldumisi vahetamine",
-    "refreshCat": "Värskenda kassi",
-    "openShortcuts": "Ava klaviatuuri otseteed",
-    "actionSearch": "Ava tegevuste otsing",
-    "webring": "Veebiringid"
+    "refreshCat": "Värskenda kassi"
   },
   "actionSearch": {
     "2048": "Mängi 2048",
     "title": "Otsingutoimingud",
     "placeholder": "Otsingutoimingud...",
     "noResults": "Toiminguid ei leitud",
-    "goTo": "Mine lehele",
-    "toggleTheme": "Heleda/tumeda teema vahetamine",
     "switchDarkMode": "Lülitu tumedale režiimile",
     "switchLightMode": "Lülitu heledale režiimile",
     "appearance": "Välimus",
     "cycleLanguage": "Keelte vahel liikumine",
-    "refreshCat": "Hangi uus tuju kass",
-    "playGame": "Mängi mängu",
-    "viewShortcuts": "Vaata kõiki otseteid",
     "pressToOpen": "Käskude paleti avamiseks vajutage klahvi .",
     "escToClose": "ESC sulgemiseks",
     "fun": "Lõbu",
     "games": "Mängud",
     "tetris": "Mängi Tetrist",
-    "help": "Abi",
     "blog": {
       "category": "Navigeeri blogipostitustes",
       "next": "Järgmise postituse juurde",
       "prev": "Eelmise postituse juurde",
       "search": "Otsi blogipostitusi",
       "filterTag": "Filtreeri blogipostitusi",
-      "jumpToPost": "Hüppa postitusse {{i}}",
       "back": "Tagasi bloginimekirja"
     },
     "about": {
       "category": "Navigeeri sektsioonides"
     },
     "uses": {
-      "category": "Navigeeri tööriistade seas",
-      "jumpToCategory": "Hüppa kategooriasse {{category}}"
+      "category": "Navigeeri tööriistade seas"
     },
     "now": {
-      "category": "Navigeeri praegustes tegevustes",
-      "jumpToCategory": "Hüppa kategooriasse {{category}}"
+      "category": "Navigeeri praegustes tegevustes"
     },
     "colophon": {
-      "category": "Navigeeri kolofooni sektsioonides",
-      "jumpToSection": "Hüppa sektsiooni {{section}}"
-    },
-    "tools": "Tööriistad"
+      "category": "Navigeeri kolofooni sektsioonides"
+    }
   },
   "textCounter": {
     "title": "Tekstiloendur",
@@ -673,17 +587,14 @@
     "items": {
       "text-counter": {
         "title": "Tekstiloendur",
-        "icon": "🔤",
         "description": "Loenda tähemärke, sõnu, lauseid, lõike ja hinda lugemis-/kõneaega."
       },
       "mrz": {
         "title": "MRZ generaator",
-        "icon": "🛂",
         "description": "Genereeri masinloetavaid tsoone passidele ja ID-kaartidele."
       },
       "recase": {
         "title": "Teksti teisendaja",
-        "icon": "🔠",
         "description": "Teisenda teksti erinevate kodeeringute, räsifunktsioonide ja tähesuuruste vahel."
       },
       "emvqr": {
@@ -719,7 +630,6 @@
     "generate": "Genereeri MRZ",
     "outputString": "MRZ string",
     "copy": "Kopeeri",
-    "copied": "Kopeeritud!",
     "privacy": {
       "summary": "Privaatsus",
       "body": "See tööriist töötab täielikult sinu brauseris. Sisestatud andmeid ei saadeta kuhugi.",

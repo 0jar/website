@@ -3,8 +3,7 @@
     "title": "伴𠫾落塘𠺌張䇼𠅒耒 :))",
     "description": "𠇍𡥵貓拱拯別低𱺵坭𱜢。",
     "button": "𢮿𧗱張主",
-    "sitemap": "䀡疏圖張䇼",
-    "enjoycat": "𥪝𣅶伴當落塘、唉䀡𡥵貓尼："
+    "sitemap": "䀡疏圖張䇼"
   },
   "2048": {
     "description": "Kết hợp các ô để đạt đến số 2048",
@@ -49,27 +48,14 @@
   },
   "language": {
     "main": "言語正",
-    "beta": "言語當𡏦𥩯",
     "other": "言語恪",
-    "auto": "自動譔蹺言語程閱",
     "search": "尋言語…",
     "en": "㗂英",
     "vi": "㗂越",
     "et": "㗂𠲖綀蘇尼阿",
-    "ru": "㗂俄",
-    "da": "㗂丹麥",
-    "tr": "㗂土耳其",
-    "zh": "㗂中",
-    "sv": "㗂瑞典",
-    "fi": "㗂芬蘭",
-    "pl": "㗂波蘭",
-    "tok": "Toki Pona"
+    "ru": "㗂俄"
   },
   "home": {
-    "buttons": {
-      "about": "𧗱𨉟"
-    },
-    "footer": "嘲𢜠伴𦤾貝張䇼𧵑𨉟。據自然𦓡勘破唲。",
     "heading": "嘲伴、𨉟𱺵 Jarema",
     "subheading": "生員梗經濟、請倘逆摸貝 code、常川逆𢴉貝貓。",
     "contactButton": "聯繫𨉟",
@@ -94,8 +80,6 @@
     "title": "Blog",
     "description": "𠄧𣳔推擬、𠄧唎心狀、吧請倘𱺵𠄧唎叫歌。𣇞𱜢拱曰、感觸𱜢拱固。",
     "language": "言語",
-    "languageFilter": "漉蹺言語",
-    "tag": "矢",
     "sort": "𢯛攝排",
     "category": "體類",
     "noPosts": "𣗓固排曰𱜢於低哿。𢮿吏𢖖󠄁唲！",
@@ -105,7 +89,6 @@
     "sortReadTime": "蹺時間讀",
     "sortABC": "蹺次序𡨸𡣨",
     "filter": "漉",
-    "filterDescription": "漉各排曰",
     "activeFilter": "當漉蹺：",
     "filterNoMatch": "空固排曰𱜢符合貝部漉。調整尋檢唲！",
     "clearFilter": "毀悉哿部漉",
@@ -114,12 +97,10 @@
     "catAlwaysApproves": "貓𣇞𱜢拱批閱、爲𨉟𱺵貓𦓡 :3",
     "prev": "排曰𠓀",
     "next": "排曰𢖖󠄁",
-    "jumpToPost": "𬦮𦤾排曰",
     "back": "𢮿吏名冊 blog",
     "showingPosts": "當顯示{{current}}𨑗總數{{total}}排曰",
     "minRead": "丿讀",
     "availableIn": "排曰尼拱得曰𥪝",
-    "comments": "Comments",
     "webmentions": "Webmention",
     "webmentionsNone": "𣗓固 webmention 𡳰。㐌𦓡𠊛頭先反𩈘！",
     "webmentionLike": "㐌適排尼",
@@ -150,7 +131,6 @@
     "categories": {
       "hardware": "設備",
       "mobile": "移動",
-      "audio": "𦖻𦖑",
       "os": "系調行吧程閱",
       "development": "立程",
       "email": "應用效率",
@@ -158,15 +138,7 @@
       "mobile_tools": "Táy máy tò mò với điện thoại",
       "mapping": "版圖",
       "gaming": "𠻀𨔈",
-      "multimedia": "多方便",
       "design": "設計吧𦘧",
-      "photo": "整𢯢影",
-      "video": "韋堤烏吧音聲",
-      "media": "各役務方便"
-    },
-    "subsections": {
-      "design": "設計吧𦘧",
-      "photo": "整𢯢影",
       "video": "韋堤烏吧音聲",
       "media": "各役務方便"
     }
@@ -176,11 +148,6 @@
     "description": "各方式聯絡貝𨉟。",
     "message": "揨礙𨉟、唉𠓨嘲自然唲。或拱固体撻曆𭉑𥢆裊伴㦖專業子 =))",
     "disclaimer": "𨉟固㨋𠳒伊𩄲唲。𫫡、固𨤰丕。 除欺𨉟被貓咍之妬𫜵分心催 :v",
-    "sections": {
-      "contactMe": "聯繫貝𨉟",
-      "socialMedia": "𨉟𨑗𦁸社會",
-      "otherPlatforms": "𨉟𨑗各𡋂磉恪"
-    },
     "sectionTitles": {
       "contactMe": "聯繫貝𨉟",
       "socialMedia": "𨉟𨑗𦁸社會",
@@ -188,16 +155,12 @@
       "keys": "銙公開"
     },
     "links": {
-      "universityEmail": "伊𩄲學院",
-      "bookMeeting": "撻曆𥢆貝𨉟",
-      "messengerNote": "𨉟可𠃣活動𨑗 Facebook 吧 Messenger。𨉟空体擔保得仕㨋𠳒𮞊一裊伴𠴍信過低。",
       "pgpKey": "銙公開 PGP",
       "sshKey": "銙公開 SSH"
     }
   },
   "moodCat": {
     "title": "貓𧵑𣋚𫢩",
-    "hover": "貓陰忱判察伴",
     "refresh": "朱䀡貓㵋𠫾",
     "seeMore": "䀡添貓恪"
   },
@@ -230,7 +193,6 @@
     "nowPlaying": "當發"
   },
   "scrapbook": {
-    "title": "Devlog",
     "code": "碼源",
     "issues": "問題",
     "pullRequests": "Pull requests",
@@ -241,24 +203,19 @@
     "main": "正",
     "commitGraph": "表圖 commit",
     "searchCommits": "尋 kiếm commit...",
-    "thisBranch": "枝呢",
     "author": "作者",
     "sha1": "SHA1",
     "message": "通牒",
     "date": "日",
-    "verifiedCommit": "Commit 㐌證明",
     "viewCommit": "𥄎 commit"
   },
   "settings": {
     "title": "掑撻",
     "theme": "交面",
     "themeAuto": "自動",
-    "themeLight": "交面𤏵",
-    "themeDark": "交面𣋁",
     "stars": "星𤑟𤑟",
     "reduceMotion": "減轉動",
     "highContrast": "相反高",
-    "dyslexiaFont": "風𡨸朱𠊛𠸋讀",
     "timezone": "脢𣇞",
     "tzYours": "𧵑伴",
     "tzAuthor": "𧵑 Jarema",
@@ -270,20 +227,12 @@
     "description": "各 webring 𨉟當參加。勘破添仍 website 吧 blog 個人恪唲。",
     "intro1": "Webring 𱺵集合各張䇼得造𤳸仍𠊛共志向、常搓𨒺𠬠主題、㘗審美或所適鍾。（自 safonts webring）",
     "intro2": "張䇼尼𱺵𠬠份𧵑各 webring 𨑜低。扨𠓨 link 抵踦㖭茹行𥯎𧵑𨉟、或各成員恪裊 webring 妬固職能 random。據譔不期𤥑𱜢伴 thích nha!",
-    "previous": "𠓀",
-    "random": "偶然",
-    "next": "𢖖󠄁",
-    "previousAria": "張𠓀𥪝 {{name}}",
-    "randomAria": "張偶然𥪝 {{name}}",
-    "nextAria": "張𢖖󠄁𥪝 {{name}}",
     "pending": {
       "title": "當䟻閱",
-      "description": "仍 webring 𨉟㐌登記參加吧當䟻批閱。",
-      "badge": "䟻閱"
+      "description": "仍 webring 𨉟㐌登記參加吧當䟻批閱。"
     }
   },
   "badges": {
-    "title": "部搜集徽號䇼",
     "description": "𠬠部搜集各徽號吧𨨷䇼古典得使用𨑗 website 𧵑𨉟。",
     "pageTitle": "部搜集徽號䇼古典",
     "pageDescription": "𨉟㐌搜集仍徽號 88x31 尼抵體現仍之𨉟吧張䇼尼寔事關心。衆得造𢧚自時期 Geocities、咴妬印絲涅𣗓被汲𣼼𤳸仍內容 AI slop。裊伴固𠬠徽號㦖𨉟添𠓨低、據噫𨉟唲。",
@@ -299,7 +248,6 @@
     "suggestion3b": "抵易讀欣𨑗各幔形度分解高。",
     "collectionHeading": "部搜集徽號䇼",
     "search": "尋徽號…",
-    "filterByCategory": "漉蹺名目",
     "verboseView": "枝節",
     "badgeOnlyView": "只現徽號",
     "showingCount": "當顯示 {{count}} 徽號",
@@ -460,70 +408,44 @@
     "uptime": " uptime"
   },
   "keyboardShortcuts": {
-    "2048": "2048",
     "title": "Phím tắt",
     "navigation": "Điều hướng",
-    "actions": "Hành động",
     "close": "Đóng",
-    "home": "Trang chủ",
-    "about": "Giới thiệu",
-    "blog": "Blog",
-    "now": "Hiện tại",
-    "uses": "Công cụ",
-    "contact": "Liên hệ",
-    "colophon": "Thông tin",
-    "slashes": "疏圖張䇼",
-    "scrapbook": "Devlog",
-    "tetris": "Tetris",
-    "cycleLanguage": "Chuyển đổi ngôn ngữ",
-    "cycleTheme": "Chuyển đổi chủ đề",
-    "refreshCat": "Thay đổi ảnh mèo",
-    "openShortcuts": "Mở bảng phím tắt",
-    "actionSearch": "Mở thanh tìm kiếm"
+    "refreshCat": "Thay đổi ảnh mèo"
   },
   "actionSearch": {
     "2048": "Chơi 2048",
     "title": "Tìm kiếm hành động",
     "placeholder": "Gõ để tìm hành động...",
     "noResults": "Không tìm thấy hành động nào",
-    "goTo": "Chuyển đến trang",
-    "toggleTheme": "Chuyển đổi chủ đề",
     "switchDarkMode": "Chuyển sang chế độ tối",
     "switchLightMode": "Chuyển sang chế độ sáng",
     "appearance": "Giao diện",
     "cycleLanguage": "Chuyển đổi ngôn ngữ",
-    "refreshCat": "Xem mèo mới",
-    "playGame": "Chơi trò chơi",
-    "viewShortcuts": "Xem toàn bộ phím tắt",
     "pressToOpen": "Nhấn . để mở thanh tìm kiếm",
     "escToClose": "Nhấn ESC để thoát",
     "fun": "Chơi vui",
     "games": "Trò chơi",
     "tetris": "Chơi Tetris",
-    "help": "Trợ giúp",
     "blog": {
       "category": "Điều hướng qua các bài viết",
       "next": "Đến bài viết tiếp theo",
       "prev": "Đến bài viết trước",
       "search": "Tìm kiếm bài viết",
       "filterTag": "Lọc bài viết",
-      "jumpToPost": "Đi tới bài viết số {{i}}",
       "back": "Quay lại danh sách bài viết"
     },
     "about": {
       "category": "Điều hướng qua các phần giới thiệu"
     },
     "uses": {
-      "category": "Điều hướng qua các phần công cụ",
-      "jumpToCategory": "Đi đến mục {{category}}"
+      "category": "Điều hướng qua các phần công cụ"
     },
     "now": {
-      "category": "Điều hướng qua các phần",
-      "jumpToCategory": "Đi đến mục {{category}}"
+      "category": "Điều hướng qua các phần"
     },
     "colophon": {
-      "category": "Điều hướng qua các phần thông tin",
-      "jumpToSection": "Đi đến phần {{section}}"
+      "category": "Điều hướng qua các phần thông tin"
     }
   }
 }

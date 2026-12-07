@@ -3,8 +3,7 @@
     "title": "You've wandered off the map",
     "description": "The cat doesn't even know this place.",
     "button": "Go back home",
-    "sitemap": "View site map",
-    "enjoycat": "While you're lost, enjoy this cat:"
+    "sitemap": "View site map"
   },
   "2048": {
     "title": "2048",
@@ -54,27 +53,14 @@
   },
   "language": {
     "main": "Main languages",
-    "beta": "Languages in beta",
     "other": "Other languages",
-    "auto": "Auto (browser language)",
     "search": "Search languages...",
     "en": "English",
     "vi": "Vietnamese",
     "ru": "Russian",
-    "et": "Estonian",
-    "da": "Danish",
-    "tr": "Turkish",
-    "zh": "Chinese",
-    "pl": "Polish",
-    "sv": "Swedish",
-    "fi": "Finnish",
-    "tok": "Toki Pona"
+    "et": "Estonian"
   },
   "home": {
-    "buttons": {
-      "about": "About me"
-    },
-    "footer": "Welcome to my digital garden. Feel free to explore.",
     "heading": "hi there, i'm Jarema",
     "subheading": "Economics major, sometimes coder, most times cat whisperer.",
     "contactButton": "Contact me",
@@ -89,14 +75,12 @@
     "yourTime": "Your time",
     "myTime": "My time",
     "viewAllWebrings": "View all webrings",
-    "checkOutSites": "Check these sites out!",
-    "androidCountdown": "Android will become a locked-down operating system in X days"
+    "checkOutSites": "Check these sites out!"
   },
   "guestbook": {
     "title": "Guestbook",
     "description": "Leave a message on my guestbook!",
     "socialMedia": "Social media handle",
-    "websiteLink": "Website",
     "whereAreYouFrom": "Where are you from?",
     "howDidYouGetHere": "How did you get here?",
     "name": "Name",
@@ -108,15 +92,11 @@
     "show": "Show",
     "hide": "Hide",
     "message": "Message",
-    "write": "Write",
-    "preview": "Preview",
     "leaveMessage": "Leave a message...",
-    "markdownSupported": "Markdown supported: **bold**, *italic*, [link](url), `code`, > quote",
     "submit": "Submit",
     "messages": "Messages",
     "noMessages": "No messages yet. Be the first to sign!",
-    "botField": "Don’t fill this out if you're human:",
-    "nothingToPreview": "Nothing to preview"
+    "botField": "Don’t fill this out if you're human:"
   },
   "about": {
     "title": "About me",
@@ -152,22 +132,17 @@
       "levels": {
         "native": "Native",
         "c2": "C2",
-        "b2": "B2",
-        "a2": "A2",
-        "a1": "A1"
+        "b2": "B2"
       }
     },
     "timeline": {
-      "copyHash": "Copy hash",
-      "copyHashTitle": "Copy full SHA"
+      "copyHash": "Copy hash"
     }
   },
   "blog": {
     "title": "Blog",
     "description": "Thoughts, reflections, and occasional rants. Written at various hours and states of mind.",
     "language": "Language",
-    "languageFilter": "Filter by language",
-    "tag": "Tag",
     "category": "Category",
     "sort": "Sort posts",
     "noPosts": "No posts yet. Check back soon!",
@@ -177,7 +152,6 @@
     "sortReadTime": "Reading time",
     "sortABC": "Alphabetical",
     "filter": "Filter",
-    "filterDescription": "Filter blog posts",
     "activeFilter": "Active filters:",
     "filterNoMatch": "No posts match your filters. Try adjusting your search criteria.",
     "clearFilter": "Clear all filters",
@@ -186,7 +160,6 @@
     "catAlwaysApproves": "The cat always approves, because I am the cat :3",
     "prev": "Previous post",
     "next": "Next post",
-    "jumpToPost": "Jump to post",
     "back": "Back to blog list",
     "showingPosts": "Showing {{current}} of {{total}} posts",
     "minRead": "min read",
@@ -199,7 +172,6 @@
     "subscribeAtom": "Subscribe via Atom",
     "atomDescription": "Subscribe to my Atom feeds in your favorite RSS reader to get notified about new posts.",
     "availableIn": "This page is also available in",
-    "comments": "Comments",
     "webmentions": "Webmentions",
     "webmentionsNone": "No webmentions yet. Be the first to respond!",
     "webmentionLike": "liked this",
@@ -266,7 +238,6 @@
     "categories": {
       "hardware": "Hardware",
       "mobile": "Mobile",
-      "audio": "Audio",
       "os": "Operating system & browsers",
       "development": "Development",
       "email": "Email & productivity",
@@ -274,17 +245,9 @@
       "mobile_tools": "Mobile device tools",
       "mapping": "Mapping",
       "gaming": "Gaming",
-      "multimedia": "Multimedia",
       "design": "Design & illustration",
-      "photo": "Photo editing",
       "video": "Video & audio",
       "media": "Streaming services"
-    },
-    "subsections": {
-      "design": "Design & illustration",
-      "photo": "Photo editing",
-      "video": "Video & audio",
-      "media": "Media services"
     },
     "hidden": {
       "clickToReveal": "Click 5 times to reveal",
@@ -297,11 +260,6 @@
     "description": "Ways to reach out and connect with me.",
     "message": "don't be shy. say hi. or book a 1:1 if you're feeling professional :)",
     "disclaimer": "i do respond to emails. probably. unless i get distracted by a bird or something idk",
-    "sections": {
-      "contactMe": "Contact me",
-      "socialMedia": "Me on social media",
-      "otherPlatforms": "Me on other platforms"
-    },
     "sectionTitles": {
       "contactMe": "Contact me",
       "socialMedia": "Me on social media",
@@ -309,16 +267,12 @@
       "keys": "Public keys"
     },
     "links": {
-      "universityEmail": "University email",
-      "bookMeeting": "Book a meeting with me",
-      "messengerNote": "I'm very inactive on Facebook and Messenger. Replies will be on a best-effort basis.",
       "pgpKey": "PGP public key",
       "sshKey": "SSH public key"
     }
   },
   "moodCat": {
     "title": "Cat of the day",
-    "hover": "judging you softly",
     "refresh": "New cat, who dis?",
     "seeMore": "See more cats"
   },
@@ -352,7 +306,6 @@
     "spacebar": "Space"
   },
   "scrapbook": {
-    "title": "Devlog",
     "description": "Some development logs when I was building this site.",
     "noEntries": "No entries yet.",
     "code": "Code",
@@ -365,12 +318,10 @@
     "main": "main",
     "commitGraph": "Commit graph",
     "searchCommits": "Search commits...",
-    "thisBranch": "This branch",
     "author": "Author",
     "sha1": "SHA1",
     "message": "Message",
     "date": "Date",
-    "verifiedCommit": "Verified commit",
     "viewCommit": "View commit"
   },
   "chat": {
@@ -382,8 +333,6 @@
     "title": "Settings",
     "theme": "Theme",
     "themeAuto": "Auto",
-    "themeLight": "Light theme",
-    "themeDark": "Dark theme",
     "stars": "Twinkling stars",
     "reduceMotion": "Reduce motion",
     "highContrast": "High contrast",
@@ -405,20 +354,12 @@
     "description": "Webrings I'm part of. Discover more independent websites and personal blogs.",
     "intro1": "A webring is a collection of websites made by like-minded folks, usually centered around a topic, aesthetic, or common interest. (from the safonts webring)",
     "intro2": "This website is part of these webrings. Click on the links to visit my neighbors' sites, and other members', if that webring has random functionality. Choose any ring you like!",
-    "previous": "Previous",
-    "random": "Random",
-    "next": "Next",
-    "previousAria": "Previous site in {{name}}",
-    "randomAria": "Random site in {{name}}",
-    "nextAria": "Next site in {{name}}",
     "pending": {
       "title": "Pending approval",
-      "description": "These are webrings I've applied to join and am waiting for approval.",
-      "badge": "Pending"
+      "description": "These are webrings I've applied to join and am waiting for approval."
     }
   },
   "badges": {
-    "title": "Web badges collection",
     "description": "A collection of classic web badges and buttons used on my website.",
     "pageTitle": "Classic web badges collection",
     "pageDescription": "I've collected these 88x31 badges to show what I and this site actually care about. They're a throwback to the Geocities era when the internet was less corporate/AI slop. If you have a badge you'd like me to add here, just ask me.",
@@ -434,7 +375,6 @@
     "suggestion3b": "to make them easier to read on higher-resolution screens.",
     "collectionHeading": "Badges collection",
     "search": "Search badges...",
-    "filterByCategory": "Filter by category",
     "verboseView": "Verbose",
     "badgeOnlyView": "Badge only",
     "showingCount": "Showing {{count}} badges",
@@ -597,72 +537,44 @@
     "uptime": "Uptime"
   },
   "keyboardShortcuts": {
-    "2048": "2048",
     "title": "Keyboard shortcuts",
     "navigation": "Navigation",
-    "actions": "Actions",
     "close": "Close",
-    "home": "Home",
-    "about": "About",
-    "blog": "Blog",
-    "now": "Now",
-    "uses": "Uses",
-    "contact": "Contact",
-    "colophon": "Colophon",
-    "webring": "Webrings",
-    "slashes": "Slashes",
-    "scrapbook": "Devlog",
-    "tetris": "Tetris",
-    "cycleLanguage": "Cycle through languages",
-    "cycleTheme": "Cycle through themes",
-    "refreshCat": "Refresh mood cat",
-    "openShortcuts": "Open keyboard shortcuts",
-    "actionSearch": "Open Action Search"
+    "refreshCat": "Refresh mood cat"
   },
   "actionSearch": {
     "2048": "Play 2048",
     "title": "Search actions",
     "placeholder": "Search actions...",
     "noResults": "No actions found",
-    "goTo": "Go to page",
-    "toggleTheme": "Toggle theme",
     "switchDarkMode": "Switch to dark mode",
     "switchLightMode": "Switch to light mode",
     "appearance": "Appearance",
     "cycleLanguage": "Cycle through languages",
-    "refreshCat": "Get a new mood cat",
-    "playGame": "Play game",
-    "viewShortcuts": "View all shortcuts",
     "pressToOpen": "Press . to open command palette",
     "escToClose": "ESC to close",
     "fun": "Fun",
-    "tools": "Tools",
     "games": "Games",
     "tetris": "Play Tetris",
-    "help": "Help",
     "blog": {
       "category": "Navigate through blog posts",
       "next": "To next post",
       "prev": "To previous post",
       "search": "Search blog posts",
       "filterTag": "Filter blog posts",
-      "jumpToPost": "Jump to post {{i}}",
       "back": "Back to blog list"
     },
     "about": {
       "category": "Navigate through about sections"
     },
     "uses": {
-      "category": "Navigate through uses sections",
-      "jumpToCategory": "Jump to {{category}}"
+      "category": "Navigate through uses sections"
     },
     "now": {
-      "category": "Navigate through now sections",
-      "jumpToCategory": "Jump to {{category}}"
+      "category": "Navigate through now sections"
     },
     "colophon": {
-      "category": "Navigate through colophon sections",
-      "jumpToSection": "Jump to {{section}}"
+      "category": "Navigate through colophon sections"
     }
   },
   "textCounter": {
@@ -752,7 +664,6 @@
     "generate": "Generate QR",
     "outputString": "QR string",
     "copy": "Copy",
-    "copied": "Copied!",
     "privacy": {
       "summary": "Privacy",
       "body": "This tool runs entirely in your browser. Your banking details are not sent anywhere.",
@@ -786,7 +697,6 @@
     "generate": "Generate MRZ",
     "outputString": "MRZ string",
     "copy": "Copy",
-    "copied": "Copied!",
     "privacy": {
       "summary": "Privacy",
       "body": "This tool runs entirely in your browser. The data you enter is not sent anywhere.",

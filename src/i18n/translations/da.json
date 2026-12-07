@@ -3,8 +3,7 @@
     "title": "Du er faret vild",
     "description": "Katten kender ikke engang dette sted.",
     "button": "Gå tilbage til hjemmet",
-    "sitemap": "Se sitemap",
-    "enjoycat": "Mens du er faret vild, nyd denne kat:"
+    "sitemap": "Se sitemap"
   },
   "2048": {
     "description": "Saml brikkerne, nå til 2048!",
@@ -53,27 +52,14 @@
   },
   "language": {
     "main": "Hovedsprog",
-    "beta": "Sprog i beta",
     "other": "Andre sprog",
-    "auto": "Auto (browser-sprog)",
     "search": "Søg sprog...",
     "en": "Engelsk",
     "vi": "Vietnamesisk",
     "ru": "Russisk",
-    "et": "Estisk",
-    "da": "Dansk",
-    "tr": "Tyrkisk",
-    "zh": "Kinesisk",
-    "pl": "Polsk",
-    "sv": "Svensk",
-    "fi": "Finsk",
-    "tok": "Toki Pona"
+    "et": "Estisk"
   },
   "home": {
-    "buttons": {
-      "about": "Om mig"
-    },
-    "footer": "Velkommen til min digitale have. Du er velkommen til at udforske.",
     "heading": "hej der, jeg er Jarema",
     "subheading": "Økonomistuderende, roder lidt med kode, mest kattenes fortrolige.",
     "contactButton": "Kontakt mig",
@@ -88,14 +74,12 @@
     "yourTime": "Din tid",
     "myTime": "Min tid",
     "viewAllWebrings": "Se alle webringe",
-    "checkOutSites": "Tjek disse sider ud!",
-    "androidCountdown": "Android vil blive en lukket operativsystem om X dage"
+    "checkOutSites": "Tjek disse sider ud!"
   },
   "guestbook": {
     "title": "Gæstebog",
     "description": "Skriv en hilsen i min gæstebog!",
     "socialMedia": "Sociale medier handle",
-    "websiteLink": "Hjemmeside link",
     "whereAreYouFrom": "Hvor er du fra?",
     "howDidYouGetHere": "Hvordan fandt du herhen?",
     "name": "Navn",
@@ -107,15 +91,11 @@
     "show": "Vis",
     "hide": "Skjul",
     "message": "Besked",
-    "write": "Skriv",
-    "preview": "Forhåndsvisning",
     "leaveMessage": "Skriv en besked...",
-    "markdownSupported": "Markdown understøttes: **fed**, *kursiv*, [link](url), `kode`, > citat",
     "submit": "Send",
     "messages": "Beskeder",
     "noMessages": "Ingen beskeder endnu. Vær den første til at skrive!",
-    "botField": "Udfyld ikke dette felt, hvis du er et menneske:",
-    "nothingToPreview": "Intet at forhåndsvise"
+    "botField": "Udfyld ikke dette felt, hvis du er et menneske:"
   },
   "about": {
     "title": "Om mig",
@@ -125,8 +105,6 @@
     "title": "Blog",
     "description": "Tanker, refleksioner og lejlighedsvise skænderier. Skrevet på forskellige tidspunkter og sindstilstande.",
     "language": "Sprog",
-    "languageFilter": "Filtrer efter sprog",
-    "tag": "Tag",
     "sort": "Sortér indlæg",
     "category": "Kategori",
     "noPosts": "Ingen opslag endnu. Kig forbi igen snart!",
@@ -136,7 +114,6 @@
     "sortReadTime": "Læsetid",
     "sortABC": "Alfabetisk",
     "filter": "Filter",
-    "filterDescription": "Filtrer blogopslag",
     "activeFilter": "Aktive filtre:",
     "filterNoMatch": "Ingen opslag matcher dine filtre. Prøv at justere søgekriterierne.",
     "clearFilter": "Ryd alle filtre",
@@ -145,7 +122,6 @@
     "catAlwaysApproves": "Katten godkender altid, for jeg er jo katten :3",
     "prev": "Forrige opslag",
     "next": "Næste opslag",
-    "jumpToPost": "Hop til opslag",
     "back": "Tilbage til bloglisten",
     "showingPosts": "Viser {{current}} ud af {{total}} opslag",
     "minRead": "minutters læsning",
@@ -158,7 +134,6 @@
     "subscribeAtom": "Abonner via Atom",
     "atomDescription": "Abonner på mine Atom-feeds i din foretrukne feedlæser for at få besked om nye indlæg.",
     "availableIn": "Denne side er også tilgængelig på",
-    "comments": "Kommentarer",
     "webmentions": "Webmentions",
     "webmentionsNone": "Ingen webmentions endnu. Vær den første til at svare!",
     "webmentionLike": "syntes godt om dette",
@@ -225,7 +200,6 @@
     "categories": {
       "hardware": "Hardware",
       "mobile": "Mobil",
-      "audio": "Lyd",
       "os": "Styresystem & browsere",
       "development": "Udvikling",
       "email": "E-mail & produktivitet",
@@ -233,15 +207,7 @@
       "mobile_tools": "Værktøjer til mobile enheder",
       "mapping": "Kortlægning",
       "gaming": "Gaming",
-      "multimedia": "Multimedie",
       "design": "Design & Illustration",
-      "photo": "Fotoredigering",
-      "video": "Video & Lyd",
-      "media": "Medietjenester"
-    },
-    "subsections": {
-      "design": "Design & Illustration",
-      "photo": "Fotoredigering",
       "video": "Video & Lyd",
       "media": "Medietjenester"
     },
@@ -256,11 +222,6 @@
     "description": "Måder at række ud og komme i kontakt med mig.",
     "message": "vær ikke genert. sig hej. eller book en 1:1, hvis du føler dig professionel :)",
     "disclaimer": "jeg svarer på e-mails. sandsynligvis. medmindre jeg bliver distraheret af en fugl eller noget idk",
-    "sections": {
-      "contactMe": "Kontakt mig",
-      "socialMedia": "Mig på sociale medier",
-      "otherPlatforms": "Mig på andre platforme"
-    },
     "sectionTitles": {
       "contactMe": "Kontakt mig",
       "socialMedia": "Mig på sociale medier",
@@ -268,16 +229,12 @@
       "keys": "Offentlige nøgler"
     },
     "links": {
-      "universityEmail": "Universitets-e-mail",
-      "bookMeeting": "Book et møde med mig",
-      "messengerNote": "Jeg er meget inaktiv på Facebook og Messenger. Svar vil være efter bedste evne.",
       "pgpKey": "PGP offentlig nøgle",
       "sshKey": "SSH offentlig nøgle"
     }
   },
   "moodCat": {
     "title": "Dagens Humørkat",
-    "hover": "dømmer dig blidt",
     "refresh": "Ny kat, hvem er du?",
     "seeMore": "Se flere katte"
   },
@@ -311,7 +268,6 @@
     "spacebar": "Mellemrum"
   },
   "scrapbook": {
-    "title": "Devlog",
     "description": "Nogle udviklingslogge fra da jeg byggede dette websted.",
     "noEntries": "Ingen indlæg endnu.",
     "code": "Kode",
@@ -324,12 +280,10 @@
     "main": "main",
     "commitGraph": "Commit graf",
     "searchCommits": "Søg commits...",
-    "thisBranch": "Denne gren",
     "author": "Forfatter",
     "sha1": "SHA1",
     "message": "Besked",
     "date": "Dato",
-    "verifiedCommit": "Bekræftet commit",
     "viewCommit": "Se commit"
   },
   "chat": {
@@ -341,12 +295,9 @@
     "title": "Indstillinger",
     "theme": "Tema",
     "themeAuto": "Auto",
-    "themeLight": "Lyst tema",
-    "themeDark": "Mørkt tema",
     "stars": "Blinkende stjerner",
     "reduceMotion": "Reducer bevægelse",
     "highContrast": "Høj kontrast",
-    "dyslexiaFont": "Ordblindeskrift",
     "timezone": "Tidszone",
     "tzYours": "Din",
     "tzAuthor": "Jaremas",
@@ -358,20 +309,12 @@
     "description": "Webringe jeg er med i. Opdag flere uafhængige websider og personlige blogs.",
     "intro1": "En webring er en samling af websider lavet af ligesindede, typisk centreret omkring et emne, en æstetik eller en fælles interesse. (fra safonts webring)",
     "intro2": "Denne side er en del af disse webringe. Klik på linkene for at besøge mine naboers sider, og andre medlemmers, hvis den webring har en tilfældig-funktion. Vælg hvilken som helst ring du har lyst til!",
-    "previous": "Forrige",
-    "random": "Tilfældig",
-    "next": "Næste",
-    "previousAria": "Forrige side i {{name}}",
-    "randomAria": "Tilfældig side i {{name}}",
-    "nextAria": "Næste side i {{name}}",
     "pending": {
       "title": "Afventer godkendelse",
-      "description": "Dette er webringe jeg har ansøgt om at blive medlem af og afventer godkendelse.",
-      "badge": "Afventer"
+      "description": "Dette er webringe jeg har ansøgt om at blive medlem af og afventer godkendelse."
     }
   },
   "badges": {
-    "title": "Samling af web-badges",
     "description": "En samling af klassiske web-badges og knapper på min hjemmeside.",
     "pageTitle": "Klassisk web-badge samling",
     "pageDescription": "Jeg har samlet disse 88x31 badges for at vise, hvad jeg og denne side faktisk går op i. De er et tilbageblik til Geocities-æraen, før internettet blev fyldt med virksomheds- og AI-skrammel. Hvis du har et badge, du synes jeg skal tilføje, så bare spørg.",
@@ -387,7 +330,6 @@
     "suggestion3b": "for at gøre dem lettere at læse på skærme med høj opløsning.",
     "collectionHeading": "Badge-samling",
     "search": "Søg i badges...",
-    "filterByCategory": "Filtrer efter kategori",
     "verboseView": "Detaljeret",
     "badgeOnlyView": "Kun badge",
     "showingCount": "Viser {{count}} badges",
@@ -550,73 +492,45 @@
     "uptime": "Drift"
   },
   "keyboardShortcuts": {
-    "2048": "2048",
     "title": "Tastaturgenveje",
     "navigation": "Navigation",
-    "actions": "Handlinger",
     "close": "Luk",
-    "home": "Forside",
-    "about": "Om mig",
-    "blog": "Blog",
-    "now": "Nu",
-    "uses": "Værktøjer",
-    "contact": "Kontakt",
-    "colophon": "Kolofon",
-    "slashes": "Sideoversigt",
-    "scrapbook": "Devlog",
-    "tetris": "Tetris",
-    "cycleLanguage": "Skift sprog",
-    "cycleTheme": "Skift tema",
-    "refreshCat": "Opdatér humørkatten",
-    "openShortcuts": "Åbn tastaturgenveje",
-    "actionSearch": "Åbn Handlingssøgning",
-    "webring": "Webringe"
+    "refreshCat": "Opdatér humørkatten"
   },
   "actionSearch": {
     "2048": "Spil 2048",
     "title": "Søg handlinger",
     "placeholder": "Søg handlinger...",
     "noResults": "Ingen handlinger fundet",
-    "goTo": "Gå til side",
-    "toggleTheme": "Skift tema",
     "switchDarkMode": "Skift til mørk tilstand",
     "switchLightMode": "Skift til lys tilstand",
     "appearance": "Udseende",
     "cycleLanguage": "Skift sprog",
-    "refreshCat": "Hent en ny humørkat",
-    "playGame": "Spil et spil",
-    "viewShortcuts": "Se alle genveje",
     "pressToOpen": "Tryk på . for at åbne kommandopaletten",
     "escToClose": "ESC for at lukke",
     "fun": "Sjov",
     "games": "Spil",
     "tetris": "Spil Tetris",
-    "help": "Hjælp",
     "blog": {
       "category": "Navigér mellem blogindlæg",
       "next": "Til næste indlæg",
       "prev": "Til forrige indlæg",
       "search": "Søg i blogindlæg",
       "filterTag": "Filtrér blogindlæg",
-      "jumpToPost": "Hop til indlæg {{i}}",
       "back": "Tilbage til bloglisten"
     },
     "about": {
       "category": "Navigér i 'Om mig'-sektionerne"
     },
     "uses": {
-      "category": "Navigér i 'Jeg bruger'-sektionerne",
-      "jumpToCategory": "Hop til {{category}}"
+      "category": "Navigér i 'Jeg bruger'-sektionerne"
     },
     "now": {
-      "category": "Navigér i 'Nu'-sektionerne",
-      "jumpToCategory": "Hop til {{category}}"
+      "category": "Navigér i 'Nu'-sektionerne"
     },
     "colophon": {
-      "category": "Navigér i kolofonsektionerne",
-      "jumpToSection": "Hop til {{section}}"
-    },
-    "tools": "Værktøjer"
+      "category": "Navigér i kolofonsektionerne"
+    }
   },
   "textCounter": {
     "title": "Teksttæller",
@@ -673,17 +587,14 @@
     "items": {
       "text-counter": {
         "title": "Teksttæller",
-        "icon": "🔤",
         "description": "Tæl tegn, ord, sætninger, afsnit og anslå læse-/taletid."
       },
       "mrz": {
         "title": "MRZ-generator",
-        "icon": "🛂",
         "description": "Generer maskinlæsbare zoner (MRZ) til pas og id-kort."
       },
       "recase": {
         "title": "Tekstkonvertering",
-        "icon": "🔠",
         "description": "Konverter tekst mellem forskellige kodninger, hashes og store/små bogstaver."
       },
       "emvqr": {
@@ -719,7 +630,6 @@
     "generate": "Generer MRZ",
     "outputString": "MRZ-streng",
     "copy": "Kopiér",
-    "copied": "Kopieret!",
     "privacy": {
       "summary": "Privatliv",
       "body": "Dette værktøj kører udelukkende i din browser. Dine indtastede data sendes ikke nogen steder hen.",

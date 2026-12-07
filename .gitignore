@@ -6,6 +6,7 @@ dist/
 _site/
 .pnpm-store/
 test-results/
+*/__pycache__/*
 *.tsbuildinfo
 *.log
 .env

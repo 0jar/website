@@ -14,7 +14,7 @@
     "check": "astro check",
     "lint": "prettier --check \"src/**/*.{astro,ts,js,css}\"",
     "format": "prettier --write \"src/**/*.{astro,ts,js,css}\"",
-    "test": "pnpm check && pnpm build:fast && python3 tests/static.py"
+    "test": "python3 tests/i18n.py && pnpm check && pnpm build:fast && python3 tests/static.py"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.9",

@@ -3,8 +3,7 @@
     "title": "Zgubiłeś się",
     "description": "Nawet kot nie zna tego miejsca.",
     "button": "Wróć do domu",
-    "sitemap": "Zobacz mapę strony",
-    "enjoycat": "Skoro już się zgubiłeś, zobacz tego kota:"
+    "sitemap": "Zobacz mapę strony"
   },
   "2048": {
     "description": "Łącz płytki, dojdź do 2048!",
@@ -53,27 +52,14 @@
   },
   "language": {
     "main": "Główne języki",
-    "beta": "Języki w wersji beta",
     "other": "Inne języki",
-    "auto": "Auto (język przeglądarki)",
     "search": "Szukaj języków...",
     "en": "Angielski",
     "vi": "Wietnamski",
     "ru": "Rosyjski",
-    "et": "Estoński",
-    "da": "Duński",
-    "tr": "Turecki",
-    "zh": "Chiński",
-    "pl": "Polski",
-    "sv": "Szwedzki",
-    "fi": "Fiński",
-    "tok": "Toki Pona"
+    "et": "Estoński"
   },
   "home": {
-    "buttons": {
-      "about": "O mnie"
-    },
-    "footer": "Witaj w moim cyfrowym ogrodzie. Czuj się swobodnie, eksploruj.",
     "heading": "cześć, jestem Jarema",
     "subheading": "Student ekonomii, czasem programista, najczęściej koci opiekun.",
     "contactButton": "Skontaktuj się ze mną",
@@ -88,14 +74,12 @@
     "yourTime": "Twój czas",
     "myTime": "Mój czas",
     "viewAllWebrings": "Zobacz wszystkie webringi",
-    "checkOutSites": "Sprawdź te strony!",
-    "androidCountdown": "Android stanie się zamkniętym systemem operacyjnym za X dni"
+    "checkOutSites": "Sprawdź te strony!"
   },
   "guestbook": {
     "title": "Księga gości",
     "description": "Zostaw wpis w mojej księdze gości!",
     "socialMedia": "Nazwa użytkownika w social mediach",
-    "websiteLink": "Link do strony",
     "whereAreYouFrom": "Skąd jesteś?",
     "howDidYouGetHere": "Jak tu trafiłeś/aś?",
     "name": "Imię",
@@ -107,15 +91,11 @@
     "show": "Pokaż",
     "hide": "Ukryj",
     "message": "Wiadomość",
-    "write": "Napisz",
-    "preview": "Podgląd",
     "leaveMessage": "Zostaw wiadomość...",
-    "markdownSupported": "Obsługiwany Markdown: **pogrubienie**, *kursywa*, [link](url), `kod`, > cytat",
     "submit": "Wyślij",
     "messages": "Wiadomości",
     "noMessages": "Brak wiadomości. Bądź pierwszy!",
-    "botField": "Nie wypełniaj tego pola, jeśli jesteś człowiekiem:",
-    "nothingToPreview": "Brak podglądu"
+    "botField": "Nie wypełniaj tego pola, jeśli jesteś człowiekiem:"
   },
   "about": {
     "title": "O mnie",
@@ -125,8 +105,6 @@
     "title": "Blog",
     "description": "Myśli, refleksje i czasem narzekania. Pisane o różnych porach i w różnych nastrojach.",
     "language": "Język",
-    "languageFilter": "Filtruj według języka",
-    "tag": "Tag",
     "sort": "Sortuj wpisy",
     "category": "Kategoria",
     "noPosts": "Brak wpisów. Wpadnij później!",
@@ -136,7 +114,6 @@
     "sortReadTime": "Czas czytania",
     "sortABC": "Alfabetycznie",
     "filter": "Filtr",
-    "filterDescription": "Filtruj wpisy na blogu",
     "activeFilter": "Aktywne filtry:",
     "filterNoMatch": "Brak wpisów spełniających kryteria. Spróbuj zmienić wyszukiwanie.",
     "clearFilter": "Wyczyść wszystkie filtry",
@@ -145,7 +122,6 @@
     "catAlwaysApproves": "Kot zawsze zatwierdza, bo to ja jestem kotem :3",
     "prev": "Poprzedni wpis",
     "next": "Następny wpis",
-    "jumpToPost": "Przejdź do wpisu",
     "back": "Powrót do listy bloga",
     "showingPosts": "Wyświetlono {{current}} z {{total}} wpisów",
     "minRead": "min czytania",
@@ -158,7 +134,6 @@
     "subscribeAtom": "Subskrybuj przez Atom",
     "atomDescription": "Zasubskrybuj moje kanały Atom w swoim ulubionym czytniku, aby otrzymywać powiadomienia o nowych wpisach.",
     "availableIn": "Ta strona jest także dostępna w",
-    "comments": "Komentarze",
     "webmentions": "Wzmianki",
     "webmentionsNone": "Brak webmentions. Bądź pierwszą osobą, która odpowie!",
     "webmentionLike": "polubił(a) to",
@@ -225,7 +200,6 @@
     "categories": {
       "hardware": "Sprzęt",
       "mobile": "Mobilne",
-      "audio": "Audio",
       "os": "System & Przeglądarki",
       "development": "Programowanie",
       "email": "E-mail & Produktywność",
@@ -233,17 +207,9 @@
       "mobile_tools": "Narzędzia mobilne",
       "mapping": "Mapy",
       "gaming": "Gry",
-      "multimedia": "Multimedia",
       "design": "Projektowanie & Ilustracja",
-      "photo": "Edycja zdjęć",
       "video": "Wideo & Audio",
       "media": "Serwisy streamingowe"
-    },
-    "subsections": {
-      "design": "Projektowanie & Ilustracja",
-      "photo": "Edycja zdjęć",
-      "video": "Wideo & Audio",
-      "media": "Serwisy medialne"
     },
     "hidden": {
       "clickToReveal": "Kliknij 5 razy, by pokazać",
@@ -256,11 +222,6 @@
     "description": "Jak się ze mną skontaktować.",
     "message": "nie krępuj się. napisz cześć. albo umów się na 1:1, jeśli masz ochotę na poważnie :)",
     "disclaimer": "odpowiadam na maile. chyba. chyba że rozproszy mnie kot albo coś innego ;)",
-    "sections": {
-      "contactMe": "Skontaktuj się ze mną",
-      "socialMedia": "Moje media społecznościowe",
-      "otherPlatforms": "Jestem też tutaj"
-    },
     "sectionTitles": {
       "contactMe": "Skontaktuj się ze mną",
       "socialMedia": "Moje media społecznościowe",
@@ -268,16 +229,12 @@
       "keys": "Klucze publiczne"
     },
     "links": {
-      "universityEmail": "Mail uczelniany",
-      "bookMeeting": "Umów spotkanie ze mną",
-      "messengerNote": "Jestem bardzo nieaktywny na Facebooku i Messengerze. Odpowiadam, jak się uda.",
       "pgpKey": "Klucz publiczny PGP",
       "sshKey": "Klucz publiczny SSH"
     }
   },
   "moodCat": {
     "title": "Kot dnia",
-    "hover": "delikatnie cię ocenia",
     "refresh": "Nowy kot, kto to?",
     "seeMore": "Zobacz więcej kotów"
   },
@@ -311,7 +268,6 @@
     "spacebar": "Spacja"
   },
   "scrapbook": {
-    "title": "Devlog",
     "description": "Niektóre logi deweloperskie z czasu tworzenia tej strony.",
     "noEntries": "Brak wpisów.",
     "code": "Kod",
@@ -324,12 +280,10 @@
     "main": "main",
     "commitGraph": "Wykres commitów",
     "searchCommits": "Wyszukaj commity...",
-    "thisBranch": "Ta gałąź",
     "author": "Autor",
     "sha1": "SHA1",
     "message": "Wiadomość",
     "date": "Data",
-    "verifiedCommit": "Zweryfikowany committ",
     "viewCommit": "Zobacz committa"
   },
   "chat": {
@@ -341,12 +295,9 @@
     "title": "Ustawienia",
     "theme": "Motyw",
     "themeAuto": "Auto",
-    "themeLight": "Jasny motyw",
-    "themeDark": "Ciemny motyw",
     "stars": "Migoczące gwiazdy",
     "reduceMotion": "Ogranicz animacje",
     "highContrast": "Wysoki kontrast",
-    "dyslexiaFont": "Czcionka dla dyslektyków",
     "timezone": "Strefa czasowa",
     "tzYours": "Twoja",
     "tzAuthor": "Jaremy",
@@ -358,20 +309,12 @@
     "description": "Webringi, do których należę. Odkryj więcej niezależnych stron i blogów osobistych.",
     "intro1": "Webring to zbiór stron stworzonych przez osoby o podobnych poglądach, zazwyczaj skupionych wokół tematu, estetyki lub wspólnych zainteresowań. (z webringu safonts)",
     "intro2": "Ta strona jest częścią tych webringów. Kliknij w linki, aby odwiedzić strony moich sąsiadów oraz innych członków, jeśli dany webring ma funkcję losowania. Wybierz dowolny krąg!",
-    "previous": "Poprzednia",
-    "random": "Losowa",
-    "next": "Następna",
-    "previousAria": "Poprzednia strona w {{name}}",
-    "randomAria": "Losowa strona w {{name}}",
-    "nextAria": "Następna strona w {{name}}",
     "pending": {
       "title": "Oczekuje na zatwierdzenie",
-      "description": "To są webringi, do których aplikowałem i czekam na zatwierdzenie.",
-      "badge": "Oczekuje"
+      "description": "To są webringi, do których aplikowałem i czekam na zatwierdzenie."
     }
   },
   "badges": {
-    "title": "Kolekcja odznak webowych",
     "description": "Zbiór klasycznych odznak i przycisków używanych na mojej stronie.",
     "pageTitle": "Kolekcja klasycznych odznak",
     "pageDescription": "Zebrałem te odznaki 88x31, aby pokazać, na czym zależy mi i tej stronie. To powrót do ery Geocities, kiedy internet nie był jeszcze zalany korporacyjnym i generowanym przez AI chłamem. Jeśli masz odznakę, którą chciałbyś, żebym tu dodał, po prostu daj znać.",
@@ -387,7 +330,6 @@
     "suggestion3b": "aby były łatwiejsze do odczytania na ekranach o wysokiej rozdzielczości.",
     "collectionHeading": "Kolekcja odznak",
     "search": "Szukaj odznak...",
-    "filterByCategory": "Filtruj według kategorii",
     "verboseView": "Szczegółowy",
     "badgeOnlyView": "Tylko odznaka",
     "showingCount": "Wyświetlono {{count}} odznak",
@@ -550,73 +492,45 @@
     "uptime": "Uptime"
   },
   "keyboardShortcuts": {
-    "2048": "2048",
     "title": "Skróty klawiaturowe",
     "navigation": "Nawigacja",
-    "actions": "Akcje",
     "close": "Zamknij",
-    "home": "Strona główna",
-    "about": "O mnie",
-    "blog": "Blog",
-    "now": "Teraz",
-    "uses": "Używam",
-    "contact": "Kontakt",
-    "colophon": "Kolofon",
-    "slashes": "Mapa strony",
-    "scrapbook": "Devlog",
-    "tetris": "Tetris",
-    "cycleLanguage": "Zmień język",
-    "cycleTheme": "Zmień motyw",
-    "refreshCat": "Odśwież kota nastroju",
-    "openShortcuts": "Otwórz skróty klawiaturowe",
-    "actionSearch": "Otwórz wyszukiwarkę akcji",
-    "webring": "Webringi"
+    "refreshCat": "Odśwież kota nastroju"
   },
   "actionSearch": {
     "2048": "Zagraj w 2048",
     "title": "Szukaj akcji",
     "placeholder": "Szukaj akcji...",
     "noResults": "Nie znaleziono akcji",
-    "goTo": "Przejdź do strony",
-    "toggleTheme": "Zmień motyw",
     "switchDarkMode": "Przełącz na tryb ciemny",
     "switchLightMode": "Przełącz na tryb jasny",
     "appearance": "Wygląd",
     "cycleLanguage": "Zmień język",
-    "refreshCat": "Nowy kot nastroju",
-    "playGame": "Zagraj w grę",
-    "viewShortcuts": "Zobacz wszystkie skróty",
     "pressToOpen": "Naciśnij . aby otworzyć paletę poleceń",
     "escToClose": "ESC aby zamknąć",
     "fun": "Zabawa",
     "games": "Gry",
     "tetris": "Zagraj w Tetris",
-    "help": "Pomoc",
     "blog": {
       "category": "Nawigacja po wpisach na blogu",
       "next": "Do następnego wpisu",
       "prev": "Do poprzedniego wpisu",
       "search": "Szukaj wpisów",
       "filterTag": "Filtruj wpisy",
-      "jumpToPost": "Przejdź do wpisu {{i}}",
       "back": "Powrót do listy bloga"
     },
     "about": {
       "category": "Nawigacja po sekcjach 'O mnie'"
     },
     "uses": {
-      "category": "Nawigacja po sekcjach 'Używam'",
-      "jumpToCategory": "Przejdź do {{category}}"
+      "category": "Nawigacja po sekcjach 'Używam'"
     },
     "now": {
-      "category": "Nawigacja po sekcjach 'Teraz'",
-      "jumpToCategory": "Przejdź do {{category}}"
+      "category": "Nawigacja po sekcjach 'Teraz'"
     },
     "colophon": {
-      "category": "Nawigacja po sekcjach kolofonu",
-      "jumpToSection": "Przejdź do sekcji {{section}}"
-    },
-    "tools": "Narzędzia"
+      "category": "Nawigacja po sekcjach kolofonu"
+    }
   },
   "textCounter": {
     "title": "Licznik tekstu",
@@ -673,17 +587,14 @@
     "items": {
       "text-counter": {
         "title": "Licznik tekstu",
-        "icon": "🔤",
         "description": "Licz znaki, słowa, zdania, akapity i szacuj czas czytania/mówienia."
       },
       "mrz": {
         "title": "Generator MRZ",
-        "icon": "🛂",
         "description": "Generuj strefy MRZ dla paszportów i dowodów osobistych."
       },
       "recase": {
         "title": "Konwerter tekstu",
-        "icon": "🔠",
         "description": "Konwertuj tekst między różnymi kodowaniami, funkcjami skrótu i wielkością liter."
       },
       "emvqr": {
@@ -719,7 +630,6 @@
     "generate": "Generuj MRZ",
     "outputString": "Ciąg MRZ",
     "copy": "Kopiuj",
-    "copied": "Skopiowano!",
     "privacy": {
       "summary": "Prywatność",
       "body": "To narzędzie działa całkowicie w Twojej przeglądarce. Wprowadzone dane nie są nigdzie wysyłane.",

@@ -3,8 +3,7 @@
     "title": "Bạn đi lạc khỏi map mất rồi :))",
     "description": "Mấy con mèo cũng chẳng biết đây là đâu.",
     "button": "Quay về trang chủ",
-    "sitemap": "Xem sơ đồ trang web",
-    "enjoycat": "Trong lúc bạn đang lạc, hãy xem chú mèo này:"
+    "sitemap": "Xem sơ đồ trang web"
   },
   "2048": {
     "title": "2048",
@@ -53,27 +52,14 @@
   },
   "language": {
     "main": "Ngôn ngữ chính",
-    "beta": "Ngôn ngữ đang xây dựng",
     "other": "Ngôn ngữ khác",
-    "auto": "Tự động chọn theo ngôn ngữ trình duyệt",
     "search": "Tìm ngôn ngữ...",
     "en": "Tiếng Anh",
     "vi": "Tiếng Việt",
     "et": "Tiếng Estonia",
-    "ru": "Tiếng Nga",
-    "da": "Tiếng Đan Mạch",
-    "tr": "Tiếng Thổ Nhĩ Kỳ",
-    "zh": "Tiếng Trung",
-    "sv": "Tiếng Thụy Điển",
-    "fi": "Tiếng Phần Lan",
-    "pl": "Tiếng Ba Lan",
-    "tok": "Toki Pona"
+    "ru": "Tiếng Nga"
   },
   "home": {
-    "buttons": {
-      "about": "Về mình"
-    },
-    "footer": "Chào mừng bạn đến với trang web của mình. Cứ tự nhiên mà khám phá nhé.",
     "heading": "chào bạn, mình là Jarema",
     "subheading": "Sinh viên ngành kinh tế, thỉnh thoảng nghịch mò với code, thường xuyên nghịch xàm với mèo.",
     "contactButton": "Liên hệ mình",
@@ -88,14 +74,12 @@
     "yourTime": "Thời gian của bạn",
     "myTime": "Thời gian của mình",
     "viewAllWebrings": "Xem tất cả webring",
-    "checkOutSites": "Xem thêm các trang này nhé!",
-    "androidCountdown": "Android sẽ trở thành một hệ điều hành đóng trong X ngày"
+    "checkOutSites": "Xem thêm các trang này nhé!"
   },
   "guestbook": {
     "title": "Sổ lưu bút",
     "description": "Hãy để lại lời nhắn cho mình nhé!",
     "socialMedia": "Handle mạng xã hội",
-    "websiteLink": "Link web",
     "whereAreYouFrom": "Bạn đến từ đâu?",
     "howDidYouGetHere": "Bạn biết đến trang này qua đâu?",
     "name": "Tên",
@@ -107,15 +91,11 @@
     "show": "Hiện",
     "hide": "Ẩn",
     "message": "Lời nhắn",
-    "write": "Viết",
-    "preview": "Xem trước",
     "leaveMessage": "Để lại lời nhắn nhé...",
-    "markdownSupported": "Hỗ trợ Markdown: **in đậm**, *in nghiêng*, [liên kết](url), `mã`, > trích dẫn",
     "submit": "Gửi",
     "messages": "Lời nhắn",
     "noMessages": "Chưa có ai để lại lời nhắn. Hãy là người đầu tiên ký vào nhé!",
-    "botField": "Đừng điền vào đây nếu bạn là con người:",
-    "nothingToPreview": "Chưa có gì để xem trước"
+    "botField": "Đừng điền vào đây nếu bạn là con người:"
   },
   "about": {
     "title": "Về mình",
@@ -151,22 +131,17 @@
       "levels": {
         "native": "Tiếng mẹ đẻ",
         "c2": "C2",
-        "b2": "B2",
-        "a2": "A2",
-        "a1": "A1"
+        "b2": "B2"
       }
     },
     "timeline": {
-      "copyHash": "Sao chép hash",
-      "copyHashTitle": "Sao chép toàn bộ mã SHA"
+      "copyHash": "Sao chép hash"
     }
   },
   "blog": {
     "title": "Blog",
     "description": "Vài dòng suy nghĩ, vài lời tâm trạng, và thỉnh thoảng là vài lời kêu ca. Giờ nào cũng viết, cảm xúc nào cũng có.",
     "language": "Ngôn ngữ",
-    "languageFilter": "Lọc theo ngôn ngữ",
-    "tag": "Thẻ",
     "sort": "Sắp xếp bài",
     "category": "Thể loại",
     "noPosts": "Chưa có bài viết nào ở đây cả. Quay lại sau nhé!",
@@ -176,7 +151,6 @@
     "sortReadTime": "Theo thời gian đọc",
     "sortABC": "Theo bảng chữ cái",
     "filter": "Lọc",
-    "filterDescription": "Lọc các bài viết",
     "activeFilter": "Đang lọc theo:",
     "filterNoMatch": "Không có bài nào phù hợp với bộ lọc. Thử điều chỉnh tìm kiếm nhé!",
     "clearFilter": "Xoá tất cả bộ lọc",
@@ -185,7 +159,6 @@
     "catAlwaysApproves": "Mèo lúc nào cũng duyệt, vì mình là mèo mà :3",
     "prev": "Bài trước",
     "next": "Bài sau",
-    "jumpToPost": "Nhảy đến bài viết",
     "back": "Quay lại danh sách blog",
     "showingPosts": "Đang hiển thị {{current}} trên tổng số {{total}} bài viết",
     "minRead": "phút đọc",
@@ -198,7 +171,6 @@
     "subscribeAtom": "Đăng ký qua Atom",
     "atomDescription": "Đăng ký nguồn tin Atom của mình trên trình đọc bạn thích để nhận thông báo về bài viết mới.",
     "availableIn": "Trang này cũng được viết trong",
-    "comments": "Bình luận",
     "webmentions": "Webmention",
     "webmentionsNone": "Chưa có webmention nào. Hãy là người đầu tiên phản hồi!",
     "webmentionLike": "đã thích bài này",
@@ -265,7 +237,6 @@
     "categories": {
       "hardware": "Thiết bị",
       "mobile": "Đồ di động",
-      "audio": "Tai nghe",
       "os": "Hệ điều hành & Trình duyệt",
       "development": "Lập trình",
       "email": "Ứng dụng hiệu suất",
@@ -273,15 +244,7 @@
       "mobile_tools": "Táy máy tò mò với điện thoại",
       "mapping": "Bản đồ",
       "gaming": "Trò chơi",
-      "multimedia": "Đa phương tiện",
       "design": "Thiết kế & Vẽ",
-      "photo": "Chỉnh sửa ảnh",
-      "video": "Video & Âm thanh",
-      "media": "Các dịch vụ phương tiện"
-    },
-    "subsections": {
-      "design": "Thiết kế & Vẽ",
-      "photo": "Chỉnh sửa ảnh",
       "video": "Video & Âm thanh",
       "media": "Các dịch vụ phương tiện"
     },
@@ -296,11 +259,6 @@
     "description": "Các phương thức liên lạc với mình.",
     "message": "đừng ngại mình, hãy vào chào một câu nhé. hoặc cũng có thể đặt lịch 1:1 nếu bạn muốn chuyên nghiệp tí =))",
     "disclaimer": "mình có trả lời email nha. ờm, chắc thế. trừ khi mình bị mèo hay gì đó làm phân tâm thôi :v",
-    "sections": {
-      "contactMe": "Liên hệ với mình",
-      "socialMedia": "Mình trên mạng xã hội",
-      "otherPlatforms": "Mình trên các nền tảng khác"
-    },
     "sectionTitles": {
       "contactMe": "Liên hệ với mình",
       "socialMedia": "Mình trên mạng xã hội",
@@ -308,16 +266,12 @@
       "keys": "Khoá công khai"
     },
     "links": {
-      "universityEmail": "Email học viện",
-      "bookMeeting": "Đặt lịch 1:1 với mình",
-      "messengerNote": "Mình khá ít hoạt động trên Facebook và Messenger. Mình không thể đảm bảo được sẽ trả lời nhanh nếu bạn nhắn tin qua đây.",
       "pgpKey": "Khóa công khai PGP",
       "sshKey": "Khóa công khai SSH"
     }
   },
   "moodCat": {
     "title": "Mèo của hôm nay",
-    "hover": "mèo âm thầm phán xét bạn",
     "refresh": "Cho xem mèo mới đi",
     "seeMore": "Xem thêm mèo khác"
   },
@@ -351,7 +305,6 @@
     "spacebar": "Phím cách"
   },
   "scrapbook": {
-    "title": "Devlog",
     "description": "Một vài nhật ký phát triển khi tôi tạo ra trang web này.",
     "noEntries": "Chưa có mục nào.",
     "code": "Mã nguồn",
@@ -364,12 +317,10 @@
     "main": "main",
     "commitGraph": "Biểu đồ commit",
     "searchCommits": "Tìm kiếm commit...",
-    "thisBranch": "Nhánh này",
     "author": "Tác giả",
     "sha1": "SHA1",
     "message": "Thông điệp",
     "date": "Ngày",
-    "verifiedCommit": "Commit đã xác minh",
     "viewCommit": "Xem commit"
   },
   "chat": {
@@ -381,12 +332,9 @@
     "title": "Cài đặt",
     "theme": "Giao diện",
     "themeAuto": "Tự động",
-    "themeLight": "Giao diện sáng",
-    "themeDark": "Giao diện tối",
     "stars": "Sao lấp lánh",
     "reduceMotion": "Giảm chuyển động",
     "highContrast": "Tương phản cao",
-    "dyslexiaFont": "Phông chữ cho người khó đọc",
     "timezone": "Múi giờ",
     "tzYours": "Của bạn",
     "tzAuthor": "Của Jarema",
@@ -398,20 +346,12 @@
     "description": "Các webring mình đang tham gia. Khám phá thêm những website và blog cá nhân khác nhé.",
     "intro1": "Webring là tập hợp các trang web được tạo bởi những người cùng chí hướng, thường xoay quanh một chủ đề, gu thẩm mỹ hoặc sở thích chung. (từ safonts webring)",
     "intro2": "Trang web này là một phần của các webring dưới đây. Nhấn vào link để ghé thăm nhà hàng xóm của mình, hoặc các thành viên khác nếu webring đó có chức năng random. Cứ chọn bất kỳ vòng nào bạn thích nha!",
-    "previous": "Trước",
-    "random": "Ngẫu nhiên",
-    "next": "Sau",
-    "previousAria": "Trang trước trong {{name}}",
-    "randomAria": "Trang ngẫu nhiên trong {{name}}",
-    "nextAria": "Trang sau trong {{name}}",
     "pending": {
       "title": "Đang chờ duyệt",
-      "description": "Những webring mình đã đăng ký tham gia và đang chờ phê duyệt.",
-      "badge": "Chờ duyệt"
+      "description": "Những webring mình đã đăng ký tham gia và đang chờ phê duyệt."
     }
   },
   "badges": {
-    "title": "Bộ sưu tập huy hiệu web",
     "description": "Một bộ sưu tập các huy hiệu và nút web cổ điển được sử dụng trên website của mình.",
     "pageTitle": "Bộ sưu tập huy hiệu web cổ điển",
     "pageDescription": "Mình đã sưu tập những huy hiệu 88x31 này để thể hiện những gì mình và trang web này thực sự quan tâm. Chúng được tạo nên từ thời kỳ Geocities, hồi đó internet chưa bị ngập tràn bởi những cái AI slop. Nếu bạn có một huy hiệu muốn mình thêm vào đây, cứ ới mình nhé.",
@@ -427,7 +367,6 @@
     "suggestion3b": "để dễ đọc hơn trên các màn hình độ phân giải cao.",
     "collectionHeading": "Bộ sưu tập huy hiệu",
     "search": "Tìm huy hiệu...",
-    "filterByCategory": "Lọc theo danh mục",
     "verboseView": "Chi tiết",
     "badgeOnlyView": "Chỉ hiện huy hiệu",
     "showingCount": "Đang hiện {{count}} huy hiệu",
@@ -590,73 +529,45 @@
     "uptime": "Trạng thái hoạt động"
   },
   "keyboardShortcuts": {
-    "2048": "2048",
     "title": "Phím tắt",
     "navigation": "Điều hướng",
-    "actions": "Hành động",
     "close": "Đóng",
-    "home": "Trang chủ",
-    "about": "Giới thiệu",
-    "blog": "Blog",
-    "now": "Hiện tại",
-    "uses": "Công cụ",
-    "contact": "Liên hệ",
-    "colophon": "Thông tin",
-    "slashes": "Sơ đồ trang web",
-    "scrapbook": "Devlog",
-    "tetris": "Tetris",
-    "cycleLanguage": "Chuyển đổi ngôn ngữ",
-    "cycleTheme": "Chuyển đổi chủ đề",
-    "refreshCat": "Thay đổi ảnh mèo",
-    "openShortcuts": "Mở bảng phím tắt",
-    "actionSearch": "Mở thanh tìm kiếm",
-    "webring": "Webrings"
+    "refreshCat": "Thay đổi ảnh mèo"
   },
   "actionSearch": {
     "2048": "Chơi 2048",
     "title": "Tìm kiếm hành động",
     "placeholder": "Gõ để tìm hành động...",
     "noResults": "Không tìm thấy hành động nào",
-    "goTo": "Chuyển đến trang",
-    "toggleTheme": "Chuyển đổi chủ đề",
     "switchDarkMode": "Chuyển sang chế độ tối",
     "switchLightMode": "Chuyển sang chế độ sáng",
     "appearance": "Giao diện",
     "cycleLanguage": "Chuyển đổi ngôn ngữ",
-    "refreshCat": "Xem mèo mới",
-    "playGame": "Chơi trò chơi",
-    "viewShortcuts": "Xem toàn bộ phím tắt",
     "pressToOpen": "Nhấn . để mở thanh tìm kiếm",
     "escToClose": "Nhấn ESC để thoát",
     "fun": "Chơi vui",
     "games": "Trò chơi",
     "tetris": "Chơi Tetris",
-    "help": "Trợ giúp",
     "blog": {
       "category": "Điều hướng qua các bài viết",
       "next": "Đến bài viết tiếp theo",
       "prev": "Đến bài viết trước",
       "search": "Tìm kiếm bài viết",
       "filterTag": "Lọc bài viết",
-      "jumpToPost": "Đi tới bài viết số {{i}}",
       "back": "Quay lại danh sách bài viết"
     },
     "about": {
       "category": "Điều hướng qua các phần giới thiệu"
     },
     "uses": {
-      "category": "Điều hướng qua các phần công cụ",
-      "jumpToCategory": "Đi đến mục {{category}}"
+      "category": "Điều hướng qua các phần công cụ"
     },
     "now": {
-      "category": "Điều hướng qua các phần",
-      "jumpToCategory": "Đi đến mục {{category}}"
+      "category": "Điều hướng qua các phần"
     },
     "colophon": {
-      "category": "Điều hướng qua các phần thông tin",
-      "jumpToSection": "Đi đến phần {{section}}"
-    },
-    "tools": "Công cụ"
+      "category": "Điều hướng qua các phần thông tin"
+    }
   },
   "textCounter": {
     "title": "Công cụ đếm văn bản",
@@ -745,7 +656,6 @@
     "generate": "Tạo QR",
     "outputString": "Chuỗi QR",
     "copy": "Sao chép",
-    "copied": "Đã sao chép!",
     "privacy": {
       "summary": "Thông tin về quyền riêng tư",
       "body": "Công cụ này chạy hoàn toàn trong trình duyệt. Thông tin ngân hàng của bạn không được gửi đi bất cứ đâu.",
@@ -779,7 +689,6 @@
     "generate": "Tạo MRZ",
     "outputString": "Chuỗi MRZ",
     "copy": "Sao chép",
-    "copied": "Đã sao chép!",
     "privacy": {
       "summary": "Thông tin về quyền riêng tư",
       "body": "Công cụ này chạy hoàn toàn trong trình duyệt. Thông tin bạn nhập không được gửi đi bất cứ đâu.",
