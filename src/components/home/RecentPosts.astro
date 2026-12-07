@@ -28,7 +28,7 @@ const posts = (await getPublishedPosts()).slice(0, 3);
         <article class="py-4 group">
           <a href={postPath(post, lang)} class="block">
             <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
-              <h3 class="font-semibold text-lg group-hover:text-primary group-hover:translate-x-1 transition-all line-clamp-1">{post.data.title}</h3>
+              <h3 class="font-semibold text-base group-hover:text-primary group-hover:translate-x-1 transition-all line-clamp-1">{post.data.title}</h3>
               <div class="flex items-center gap-2 text-xs text-muted-foreground shrink-0">
                 <time datetime={post.data.date.toISOString()} data-date={post.data.date.toISOString()}>
                   {formatDate(post.data.date, lang, dateLong)}

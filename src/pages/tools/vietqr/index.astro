@@ -7,7 +7,7 @@ import { t } from "@/i18n";
 const lang = Astro.locals.lang;
 const tl = (key: string) => t(lang, `vietqr.${key}`);
 const controlCls = "mt-1 w-full px-3 py-2 text-sm rounded-md border bg-background text-foreground";
-const btnCls = "w-full sm:w-auto py-2 px-6 rounded-md font-medium transition-colors bg-primary text-primary-foreground hover:bg-primary/90";
+const btnCls = "w-full sm:w-auto py-2 px-6 text-sm rounded-md font-medium transition-colors bg-primary text-primary-foreground hover:bg-primary/90";
 
 const bankBins = [
   "970436:Vietcombank",

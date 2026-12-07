@@ -24,7 +24,11 @@ const tools = Object.keys(import.meta.glob("./**/index.astro"))
           tools.map((slug) => (
             <a href={localePath(lang, `/tools/${slug}/`)} class="group flex items-baseline justify-between gap-4 py-4">
               <div class="flex-1 min-w-0">
-                <T key={`tools.items.${slug}.title`} tag="h2" class="text-lg font-semibold group-hover:text-primary group-hover:translate-x-1 transition-all" />
+                <T
+                  key={`tools.items.${slug}.title`}
+                  tag="h2"
+                  class="text-base font-semibold group-hover:text-primary group-hover:translate-x-1 transition-all"
+                />
                 <T key={`tools.items.${slug}.description`} tag="p" class="text-muted-foreground text-sm mt-1" />
               </div>
               <span class="text-xs font-monaspice text-muted-foreground shrink-0">/tools/{slug}/</span>

@@ -136,7 +136,7 @@ const feedLangEntries = Object.entries(languageNames).filter(([code]) => code ==
                   <T key={label} class="sr-only sm:not-sr-only" />
                 </summary>
                 <div class="absolute right-0 top-full mt-2 w-72 p-4 bg-popover border rounded-xl shadow-[0_4px_0_0_hsl(var(--border)/0.55),0_12px_24px_-8px_rgba(0,0,0,0.3)] z-50">
-                  <T key={titleKey} tag="p" class="font-medium mb-3" />
+                  <T key={titleKey} tag="p" class="text-base font-semibold mb-3" />
                   <div class="space-y-3">
                     <div class="flex items-center justify-between">
                       <T key="blog.allPosts" class="text-sm font-medium" />
@@ -180,11 +180,16 @@ const feedLangEntries = Object.entries(languageNames).filter(([code]) => code ==
           <div class="relative flex-1 min-w-40">
             <label for="blog-search" class="sr-only"><T key="blog.search" /></label>
             <Icon name="search" size={16} class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-            <input type="search" id="blog-search" placeholder={serverT(lang, "blog.search")} class="w-full pl-10 pr-4 py-2 border rounded-lg bg-background" />
+            <input
+              type="search"
+              id="blog-search"
+              placeholder={serverT(lang, "blog.search")}
+              class="w-full pl-10 pr-4 py-2 text-sm border rounded-lg bg-background"
+            />
           </div>
 
           <label for="sort-select" class="sr-only"><T key="blog.sort" /></label>
-          <select id="sort-select" class="px-3 py-2 border rounded-lg bg-background min-w-[150px]">
+          <select id="sort-select" class="px-3 py-2 text-sm border rounded-lg bg-background min-w-[150px]">
             <option value="newest">{serverT(lang, "blog.sortNew")}</option>
             <option value="oldest">{serverT(lang, "blog.sortOld")}</option>
             <option value="readingTime">{serverT(lang, "blog.sortReadTime")}</option>
@@ -196,7 +201,7 @@ const feedLangEntries = Object.entries(languageNames).filter(([code]) => code ==
             type="button"
             aria-controls="filter-panel"
             aria-expanded="false"
-            class="flex items-center gap-2 px-3 py-2 border rounded-lg shadow-[0_2px_0_0_hsl(var(--border))] active:translate-y-[1px] active:shadow-none hover:border-primary/60 hover:bg-accent transition-all"
+            class="flex items-center gap-2 px-3 py-2 text-sm border rounded-lg shadow-[0_2px_0_0_hsl(var(--border))] active:translate-y-[1px] active:shadow-none hover:border-primary/60 hover:bg-accent transition-all"
           >
             <Icon name="filter" size={16} />
             <T key="blog.filter" />
@@ -334,17 +339,17 @@ const feedLangEntries = Object.entries(languageNames).filter(([code]) => code ==
       {
         posts.length === 0 && (
           <div class="text-center py-12">
-            <T key="blog.noPosts" tag="p" class="text-muted-foreground" />
+            <T key="blog.noPosts" tag="p" class="text-sm text-muted-foreground" />
           </div>
         )
       }
 
       <div id="no-results" class="hidden text-center py-12 border-y border-dashed">
-        <T key="blog.filterNoMatch" tag="p" id="no-results-default" class="text-muted-foreground" />
-        <p id="no-results-cat" class="hidden text-muted-foreground">
+        <T key="blog.filterNoMatch" tag="p" id="no-results-default" class="text-sm text-muted-foreground" />
+        <p id="no-results-cat" class="hidden text-sm text-muted-foreground">
           <Icon name="cat" size={20} class="inline-block mr-1.5 -mt-0.5 text-primary" /><T key="blog.catAlwaysApproves" />
         </p>
-        <button id="reset-filters-empty" type="button" class="mt-2 text-primary hover:underline">
+        <button id="reset-filters-empty" type="button" class="mt-2 text-sm text-primary hover:underline">
           <T key="blog.clearFilter" />
         </button>
       </div>

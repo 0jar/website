@@ -43,11 +43,11 @@ const controlCls = "mt-1 h-9 w-full px-3 text-sm rounded-[10px] border bg-backgr
         </fieldset>
 
         <div class="flex gap-3 grow">
-          <label class="text-xs text-muted-foreground grow">
+          <label class="text-sm font-medium grow">
             <T key="textCounter.speed.readingWpm" />
             <input id="wpm-read" type="number" min="1" max="9999" value="225" readonly class:list={[controlCls, "tabular-nums read-only:opacity-60"]} />
           </label>
-          <label class="text-xs text-muted-foreground grow">
+          <label class="text-sm font-medium grow">
             <T key="textCounter.speed.speakingWpm" />
             <input id="wpm-speak" type="number" min="1" max="9999" value="145" readonly class:list={[controlCls, "tabular-nums read-only:opacity-60"]} />
           </label>

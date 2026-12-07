@@ -28,7 +28,7 @@ const controls = [
   <div class="container mx-auto px-4 py-8">
     <div class="max-w-4xl mx-auto">
       <header class="text-center mb-8">
-        <T key="2048.title" tag="h1" class="text-4xl md:text-5xl font-bold mb-4" />
+        <T key="2048.title" tag="h1" class="text-4xl font-bold mb-4" />
         <T key="2048.description" tag="p" class="text-lg text-muted-foreground max-w-2xl mx-auto" />
       </header>
 
@@ -74,16 +74,16 @@ const controls = [
               role="status"
               class="hidden absolute inset-0 flex flex-col items-center justify-center bg-background/80 backdrop-blur-sm rounded-lg animate-fade-in z-10"
             >
-              <T key="2048.youWin" tag="h2" class="text-2xl md:text-3xl font-bold mb-3 text-green-500" />
-              <p class="text-base md:text-lg mb-4"><T key="2048.currentScore" />: <span id="g2048-win-score" class="font-bold">0</span></p>
+              <T key="2048.youWin" tag="h2" class="text-2xl font-bold mb-3 text-green-500" />
+              <p class="text-base mb-4"><T key="2048.currentScore" />: <span id="g2048-win-score" class="font-bold">0</span></p>
               <div class="flex gap-3">
-                <button id="g2048-continue" type="button" class="px-4 py-2 border rounded-lg hover:bg-muted transition-colors font-medium">
+                <button id="g2048-continue" type="button" class="px-4 py-2 border rounded-lg hover:bg-muted transition-colors text-sm font-medium">
                   <T key="2048.keepPlaying" />
                 </button>
                 <button
                   data-2048-reset
                   type="button"
-                  class="px-6 py-2 bg-primary text-primary-foreground rounded-lg font-bold hover:bg-primary/95 dark:hover:bg-primary/90 transition-colors"
+                  class="px-6 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-bold hover:bg-primary/95 dark:hover:bg-primary/90 transition-colors"
                 >
                   <T key="2048.newGame" />
                 </button>
@@ -95,12 +95,12 @@ const controls = [
               role="status"
               class="hidden absolute inset-0 flex flex-col items-center justify-center bg-background/80 backdrop-blur-sm rounded-lg animate-fade-in z-10"
             >
-              <T key="2048.gameOver" tag="h2" class="text-2xl md:text-3xl font-bold mb-3 text-red-500" />
-              <p class="text-base md:text-lg mb-4"><T key="2048.finalScore" />: <span id="g2048-over-score" class="font-bold">0</span></p>
+              <T key="2048.gameOver" tag="h2" class="text-2xl font-bold mb-3 text-red-500" />
+              <p class="text-base mb-4"><T key="2048.finalScore" />: <span id="g2048-over-score" class="font-bold">0</span></p>
               <button
                 data-2048-reset
                 type="button"
-                class="px-6 py-2 bg-primary text-primary-foreground rounded-lg font-bold hover:bg-primary/95 dark:hover:bg-primary/90 transition-colors"
+                class="px-6 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-bold hover:bg-primary/95 dark:hover:bg-primary/90 transition-colors"
               >
                 <T key="2048.tryAgain" />
               </button>
@@ -134,7 +134,7 @@ const controls = [
               id="g2048-undo"
               type="button"
               disabled
-              class="flex-1 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/95 dark:hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 font-medium"
+              class="flex-1 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/95 dark:hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-sm font-medium"
             >
               <Icon name="undo" size={16} />
               <T key="2048.undo" />
@@ -142,7 +142,7 @@ const controls = [
             <button
               data-2048-reset
               type="button"
-              class="flex-1 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/95 dark:hover:bg-primary/90 transition-colors flex items-center justify-center gap-2 font-medium"
+              class="flex-1 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/95 dark:hover:bg-primary/90 transition-colors flex items-center justify-center gap-2 text-sm font-medium"
             >
               <Icon name="refresh-cw" size={16} />
               <T key="2048.newGame" />
@@ -151,12 +151,12 @@ const controls = [
         </div>
 
         <aside class="bg-card border rounded-lg p-6 w-full max-w-md">
-          <T key="2048.howToPlay" tag="h2" class="text-xl font-bold mb-3" />
+          <T key="2048.howToPlay" tag="h2" class="text-lg font-bold mb-3" />
           <div class="space-y-2.5 text-sm text-muted-foreground">
             {[1, 2, 3, 4].map((num) => <T key={`2048.instructions${num}`} tag="p" />)}
           </div>
 
-          <T key="2048.controls" tag="h3" class="text-lg font-bold mt-6 mb-3" />
+          <T key="2048.controls" tag="h3" class="text-base font-semibold mt-6 mb-3" />
           <ul class="space-y-2 text-sm">
             {
               controls.map(({ keys, key }) => (

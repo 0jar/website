@@ -26,8 +26,8 @@ const coverClass = "w-11 h-11 rounded-md flex-shrink-0 object-cover";
         </div>
         <div class="flex items-center gap-3">
           {item.image && <img src={item.image} alt="" class={coverClass} loading="lazy" decoding="async" />}
-          <div class="min-w-0 break-words">
-            <p class:list={[compact && "text-sm", item.contentSecondary && "font-medium"]}>{pickLocalized(item.content, lang)}</p>
+          <div class:list={["min-w-0 break-words", compact && "text-sm"]}>
+            <p class:list={[item.contentSecondary && "font-medium"]}>{pickLocalized(item.content, lang)}</p>
             {item.contentSecondary && <p class="text-sm text-muted-foreground">{pickLocalized(item.contentSecondary, lang)}</p>}
           </div>
         </div>
@@ -47,9 +47,9 @@ const coverClass = "w-11 h-11 rounded-md flex-shrink-0 object-cover";
     </div>
     <div class="flex items-center gap-3">
       <img alt="" class={coverClass} loading="lazy" decoding="async" />
-      <div class="min-w-0 break-words">
+      <div class:list={["min-w-0 break-words", compact && "text-sm"]}>
         <a target="_blank" rel="noopener noreferrer" class="font-medium hover:text-primary hover:underline"></a>
-        <p class="text-sm text-muted-foreground"></p>
+        <p data-artist class="text-sm text-muted-foreground"></p>
       </div>
     </div>
   </article>
@@ -69,11 +69,17 @@ const coverClass = "w-11 h-11 rounded-md flex-shrink-0 object-cover";
     const tpl = document.querySelector<HTMLTemplateElement>("#librefm-card")!;
     const card = tpl.content.firstElementChild!.cloneNode(true) as HTMLElement;
     const link = card.querySelector("a")!;
-    link.textContent = track.title;
-    if (track.url) link.href = track.url;
-    else link.replaceWith(track.title);
+    if (track.url) {
+      link.textContent = track.title;
+      link.href = track.url;
+    } else {
+      const title = document.createElement("p");
+      title.className = "font-medium";
+      title.textContent = track.title;
+      link.replaceWith(title);
+    }
 
-    card.querySelector("p")!.textContent = track.artist;
+    card.querySelector("[data-artist]")!.textContent = track.artist;
     const image = card.querySelector("img")!;
     if (track.image) image.src = track.image;
     else image.remove();
