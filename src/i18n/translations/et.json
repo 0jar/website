@@ -6,10 +6,10 @@
     "sitemap": "Vaata saidikaarti"
   },
   "2048": {
-    "description": "Ühenda klotsid, jõua 2048-ni!",
+    "description": "Liida samad ruudud kokku, kuni saad kätte 2048.",
     "score": "Skoor",
     "best": "Parim",
-    "gameOver": "Mäng läbi!",
+    "gameOver": "Mäng läbi",
     "finalScore": "Lõppskoor",
     "tryAgain": "Proovi uuesti",
     "youWin": "Sa võidad!",
@@ -17,18 +17,18 @@
     "keepPlaying": "Jätka mängimist",
     "newGame": "Uus mäng",
     "howToPlay": "Mängujuhend",
-    "instructions1": "Kasuta nooleklahve või WASD-i klotside liigutamiseks. Kui kaks sama numbriga klotsi puutuvad kokku, ühinevad nad üheks!",
-    "instructions2": "Pärast igat käiku ilmub uus klots (kas 2 või 4).",
-    "instructions3": "Loo klots numbriga 2048, et mäng võita!",
+    "instructions1": "Liiguta ruute nooleklahvide või WASD-ga. Kaks sama numbriga ruutu sulavad üheks.",
+    "instructions2": "Iga käik viskab lauale uue 2 või 4.",
+    "instructions3": "Võitmiseks saa kokku 2048 ruut.",
     "controls": "Juhtimiselemendid",
     "moveLeft": "Liiguta vasakule",
     "moveRight": "Liiguta paremale",
     "moveUp": "Liiguta üles",
     "moveDown": "Liiguta alla",
-    "touchInstructions": "Mobiilseadmetes kasuta ekraanil olevaid nuppe.",
+    "touchInstructions": "Telefonis kasuta lihtsalt laua all olevaid nuppe.",
     "undo": "Võta tagasi",
     "title": "2048",
-    "instructions4": "Pärast 2048 saavutamist võid jätkata mängimist, et saada veelgi suurem skoor."
+    "instructions4": "Kui 2048 on käes, saad ikka edasi mängida ja suuremat skoori püüda."
   },
   "nav": {
     "home": "Avaleht",
@@ -47,7 +47,7 @@
     "tools": "Tööriistad "
   },
   "languageNotice": {
-    "message": "Selle keele tõlked on veel pooleli. Osa sisust võib olla puudulik või puudu.",
+    "message": "Eestikeelne tõlge on veel pooleli, nii et mõni koht võib puududa või inglise keeles olla.",
     "dismiss": "Sule"
   },
   "language": {
@@ -78,7 +78,7 @@
   },
   "guestbook": {
     "title": "Külalisraamat",
-    "description": "Jäta mulle sõnum!",
+    "description": "Kirjuta külalisteraamatusse, ütle tere või jäta siia mis iganes pähe tuleb.",
     "socialMedia": "Sotsiaalmeedia kasutajanimi",
     "whereAreYouFrom": "Kust sa pärit oled?",
     "howDidYouGetHere": "Kust sa selle lehe leidsid?",
@@ -87,19 +87,19 @@
     "website": "Veebisait",
     "optional": "(valikuline)",
     "optionalEmail": "(valikuline, ei avaldata)",
-    "additionalInfo": "Lisainfo (sotsiaalmeedia, asukoht jne)",
+    "additionalInfo": "Valikuline lisainfo",
     "show": "Näita",
     "hide": "Peida",
     "message": "Sõnum",
-    "leaveMessage": "Jäta sõnum...",
+    "leaveMessage": "Kirjuta midagi...",
     "submit": "Saada",
     "messages": "Sõnumid",
-    "noMessages": "Keegi pole veel kirjutanud. Ole esimene!",
+    "noMessages": "Siin pole veel midagi. Sa võid olla esimene :D",
     "botField": "Ära täida seda välja, kui oled inimene:"
   },
   "about": {
     "title": "Minust",
-    "description": "Lugu sellest, kes ma olen, kust ma tulen, mis on mu kirg ja mille poole ma püüdlen."
+    "description": "Põhifaktid minust ühel bento-tahvlil."
   },
   "blog": {
     "title": "Blogi",
@@ -107,7 +107,7 @@
     "language": "Keel",
     "sort": "Sorteeri postitusi",
     "category": "Kategooria",
-    "noPosts": "Blogipostitusi veel pole. Vaata varsti uuesti!",
+    "noPosts": "Pole veel midagi postitanud. Anna natuke aega.",
     "search": "Otsi postitusi...",
     "sortNew": "Kuupäeva järgi (uuemad ees)",
     "sortOld": "Kuupäeva järgi (vanimad ees)",
@@ -115,7 +115,7 @@
     "sortABC": "Tähestikuline järjestus (A-Z)",
     "filter": "Filtrid",
     "activeFilter": "Aktiivsed filtrid:",
-    "filterNoMatch": "Sinu filtrid ei andnud tulemusi. Proovi mõnd filtrit muuta või eemaldada.",
+    "filterNoMatch": "Ükski postitus ei sobi nende filtritega. Proovi paar tükki maha võtta.",
     "clearFilter": "Tühjenda kõik filtrid",
     "mood": "Meeleolu",
     "cat": "Kassi heakskiit",
@@ -129,13 +129,13 @@
     "subscribeRSS": "Telli RSS-i kaudu",
     "allPosts": "Kõigi postituste voog",
     "languageFeeds": "Keelepõhised vood",
-    "rssDescription": "Telli minu RSS-vood oma lemmiklugejas, et saada teavitusi uutest postitustest.",
+    "rssDescription": "Viska need oma lemmik-RSS-lugejasse, kui tahad, et mu uued postitused sinna jõuaksid.",
     "atom": "Atomi voog",
     "subscribeAtom": "Telli Atomi kaudu",
-    "atomDescription": "Telli minu Atomi vood oma lemmiklugejas, et saada teavitusi uutest postitustest.",
-    "availableIn": "Lehte saab lugeda ka keeltes",
+    "atomDescription": "Viska need oma lemmiklugejasse, kui eelistad RSS-ile Atomit.",
+    "availableIn": "Saadaval ka keeles",
     "webmentions": "Veebiviited",
-    "webmentionsNone": "Veebiviiteid veel pole. Ole esimene, kes vastab!",
+    "webmentionsNone": "Webmentioneid pole veel. Keegi pole sellele veel linkinud.",
     "webmentionLike": "meeldis see",
     "webmentionRepost": "jagas seda",
     "webmentionReply": "vastas",
@@ -182,7 +182,7 @@
     "description": "Mida ma praegu teen, millest mõtlen ja millele keskendun.",
     "lastUpdated": "Viimati uuendatud",
     "whatIsNow": "Mis on /now leht?",
-    "whatIsNowDescription": "Now-leht on leht isiklikul veebisaidil, mis ütleb teile, millele inimene hetkel, täna või väga hiljuti keskendub. Rohkem infot leiate aadressil",
+    "whatIsNowDescription": "/now-leht on kiire ülevaade sellest, millega keegi viimasel ajal tegelikult tegeleb. Rohkem ideest aadressil",
     "categories": {
       "reading": "Lugemine",
       "coding": "Kodeerimine",
@@ -195,8 +195,8 @@
   },
   "uses": {
     "title": "Kasutused",
-    "description": "Kõik asjad, mida ma iga päev kasutan. Sarnaselt",
-    "websiteDescription": "lehele, mis kogub teiste kasutatavaid asju.",
+    "description": "Asjad, mida ma igapäevaselt kasutan. Üleval ka lehel",
+    "websiteDescription": "kus inimesed oma tööriistu jagavad.",
     "categories": {
       "hardware": "Riistvara",
       "mobile": "Mobiil",
@@ -219,9 +219,9 @@
   },
   "contact": {
     "title": "Kontakt",
-    "description": "Võimalused minuga ühendust võtta ja ühendust luua.",
-    "message": "ära ole häbelik. ütle tere. või broneeri 1:1, kui tunned end professionaalselt :)",
-    "disclaimer": "vastan meilidele küll. tõenäoliselt. kui mind just mõni lind vms ei hauta",
+    "description": "Kust mind leiab ja kuidas minuga ühendust saada.",
+    "message": "ära ole häbelik. ütle tere või broneeri 1:1, kui tuju professionaalne on :d",
+    "disclaimer": "vastan meilidele küll, ilmselt. kui just mõni kass mind ära ei sega vms idk",
     "sectionTitles": {
       "contactMe": "Võtke minuga ühendust",
       "socialMedia": "Mina sotsiaalmeedias",
@@ -240,7 +240,7 @@
   },
   "tetris": {
     "title": "Tetris",
-    "description": "Klassikaline kukkuvate klotside ja kaduvate ridade mäng",
+    "description": "Kukkuvad klotsid, kaduvad read, vana hea Tetris.",
     "gameInfo": "Mängu info",
     "score": "Skoor",
     "level": "Tase",
@@ -268,7 +268,7 @@
     "spacebar": "Tühik"
   },
   "scrapbook": {
-    "description": "Mõned arenduslogid sellest ajast, kui ma seda lehte ehitasin.",
+    "description": "Arendusmärkmed sellest, kuidas ma seda saiti ehitasin ja nokitsesin.",
     "noEntries": "Sissekandeid veel pole.",
     "code": "Kood",
     "issues": "Probleemid",
@@ -288,8 +288,8 @@
   },
   "chat": {
     "title": "Avalik vestlus",
-    "description": "Jäta julgelt sõnum.",
-    "noscript": "Vestlus nõuab, et JavaScript oleks lubatud."
+    "description": "Viska sõnum ja ütle tere.",
+    "noscript": "See jututuba vajab laadimiseks JavaScripti."
   },
   "settings": {
     "title": "Seaded",
@@ -306,35 +306,35 @@
   },
   "webrings": {
     "title": "Veebiringid",
-    "description": "Veebiringid, kuhu ma kuulun. Avasta rohkem iseseisvaid veebilehti ja isiklikke blogisid.",
-    "intro1": "Veebiring on sarnaselt mõtlevate inimeste loodud veebilehtede kogumik, mis on tavaliselt koondunud mingi teema, esteetika või ühise huvi ümber. (safonts veebiringilt)",
-    "intro2": "See veebileht on osa neist veebiringidest. Klõpsa linkidel, et külastada mu naabrite lehti, ja teisi liikmeid, kui sellel ringil on juhuslikkuse funktsioon. Vali milline tahes ring!",
+    "description": "Veebiringid, kus see sait sees on, pluss muid isiklikke lehti, mida tasub klõpsida.",
+    "intro1": "Veebiring on sarnaselt mõtlevate inimeste lehtede kamp, tavaliselt mõne ühise teema, esteetika või huvi ümber.",
+    "intro2": "See sait on allolevates ringides. Klõpsa läbi, et mu naabreid vaadata, või vajuta juhuslikku, kui ringil see olemas on.",
     "pending": {
       "title": "Ootel kinnitust",
-      "description": "Need on veebiringid, millega ma olen liitumiseks kandideerinud ja ootan kinnitust."
+      "description": "Ringid, kuhu olen kandideerinud ja kust veel vastust ootan."
     }
   },
   "badges": {
-    "description": "Klassikaliste veebimärkide ja nuppude kogu, mida kasutan oma veebilehel.",
+    "description": "88x31 veebimärgid ja nupud, mis ma kokku olen kogunud.",
     "pageTitle": "Klassikaline veebimärkide kogu",
     "pageDescription": "Olen kogunud need 88x31 märgid, et näidata, millest mina ja see leht tegelikult hoolime. Need on tagasivaade Geocities'i ajastule, kui internet oli vähem täis korporatiivset ja tehisintellekti saasta. Kui sul on märk, mida sooviksid siia lisada, anna mulle lihtsalt teada.",
     "myBadgeTitle": "Minu märk (klõpsa laiendamiseks)",
     "myBadgeIntro": "Kasuta seda märki minu veebilehele viitamiseks:",
-    "hotlinkUrl": "Püsilink:",
+    "hotlinkUrl": "Hotlinkimine on täiesti okei! Siin on URL:",
     "htmlCodeTitle": "HTML-kood",
-    "embeddingSuggestionsTitle": "Soovitused vistutamiseks",
+    "embeddingSuggestionsTitle": "Nõuanded lisamiseks",
     "suggestion1": "Kasuta",
-    "suggestion1b": "oma CSS-is, et säilitada pikselkunsti stiil.",
-    "suggestion2": "Viita otse minu avalehele aadressil",
-    "suggestion3": "Märk on 88x31 pikslit, kahekordista oma HTML-is laius ja kõrgus mõõtudeni",
-    "suggestion3b": "et teha need kõrge resolutsiooniga ekraanidel paremini loetavaks.",
+    "suggestion1b": "oma CSS-is, et pikslikunst terav püsiks.",
+    "suggestion2": "Lingi nupp minu avalehele aadressil",
+    "suggestion3": "Nupp on 88x31, nii et kahekordista see HTML-is mõõdule",
+    "suggestion3b": "et see püsiks kõrge resolutsiooniga ekraanidel loetav.",
     "collectionHeading": "Märkide kogu",
     "search": "Otsi märke...",
     "verboseView": "Üksikasjalik",
     "badgeOnlyView": "Ainult märk",
     "showingCount": "Kuvatud {{count}} märki",
     "showingFiltered": "Kuvatud {{filtered}} märki {{total}}-st",
-    "noResults": "Otsingukriteeriumidele vastavaid märke ei leitud",
+    "noResults": "Ükski märk ei vasta sellele otsingule.",
     "categories": {
       "all": "Kõik",
       "personal": "Isiklik",
@@ -348,7 +348,7 @@
   },
   "brand": {
     "pageTitle": "Bränd",
-    "pageDescription": "Visuaalne identiteet ja brändielemendid. Kasuta neid, kui soovid sellele saidile viidata või linkida.",
+    "pageDescription": "Minu logo, värvid, fondid ja nupp. Võta mida vaja, kui sellele saidile lingid või seda mainid.",
     "name": {
       "title": "Nimi",
       "nameLabel": "Nimi",
@@ -359,8 +359,8 @@
       "title": "Logo",
       "faceOnly": "Ainult nägu",
       "faceAndBody": "Nägu ja keha",
-      "dimensions1": "384×384px (või selle kordsed)",
-      "dimensions2": "512×512px (või selle kordsed)",
+      "dimensions1": "384x384px (või selle kordsed)",
+      "dimensions2": "512x512px (või selle kordsed)",
       "formats": {
         "png": "PNG",
         "svg": "SVG"
@@ -444,7 +444,7 @@
     "source": "Vaata lähtekoodi Codebergis",
     "technology": {
       "title": "Kuidas sait on tehtud",
-      "build": "Astro teeb lehtedest staatilise HTML-i. Enamiku kujundusest teeb Tailwind ning mängud töötavad TypeScripti ja Preacti abil. Blogi saad lugeda ka siis, kui JavaScript on välja lülitatud. Tetrisega nii hästi ei lähe.",
+      "build": "Astro ehitab lehed staatiliseks HTML-iks. Tailwind teeb suurema osa stiilist ning puhas TypeScript veab mänge ja tööriistu. Blogi saad lugeda ka ilma JavaScriptita, kuigi Tetris sellega muidugi kaugele ei jõua.",
       "history": "Esimene versioon jooksis WordPressil ühe tasuta majutaja juures, mis oli natuke … noh. Siis tulid Carrd, Astro ja mõneks ajaks Next.js. Toppisin isiklikule kodulehele nii palju arhitektuuri, et leht ise ka ei teadnud, mida sellega peale hakata. 2026. aasta aprillis läksin 5. versiooniga Astro juurde tagasi. Lõpuks tahtsin vist ikkagi lihtsalt lõbu pärast paar rida kirjutada ja veebi panna.",
       "hosting": "Põhisait on Netlifys, varusait aadressil z.is-a.dev on Vercelis ja Neocitiesis on ka üks lihtsam koopia. Cloudflare haldab DNS-i ja vahendab põhidomeeni liiklust. See, et saan terve saidi mujale kolida, on üks peamisi põhjusi, miks mulle meeldib seda nii ehitada.",
       "migration": "Kuidas ma Astro juurde tagasi kolisin"
@@ -478,7 +478,7 @@
       "body": "Kood on AGPL-i versiooni 3 või hilisema versiooni all. Minu tekstid ja muu enda loodud sisu on CC BY 4.0 litsentsiga. Kui mu tööd kasutad, palun viita mulle ja lisa link algallikale. Teiste autorite kirjatüüpidele, kursoritele, märkidele ja piltidele kehtivad nende enda tingimused.",
       "fonts": "Kirjatüüpide litsentsid",
       "cursors": "Kursorite autorid",
-      "badges": "88×31 märgid ja nende allikad"
+      "badges": "88x31 märgid ja nende allikad"
     },
     "inspiration": {
       "title": "Kust ma idee sain",
@@ -534,8 +534,8 @@
   },
   "textCounter": {
     "title": "Tekstiloendur",
-    "description": "Loenda tähemärke, sõnu, lauseid, lõike ning arvuta lugemis-/kõneaeg.",
-    "placeholder": "Alusta kirjutamist või kleebi oma tekst siia...",
+    "description": "Loenda tähemärke, sõnu, lauseid ja lõike ning hinda lugemis- ja kõneaega.",
+    "placeholder": "Kirjuta või kleebi oma tekst siia...",
     "clear": "Puhasta",
     "stats": {
       "characters": "Tähemärgid",
@@ -565,37 +565,37 @@
       "custom": "Kohandatud",
       "readingWpm": "Lugemine (sõna minutis)",
       "speakingWpm": "Rääkimine (sõna minutis)",
-      "englishDefaultsWarning": "Aja hindajad kasutavad praegu ingliskeelseid vaikekiirusi. Lülitu valikule \"Kohandatud\" et sisestada täpsed väärtused."
+      "englishDefaultsWarning": "Ajaennustused kasutavad praegu inglise keele vaikekiirusi. Lülitu \"Kohandatud\" peale, kui tahad ise WPM-i paika panna."
     },
     "advanced": {
       "title": "Täpsemad seaded",
       "disableWords": "Keela sõnade loendamine",
-      "disableWordsDesc": "Logograafiliste ja braahmi keelte puhul ei eralda tühikud sõnu.",
+      "disableWordsDesc": "Logograafiliste ja braahmi kirjade jaoks, kus tühikud sõnu ei eralda.",
       "newlineAsParagraph": "Käsitle iga rida lõiguna",
-      "newlineAsParagraphDesc": "Loenda üksikuid reavahetusi lõiguvahedena selle asemel et nõuda tühje ridu. Ridade loendur peidetakse."
+      "newlineAsParagraphDesc": "Loenda iga reavahetust uue lõiguna, ilma tühje ridu nõudmata. See peidab ridade loenduri."
     },
     "privacy": {
-      "summary": "Privaatsusteave",
-      "body": "See tööriist töötab täielikult sinu brauseris. Sa võid internetiühenduse katkestada ja see töötab ikka, sinu teksti ei saadeta kunagi kuhugi.",
-      "technicalLabel": "Tehniline kontroll:",
-      "technical": "Kontrollimiseks ava brauseri DevTools (F12) → vahekaart Network, seejärel kirjuta tekstikasti ja veendu, et pärast lehe laadimist ei tehta ühtegi päringut."
+      "summary": "Privaatsus",
+      "body": "Kõik töötab lokaalselt sinu brauseris. Lülita Wi-Fi välja ja see töötab ikka, sinu tekst ei lahku lehelt kunagi.",
+      "technicalLabel": "Kuidas kontrollida:",
+      "technical": "Ava DevTools (F12) → Network, kirjuta midagi sisse ja näed, et pärast lehe laadimist ei lähe välja ühtegi päringut."
     }
   },
   "tools": {
     "title": "Tööriistad",
-    "description": "Mõned käepärased utiliidid. Sest ma ei leidnud ühtegi mis oleks minu vajadustele vastanud.",
+    "description": "Väikesed tööriistad, mis ma ise tegin, sest ei leidnud ühtegi, mis töötaks nii nagu tahtsin.",
     "items": {
       "text-counter": {
         "title": "Tekstiloendur",
-        "description": "Loenda tähemärke, sõnu, lauseid, lõike ja hinda lugemis-/kõneaega."
+        "description": "Loenda tähemärke, sõnu, lauseid ja lõike ning hinda lugemis- ja kõneaega."
       },
       "mrz": {
         "title": "MRZ generaator",
-        "description": "Genereeri masinloetavaid tsoone passidele ja ID-kaartidele."
+        "description": "Loo masinloetavaid tsoone (MRZ) passidele ja ID-kaartidele."
       },
       "recase": {
         "title": "Teksti teisendaja",
-        "description": "Teisenda teksti erinevate kodeeringute, räsifunktsioonide ja tähesuuruste vahel."
+        "description": "Teisenda teksti tähesuuruste, kodeeringute ja räside vahel."
       },
       "emvqr": {
         "title": "EMV QR-generaator",
@@ -605,11 +605,11 @@
   },
   "slashes": {
     "title": "Kaldkriipsud",
-    "description": "Nimekiri kõikidest selle saidi pealehtedest."
+    "description": "Kõik selle saidi pealehed."
   },
   "mrz": {
     "title": "MRZ generaator",
-    "description": "Genereeri ICAO Doc 9303 nõuetele vastavaid masinloetavaid tsoone (MRZ) isikut tõendavatele dokumentidele.",
+    "description": "Loo ICAO Doc 9303 masinloetavaid tsoone passidele ja ID-kaartidele.",
     "docType": "Dokumendi tüüp",
     "td1": "ID-kaart (TD1)",
     "td2": "ID-kaart (TD2)",
@@ -632,17 +632,17 @@
     "copy": "Kopeeri",
     "privacy": {
       "summary": "Privaatsus",
-      "body": "See tööriist töötab täielikult sinu brauseris. Sisestatud andmeid ei saadeta kuhugi.",
-      "technicalLabel": "Tehniline info:",
-      "technical": "Kinnitamiseks ava brauseri DevTools (F12) → Võrgu (Network) vahekaart, genereeri MRZ ja veendu, et päringuid ei tehta."
+      "body": "Töötab täielikult sinu brauseris. Ükski sisestatud asi ei lahku sinu seadmest.",
+      "technicalLabel": "Kuidas kontrollida:",
+      "technical": "Ava DevTools (F12) → Network, loo MRZ ja näed, et välja ei lähe ühtegi päringut."
     },
     "errors": {
-      "exceeds": "Väärtus ületab maksimaalse pikkuse"
+      "exceeds": "Väärtus on pikem, kui see väli lubab"
     }
   },
   "recase": {
     "title": "Teksti teisendaja",
-    "description": "Teisenda teksti erinevate tähesuuruste, kodeeringute ja räsifunktsioonide vahel. Töötab täielikult sinu brauseris.",
+    "description": "Teisenda teksti tähesuuruste, kodeeringute ja räside vahel. Töötab täielikult sinu brauseris.",
     "input": "Sisendtekst",
     "output": "Väljundtekst",
     "copy": "Kopeeri",

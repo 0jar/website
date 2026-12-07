@@ -6,26 +6,26 @@
     "sitemap": "䀡疏圖張䇼"
   },
   "2048": {
-    "description": "Kết hợp các ô để đạt đến số 2048",
+    "description": "Gộp mấy ô giống nhau cho tới khi ra 2048.",
     "score": "點",
     "best": "最高",
-    "gameOver": "Trò chơi kết thúc!",
-    "finalScore": "點最終",
+    "gameOver": "Hết nước đi rồi",
+    "finalScore": "Điểm cuối",
     "tryAgain": "Chơi lại",
-    "youWin": "伴㐌勝！",
+    "youWin": "Thắng rồi!",
     "currentScore": "Điểm hiện tại",
-    "keepPlaying": "Tiếp tục chơi",
-    "newGame": "Chơi ván mới",
+    "keepPlaying": "Chơi tiếp",
+    "newGame": "Ván mới",
     "howToPlay": "Cách chơi",
-    "instructions1": "Sử dụng phím mũi tên hoặc WASD để di chuyển các ô. Khi hai ô có cùng số được gộp vào nhau, chúng sẽ kết hợp thành số tổng của hai số đó.",
-    "instructions2": "Sau mỗi lượt di chuyển, một ô mới (số 2 hoặc 4) xuất hiện.",
-    "instructions3": "Hãy tạo một ô với số 2048 để thắng trò chơi nhé!",
+    "instructions1": "Dùng phím mũi tên hoặc WASD để đẩy các ô. Hai ô cùng số chạm nhau sẽ gộp thành một.",
+    "instructions2": "Mỗi nước đi sẽ hiện thêm một ô 2 hoặc 4 mới.",
+    "instructions3": "Ghép được ô 2048 là thắng.",
     "controls": "Điều khiển",
-    "moveLeft": "Di chuyển sang trái",
-    "moveRight": "Di chuyển sang phải",
-    "moveUp": "Di chuyển lên",
-    "moveDown": "Di chuyển xuống",
-    "touchInstructions": "Trên điện thoại, hãy sử dụng các nút điều khiển ở trên màn hình.",
+    "moveLeft": "Sang trái",
+    "moveRight": "Sang phải",
+    "moveUp": "Lên trên",
+    "moveDown": "Xuống dưới",
+    "touchInstructions": "Trên điện thoại thì dùng mấy nút bên dưới bảng nhé.",
     "undo": "Hoàn tác"
   },
   "nav": {
@@ -71,38 +71,38 @@
   },
   "guestbook": {
     "title": "數留筆",
-    "description": "唉抵吏唎𠴍𥪝數留筆𧵑𨉟唲！"
+    "description": "Ghé qua thì ký sổ lưu bút, chào một câu hay nhắn gì đó cũng được nha."
   },
   "about": {
     "title": "介紹"
   },
   "blog": {
     "title": "Blog",
-    "description": "𠄧𣳔推擬、𠄧唎心狀、吧請倘𱺵𠄧唎叫歌。𣇞𱜢拱曰、感觸𱜢拱固。",
+    "description": "Vài dòng suy nghĩ, vài lời tâm trạng và thỉnh thoảng là vài lời kêu ca. Giờ nào cũng viết, cảm xúc nào cũng có.",
     "language": "言語",
     "sort": "𢯛攝排",
     "category": "體類",
-    "noPosts": "𣗓固排曰𱜢於低哿。𢮿吏𢖖󠄁唲！",
-    "search": "尋檢排曰…",
+    "noPosts": "Chưa đăng bài nào cả. Đợi mình chút nhé.",
+    "search": "Tìm bài viết...",
     "sortNew": "㵋一𠓀",
     "sortOld": "𫇰一𠓀",
     "sortReadTime": "蹺時間讀",
     "sortABC": "蹺次序𡨸𡣨",
     "filter": "漉",
     "activeFilter": "當漉蹺：",
-    "filterNoMatch": "空固排曰𱜢符合貝部漉。調整尋檢唲！",
-    "clearFilter": "毀悉哿部漉",
+    "filterNoMatch": "Không có bài nào khớp mấy bộ lọc đó. Thử bỏ bớt vài cái xem.",
+    "clearFilter": "Xóa hết bộ lọc",
     "mood": "心狀",
-    "cat": "得貓批閱",
+    "cat": "Được mèo duyệt",
     "catAlwaysApproves": "貓𣇞𱜢拱批閱、爲𨉟𱺵貓𦓡 :3",
     "prev": "排曰𠓀",
     "next": "排曰𢖖󠄁",
     "back": "𢮿吏名冊 blog",
-    "showingPosts": "當顯示{{current}}𨑗總數{{total}}排曰",
+    "showingPosts": "Đang hiện {{current}} trên {{total}} bài",
     "minRead": "丿讀",
-    "availableIn": "排曰尼拱得曰𥪝",
+    "availableIn": "Trang này còn có bản",
     "webmentions": "Webmention",
-    "webmentionsNone": "𣗓固 webmention 𡳰。㐌𦓡𠊛頭先反𩈘！",
+    "webmentionsNone": "Chưa có webmention nào. Chưa thấy ai nhắc tới bài này cả.",
     "webmentionLike": "㐌適排尼",
     "webmentionRepost": "㐌𢯢𠚢𡀰排尼",
     "webmentionReply": "㐌𢀈𡀰",
@@ -112,7 +112,7 @@
   },
   "now": {
     "title": "現在",
-    "description": "仍役𨉟當𫜵、當擬、吧當吟。",
+    "description": "Những thứ mình đang làm, đang nghĩ và đang ngâm dạo này.",
     "lastUpdated": "及日㵋一𠓨",
     "categories": {
       "reading": "當讀",
@@ -126,8 +126,8 @@
   },
   "uses": {
     "title": "工具",
-    "description": "綜合𤗆工具𨉟使用行𣈜。張䇼尼𥙩感興自",
-    "websiteDescription": "張䇼坭𤗆𠊛𢺹𢩿仍工具𣱆使用行𣈜𥪝工役拱如𠁀常。",
+    "description": "Mấy thứ mình dùng hàng ngày. Cũng có mặt trên",
+    "websiteDescription": "ở đó mọi người khoe đồ nghề của họ.",
     "categories": {
       "hardware": "設備",
       "mobile": "移動",
@@ -145,7 +145,7 @@
   },
   "contact": {
     "title": "聯繫",
-    "description": "各方式聯絡貝𨉟。",
+    "description": "Chỗ để tìm mình và cách liên lạc với mình.",
     "message": "揨礙𨉟、唉𠓨嘲自然唲。或拱固体撻曆𭉑𥢆裊伴㦖專業子 =))",
     "disclaimer": "𨉟固㨋𠳒伊𩄲唲。𫫡、固𨤰丕。 除欺𨉟被貓咍之妬𫜵分心催 :v",
     "sectionTitles": {
@@ -166,7 +166,7 @@
   },
   "tetris": {
     "title": "Tetris",
-    "description": "𠻀𨔈攝形古典𮇜連貝歲苴𧵑別包世系。",
+    "description": "Xếp gạch, ăn hàng, vẫn là Tetris như mọi khi thôi.",
     "gameInfo": "通信幔𨔈",
     "score": "點數",
     "level": "級度",
@@ -224,35 +224,35 @@
   },
   "webrings": {
     "title": "Webring",
-    "description": "各 webring 𨉟當參加。勘破添仍 website 吧 blog 個人恪唲。",
-    "intro1": "Webring 𱺵集合各張䇼得造𤳸仍𠊛共志向、常搓𨒺𠬠主題、㘗審美或所適鍾。（自 safonts webring）",
-    "intro2": "張䇼尼𱺵𠬠份𧵑各 webring 𨑜低。扨𠓨 link 抵踦㖭茹行𥯎𧵑𨉟、或各成員恪裊 webring 妬固職能 random。據譔不期𤥑𱜢伴 thích nha!",
+    "description": "Mấy webring trang này đang tham gia, kèm theo nhiều trang cá nhân khác đáng ghé thử.",
+    "intro1": "Webring (tạm dịch: vòng các trang web) là tập hợp các trang web của những người cùng sở thích hay chí hướng, thường xoay quanh một chủ đề hoặc gu thẩm mỹ hay ý tưởng chung.",
+    "intro2": "Trang này nằm trong mấy vòng web dưới đây. Bấm qua xem nhà hàng xóm của mình, hoặc xem ngẫu nhiên một trang nếu vòng đó có hỗ trợ.",
     "pending": {
       "title": "當䟻閱",
-      "description": "仍 webring 𨉟㐌登記參加吧當䟻批閱。"
+      "description": "Mấy webring mình đã đăng ký và vẫn đang chờ họ trả lời."
     }
   },
   "badges": {
-    "description": "𠬠部搜集各徽號吧𨨷䇼古典得使用𨑗 website 𧵑𨉟。",
+    "description": "Mấy cái huy hiệu và nút web 88x31 mình gom về.",
     "pageTitle": "部搜集徽號䇼古典",
     "pageDescription": "𨉟㐌搜集仍徽號 88x31 尼抵體現仍之𨉟吧張䇼尼寔事關心。衆得造𢧚自時期 Geocities、咴妬印絲涅𣗓被汲𣼼𤳸仍內容 AI slop。裊伴固𠬠徽號㦖𨉟添𠓨低、據噫𨉟唲。",
     "myBadgeTitle": "徽號𧵑𨉟（𢶸抵𢲫㢅）",
     "myBadgeIntro": "用徽號尼抵引 link 𧗱 website 𧵑𨉟：",
-    "hotlinkUrl": "URL hotlink:",
+    "hotlinkUrl": "Bạn có thể link trực tiếp cũng không sao cả đâu! URL Hotlink đây:",
     "htmlCodeTitle": "Code HTML",
-    "embeddingSuggestionsTitle": "㨳意欺𣴛 code",
-    "suggestion1": "使用",
-    "suggestion1b": "𥪝 CSS 𧵑伴抵𡨺元風格 pixel art.",
-    "suggestion2": "Link 直接𧗱張主𧵑𨉟在",
-    "suggestion3": "徽號固戟𡱩 88x31 pixel, 唉因對朝㢅吧朝高𥪝 HTML 𬨠",
-    "suggestion3b": "抵易讀欣𨑗各幔形度分解高。",
+    "embeddingSuggestionsTitle": "Mẹo khi nhúng",
+    "suggestion1": "Thêm",
+    "suggestion1b": "vào CSS để giữ nét pixel art cho sắc.",
+    "suggestion2": "Hãy trỏ nút này về trang chủ của mình tại",
+    "suggestion3": "Huy hiệu gốc cỡ 88x31, nên nhân đôi trong HTML lên",
+    "suggestion3b": "cho dễ nhìn trên màn hình độ phân giải cao nhé.",
     "collectionHeading": "部搜集徽號䇼",
     "search": "尋徽號…",
     "verboseView": "枝節",
     "badgeOnlyView": "只現徽號",
     "showingCount": "當顯示 {{count}} 徽號",
     "showingFiltered": "當顯示 {{filtered}} 𨑗總數 {{total}} 徽號",
-    "noResults": "空尋𧡊徽號𱜢𨨤貝尋檢",
+    "noResults": "Không có huy hiệu nào khớp với từ khóa đó.",
     "categories": {
       "all": "悉哿",
       "personal": "個人",
@@ -266,7 +266,7 @@
   },
   "brand": {
     "pageTitle": "部認面",
-    "pageDescription": "部認面𧵑張䇼𧵑𨉟。唉使用𠇍丐尼裊伴㦖𠯅𦤾或引 link 𬧐張尼唲。",
+    "pageDescription": "Logo, màu sắc, phông chữ và huy hiệu của trang này. Cứ lấy cái nào bạn cần nếu muốn nhắc tới hay dẫn link về đây.",
     "name": {
       "title": "𠸜",
       "nameLabel": "𠸜",
@@ -277,8 +277,8 @@
       "title": "Logo",
       "faceOnly": "Chỉ mặt",
       "faceAndBody": "Mặt và thân trên",
-      "dimensions1": "384×384px （或倍數𫰅或𡮈欣𧵑伮調得）",
-      "dimensions2": "512×512px （或倍數𫰅或𡮈欣𧵑伮調得）",
+      "dimensions1": "384x384px (hoặc bội số to hoặc nhỏ hơn của nó đều được)",
+      "dimensions2": "512x512px (hoặc bội số to hoặc nhỏ hơn của nó đều được)",
       "formats": {
         "png": "PNG",
         "svg": "SVG"
@@ -356,13 +356,13 @@
   "colophon": {
     "title": "通信張䇼",
     "description": "Mình làm trang này thế nào và viết bài bằng gì.",
-    "intro": "Mình đăng ký tên miền vào cuối năm 2023, rồi chẳng hiểu sao từ một trang cá nhân đơn giản lại thành chỗ để viết về kinh tế và đăng mèo. Cứ thấy chỗ nào có thể làm cho ngon hơn một chút là mình lại nghịch nghịch sửa. Mà chuyện đó xảy ra suốt.",
+    "intro": "Mình đăng ký tên miền vào cuối năm 2023, rồi chẳng hiểu sao từ một trang cá nhân đơn giản lại thành chỗ để viết về kinh tế và đăng mèo. Cứ thấy chỗ nào có thể làm cho ngon hơn một chút là mình lại nghịch sửa. Mà chuyện đó xảy ra suốt.",
     "source": "Xem mã nguồn trên Codeberg",
     "technology": {
       "title": "Mình dựng trang thế nào",
-      "build": "Astro dựng các trang thành HTML tĩnh. Tailwind lo phần lớn giao diện, còn chút TypeScript với Preact lo phần trò chơi. Tắt JavaScript vẫn đọc blog được, chứ chơi Tetris thì không ổn lắm.",
+      "build": "Astro dựng các trang thành HTML tĩnh. Tailwind lo phần lớn giao diện, còn TypeScript thuần lo phần trò chơi và công cụ. Tắt JavaScript vẫn đọc blog bình thường, chứ chơi Tetris thì chắc hơi khó.",
       "history": "Bản đầu tiên là WordPress trên một cái hosting miễn phí hơi ba chấm. Rồi tới Carrd, Astro, xong có một thời dùng Next.js, dạo đó mình nhét nhiều thứ vào trang đến mức nó chẳng biết dùng vào đâu. Mình quay lại Astro với bản thứ 5 hồi tháng 4 năm 2026. Hoá ra cuối cùng mình cũng chỉ chủ yếu muốn viết vài dòng rồi đăng lên mạng cho vui thôi.",
-      "hosting": "Trang chính chạy trên Netlify, bản dự phòng ở z.is-a.dev chạy trên Vercel, và còn có một bản sao đơn giản hơn trên Neocities. Cloudflare lo DNS và làm proxy cho tên miền chính. Bê nguyên cái trang đi chỗ khác được là một trong những lý do chính mình thích làm theo cách này.",
+      "hosting": "Trang chính chạy trên Netlify, bản dự phòng ở z.is-a.dev chạy trên Vercel và còn có một bản sao đơn giản hơn trên Neocities. Cloudflare lo DNS và làm proxy cho tên miền chính. Bê nguyên cái trang đi chỗ khác được là một trong những lý do chính mình thích làm theo cách này.",
       "migration": "Mình quay lại Astro như thế nào"
     },
     "writing": {
@@ -394,7 +394,7 @@
       "body": "Mã nguồn dùng AGPL phiên bản 3 trở lên. Bài viết và nội dung khác do mình làm dùng CC BY 4.0. Nếu dùng lại thì ghi tên mình và dẫn link về bản gốc nhé. Phông chữ, con trỏ, badge và hình ảnh của người khác vẫn theo điều khoản riêng của họ.",
       "fonts": "Giấy phép phông chữ",
       "cursors": "Tác giả bộ con trỏ",
-      "badges": "Badge 88×31 và nguồn"
+      "badges": "Badge 88x31 và nguồn"
     },
     "inspiration": {
       "title": "Mình mượn ý tưởng từ đâu",

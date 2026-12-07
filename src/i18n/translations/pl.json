@@ -6,10 +6,10 @@
     "sitemap": "Zobacz mapę strony"
   },
   "2048": {
-    "description": "Łącz płytki, dojdź do 2048!",
+    "description": "Łącz takie same kafelki, aż dobijesz do 2048.",
     "score": "Wynik",
     "best": "Rekord",
-    "gameOver": "Koniec gry!",
+    "gameOver": "Koniec gry",
     "finalScore": "Końcowy wynik",
     "tryAgain": "Spróbuj ponownie",
     "youWin": "Wygrałeś!",
@@ -17,18 +17,18 @@
     "keepPlaying": "Graj dalej",
     "newGame": "Nowa gra",
     "howToPlay": "Jak grać",
-    "instructions1": "Użyj strzałek lub WASD, by przesuwać płytki. Gdy dwie płytki z tą samą liczbą się zetkną, łączą się w jedną!",
-    "instructions2": "Po każdym ruchu pojawia się nowa płytka (2 lub 4).",
-    "instructions3": "Stwórz płytkę z liczbą 2048, by wygrać!",
+    "instructions1": "Przesuwaj kafelki strzałkami albo WASD. Dwa kafelki z tą samą liczbą łączą się w jeden.",
+    "instructions2": "Po każdym ruchu na planszy pojawia się nowa 2 albo 4.",
+    "instructions3": "Złóż kafelek 2048, żeby wygrać.",
     "controls": "Sterowanie",
     "moveLeft": "W lewo",
     "moveRight": "W prawo",
     "moveUp": "W górę",
     "moveDown": "W dół",
-    "touchInstructions": "Na telefonie użyj przycisków na ekranie.",
+    "touchInstructions": "Na telefonie użyj przycisków pod planszą.",
     "undo": "Cofnij",
     "title": "2048",
-    "instructions4": "Po zdobyciu 2048, możesz kontynuować grę, aby osiągnąć jeszcze wyższe wyniki!"
+    "instructions4": "Po zdobyciu 2048 możesz grać dalej i bić wyższy wynik."
   },
   "nav": {
     "home": "Strona główna",
@@ -47,7 +47,7 @@
     "tools": "Narzędzia"
   },
   "languageNotice": {
-    "message": "Tłumaczenie na ten język jest w trakcie tworzenia. Niektóre treści mogą być niekompletne lub brakujące.",
+    "message": "Polskie tłumaczenie wciąż powstaje, więc niektóre fragmenty mogą być niepełne albo nadal po angielsku.",
     "dismiss": "Zamknij"
   },
   "language": {
@@ -78,7 +78,7 @@
   },
   "guestbook": {
     "title": "Księga gości",
-    "description": "Zostaw wpis w mojej księdze gości!",
+    "description": "Wpisz się do księgi gości, przywitaj się albo wrzuć cokolwiek chodzi ci po głowie.",
     "socialMedia": "Nazwa użytkownika w social mediach",
     "whereAreYouFrom": "Skąd jesteś?",
     "howDidYouGetHere": "Jak tu trafiłeś/aś?",
@@ -87,19 +87,19 @@
     "website": "Strona internetowa",
     "optional": "(opcjonalnie)",
     "optionalEmail": "(opcjonalnie, nie zostanie opublikowany)",
-    "additionalInfo": "Dodatkowe informacje (social media, lokalizacja itp.)",
+    "additionalInfo": "Dodatkowe opcjonalne pola",
     "show": "Pokaż",
     "hide": "Ukryj",
     "message": "Wiadomość",
-    "leaveMessage": "Zostaw wiadomość...",
+    "leaveMessage": "Napisz coś...",
     "submit": "Wyślij",
     "messages": "Wiadomości",
-    "noMessages": "Brak wiadomości. Bądź pierwszy!",
+    "noMessages": "Nic tu jeszcze nie ma. Możesz być pierwszy :D",
     "botField": "Nie wypełniaj tego pola, jeśli jesteś człowiekiem:"
   },
   "about": {
     "title": "O mnie",
-    "description": "Historia o tym, kim jestem, skąd pochodzę, jaka jest moja pasja i do czego dążę."
+    "description": "Podstawowe fakty o mnie, ułożone w bento."
   },
   "blog": {
     "title": "Blog",
@@ -107,7 +107,7 @@
     "language": "Język",
     "sort": "Sortuj wpisy",
     "category": "Kategoria",
-    "noPosts": "Brak wpisów. Wpadnij później!",
+    "noPosts": "Jeszcze nic nie wrzuciłem. Daj mi chwilę.",
     "search": "Szukaj wpisów...",
     "sortNew": "Najnowsze najpierw",
     "sortOld": "Najstarsze najpierw",
@@ -115,7 +115,7 @@
     "sortABC": "Alfabetycznie",
     "filter": "Filtr",
     "activeFilter": "Aktywne filtry:",
-    "filterNoMatch": "Brak wpisów spełniających kryteria. Spróbuj zmienić wyszukiwanie.",
+    "filterNoMatch": "Nic nie pasuje do tych filtrów. Spróbuj kilka wyczyścić.",
     "clearFilter": "Wyczyść wszystkie filtry",
     "mood": "Nastrój",
     "cat": "Zatwierdzone przez kota",
@@ -129,13 +129,13 @@
     "subscribeRSS": "Subskrybuj przez RSS",
     "allPosts": "Kanał wszystkich wpisów",
     "languageFeeds": "Kanały dla poszczególnych języków",
-    "rssDescription": "Zasubskrybuj moje kanały RSS w swoim ulubionym czytniku, aby otrzymywać powiadomienia o nowych wpisach.",
+    "rssDescription": "Wrzuć to do ulubionego czytnika RSS, jeśli chcesz, żeby moje nowe wpisy tam wpadały.",
     "atom": "Kanał Atom",
     "subscribeAtom": "Subskrybuj przez Atom",
-    "atomDescription": "Zasubskrybuj moje kanały Atom w swoim ulubionym czytniku, aby otrzymywać powiadomienia o nowych wpisach.",
-    "availableIn": "Ta strona jest także dostępna w",
+    "atomDescription": "Wrzuć to do ulubionego czytnika, jeśli wolisz Atom zamiast RSS.",
+    "availableIn": "Dostępne też po",
     "webmentions": "Wzmianki",
-    "webmentionsNone": "Brak webmentions. Bądź pierwszą osobą, która odpowie!",
+    "webmentionsNone": "Jeszcze żadnych webmentions. Nikt na razie tego nie podlinkował.",
     "webmentionLike": "polubił(a) to",
     "webmentionRepost": "udostępnił(a) to",
     "webmentionReply": "odpowiedział(a)",
@@ -182,7 +182,7 @@
     "description": "Czym się zajmuję, o czym myślę i na czym się skupiam w tej chwili.",
     "lastUpdated": "Ostatnia aktualizacja",
     "whatIsNow": "Czym jest strona /now?",
-    "whatIsNowDescription": "Strona /now to podstrona na osobistej stronie internetowej, która informuje, na czym dana osoba skupia się w obecnej chwili, dniu lub w ostatnim czasie. Więcej informacji znajdziesz na",
+    "whatIsNowDescription": "Strona /now to szybki rzut oka na to, czym ktoś faktycznie zajmuje się ostatnio. Więcej o tym pomyśle na",
     "categories": {
       "reading": "Czytam",
       "coding": "Koduję",
@@ -195,8 +195,8 @@
   },
   "uses": {
     "title": "Używam",
-    "description": "Wszystko, czego używam na co dzień. Zainspirowane przez",
-    "websiteDescription": "stronę, gdzie ludzie dzielą się tym, czego używają.",
+    "description": "Rzeczy, których używam na co dzień. Też na",
+    "websiteDescription": "ludzie wrzucają tam swoje setupy.",
     "categories": {
       "hardware": "Sprzęt",
       "mobile": "Mobilne",
@@ -219,9 +219,9 @@
   },
   "contact": {
     "title": "Kontakt",
-    "description": "Jak się ze mną skontaktować.",
-    "message": "nie krępuj się. napisz cześć. albo umów się na 1:1, jeśli masz ochotę na poważnie :)",
-    "disclaimer": "odpowiadam na maile. chyba. chyba że rozproszy mnie kot albo coś innego ;)",
+    "description": "Gdzie mnie znaleźć i jak się odezwać.",
+    "message": "nie krępuj się. napisz cześć albo umów 1:1, jeśli masz ochotę na poważnie :d",
+    "disclaimer": "odpowiadam na maile, chyba. o ile nie rozproszy mnie kot albo coś, idk",
     "sectionTitles": {
       "contactMe": "Skontaktuj się ze mną",
       "socialMedia": "Moje media społecznościowe",
@@ -240,7 +240,7 @@
   },
   "tetris": {
     "title": "Tetris",
-    "description": "Klasyczna gra z opadającymi klockami i znikającymi liniami",
+    "description": "Spadające klocki, znikające linie, stary dobry Tetris.",
     "gameInfo": "Informacje o grze",
     "score": "Wynik",
     "level": "Poziom",
@@ -268,7 +268,7 @@
     "spacebar": "Spacja"
   },
   "scrapbook": {
-    "description": "Niektóre logi deweloperskie z czasu tworzenia tej strony.",
+    "description": "Notatki z budowania i dłubania przy tej stronie.",
     "noEntries": "Brak wpisów.",
     "code": "Kod",
     "issues": "Zgłoszenia",
@@ -288,8 +288,8 @@
   },
   "chat": {
     "title": "Czat publiczny",
-    "description": "Śmiało, zostaw wiadomość.",
-    "noscript": "Czat wymaga włączonego JavaScriptu."
+    "description": "Zostaw wiadomość i przywitaj się.",
+    "noscript": "Ten czat potrzebuje JavaScriptu, żeby się załadować."
   },
   "settings": {
     "title": "Ustawienia",
@@ -306,35 +306,35 @@
   },
   "webrings": {
     "title": "Webringi",
-    "description": "Webringi, do których należę. Odkryj więcej niezależnych stron i blogów osobistych.",
-    "intro1": "Webring to zbiór stron stworzonych przez osoby o podobnych poglądach, zazwyczaj skupionych wokół tematu, estetyki lub wspólnych zainteresowań. (z webringu safonts)",
-    "intro2": "Ta strona jest częścią tych webringów. Kliknij w linki, aby odwiedzić strony moich sąsiadów oraz innych członków, jeśli dany webring ma funkcję losowania. Wybierz dowolny krąg!",
+    "description": "Webringi, w których jest ta strona, plus inne osobiste strony warte przeklikania.",
+    "intro1": "Webring to grupa stron tworzonych przez osoby o podobnym klimacie, zwykle wokół jednego tematu, estetyki albo wspólnych zainteresowań.",
+    "intro2": "Ta strona należy do poniższych ringów. Kliknij dalej, żeby zajrzeć do moich sąsiadów, albo losuj, jeśli ring ma taką opcję.",
     "pending": {
       "title": "Oczekuje na zatwierdzenie",
-      "description": "To są webringi, do których aplikowałem i czekam na zatwierdzenie."
+      "description": "Ringi, do których się zgłosiłem i nadal czekam na odpowiedź."
     }
   },
   "badges": {
-    "description": "Zbiór klasycznych odznak i przycisków używanych na mojej stronie.",
+    "description": "Przyciski i odznaki 88x31, które zebrałem.",
     "pageTitle": "Kolekcja klasycznych odznak",
     "pageDescription": "Zebrałem te odznaki 88x31, aby pokazać, na czym zależy mi i tej stronie. To powrót do ery Geocities, kiedy internet nie był jeszcze zalany korporacyjnym i generowanym przez AI chłamem. Jeśli masz odznakę, którą chciałbyś, żebym tu dodał, po prostu daj znać.",
     "myBadgeTitle": "Moja odznaka (kliknij, aby rozwinąć)",
     "myBadgeIntro": "Użyj tej odznaki, aby zalinkować moją stronę:",
-    "hotlinkUrl": "Adres Hotlink:",
+    "hotlinkUrl": "Hotlinkowanie jest spoko! Oto URL:",
     "htmlCodeTitle": "Kod HTML",
-    "embeddingSuggestionsTitle": "Sugestie dotyczące osadzania",
+    "embeddingSuggestionsTitle": "Wskazówki do osadzania",
     "suggestion1": "Użyj",
-    "suggestion1b": "w swoim CSS, aby zachować styl pixel art.",
-    "suggestion2": "Linkuj bezpośrednio do mojej strony głównej pod adresem",
-    "suggestion3": "Odznaka ma wymiary 88x31 pikseli, podwoi szerokość i wysokość w HTML do",
-    "suggestion3b": "aby były łatwiejsze do odczytania na ekranach o wysokiej rozdzielczości.",
+    "suggestion1b": "w swoim CSS, żeby pixel art pozostał ostry.",
+    "suggestion2": "Podlinkuj przycisk do mojej strony głównej pod",
+    "suggestion3": "Przycisk ma rozmiar 88x31, więc podwój go w HTML do",
+    "suggestion3b": "żeby był czytelny na ekranach o wysokiej rozdzielczości.",
     "collectionHeading": "Kolekcja odznak",
     "search": "Szukaj odznak...",
     "verboseView": "Szczegółowy",
     "badgeOnlyView": "Tylko odznaka",
     "showingCount": "Wyświetlono {{count}} odznak",
     "showingFiltered": "Wyświetlono {{filtered}} z {{total}} odznak",
-    "noResults": "Nie znaleziono odznak pasujących do kryteriów wyszukiwania",
+    "noResults": "Żadne odznaki nie pasują do tego wyszukiwania.",
     "categories": {
       "all": "Wszystkie",
       "personal": "Osobiste",
@@ -348,7 +348,7 @@
   },
   "brand": {
     "pageTitle": "Marka",
-    "pageDescription": "Identyfikacja wizualna i elementy marki. Użyj ich, jeśli chcesz wspomnieć o tej stronie lub do niej podlinkować.",
+    "pageDescription": "Moje logo, kolory, fonty i przycisk. Bierz, co potrzebujesz, jeśli linkujesz albo wspominasz o tej stronie.",
     "name": {
       "title": "Nazwa",
       "nameLabel": "Imię",
@@ -359,8 +359,8 @@
       "title": "Logo",
       "faceOnly": "Tylko twarz",
       "faceAndBody": "Twarz i tułów",
-      "dimensions1": "384×384px (lub wielokrotności)",
-      "dimensions2": "512×512px (lub wielokrotności)",
+      "dimensions1": "384x384px (lub wielokrotności)",
+      "dimensions2": "512x512px (lub wielokrotności)",
       "formats": {
         "png": "PNG",
         "svg": "SVG"
@@ -444,7 +444,7 @@
     "source": "Zobacz kod na Codebergu",
     "technology": {
       "title": "Jak to jest zbudowane",
-      "build": "Astro buduje strony jako statyczny HTML. Za większość stylów odpowiada Tailwind, a trochę TypeScriptu i Preacta obsługuje gry. Blog można czytać bez JavaScriptu. Z Tetrisem już trochę gorzej.",
+      "build": "Astro buduje strony jako statyczny HTML. Za większość stylów odpowiada Tailwind, a gry i narzędzia działają na czystym TypeScripcie. Blog da się czytać bez JavaScriptu, ale Tetris daleko tak nie zajedzie.",
       "history": "Pierwsza wersja to był WordPress na darmowym hostingu, takim trochę… no. Potem były Carrd, Astro i epizod z Next.js. Napchałem wtedy w osobistą stronę tyle architektury, że sama nie wiedziała, co z tym zrobić. W kwietniu 2026 roku, przy wersji 5, wróciłem do Astro. Wyszło na to, że chciałem po prostu dla zabawy coś napisać i wrzucić do internetu.",
       "hosting": "Główna strona działa na Netlify, zapasowa pod z.is-a.dev na Vercelu, a na Neocities jest jeszcze prostsza kopia. Cloudflare obsługuje DNS i pośredniczy w ruchu głównej domeny. Jednym z głównych powodów, dla których buduję stronę w ten sposób, jest to, że mogę ją w całości przenieść gdzie indziej.",
       "migration": "Jak wróciłem do Astro"
@@ -478,7 +478,7 @@
       "body": "Kod jest na licencji AGPL w wersji 3 lub nowszej. Moje teksty i inne autorskie treści są na CC BY 4.0. Jeśli wykorzystasz moją pracę, podaj autora i link do źródła. Cudze fonty, kursory, odznaki i obrazki zachowują własne warunki.",
       "fonts": "Licencje fontów",
       "cursors": "Autorzy kursorów",
-      "badges": "Odznaki 88×31 i ich źródła"
+      "badges": "Odznaki 88x31 i ich źródła"
     },
     "inspiration": {
       "title": "Skąd ten pomysł",
@@ -534,8 +534,8 @@
   },
   "textCounter": {
     "title": "Licznik tekstu",
-    "description": "Licz znaki, słowa, zdania, akapity i obliczaj czas mówienia/czytania.",
-    "placeholder": "Zacznij pisać lub wklej swój tekst tutaj...",
+    "description": "Licz znaki, słowa, zdania i akapity oraz czas czytania i mówienia.",
+    "placeholder": "Wpisz albo wklej tekst tutaj...",
     "clear": "Wyczyść",
     "stats": {
       "characters": "Znaki",
@@ -565,37 +565,37 @@
       "custom": "Niestandardowa",
       "readingWpm": "Czytanie (słowa na minutę)",
       "speakingWpm": "Mówienie (słowa na minutę)",
-      "englishDefaultsWarning": "Szacowany czas korzysta obecnie z domyślnych prędkości dla języka angielskiego. Zmień na \"Niestandardowa\" aby wprowadzić dokładne wartości."
+      "englishDefaultsWarning": "Szacunki czasu używają teraz domyślnych prędkości dla angielskiego. Przełącz na \"Własny\", jeśli chcesz wpisać własne WPM."
     },
     "advanced": {
       "title": "Ustawienia zaawansowane",
       "disableWords": "Wyłącz licznik słów",
-      "disableWordsDesc": "W językach logograficznych i bramijskich spacje nie rozdzielają słów.",
+      "disableWordsDesc": "Dla pism logograficznych i brahmicznych, gdzie spacje nie rozdzielają słów.",
       "newlineAsParagraph": "Traktuj każdą linię jako akapit",
-      "newlineAsParagraphDesc": "Licz pojedyncze przejścia do nowej linii jako podziały akapitów zamiast wymagać pustych linii. Licznik linii zostanie ukryty."
+      "newlineAsParagraphDesc": "Licz każdą nową linię jako osobny akapit zamiast wymagać pustych wierszy. Ukrywa to licznik linii."
     },
     "privacy": {
-      "summary": "Informacje o prywatności",
-      "body": "To narzędzie działa całkowicie w Twojej przeglądarce. Możesz odłączyć się od internetu, a ono nadal będzie działać, Twój tekst nigdy nie jest nigdzie wysyłany.",
-      "technicalLabel": "Sposób weryfikacji technicznej:",
-      "technical": "Aby to sprawdzić, otwórz DevTools przeglądarki (F12) → zakładkę Sieć (Network), a następnie wpisz coś w polu tekstowym i upewnij się, że po zakończeniu ładowania strony nie są wysyłane żadne żądania."
+      "summary": "Prywatność",
+      "body": "Wszystko działa lokalnie w twojej przeglądarce. Wyłącz Wi-Fi i dalej będzie działać, twój tekst nigdzie stąd nie wychodzi.",
+      "technicalLabel": "Jak to sprawdzić:",
+      "technical": "Otwórz DevTools (F12) → Sieć (Network), wpisz cokolwiek i zobaczysz zero wysłanych żądań po załadowaniu strony."
     }
   },
   "tools": {
     "title": "Narzędzia",
-    "description": "Kilka przydatnych narzędzi. Cóż, bo nie mogłem znaleźć żadnych które naprawdę by mi odpowiadały.",
+    "description": "Małe narzędzia, które zrobiłem, bo nie znalazłem gotowych działających tak, jak chciałem.",
     "items": {
       "text-counter": {
         "title": "Licznik tekstu",
-        "description": "Licz znaki, słowa, zdania, akapity i szacuj czas czytania/mówienia."
+        "description": "Licz znaki, słowa, zdania i akapity oraz czas czytania i mówienia."
       },
       "mrz": {
         "title": "Generator MRZ",
-        "description": "Generuj strefy MRZ dla paszportów i dowodów osobistych."
+        "description": "Generuj strefy odczytu maszynowego (MRZ) dla paszportów i dowodów."
       },
       "recase": {
         "title": "Konwerter tekstu",
-        "description": "Konwertuj tekst między różnymi kodowaniami, funkcjami skrótu i wielkością liter."
+        "description": "Konwertuj tekst między stylami wielkości liter, kodowaniami i hashami."
       },
       "emvqr": {
         "title": "Generator EMV QR",
@@ -605,11 +605,11 @@
   },
   "slashes": {
     "title": "Slashes",
-    "description": "Lista wszystkich głównych stron w tej witrynie."
+    "description": "Wszystkie główne strony w tym serwisie."
   },
   "mrz": {
     "title": "Generator MRZ",
-    "description": "Generuj strefy MRZ (Machine Readable Zone) zgodne ze standardem ICAO Doc 9303 dla dokumentów tożsamości.",
+    "description": "Generuj strefy odczytu maszynowego (MRZ) zgodne z ICAO Doc 9303 dla paszportów i dowodów.",
     "docType": "Typ dokumentu",
     "td1": "Dowód osobisty (TD1)",
     "td2": "Dowód osobisty (TD2)",
@@ -632,17 +632,17 @@
     "copy": "Kopiuj",
     "privacy": {
       "summary": "Prywatność",
-      "body": "To narzędzie działa całkowicie w Twojej przeglądarce. Wprowadzone dane nie są nigdzie wysyłane.",
-      "technicalLabel": "Informacje techniczne:",
-      "technical": "Aby to zweryfikować, otwórz narzędzia dla programistów (F12) → zakładkę Sieć (Network), wygeneruj MRZ i potwierdź, że nie są wysyłane żadne żądania."
+      "body": "Działa całkowicie w twojej przeglądarce. Nic, co wpiszesz, nie opuszcza twojego urządzenia.",
+      "technicalLabel": "Jak to sprawdzić:",
+      "technical": "Otwórz DevTools (F12) → Sieć (Network), wygeneruj MRZ i zobaczysz zero wysłanych żądań."
     },
     "errors": {
-      "exceeds": "Wartość przekracza maksymalną długość"
+      "exceeds": "Wartość jest dłuższa, niż pozwala pole"
     }
   },
   "recase": {
     "title": "Konwerter tekstu",
-    "description": "Konwertuj tekst między różnymi stylami, kodowaniami i funkcjami skrótu. Działa całkowicie w przeglądarce.",
+    "description": "Konwertuj tekst między stylami wielkości liter, kodowaniami i hashami. Działa całkowicie w przeglądarce.",
     "input": "Tekst wejściowy",
     "output": "Tekst wyjściowy",
     "copy": "Kopiuj",

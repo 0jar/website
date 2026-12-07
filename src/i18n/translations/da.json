@@ -6,10 +6,10 @@
     "sitemap": "Se sitemap"
   },
   "2048": {
-    "description": "Saml brikkerne, nå til 2048!",
+    "description": "Slå ens brikker sammen, indtil du rammer 2048.",
     "score": "Score",
     "best": "Bedste",
-    "gameOver": "Spillet er slut!",
+    "gameOver": "Spillet er slut",
     "finalScore": "Endelig score",
     "tryAgain": "Prøv igen",
     "youWin": "Du vandt!",
@@ -17,18 +17,18 @@
     "keepPlaying": "Fortsæt spillet",
     "newGame": "Nyt spil",
     "howToPlay": "Sådan spiller du",
-    "instructions1": "Brug piletasterne eller WASD til at flytte brikkerne. Når to brikker med samme tal rører hinanden, smelter de sammen til én!",
-    "instructions2": "Efter hvert træk dukker en ny brik op (enten 2 eller 4).",
-    "instructions3": "Skab en brik med tallet 2048 for at vinde spillet!",
+    "instructions1": "Flyt brikkerne med piletasterne eller WASD. To ens brikker smelter sammen til én.",
+    "instructions2": "Hvert træk smider en ny 2'er eller 4'er ind på brættet.",
+    "instructions3": "Ram 2048-brikken for at vinde.",
     "controls": "Kontroller",
     "moveLeft": "Flyt til venstre",
     "moveRight": "Flyt til højre",
     "moveUp": "Flyt op",
     "moveDown": "Flyt ned",
-    "touchInstructions": "På mobile enheder, swipe for at flytte brikker eller brug knapperne på skærmen.",
+    "touchInstructions": "På mobilen bruger du bare knapperne under brættet.",
     "undo": "Fortryd",
     "title": "2048",
-    "instructions4": "Når du når 2048, kan du fortsætte med at spille for at opnå endnu højere point!"
+    "instructions4": "Når du rammer 2048, kan du stadig spille videre efter en højere score."
   },
   "nav": {
     "home": "Hjem",
@@ -47,7 +47,7 @@
     "tools": "Værktøjer"
   },
   "languageNotice": {
-    "message": "Oversættelser til dette sprog er stadig under opbygning. Noget indhold kan være ufuldstændigt eller manglende.",
+    "message": "Oversættelsen til dansk er stadig undervejs, så nogle bidder mangler måske eller står på engelsk endnu.",
     "dismiss": "Afvis"
   },
   "language": {
@@ -78,7 +78,7 @@
   },
   "guestbook": {
     "title": "Gæstebog",
-    "description": "Skriv en hilsen i min gæstebog!",
+    "description": "Skriv i gæstebogen, sig hej, eller smid lige hvad du har på hjerte.",
     "socialMedia": "Sociale medier handle",
     "whereAreYouFrom": "Hvor er du fra?",
     "howDidYouGetHere": "Hvordan fandt du herhen?",
@@ -86,20 +86,20 @@
     "email": "E-mail",
     "website": "Hjemmeside",
     "optional": "(valgfri)",
-    "optionalEmail": "(valgfri, vil ikke blive offentliggjort)",
-    "additionalInfo": "Yderligere info (sociale medier, lokation, etc.)",
+    "optionalEmail": "(valgfrit, bliver ikke offentliggjort)",
+    "additionalInfo": "Ekstra valgfri info",
     "show": "Vis",
     "hide": "Skjul",
     "message": "Besked",
-    "leaveMessage": "Skriv en besked...",
+    "leaveMessage": "Skriv noget...",
     "submit": "Send",
     "messages": "Beskeder",
-    "noMessages": "Ingen beskeder endnu. Vær den første til at skrive!",
+    "noMessages": "Der er ikke noget her endnu. Du kan blive den første :D",
     "botField": "Udfyld ikke dette felt, hvis du er et menneske:"
   },
   "about": {
     "title": "Om mig",
-    "description": "Historien om hvem jeg er, hvor jeg kommer fra, hvad min passion er, og hvad jeg arbejder hen imod."
+    "description": "Lidt basisinfo om mig, samlet på et bento-bræt."
   },
   "blog": {
     "title": "Blog",
@@ -107,7 +107,7 @@
     "language": "Sprog",
     "sort": "Sortér indlæg",
     "category": "Kategori",
-    "noPosts": "Ingen opslag endnu. Kig forbi igen snart!",
+    "noPosts": "Ingen indlæg endnu. Giv mig lige lidt tid.",
     "search": "Søg i opslag...",
     "sortNew": "Nyeste først",
     "sortOld": "Ældste først",
@@ -115,7 +115,7 @@
     "sortABC": "Alfabetisk",
     "filter": "Filter",
     "activeFilter": "Aktive filtre:",
-    "filterNoMatch": "Ingen opslag matcher dine filtre. Prøv at justere søgekriterierne.",
+    "filterNoMatch": "Intet matcher de filtre. Prøv at rydde et par stykker.",
     "clearFilter": "Ryd alle filtre",
     "mood": "Humør",
     "cat": "Godkendt af katten selv",
@@ -129,13 +129,13 @@
     "subscribeRSS": "Abonner via RSS",
     "allPosts": "Feed med alle indlæg",
     "languageFeeds": "Sprogspecifikke feeds",
-    "rssDescription": "Abonner på mine RSS-feeds i din foretrukne RSS-læser for at få besked om nye indlæg.",
+    "rssDescription": "Smid dem ind i din foretrukne RSS-læser, hvis du vil have mine nye indlæg der.",
     "atom": "Atom-feed",
     "subscribeAtom": "Abonner via Atom",
-    "atomDescription": "Abonner på mine Atom-feeds i din foretrukne feedlæser for at få besked om nye indlæg.",
-    "availableIn": "Denne side er også tilgængelig på",
+    "atomDescription": "Smid dem ind i din foretrukne feedlæser, hvis du foretrækker Atom frem for RSS.",
+    "availableIn": "Også på",
     "webmentions": "Webmentions",
-    "webmentionsNone": "Ingen webmentions endnu. Vær den første til at svare!",
+    "webmentionsNone": "Ingen webmentions endnu. Ingen har linket til det her indlæg endnu.",
     "webmentionLike": "syntes godt om dette",
     "webmentionRepost": "delte dette",
     "webmentionReply": "svarede",
@@ -182,7 +182,7 @@
     "description": "Hvad jeg laver, tænker på og fokuserer på lige nu.",
     "lastUpdated": "Sidst opdateret",
     "whatIsNow": "Hvad er en /now-side?",
-    "whatIsNowDescription": "En now-side er en side på en personlig hjemmeside, der fortæller dig, hvad en person fokuserer på i øjeblikket, på dagen eller for ganske nylig. Du kan lære mere på",
+    "whatIsNowDescription": "En /now-side er et hurtigt øjebliksbillede af, hvad nogen faktisk går og laver for tiden. Læs mere om idéen på",
     "categories": {
       "reading": "Læser",
       "coding": "Koder",
@@ -195,8 +195,8 @@
   },
   "uses": {
     "title": "Bruger",
-    "description": "Alle de ting, jeg bruger på daglig basis. Også tilgængelig på",
-    "websiteDescription": "et websted, hvor folk deler de ting, de bruger.",
+    "description": "Ting jeg faktisk bruger i hverdagen. Også listet på",
+    "websiteDescription": "hvor folk deler deres setups.",
     "categories": {
       "hardware": "Hardware",
       "mobile": "Mobil",
@@ -219,9 +219,9 @@
   },
   "contact": {
     "title": "Kontakt",
-    "description": "Måder at række ud og komme i kontakt med mig.",
-    "message": "vær ikke genert. sig hej. eller book en 1:1, hvis du føler dig professionel :)",
-    "disclaimer": "jeg svarer på e-mails. sandsynligvis. medmindre jeg bliver distraheret af en fugl eller noget idk",
+    "description": "Her finder du mig, og sådan får du fat i mig.",
+    "message": "vær ikke genert. sig hej, eller book en 1:1, hvis du føler dig professionel :d",
+    "disclaimer": "jeg svarer på mails, nok. medmindre jeg bliver distraheret af en kat eller noget idk",
     "sectionTitles": {
       "contactMe": "Kontakt mig",
       "socialMedia": "Mig på sociale medier",
@@ -240,7 +240,7 @@
   },
   "tetris": {
     "title": "Tetris",
-    "description": "Et klassisk spil med faldende blokke og forsvindende linjer",
+    "description": "Faldende klodser, ryddede linjer, helt almindelig Tetris.",
     "gameInfo": "Spilinformation",
     "score": "Score",
     "level": "Niveau",
@@ -268,7 +268,7 @@
     "spacebar": "Mellemrum"
   },
   "scrapbook": {
-    "description": "Nogle udviklingslogge fra da jeg byggede dette websted.",
+    "description": "Udviklingsnoter fra dengang jeg byggede og nørklede med siden her.",
     "noEntries": "Ingen indlæg endnu.",
     "code": "Kode",
     "issues": "Problemer",
@@ -288,8 +288,8 @@
   },
   "chat": {
     "title": "Offentlig chat",
-    "description": "Du er velkommen til at lægge en besked.",
-    "noscript": "Chatten kræver, at JavaScript er aktiveret."
+    "description": "Smid en besked og sig hej.",
+    "noscript": "Chatten skal bruge JavaScript for at indlæse."
   },
   "settings": {
     "title": "Indstillinger",
@@ -306,35 +306,35 @@
   },
   "webrings": {
     "title": "Webringe",
-    "description": "Webringe jeg er med i. Opdag flere uafhængige websider og personlige blogs.",
-    "intro1": "En webring er en samling af websider lavet af ligesindede, typisk centreret omkring et emne, en æstetik eller en fælles interesse. (fra safonts webring)",
-    "intro2": "Denne side er en del af disse webringe. Klik på linkene for at besøge mine naboers sider, og andre medlemmers, hvis den webring har en tilfældig-funktion. Vælg hvilken som helst ring du har lyst til!",
+    "description": "Webrings som siden her er med i, plus andre personlige sider der er værd at klikke rundt på.",
+    "intro1": "En webring er en gruppe hjemmesider lavet af ligesindede, som regel omkring et emne, en æstetik eller en fælles interesse.",
+    "intro2": "Siden her er med i ringene nedenfor. Klik videre for at tjekke mine naboer ud, eller tryk tilfældig, hvis ringen har det.",
     "pending": {
       "title": "Afventer godkendelse",
-      "description": "Dette er webringe jeg har ansøgt om at blive medlem af og afventer godkendelse."
+      "description": "Ringe jeg har ansøgt om at komme med i og stadig venter på svar fra."
     }
   },
   "badges": {
-    "description": "En samling af klassiske web-badges og knapper på min hjemmeside.",
+    "description": "88x31-badges og knapper jeg har samlet sammen.",
     "pageTitle": "Klassisk web-badge samling",
     "pageDescription": "Jeg har samlet disse 88x31 badges for at vise, hvad jeg og denne side faktisk går op i. De er et tilbageblik til Geocities-æraen, før internettet blev fyldt med virksomheds- og AI-skrammel. Hvis du har et badge, du synes jeg skal tilføje, så bare spørg.",
     "myBadgeTitle": "Mit badge (klik for at udvide)",
     "myBadgeIntro": "Brug dette badge til at linke til min hjemmeside:",
-    "hotlinkUrl": "Hotlink URL:",
+    "hotlinkUrl": "Hotlinking er helt fint! Her er linket:",
     "htmlCodeTitle": "HTML-kode",
-    "embeddingSuggestionsTitle": "Forslag til indlejring",
+    "embeddingSuggestionsTitle": "Tips til indlejring",
     "suggestion1": "Brug",
-    "suggestion1b": "i din CSS for at bevare pixel art-stilen.",
-    "suggestion2": "Link direkte til min forside på",
-    "suggestion3": "Badget er 88x31 pixels, fordobl bredden og højden i din HTML til",
-    "suggestion3b": "for at gøre dem lettere at læse på skærme med høj opløsning.",
+    "suggestion1b": "i din CSS, så pixelkunsten forbliver skarp.",
+    "suggestion2": "Link knappen til min forside på",
+    "suggestion3": "Knappen er 88x31, så fordobbel den i HTML til",
+    "suggestion3b": "så den er til at læse på skærme med høj opløsning.",
     "collectionHeading": "Badge-samling",
     "search": "Søg i badges...",
     "verboseView": "Detaljeret",
     "badgeOnlyView": "Kun badge",
     "showingCount": "Viser {{count}} badges",
     "showingFiltered": "Viser {{filtered}} af {{total}} badges",
-    "noResults": "Ingen badges matcher din søgning",
+    "noResults": "Ingen badges matcher den søgning.",
     "categories": {
       "all": "Alle",
       "personal": "Personligt",
@@ -348,7 +348,7 @@
   },
   "brand": {
     "pageTitle": "Brand",
-    "pageDescription": "Visuel identitet og brandelementer. Brug disse, hvis du vil henvise eller linke til dette site.",
+    "pageDescription": "Mit logo, farver, skrifttyper og badge. Tag bare hvad du skal bruge, hvis du linker til eller nævner siden.",
     "name": {
       "title": "Navn",
       "nameLabel": "Navn",
@@ -359,8 +359,8 @@
       "title": "Logo",
       "faceOnly": "Kun ansigt",
       "faceAndBody": "Ansigt og krop",
-      "dimensions1": "384×384px (eller multipla heraf)",
-      "dimensions2": "512×512px (eller multipla heraf)",
+      "dimensions1": "384x384px (eller multipla heraf)",
+      "dimensions2": "512x512px (eller multipla heraf)",
       "formats": {
         "png": "PNG",
         "svg": "SVG"
@@ -444,7 +444,7 @@
     "source": "Se kildekoden på Codeberg",
     "technology": {
       "title": "Sådan er det bygget",
-      "build": "Astro bygger siderne som statisk HTML. Tailwind står for det meste af udseendet, og lidt TypeScript og Preact får spillene til at køre. Du kan læse bloggen uden JavaScript. Det går knap så godt med Tetris.",
+      "build": "Astro bygger siderne til statisk HTML. Tailwind står for det meste af stylingen, og ren TypeScript kører spillene og værktøjerne. Du kan sagtens læse bloggen uden JavaScript, men Tetris kommer nok ikke særlig langt.",
       "history": "Den første version var WordPress på en gratis vært, der var lidt … ja. Så kom Carrd, Astro og en omgang Next.js, hvor jeg proppede så meget arkitektur ind på en personlig hjemmeside, at den ikke anede, hvad den skulle stille op med det. Jeg gik tilbage til Astro med version 5 i april 2026. Det viste sig, at jeg egentlig bare ville skrive et par linjer og lægge dem på nettet for sjov.",
       "hosting": "Hovedsiden ligger på Netlify, reservesiden på z.is-a.dev ligger på Vercel, og der er også en enklere kopi på Neocities. Cloudflare står for DNS og fungerer som proxy for hoveddomænet. At jeg kan flytte hele siden et andet sted hen, er en af de vigtigste grunde til, at jeg bygger den sådan.",
       "migration": "Sådan flyttede jeg tilbage til Astro"
@@ -478,7 +478,7 @@
       "body": "Koden er udgivet under AGPL, version 3 eller nyere. Mine tekster og andet originalt indhold er udgivet under CC BY 4.0. Hvis du genbruger noget, så kreditér mig gerne og link tilbage. Andres skrifttyper, markører, badges og billeder har deres egne vilkår.",
       "fonts": "Skrifttypelicenser",
       "cursors": "Kreditering af markører",
-      "badges": "88×31-badges og deres kilder"
+      "badges": "88x31-badges og deres kilder"
     },
     "inspiration": {
       "title": "Hvor jeg fik idéen",
@@ -534,8 +534,8 @@
   },
   "textCounter": {
     "title": "Teksttæller",
-    "description": "Tæl tegn, ord, sætninger, afsnit og beregn tale-/læsetid.",
-    "placeholder": "Begynd at skrive eller indsæt din tekst her...",
+    "description": "Tæl tegn, ord, sætninger og afsnit, plus læse- og taletid.",
+    "placeholder": "Skriv eller indsæt din tekst her...",
     "clear": "Ryd",
     "stats": {
       "characters": "Tegn",
@@ -565,37 +565,37 @@
       "custom": "Tilpasset",
       "readingWpm": "Læsning (ord pr. minut)",
       "speakingWpm": "Tale (ord pr. minut)",
-      "englishDefaultsWarning": "Tidsberegnerne bruger i øjeblikket engelske standardhastigheder. Skift til \"Tilpasset\" for at indtaste nøjagtige værdier."
+      "englishDefaultsWarning": "Tidsestimaterne bruger engelske standardhastigheder lige nu. Skift til \"Tilpasset\", hvis du vil sætte din egen WPM."
     },
     "advanced": {
       "title": "Avancerede indstillinger",
       "disableWords": "Deaktiver ordtælling",
-      "disableWordsDesc": "For logografiske og brahmiske sprog adskiller mellemrum ikke ord.",
+      "disableWordsDesc": "Til logografiske og brahmiske skriftsystemer, hvor mellemrum ikke adskiller ord.",
       "newlineAsParagraph": "Behandl hver linje som et afsnit",
-      "newlineAsParagraphDesc": "Tæl enkelte linjeskift som afsnitsskift i stedet for at kræve blanke linjer. Linjetælleren skjules."
+      "newlineAsParagraphDesc": "Tæl hvert linjeskift som et nyt afsnit i stedet for at kræve tomme linjer. Det skjuler linjetælleren."
     },
     "privacy": {
-      "summary": "Information om privatliv",
-      "body": "Dette værktøj kører udelukkende i din browser. Du kan afbryde forbindelsen til internettet, og det vil stadig virke, din tekst bliver aldrig sendt nogen steder hen.",
-      "technicalLabel": "Sådan bekræfter du teknisk:",
-      "technical": "For at bekræfte kan du åbne browserens DevTools (F12) → fanen Netværk, derefter skrive i tekstfeltet og bekræfte, at der ikke foretages nogen anmodninger, efter at siden er færdig med at indlæse."
+      "summary": "Privatliv",
+      "body": "Alt kører lokalt i din browser. Sluk for wi-fi'et, og det virker stadig, din tekst forlader aldrig siden.",
+      "technicalLabel": "Sådan tjekker du det:",
+      "technical": "Åbn DevTools (F12) → Network, skriv noget ind, og du vil se nul forespørgsler blive sendt ud, efter siden er indlæst."
     }
   },
   "tools": {
     "title": "Værktøjer",
-    "description": "Nogle praktiske værktøjer. Jeg kunne ikke finde nogen der virkelig passede til mine behov.",
+    "description": "Små værktøjer jeg lavede, fordi jeg ikke kunne finde nogen, der fungerede som jeg ville have det.",
     "items": {
       "text-counter": {
         "title": "Teksttæller",
-        "description": "Tæl tegn, ord, sætninger, afsnit og anslå læse-/taletid."
+        "description": "Tæl tegn, ord, sætninger og afsnit, plus læse- og taletid."
       },
       "mrz": {
         "title": "MRZ-generator",
-        "description": "Generer maskinlæsbare zoner (MRZ) til pas og id-kort."
+        "description": "Lav maskinlæsbare zoner (MRZ) til pas og ID-kort."
       },
       "recase": {
         "title": "Tekstkonvertering",
-        "description": "Konverter tekst mellem forskellige kodninger, hashes og store/små bogstaver."
+        "description": "Konvertér tekst mellem skrivestile, kodninger og hashes."
       },
       "emvqr": {
         "title": "EMV QR-generator",
@@ -605,11 +605,11 @@
   },
   "slashes": {
     "title": "Slashes",
-    "description": "En liste over alle hovedsider på dette websted."
+    "description": "Alle hovedsider på det her site."
   },
   "mrz": {
     "title": "MRZ-generator",
-    "description": "Generer ICAO Doc 9303-kompatible maskinlæsbare zoner (MRZ) til identitetsdokumenter.",
+    "description": "Lav ICAO Doc 9303-kompatible maskinlæsbare zoner til pas og ID-kort.",
     "docType": "Dokumenttype",
     "td1": "Id-kort (TD1)",
     "td2": "Id-kort (TD2)",
@@ -632,17 +632,17 @@
     "copy": "Kopiér",
     "privacy": {
       "summary": "Privatliv",
-      "body": "Dette værktøj kører udelukkende i din browser. Dine indtastede data sendes ikke nogen steder hen.",
-      "technicalLabel": "Teknisk info:",
-      "technical": "For at bekræfte kan du åbne browserens DevTools (F12) → Netværk-fanen, generere en MRZ og bekræfte, at der ikke foretages nogen anmodninger."
+      "body": "Kører fuldstændigt i din browser. Intet af det, du indtaster, forlader din enhed.",
+      "technicalLabel": "Sådan tjekker du det:",
+      "technical": "Åbn DevTools (F12) → Network, lav en MRZ, og du vil se nul forespørgsler gå ud."
     },
     "errors": {
-      "exceeds": "Værdien overskrider den maksimale længde"
+      "exceeds": "Værdien er længere, end feltet tillader"
     }
   },
   "recase": {
     "title": "Tekstkonvertering",
-    "description": "Konverter tekst mellem forskellige case-stilarter, kodninger og hashes. Kører udelukkende i din browser.",
+    "description": "Konvertér tekst mellem skrivestile, kodninger og hashes. Kører helt i din browser.",
     "input": "Inputtekst",
     "output": "Outputtekst",
     "copy": "Kopiér",

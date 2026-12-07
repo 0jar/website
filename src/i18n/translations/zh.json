@@ -6,10 +6,10 @@
     "sitemap": "查看网站地图"
   },
   "2048": {
-    "description": "合并方块，达到2048！",
+    "description": "把相同的方块合并，凑出 2048。",
     "score": "分数",
     "best": "最佳",
-    "gameOver": "游戏结束！",
+    "gameOver": "游戏结束",
     "finalScore": "最终分数",
     "tryAgain": "再试一次",
     "youWin": "你赢了！",
@@ -17,18 +17,18 @@
     "keepPlaying": "继续游戏",
     "newGame": "新游戏",
     "howToPlay": "游戏方法",
-    "instructions1": "使用方向键或WASD移动方块。当两个相同数字的方块相碰时，它们会合并成一个！",
-    "instructions2": "每次移动后，会出现一个新方块（2或4）。",
-    "instructions3": "创建一个数字为2048的方块来赢得游戏！",
+    "instructions1": "用方向键或 WASD 移动方块。两个相同数字撞到一起就会合成一个。",
+    "instructions2": "每走一步，棋盘上会冒出一个新的 2 或 4。",
+    "instructions3": "合出 2048 就赢了。",
     "controls": "控制",
     "moveLeft": "向左移动",
     "moveRight": "向右移动",
     "moveUp": "向上移动",
     "moveDown": "向下移动",
-    "touchInstructions": "在移动设备上，滑动来移动方块或使用屏幕上的控制按钮。",
+    "touchInstructions": "手机上直接按棋盘下面的按钮就行。",
     "undo": "撤销",
     "title": "2048",
-    "instructions4": "达到2048后，您可以继续玩以获得更高的分数！"
+    "instructions4": "凑到 2048 之后也能继续玩，刷更高的分。"
   },
   "nav": {
     "home": "首页",
@@ -47,7 +47,7 @@
     "tools": "工具"
   },
   "languageNotice": {
-    "message": "此语言的翻译仍在进行中。某些内容可能不完整或缺失。",
+    "message": "中文翻译还在慢慢补全，有些地方可能会缺着或者暂时还是英文。",
     "dismiss": "关闭"
   },
   "language": {
@@ -78,7 +78,7 @@
   },
   "guestbook": {
     "title": "留言簿",
-    "description": "在我的留言簿上留言吧！",
+    "description": "签个留言簿、打个招呼，或者想到什么随便留一句都行。",
     "socialMedia": "社交账号",
     "whereAreYouFrom": "你来自哪里？",
     "howDidYouGetHere": "你是怎么找到这里的？",
@@ -87,19 +87,19 @@
     "website": "网站",
     "optional": "(选填)",
     "optionalEmail": "(选填，不会被公开)",
-    "additionalInfo": "附加信息 (社交账号，位置等)",
+    "additionalInfo": "其他选填信息",
     "show": "显示",
     "hide": "隐藏",
     "message": "留言内容",
-    "leaveMessage": "留下你想说的话...",
+    "leaveMessage": "写点什么吧...",
     "submit": "提交",
     "messages": "留言",
-    "noMessages": "暂时还没有留言。来抢沙发吧！",
+    "noMessages": "这里还空着呢，来抢个沙发吧 :D",
     "botField": "如果你是人类，请不要填写此字段："
   },
   "about": {
     "title": "关于我",
-    "description": "关于我是谁、我来自哪里、我的热情所在以及我正在为之奋斗的目标的故事。"
+    "description": "关于我的一些基本情况，塞在一张便当格里。"
   },
   "blog": {
     "title": "博客",
@@ -107,7 +107,7 @@
     "language": "语言",
     "sort": "排序文章",
     "category": "类别",
-    "noPosts": "还没有文章哦，稍后再来看看吧！",
+    "noPosts": "还没发文章呢，给我点时间。",
     "search": "搜索文章...",
     "sortNew": "最新优先",
     "sortOld": "最旧优先",
@@ -115,7 +115,7 @@
     "sortABC": "按字母排序",
     "filter": "筛选",
     "activeFilter": "活动过滤器：",
-    "filterNoMatch": "没有符合筛选条件的文章。试着调整一下吧～",
+    "filterNoMatch": "没有文章符合这些筛选条件，试着去掉几个吧。",
     "clearFilter": "清除所有过滤器",
     "mood": "心情",
     "cat": "喵星人认证",
@@ -129,13 +129,13 @@
     "subscribeRSS": "通过 RSS 订阅",
     "allPosts": "所有文章源",
     "languageFeeds": "特定语言源",
-    "rssDescription": "在您喜欢的阅读器中订阅我的 RSS 源，以便第一时间获取新文章通知。",
+    "rssDescription": "把这些丢进你常用的 RSS 阅读器，我的新文章就会自动冒出来。",
     "atom": "Atom 订阅源",
     "subscribeAtom": "通过 Atom 订阅",
-    "atomDescription": "在您喜欢的阅读器中订阅我的 Atom 源，以便第一时间获取新文章通知。",
-    "availableIn": "此页面也有以下语言版本",
+    "atomDescription": "比起 RSS 更习惯 Atom 的话，直接把这些丢进阅读器就行。",
+    "availableIn": "也有这些语言",
     "webmentions": "网络提及",
-    "webmentionsNone": "暂无网络提及。成为第一个回应的人吧！",
+    "webmentionsNone": "暂时还没有 webmention，这篇目前还没人提到过。",
     "webmentionLike": "赞了此文",
     "webmentionRepost": "转发了此文",
     "webmentionReply": "回复了",
@@ -182,7 +182,7 @@
     "description": "我正在做、正在想、正在琢磨的事情。",
     "lastUpdated": "最后更新",
     "whatIsNow": "/now 页面是什么？",
-    "whatIsNowDescription": "/now 页面是个人网站上的一页，用来告诉大家这个人目前、当天或最近专注于什么。你可以在这里了解更多：",
+    "whatIsNowDescription": "/now 页面就是快速交代一下最近到底在忙什么。想了解这个点子可以看",
     "categories": {
       "reading": "正在读",
       "coding": "正在写代码",
@@ -195,8 +195,8 @@
   },
   "uses": {
     "title": "工具",
-    "description": "我日常使用的所有东西的汇总。这个页面的灵感来自",
-    "websiteDescription": "一个大家分享日常工作和生活中使用的东西的地方。",
+    "description": "我平时真的在用的东西。也挂在了",
+    "websiteDescription": "大家会在那里晒自己的日常工具。",
     "categories": {
       "hardware": "硬件设备",
       "mobile": "移动设备",
@@ -219,9 +219,9 @@
   },
   "contact": {
     "title": "联系",
-    "description": "联系我的方式。",
-    "message": "别害羞，来打个招呼吧。如果你想专业点，也可以预约 1 对 1 交流",
-    "disclaimer": "我会回复邮件的。嗯，大概吧。除非我被猫或其他什么东西分心了",
+    "description": "在哪能找到我，以及怎么联系我。",
+    "message": "别害羞，打个招呼吧，或者想走正式路线的话也能约个 1 对 1 :d",
+    "disclaimer": "邮件我大概率会回的，除非半路被猫或者别的什么吸引了注意力，谁知道呢",
     "sectionTitles": {
       "contactMe": "联系我",
       "socialMedia": "我在社交媒体上",
@@ -240,7 +240,7 @@
   },
   "tetris": {
     "title": "俄罗斯方块",
-    "description": "一个经典的下落方块和消除行的游戏",
+    "description": "掉方块、消行，还是那个熟悉的俄罗斯方块。",
     "gameInfo": "游戏信息",
     "score": "分数",
     "level": "等级",
@@ -268,7 +268,7 @@
     "spacebar": "空格键"
   },
   "scrapbook": {
-    "description": "我搭建这个网站时的一些开发日志。",
+    "description": "折腾和搭建这个网站时记下的一些开发日志。",
     "noEntries": "暂无记录。",
     "code": "代码",
     "issues": "议题",
@@ -288,8 +288,8 @@
   },
   "chat": {
     "title": "公共聊天",
-    "description": "欢迎留言。",
-    "noscript": "聊天需要启用 JavaScript。"
+    "description": "留句话打个招呼吧。",
+    "noscript": "这个聊天室需要开启 JavaScript 才能加载。"
   },
   "settings": {
     "title": "设置",
@@ -306,35 +306,35 @@
   },
   "webrings": {
     "title": "网站环",
-    "description": "我加入的网站环。探索更多独立网站和个人博客。",
-    "intro1": "网站环是由志同道合的人创建的网站集合，通常围绕某个主题、美学或共同兴趣。（来自 safonts 网站环）",
-    "intro2": "本网站是这些网站环的一部分。点击链接访问我邻居的网站，如果该网站环有随机功能，也可以访问其他成员。选择你喜欢的任何环！",
+    "description": "这个网站加入的网站环，顺便也能逛逛其他有意思的个人站。",
+    "intro1": "网站环是一群志趣相投的人把各自的网站串在一起，通常围绕同一个主题、审美或共同爱好。",
+    "intro2": "本站加入了下面这些网站环。点过去逛逛我的邻居们，如果环支持随机跳转，也可以随便点着玩。",
     "pending": {
       "title": "等待批准",
-      "description": "这些是我已申请加入并等待批准的网站环。"
+      "description": "我申请加入、还在等回复的网站环。"
     }
   },
   "badges": {
-    "description": "我的网站上使用的经典网页徽章和按钮合集。",
+    "description": "我收集的 88x31 网站徽章和按钮。",
     "pageTitle": "经典网页徽章合集",
     "pageDescription": "我收集这些 88x31 的徽章是为了展示我和这个网站真正关心的事物。这是对 Geocities 时代的怀旧，那时的互联网还没被企业化和 AI 生成的垃圾内容填满。如果你有希望我添加的徽章，尽管告诉我。",
     "myBadgeTitle": "我的徽章（点击展开）",
     "myBadgeIntro": "使用此徽章链接到我的网站：",
-    "hotlinkUrl": "直链 URL (Hotlink)：",
+    "hotlinkUrl": "直接外链没问题！地址在这：",
     "htmlCodeTitle": "HTML 代码",
-    "embeddingSuggestionsTitle": "嵌入建议",
+    "embeddingSuggestionsTitle": "嵌入小提示",
     "suggestion1": "在 CSS 中使用",
-    "suggestion1b": "以保留像素艺术风格。",
-    "suggestion2": "直接链接到我的主页，地址为",
-    "suggestion3": "徽章尺寸为 88x31 像素，建议在 HTML 中将宽高加倍至",
-    "suggestion3b": "以便在高分辨率屏幕上更易于阅读。",
+    "suggestion1b": "放进你的 CSS 里，像素画才不会糊掉。",
+    "suggestion2": "把这个按钮链接到我的主页",
+    "suggestion3": "按钮原图是 88x31，在 HTML 里放大两倍到",
+    "suggestion3b": "在高分屏上会更清晰好读。",
     "collectionHeading": "徽章合集",
     "search": "搜索徽章...",
     "verboseView": "详细视图",
     "badgeOnlyView": "仅徽章",
     "showingCount": "显示 {{count}} 个徽章",
     "showingFiltered": "显示 {{total}} 个徽章中的 {{filtered}} 个",
-    "noResults": "未找到符合搜索条件的徽章",
+    "noResults": "没有找到匹配的徽章。",
     "categories": {
       "all": "全部",
       "personal": "个人",
@@ -348,7 +348,7 @@
   },
   "brand": {
     "pageTitle": "品牌",
-    "pageDescription": "视觉识别和品牌元素。如果你想引用或链接到本站，请使用这些素材。",
+    "pageDescription": "我的 Logo、配色、字体和按钮。链接或提到本站时随便拿去用。",
     "name": {
       "title": "名称",
       "nameLabel": "名字",
@@ -359,8 +359,8 @@
       "title": "标志",
       "faceOnly": "仅头像",
       "faceAndBody": "半身像",
-      "dimensions1": "384×384px (或其倍数)",
-      "dimensions2": "512×512px (或其倍数)",
+      "dimensions1": "384x384px (或其倍数)",
+      "dimensions2": "512x512px (或其倍数)",
       "formats": {
         "png": "PNG",
         "svg": "SVG"
@@ -444,7 +444,7 @@
     "source": "在 Codeberg 查看源代码",
     "technology": {
       "title": "网站是怎么做的",
-      "build": "Astro 把页面构建成静态 HTML。样式大多交给 Tailwind，游戏则用到一点 TypeScript 和 Preact。关掉 JavaScript 照样能看博客，玩俄罗斯方块就不太行了。",
+      "build": "Astro 把页面构建成静态 HTML。样式基本靠 Tailwind，小游戏和工具用纯 TypeScript 写。关掉 JavaScript 照样能看博客，不过俄罗斯方块肯定跑不起来。",
       "history": "第一版是在一个免费的主机上跑的 WordPress，那个主机嘛……懂的都懂。然后是 Carrd、Astro，接着用了一阵 Next.js。那会儿我给个人网站塞了一堆架构，多到它自己都不知道该拿来干嘛。2026 年 4 月做第 5 版时，我又换回了 Astro。搞了半天，我其实就想图个乐，写几句发到网上。",
       "hosting": "主站跑在 Netlify 上，z.is-a.dev 的备用站在 Vercel，Neocities 上还放了一份更简单的副本。Cloudflare 管 DNS，并给主域名做代理。我喜欢这么搭站，很大程度上就是因为能把整个站原样搬去别处。",
       "migration": "我是怎么换回 Astro 的"
@@ -478,7 +478,7 @@
       "body": "代码采用 AGPL 第 3 版或更新版本。我的文章和其他原创非代码内容采用 CC BY 4.0。要是用到了我的作品，记得署名并附上原文链接。别人的字体、光标、徽章和图片各自保留原有条款。",
       "fonts": "字体许可",
       "cursors": "光标作者",
-      "badges": "88×31 徽章及来源"
+      "badges": "88x31 徽章及来源"
     },
     "inspiration": {
       "title": "灵感来自哪里",
@@ -534,8 +534,8 @@
   },
   "textCounter": {
     "title": "文本计数器",
-    "description": "统计字符、字词、句子、段落，并计算演讲/阅读时间。",
-    "placeholder": "开始输入或在此处粘贴您的文本...",
+    "description": "统计字符、字词、句子和段落，顺便估算阅读和演讲时间。",
+    "placeholder": "在这里输入或粘贴文本...",
     "clear": "清除",
     "stats": {
       "characters": "字符数",
@@ -565,29 +565,29 @@
       "custom": "自定义",
       "readingWpm": "阅读（词/分钟）",
       "speakingWpm": "演讲（词/分钟）",
-      "englishDefaultsWarning": "时间估算器目前使用的是英语默认速度。请切换到“自定义”以输入准确的数值。"
+      "englishDefaultsWarning": "时间估算目前用的是英语默认速度。想自己定每分钟字数的话，切到“自定义”就行。"
     },
     "advanced": {
       "title": "高级设置",
       "disableWords": "停用字词统计",
-      "disableWordsDesc": "对于表意文字和婆罗米系文字，空格并不用于分隔字词。",
+      "disableWordsDesc": "适合不用空格分词的表意文字和婆罗米系文字。",
       "newlineAsParagraph": "将每行视为一个段落",
-      "newlineAsParagraphDesc": "将单个换行符计为段落分隔，而不需要空行。行计数器将被隐藏。"
+      "newlineAsParagraphDesc": "每次换行都算新段落，不需要空行。开启后会隐藏行数统计。"
     },
     "privacy": {
-      "summary": "隐私信息",
-      "body": "此工具完全在您的浏览器中运行。您可以断开互联网连接，它仍然可以工作，您的文本绝不会被发送到任何地方。",
-      "technicalLabel": "技术验证方法：",
-      "technical": "如需验证，请打开浏览器的开发者工具 (F12) → 网络 (Network) 选项卡，然后在文本区域中输入内容，并确认在页面加载完成后没有发出任何请求。"
+      "summary": "隐私",
+      "body": "全部都在你浏览器本地运行。断了网照样能用，你写的内容不会离开这个页面。",
+      "technicalLabel": "怎么验证：",
+      "technical": "打开开发者工具 (F12) → 网络 (Network)，随便敲点字，页面加载完之后不会发出任何请求。"
     }
   },
   "tools": {
     "title": "工具",
-    "description": "一些有用的小工具。因为我找不到真正符合我需求的，所以自己做了。",
+    "description": "一些我自己做的小工具，因为现成的总差那么点意思。",
     "items": {
       "text-counter": {
         "title": "文本计数器",
-        "description": "统计字符、字词、句子、段落，并估算阅读/演讲时间。"
+        "description": "统计字符、字词、句子和段落，顺便估算阅读和演讲时间。"
       },
       "mrz": {
         "title": "MRZ 生成器",
@@ -595,7 +595,7 @@
       },
       "recase": {
         "title": "文本转换器",
-        "description": "在不同编码、哈希和大小写类型之间转换文本。"
+        "description": "在各种大小写风格、编码和哈希之间转换文本。"
       },
       "emvqr": {
         "title": "EMV QR 生成器",
@@ -605,11 +605,11 @@
   },
   "slashes": {
     "title": "斜杠",
-    "description": "本网站所有主要页面的列表。"
+    "description": "这个网站的所有主页面。"
   },
   "mrz": {
     "title": "MRZ 生成器",
-    "description": "生成符合 ICAO Doc 9303 标准的身份证件机读区 (MRZ)。",
+    "description": "为护照和身份证生成符合 ICAO Doc 9303 标准的机读区 (MRZ)。",
     "docType": "证件类型",
     "td1": "身份证 (TD1)",
     "td2": "身份证 (TD2)",
@@ -632,17 +632,17 @@
     "copy": "复制",
     "privacy": {
       "summary": "隐私",
-      "body": "此工具完全在您的浏览器中运行。您输入的数据不会发送到任何地方。",
-      "technicalLabel": "技术信息：",
-      "technical": "要验证，请打开浏览器开发者工具 (F12) → 网络 (Network) 选项卡，生成 MRZ，然后确认没有发送任何请求。"
+      "body": "完全在你的浏览器里运行，输入的内容不会离开你的设备。",
+      "technicalLabel": "怎么验证：",
+      "technical": "打开开发者工具 (F12) → 网络 (Network)，生成一个 MRZ，不会有任何请求发出去。"
     },
     "errors": {
-      "exceeds": "值超过最大长度"
+      "exceeds": "内容超出了该字段允许的长度"
     }
   },
   "recase": {
     "title": "文本转换器",
-    "description": "在各种大小写样式、编码和哈希之间转换文本。完全在您的浏览器中运行。",
+    "description": "在各种大小写风格、编码和哈希之间转换文本，完全在浏览器里运行。",
     "input": "输入文本",
     "output": "输出文本",
     "copy": "复制",
@@ -681,11 +681,11 @@
   },
   "emvqr": {
     "title": "EMV QR 生成器",
-    "description": "生成符合各国标准的 EMVCo 商户出示模式支付二维码。",
+    "description": "为支持国家标准的地区生成 EMVCo 支付二维码。",
     "scheme": "国家或方案",
     "proxyType": "代理标识类型",
     "currency": "货币",
-    "vietqrHint": "如需完整的越南银行下拉列表，请使用专用 VietQR 工具：",
+    "vietqrHint": "越南的银行实在太多了，所以我单独做了个页面。需要完整银行列表的话直接去 VietQR 页面吧：",
     "templateTag": "模板标签 (26-51)",
     "countryCode": "国家代码 (2 位字母)",
     "currencyNumeric": "货币代码 (ISO 4217)",
@@ -709,42 +709,42 @@
     "tlvBreakdown": "TLV 明细",
     "errors": {
       "invalidTag": "无效的 EMVCo 标签：{{tag}}",
-      "fieldTooLong": "EMVCo 字段 {{tag}} 超过 99 字节",
-      "amountDecimal": "金额必须为正十进制数",
-      "amountWhole": "金额必须为整数",
+      "fieldTooLong": "字段 {{tag}} 超过了 99 字节限制",
+      "amountDecimal": "金额需要是正十进制数",
+      "amountWhole": "金额需要是整数",
       "amountPositive": "金额必须大于 0",
-      "amountDecimals": "金额最多支持 2 位小数",
-      "amountLength": "金额超过 13 个字符",
-      "invalidMcc": "MCC 必须为 4 位数字",
-      "invalidBin": "无效的 6 位银行 BIN",
+      "amountDecimals": "金额最多只能有 2 位小数",
+      "amountLength": "金额不能超过 13 个字符",
+      "invalidMcc": "MCC 需要是 4 位数字",
+      "invalidBin": "银行 BIN 需要是 6 位数字",
       "invalidAccount": "无效的账号",
-      "thTax": "泰国身份证号或税号必须为 13 位数字",
-      "thEwallet": "PromptPay 电子钱包 ID 必须为 15 位数字",
-      "thMobile": "泰国手机号必须为 10 位数字 (08x...) 或以 0066 开头",
+      "thTax": "泰国身份证号或税号需要是 13 位数字",
+      "thEwallet": "PromptPay 电子钱包 ID 需要是 15 位数字",
+      "thMobile": "泰国手机号需要是 10 位数字 (08x...) 或以 0066 开头",
       "sgUen": "无效的新加坡 UEN",
       "sgMobile": "无效的 PayNow 手机号",
-      "sgExpiry": "PayNow 有效期必须为有效的 YYYYMMDD 日期",
-      "hkBank": "香港银行代码必须为 3 位数字",
-      "hkMobile": "FPS 手机号必须为 8 位数字或 +852-XXXXXXXX 格式",
+      "sgExpiry": "PayNow 有效期需要是有效的 YYYYMMDD 日期",
+      "hkBank": "香港银行代码需要是 3 位数字",
+      "hkMobile": "FPS 手机号需要是 8 位数字或 +852-XXXXXXXX",
       "hkEmail": "无效的电子邮箱地址",
-      "hkFpsId": "FPS ID 必须为 7 至 9 位数字",
+      "hkFpsId": "FPS ID 需要是 7 到 9 位数字",
       "brPixKey": "无效的 Pix 密钥",
       "khBakongId": "无效的 Bakong ID（例如 user@bank）",
-      "myAcquirer": "DuitNow 收单机构 ID 必须为 1 至 6 位数字",
+      "myAcquirer": "DuitNow 收单机构 ID 需要是 1 到 6 位数字",
       "myAccount": "无效的 DuitNow 商户或账号 ID",
-      "phBic": "QR Ph BIC 必须为 8 至 11 位字母或数字",
+      "phBic": "QR Ph BIC 需要是 8 到 11 位字母或数字",
       "phAccount": "无效的 QR Ph 账号或钱包号",
-      "customTag": "模板标签必须在 26 至 51 之间",
+      "customTag": "模板标签需要在 26 到 51 之间",
       "customGuid": "必须填写 GUID 或 AID",
       "customAccount": "必须填写账号或商户 ID",
-      "customCountry": "国家代码必须为 2 位字母 (ISO 3166-1 alpha-2)",
-      "customCurrency": "货币代码必须为 3 位数字 (ISO 4217)"
+      "customCountry": "国家代码需要是 2 位字母 (ISO 3166-1 alpha-2)",
+      "customCurrency": "货币代码需要是 3 位数字 (ISO 4217)"
     },
     "privacy": {
       "summary": "隐私",
-      "body": "此工具完全在您的浏览器中运行。您的支付信息不会发送到任何地方。",
-      "technicalLabel": "技术信息：",
-      "technical": "要验证，请打开浏览器开发者工具 (F12) → 网络 (Network) 选项卡，生成二维码，然后确认没有发送任何请求。"
+      "body": "完全在你的浏览器里运行，支付信息不会离开你的设备。",
+      "technicalLabel": "怎么验证：",
+      "technical": "打开开发者工具 (F12) → 网络 (Network)，生成一个二维码，不会有任何请求发出去。"
     }
   }
 }
