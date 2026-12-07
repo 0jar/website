@@ -57,7 +57,10 @@
     "en": "Inglise",
     "vi": "Vietnami",
     "et": "Eesti",
-    "ru": "Vene"
+    "ru": "Vene",
+    "da": "Taani",
+    "tr": "Türgi",
+    "zh": "Hiina"
   },
   "home": {
     "heading": "tere, mina olen Jarema",
@@ -99,7 +102,61 @@
   },
   "about": {
     "title": "Minust",
-    "description": "Põhifaktid minust ühel bento-tahvlil."
+    "description": "Põhifaktid minust.",
+    "card": {
+      "map": "Kaart"
+    },
+    "bio": {
+      "title": "Lühidalt",
+      "p1": "Tere, mina olen Jarema, 21-aastane ja õpin rahvusvahelist majandust diplomaatiaülikoolis, kuigi koduks pean Tartut (Eesti). Olenevalt sellest, kust sa mind tead, võid mind tunda ka teiste nimede järgi, aga need jätan sul endal avastada. Inimesed ütlevad mulle pidevalt, et näen erialast hoolimata välja nagu IT- või kommunikatsioonitüüp, ja ausalt öeldes võtan seda komplimendina.",
+      "p2Before": "Suurem osa mu vabast ajast kulub Linuxi näppimisele, igasugu asjade ise hostimisele, mida mul ilmselt tegelikult vaja pole, keelte ja geopoliitika kohta lugemisele (vaata ka mu ",
+      "p2Link": "Hardcoveri profiili",
+      "p2After": "!), ning aeg-ajalt väikeste veebi- või Pythoni tööriistade ehitamisele. See sait on eelkõige mulle endale, kõik see, mida ma parajasti teha, kirjutada, ehitada või koguda tahan. Tore, et läbi astusid!"
+    },
+    "terminal": {
+      "fastfetch": {
+        "cpu": "1 inimajurakk + kassiaju",
+        "fullSetup": "Kogu varustus"
+      },
+      "whoami": {
+        "line1": "See veider unistav ja tujukas tüüp",
+        "line2": "Majandus diplomaatiakoolis",
+        "line3": "Kirjutab tehnikast ja majandusest",
+        "line4": "Hanoi -> Tartu -> kuskil seal vahepeal",
+        "line5": "ATH, püüan ikka veel asjadest sotti saada",
+        "line6": "Tore, et siin oled :3"
+      }
+    },
+    "interests": {
+      "title": "Huvid",
+      "languagesTitle": "Keeled",
+      "dabbling": "Nokitsen natuke: {{languages}}.",
+      "levels": {
+        "native": "Emakeel",
+        "c2": "C2",
+        "b2": "B2"
+      }
+    },
+    "vibes": {
+      "likesTitle": "Nõrkused",
+      "likes1": "Kassid, kassid, kassid, mjäuuu",
+      "likes2": "Vana internet",
+      "likes3": "Kuidas ükskõik mis asi töötab",
+      "likes4": "Suvalistesse Wikipedia jäneseurgudesse eksimine",
+      "likes5": "Tähtede vaatamine (kui Hanoi õhk pole saastunud)",
+      "hillsTitle": "Põhimõtted, millest ma ei tagane",
+      "hills1": "Isiklikud veebilehed on paremad kui sotsiaalmeedia",
+      "hills2": "Ei algoritmile",
+      "hills3": "Enamik veebilehti ei vaja 4 MB JavaScripti",
+      "hills4": "Otsekohene ausus on lahkem kui viisakas udu",
+      "hills5": "Tähistaevaga öörežiim on veebidisaini tipp :3"
+    },
+    "timeline": {
+      "copyHash": "Kopeeri räsi"
+    },
+    "elsewhere": {
+      "title": "Mujal sellel saidil"
+    }
   },
   "blog": {
     "title": "Blogi",

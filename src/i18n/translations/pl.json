@@ -57,7 +57,10 @@
     "en": "Angielski",
     "vi": "Wietnamski",
     "ru": "Rosyjski",
-    "et": "Estoński"
+    "et": "Estoński",
+    "da": "Duński",
+    "tr": "Turecki",
+    "zh": "Chiński"
   },
   "home": {
     "heading": "cześć, jestem Jarema",
@@ -99,7 +102,61 @@
   },
   "about": {
     "title": "O mnie",
-    "description": "Podstawowe fakty o mnie, ułożone w bento."
+    "description": "Podstawowe fakty o mnie.",
+    "card": {
+      "map": "Mapa"
+    },
+    "bio": {
+      "title": "W skrócie",
+      "p1": "Cześć, jestem Jarema, mam 21 lat i studiuję ekonomię międzynarodową na uczelni dyplomatycznej, choć za swój dom uważam Tartu (Estonia). Zależnie od tego, skąd mnie znasz, mogę funkcjonować też pod innymi imionami, ale to już zostawiam tobie do odkrycia. Ludzie ciągle mówią mi, że mimo kierunku wyglądam jak ktoś z IT albo komunikacji, co szczerze mówiąc biorę za komplement.",
+      "p2Before": "Większość wolnego czasu spędzam na grzebaniu w Linuksie, self-hostowaniu rzeczy, których pewnie wcale nie potrzebuję self-hostować, czytaniu o językach i geopolityce (zerknij też na mój ",
+      "p2Link": "profil na Hardcover",
+      "p2After": "!) oraz dłubaniu małych narzędzi webowych albo w Pythonie, kiedy najdzie mnie ochota. Ta strona jest przede wszystkim dla mnie, wrzucam tu wszystko, co akurat chcę zrobić, napisać, zbudować albo zebrać. Fajnie, że wpadasz!"
+    },
+    "terminal": {
+      "fastfetch": {
+        "cpu": "1 ludzka komórka mózgowa + koci mózg",
+        "fullSetup": "Pełny zestaw"
+      },
+      "whoami": {
+        "line1": "Ten dziwny, rozmarzony chłopak ze zmiennym nastrojem",
+        "line2": "Ekonomia w szkole dyplomacji",
+        "line3": "Pisze o technologii i ekonomii",
+        "line4": "Hanoi -> Tartu -> gdzieś pomiędzy",
+        "line5": "ADHD, wciąż ogarniam rzeczywistość",
+        "line6": "Fajnie, że tu jesteś :3"
+      }
+    },
+    "interests": {
+      "title": "Zainteresowania",
+      "languagesTitle": "Języki",
+      "dabbling": "Podłapuję trochę: {{languages}}.",
+      "levels": {
+        "native": "Ojczysty",
+        "c2": "C2",
+        "b2": "B2"
+      }
+    },
+    "vibes": {
+      "likesTitle": "Słabości",
+      "likes1": "Koty, koty, koty, mrauuu",
+      "likes2": "Stary internet",
+      "likes3": "Jak co i w ogóle wszystko działa",
+      "likes4": "Wpadanie w losowe królicze nory na Wikipedii",
+      "likes5": "Patrzenie w gwiazdy (kiedy powietrze w Hanoi nie jest zanieczyszczone)",
+      "hillsTitle": "Rzeczy, których nie odpuszczę",
+      "hills1": "Własne strony biją media społecznościowe na głowę",
+      "hills2": "Precz z algorytmem",
+      "hills3": "Większość stron nie potrzebuje 4 MB JavaScriptu",
+      "hills4": "Szczerość wprost jest milsza niż uprzejme lanie wody",
+      "hills5": "Motyw rozgwieżdżonego nocnego nieba to szczyt web designu :3"
+    },
+    "timeline": {
+      "copyHash": "Kopiuj hash"
+    },
+    "elsewhere": {
+      "title": "Gdzie indziej na tej stronie"
+    }
   },
   "blog": {
     "title": "Blog",

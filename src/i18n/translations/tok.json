@@ -57,7 +57,10 @@
     "en": "toki Inli",
     "vi": "toki Wije",
     "ru": "toki Losi",
-    "et": "toki Estoni"
+    "et": "toki Estoni",
+    "da": "toki Tansi",
+    "tr": "toki Tuki",
+    "zh": "toki Sonko"
   },
   "home": {
     "heading": "o kama pona. mi Jarema.",
@@ -99,7 +102,61 @@
   },
   "about": {
     "title": "sona mi",
-    "description": "sona lili pi mi lon lipu leko."
+    "description": "sona lili pi mi.",
+    "card": {
+      "map": "sitelen ma"
+    },
+    "bio": {
+      "title": "toki lili",
+      "p1": "toki a! mi Jarema. mi sike suno 21 li kama sona e nasin mani pi ma ale lon tomo sona pi toki ma. taso ma tomo Tatu (ma Estoni) li tomo mi. sina sona e mi tan ma ante la, ken la sina sona e nimi ante mi. taso mi pana ala e ona: o alasa e ona! jan li toki mute e ni: lukin mi li sama jan pi ilo sona anu jan pi toki kulupu, taso mi kama sona e ni ala. lon la, mi pilin pona tan toki ni.",
+      "p2Before": "tenpo lape mi mute la, mi musi lon ilo Linu, mi pali e ilo kulupu pi tomo mi taso (ken la mi wile ala e ona!), mi lukin e sona toki e nasin pi ma ale (o lukin kin e ",
+      "p2Link": "lipu Hardcover mi",
+      "p2After": "!), li pali e ilo lili pi kulupu linluwi anu ilo Paiton lon tenpo wile. lipu ni li tawa mi nanpa wan: ona li jo e ijo ale pi wile mi, e pali mi, e sitelen mi. pona tawa kama sina!"
+    },
+    "terminal": {
+      "fastfetch": {
+        "cpu": "lawa jan wan + lawa soweli",
+        "fullSetup": "ilo mi ale"
+      },
+      "whoami": {
+        "line1": "mije nasa pi pilin ante pi lape wile",
+        "line2": "sona mani lon tomo sona pi toki ma",
+        "line3": "mi sitelen e ilo e nasin mani",
+        "line4": "ma tomo Anoi -> ma tomo Tatu -> ma lon insa",
+        "line5": "lawa ADHD, mi awen alasa sona e ale",
+        "line6": "pona tawa kama sina :3"
+      }
+    },
+    "interests": {
+      "title": "ijo pi pilin pona mi",
+      "languagesTitle": "toki",
+      "dabbling": "mi sona lili e ni: {{languages}}.",
+      "levels": {
+        "native": "toki mama",
+        "c2": "C2",
+        "b2": "B2"
+      }
+    },
+    "vibes": {
+      "likesTitle": "ijo pi olin suli mi",
+      "likes1": "soweli, soweli, soweli, mijawww",
+      "likes2": "linluwi pi tenpo pini",
+      "likes3": "nasin pali pi ijo ale",
+      "likes4": "kama weka lon lupa sona pi lipu Wikipesija",
+      "likes5": "lukin mun (kon pi ma tomo Anoi li jaki ala la)",
+      "hillsTitle": "pilin suli mi",
+      "hills1": "lipu jan li pona mute tawa lipu kulupu suli",
+      "hills2": "o weka e ilo nasin pi pana lipu",
+      "hills3": "lipu mute li wile ala e ilo JavaScript pi suli 4 MB",
+      "hills4": "toki lon li pona tawa toki suwi pi lon ala",
+      "hills5": "kule pimeja pi mun mute li pona nanpa wan lon pali lipu :3"
+    },
+    "timeline": {
+      "copyHash": "o lanpan e nanpa"
+    },
+    "elsewhere": {
+      "title": "tomo ante lon lipu ni"
+    }
   },
   "blog": {
     "title": "lipu toki",
