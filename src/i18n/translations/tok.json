@@ -34,6 +34,7 @@
     "home": "lipu open",
     "about": "sona mi",
     "blog": "lipu toki",
+    "books": "lipu",
     "now": "tenpo ni",
     "uses": "kepeken",
     "contact": "toki tawa mi",
@@ -233,6 +234,60 @@
     },
     "writtenOn": "sitelen lon",
     "postedOn": "sitelen sin lon"
+  },
+  "books": {
+    "title": "lipu",
+    "description": "lipu pi lukin pini mi en lipu pi wile lukin mi lon tenpo kama.",
+    "profileLink": "tomo Hardcover (@{{username}})",
+    "syncedAt": "tenpo sin",
+    "empty": "lipu ala li lon.",
+    "noResults": "lipu ala li sama alasa sina.",
+    "filterLabel": "o weka kepeken nasin lukin",
+    "searchPlaceholder": "o alasa e nimi lipu anu jan pali...",
+    "sortLabel": "o nasin e lipu",
+    "viewLabel": "nasin lukin",
+    "views": {
+      "list": "linja",
+      "grid": "leko"
+    },
+    "showingCount": "lipu {{count}} li lon",
+    "showingFiltered": "lipu {{filtered}} tan {{total}} li lon",
+    "pagesShort": "lipu lili",
+    "addedOn": "kama lon",
+    "finishedOn": "pini lon",
+    "ratingOutOf": "{{rating}} tan 5",
+    "progressLabel": "suli lukin: {{progress}}%",
+    "review": "o lukin e toki pilin",
+    "reviewSpoilers": "o lukin e toki pilin (sona len li lon)",
+    "stats": {
+      "pagesRead": "lipu lili pi lukin pini"
+    },
+    "formats": {
+      "paperback": "lipu ko",
+      "hardcover": "lipu kiwen",
+      "physical": "lipu sijelo",
+      "ebook": "lipu ilo",
+      "audiobook": "lipu kalama",
+      "physicalAudio": "lipu sijelo en kalama"
+    },
+    "statuses": {
+      "all": "ale",
+      "reading": "lukin lon tenpo ni",
+      "read": "lukin pini",
+      "want": "wile lukin",
+      "paused": "awen",
+      "dnf": "pini ala"
+    },
+    "sort": {
+      "recent": "sin li open",
+      "status": "nasin lukin",
+      "title": "nimi lipu (A-Z)",
+      "author": "jan pali (A-Z)",
+      "rating": "pona suli",
+      "yearNewest": "tenpo sike sin",
+      "yearOldest": "tenpo sike majuna",
+      "pages": "mute lipu"
+    }
   },
   "now": {
     "title": "tenpo ni",

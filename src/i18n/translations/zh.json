@@ -34,6 +34,7 @@
     "home": "首页",
     "about": "关于",
     "blog": "博客",
+    "books": "书架",
     "now": "现在",
     "uses": "工具",
     "contact": "联系",
@@ -233,6 +234,60 @@
     },
     "writtenOn": "写于",
     "postedOn": "发布于"
+  },
+  "books": {
+    "title": "书架",
+    "description": "我看过的书，以及接下来期待读的书。",
+    "profileLink": "Hardcover 主页 (@{{username}})",
+    "syncedAt": "同步于",
+    "empty": "暂时没有加载到书目。",
+    "noResults": "没有找到符合条件的书。",
+    "filterLabel": "按阅读状态筛选",
+    "searchPlaceholder": "按书名或作者搜索...",
+    "sortLabel": "排序方式",
+    "viewLabel": "显示模式",
+    "views": {
+      "list": "列表",
+      "grid": "网格"
+    },
+    "showingCount": "显示 {{count}} 本书",
+    "showingFiltered": "显示 {{filtered}} / {{total}} 本书",
+    "pagesShort": "页",
+    "addedOn": "添加于",
+    "finishedOn": "读完于",
+    "ratingOutOf": "{{rating}} / 5 分",
+    "progressLabel": "阅读进度：{{progress}}%",
+    "review": "查看书评",
+    "reviewSpoilers": "查看书评（含剧透）",
+    "stats": {
+      "pagesRead": "页已读"
+    },
+    "formats": {
+      "paperback": "平装",
+      "hardcover": "精装",
+      "physical": "纸质书",
+      "ebook": "电子书",
+      "audiobook": "有声书",
+      "physicalAudio": "纸质与有声"
+    },
+    "statuses": {
+      "all": "全部",
+      "reading": "在读",
+      "read": "读过",
+      "want": "想读",
+      "paused": "搁置",
+      "dnf": "弃读"
+    },
+    "sort": {
+      "recent": "最近更新",
+      "status": "阅读状态",
+      "title": "书名 (A-Z)",
+      "author": "作者 (A-Z)",
+      "rating": "评分最高",
+      "yearNewest": "出版年份（最新）",
+      "yearOldest": "出版年份（最早）",
+      "pages": "页数"
+    }
   },
   "now": {
     "title": "现在",

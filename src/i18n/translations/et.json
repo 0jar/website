@@ -34,6 +34,7 @@
     "home": "Avaleht",
     "about": "Minust",
     "blog": "Blogi",
+    "books": "Raamatud",
     "now": "Nüüd",
     "uses": "Kasutused",
     "contact": "Kontakt",
@@ -233,6 +234,60 @@
     },
     "writtenOn": "Kirjutatud",
     "postedOn": "Postitatud"
+  },
+  "books": {
+    "title": "Raamatud",
+    "description": "Raamatud, mida ma olen lugenud ja mida ootan järgmisena lugeda.",
+    "profileLink": "Hardcoveri profiil (@{{username}})",
+    "syncedAt": "Sünkroonitud",
+    "empty": "Ühtegi raamatut pole veel laaditud.",
+    "noResults": "Ükski raamat ei vasta sellele filtrile.",
+    "filterLabel": "Filtreeri lugemise staatuse järgi",
+    "searchPlaceholder": "Otsi pealkirja või autori järgi...",
+    "sortLabel": "Järjesta raamatud",
+    "viewLabel": "Kuvarežiim",
+    "views": {
+      "list": "Loend",
+      "grid": "Ruudustik"
+    },
+    "showingCount": "Kuvatud {{count}} raamatut",
+    "showingFiltered": "Kuvatud {{filtered}} / {{total}} raamatust",
+    "pagesShort": "lehekülge",
+    "addedOn": "Lisatud",
+    "finishedOn": "Lõpetatud",
+    "ratingOutOf": "{{rating}} / 5",
+    "progressLabel": "Lugemise edenemine: {{progress}}%",
+    "review": "Loe arvustust",
+    "reviewSpoilers": "Loe arvustust (sisaldab spoilereid)",
+    "stats": {
+      "pagesRead": "loetud lehekülge"
+    },
+    "formats": {
+      "paperback": "Pehmekaaneline",
+      "hardcover": "Kõvakaaneline",
+      "physical": "Paberraamat",
+      "ebook": "E-raamat",
+      "audiobook": "Audioraamat",
+      "physicalAudio": "Paber- ja audioraamat"
+    },
+    "statuses": {
+      "all": "Kõik",
+      "reading": "Praegu loen",
+      "read": "Loetud",
+      "want": "Tahan lugeda",
+      "paused": "Pausil",
+      "dnf": "Pooleli jäänud"
+    },
+    "sort": {
+      "recent": "Hiljuti uuendatud",
+      "status": "Lugemise staatus",
+      "title": "Pealkiri (A-Z)",
+      "author": "Autor (A-Z)",
+      "rating": "Kõrgeim hinne",
+      "yearNewest": "Ilmumisaasta (uuemad)",
+      "yearOldest": "Ilmumisaasta (vanemad)",
+      "pages": "Lehekülgede arv"
+    }
   },
   "now": {
     "title": "Nüüd",

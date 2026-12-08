@@ -34,6 +34,7 @@
     "home": "Hjem",
     "about": "Om mig",
     "blog": "Blog",
+    "books": "Bøger",
     "now": "Lige nu",
     "uses": "Bruger",
     "contact": "Kontakt",
@@ -233,6 +234,60 @@
     },
     "writtenOn": "Skrevet den",
     "postedOn": "Udgivet den"
+  },
+  "books": {
+    "title": "Bøger",
+    "description": "Hvad jeg har læst, og hvad jeg glæder mig til at læse næste gang.",
+    "profileLink": "Hardcover-profil (@{{username}})",
+    "syncedAt": "Synkroniseret den",
+    "empty": "Ingen bøger indlæst endnu.",
+    "noResults": "Ingen bøger matcher det filter.",
+    "filterLabel": "Filtrér efter læsestatus",
+    "searchPlaceholder": "Søg efter titel eller forfatter...",
+    "sortLabel": "Sortér bøger",
+    "viewLabel": "Visning",
+    "views": {
+      "list": "Liste",
+      "grid": "Gitter"
+    },
+    "showingCount": "Viser {{count}} bøger",
+    "showingFiltered": "Viser {{filtered}} af {{total}} bøger",
+    "pagesShort": "sider",
+    "addedOn": "Tilføjet den",
+    "finishedOn": "Færdig den",
+    "ratingOutOf": "{{rating}} ud af 5",
+    "progressLabel": "Læsefremgang: {{progress}}%",
+    "review": "Læs anmeldelse",
+    "reviewSpoilers": "Læs anmeldelse (spoilere)",
+    "stats": {
+      "pagesRead": "læste sider"
+    },
+    "formats": {
+      "paperback": "Paperback",
+      "hardcover": "Hardcover",
+      "physical": "Fysisk",
+      "ebook": "E-bog",
+      "audiobook": "Lydbog",
+      "physicalAudio": "Fysisk og lyd"
+    },
+    "statuses": {
+      "all": "Alle",
+      "reading": "Læser nu",
+      "read": "Læst",
+      "want": "Vil læse",
+      "paused": "Sat på pause",
+      "dnf": "Ikke færdiggjort"
+    },
+    "sort": {
+      "recent": "Senest opdateret",
+      "status": "Læsestatus",
+      "title": "Titel (A-Å)",
+      "author": "Forfatter (A-Å)",
+      "rating": "Højeste bedømmelse",
+      "yearNewest": "Udgivelsesår (nyeste)",
+      "yearOldest": "Udgivelsesår (ældste)",
+      "pages": "Antal sider"
+    }
   },
   "now": {
     "title": "Nu",

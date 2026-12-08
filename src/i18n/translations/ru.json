@@ -34,6 +34,7 @@
     "home": "Главная",
     "about": "Обо мне",
     "blog": "Блог",
+    "books": "Книги",
     "now": "Сейчас",
     "uses": "Инструменты",
     "contact": "Контакты",
@@ -233,6 +234,60 @@
     "category": "Категория",
     "writtenOn": "Написано",
     "postedOn": "Опубликовано"
+  },
+  "books": {
+    "title": "Книги",
+    "description": "Книги, которые я прочитал, и те, которые хочу прочитать следующими.",
+    "profileLink": "Профиль на Hardcover (@{{username}})",
+    "syncedAt": "Синхронизировано",
+    "empty": "Книги пока не загрузились.",
+    "noResults": "По такому фильтру книг не нашлось.",
+    "filterLabel": "Фильтр по статусу чтения",
+    "searchPlaceholder": "Поиск по названию или автору...",
+    "sortLabel": "Сортировка книг",
+    "viewLabel": "Вид отображения",
+    "views": {
+      "list": "Список",
+      "grid": "Сетка"
+    },
+    "showingCount": "Показано книг: {{count}}",
+    "showingFiltered": "Показано {{filtered}} из {{total}} книг",
+    "pagesShort": "страниц",
+    "addedOn": "Добавлено",
+    "finishedOn": "Дочитано",
+    "ratingOutOf": "{{rating}} из 5",
+    "progressLabel": "Прогресс чтения: {{progress}}%",
+    "review": "Читать отзыв",
+    "reviewSpoilers": "Читать отзыв (со спойлерами)",
+    "stats": {
+      "pagesRead": "прочитано страниц"
+    },
+    "formats": {
+      "paperback": "Мягкая обложка",
+      "hardcover": "Твёрдый переплёт",
+      "physical": "Бумажная",
+      "ebook": "Электронная",
+      "audiobook": "Аудиокнига",
+      "physicalAudio": "Бумага и аудио"
+    },
+    "statuses": {
+      "all": "Все",
+      "reading": "Читаю сейчас",
+      "read": "Прочитано",
+      "want": "Хочу прочитать",
+      "paused": "На паузе",
+      "dnf": "Брошено"
+    },
+    "sort": {
+      "recent": "Недавно обновлённые",
+      "status": "Статус чтения",
+      "title": "Название (А-Я)",
+      "author": "Автор (А-Я)",
+      "rating": "По оценке",
+      "yearNewest": "Год выхода (новее)",
+      "yearOldest": "Год выхода (старше)",
+      "pages": "Количество страниц"
+    }
   },
   "now": {
     "title": "Сейчас",

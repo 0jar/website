@@ -34,6 +34,7 @@
     "home": "Strona główna",
     "about": "O mnie",
     "blog": "Blog",
+    "books": "Książki",
     "now": "Teraz",
     "uses": "Używam",
     "contact": "Kontakt",
@@ -233,6 +234,60 @@
     },
     "writtenOn": "Napisano",
     "postedOn": "Opublikowano"
+  },
+  "books": {
+    "title": "Książki",
+    "description": "Książki, które przeczytałem i na które czekam w następnej kolejności.",
+    "profileLink": "Profil Hardcover (@{{username}})",
+    "syncedAt": "Zsynchronizowano",
+    "empty": "Nie załadowano jeszcze żadnych książek.",
+    "noResults": "Żadne książki nie pasują do tego filtra.",
+    "filterLabel": "Filtruj według statusu czytania",
+    "searchPlaceholder": "Szukaj po tytule lub autorze...",
+    "sortLabel": "Sortuj książki",
+    "viewLabel": "Tryb wyświetlania",
+    "views": {
+      "list": "Lista",
+      "grid": "Siatka"
+    },
+    "showingCount": "Wyświetlono {{count}} książek",
+    "showingFiltered": "Wyświetlono {{filtered}} z {{total}} książek",
+    "pagesShort": "stron",
+    "addedOn": "Dodano",
+    "finishedOn": "Ukończono",
+    "ratingOutOf": "{{rating}} na 5",
+    "progressLabel": "Postęp czytania: {{progress}}%",
+    "review": "Czytaj recenzję",
+    "reviewSpoilers": "Czytaj recenzję (spoilery)",
+    "stats": {
+      "pagesRead": "przeczytanych stron"
+    },
+    "formats": {
+      "paperback": "Miękka oprawa",
+      "hardcover": "Twarda oprawa",
+      "physical": "Papierowa",
+      "ebook": "E-book",
+      "audiobook": "Audiobook",
+      "physicalAudio": "Papier i audio"
+    },
+    "statuses": {
+      "all": "Wszystkie",
+      "reading": "Teraz czytam",
+      "read": "Przeczytane",
+      "want": "Chcę przeczytać",
+      "paused": "Wstrzymane",
+      "dnf": "Porzucone"
+    },
+    "sort": {
+      "recent": "Ostatnio zaktualizowane",
+      "status": "Status czytania",
+      "title": "Tytuł (A-Z)",
+      "author": "Autor (A-Z)",
+      "rating": "Najwyżej oceniane",
+      "yearNewest": "Rok wydania (najnowsze)",
+      "yearOldest": "Rok wydania (najstarsze)",
+      "pages": "Liczba stron"
+    }
   },
   "now": {
     "title": "Teraz",
