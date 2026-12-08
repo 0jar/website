@@ -19,8 +19,10 @@ The development server listens at `http://localhost:4321`. The site builds to `d
 | `pnpm lint` | Check code formatting with Prettier. |
 | `pnpm format` | Format source files with Prettier. |
 | `pnpm test` | Validate i18n keys, run `pnpm check` and `pnpm build:fast`, then validate local links, feeds, the sitemap, and embedded JSON. |
-| `pnpm build` | Build the site with Webmentions from webmention.io. |
-| `pnpm build:fast` | Build the site without fetching Webmentions. |
+| `pnpm build` | Build the site with Webmentions from webmention.io and live Hardcover data. |
+| `pnpm build:fast` | Build the site without fetching Webmentions or Hardcover. |
+| `pnpm build:neo` | Build the Neocities output and upload using the CLI. |
+| `pnpm sync:books` | Fetch public Hardcover bookshelf data and write to `src/content/data/books.yaml`. |
 | `pnpm astro preview` | Serve the production build locally. |
 
 ## Architecture
@@ -42,13 +44,14 @@ public/
 ├── robots.txt        # Ask bad robots to go away politely :D
 ├── site.webmanifest  # Manifest file
 └── ...               # Other static assets
+scripts/              # Standalone maintenance scripts
 src/
 ├── components/       # Astro components
 ├── content/          # Markdown posts (blog/) and YAML data (data/)
 ├── content.config.ts # Content collection schemas
 ├── i18n/             # Translations and language utilities
 ├── layouts/          # Main and retro site layouts
-├── lib/              # Shared utilities, constants, command palette and games
+├── lib/              # Shared utilities, constants, API clients, command palette and games
 ├── middleware.ts     # Locale detection
 ├── pages/            # Pages, localised routes, feeds, and sitemap
 └── styles/           # Global styling
@@ -62,6 +65,7 @@ tests/                # i18n and static-output checks
 The site is forkable without having to dig through much of the source code. Most of the personal identity details, site metadata, and configuration flags are separated from the UI components.
 
 - Edit site identity, navigation, and public service credentials in the [site constants](src/lib/constants/index.ts). Set your fork’s canonical URL there and in the [Astro configuration](astro.config.mjs).
+- For the Hardcover data, get an API key at Hardcover (**grant only read perms to your profile and books**) at [the API Access page](https://hardcover.app/account/api). Copy [.env.example](.env.example) to `.env` and set HARDCOVER_API_TOKEN to sync books. During active development server or build:fast, or if no token is configured, the site falls back to [`src/content/data/books.yaml`](src/content/data/books.yaml).
 - Add posts under [the blog collection](src/content/blog) and edit structured site data under [`src/content/data/`](src/content/data). The [content schemas](src/content.config.ts) define the fields for every collection.
 - Put shared static assets in [public](public). Posts can also keep local images alongside their Markdown files.
 
@@ -117,5 +121,8 @@ Run `NEOCITIES=1 pnpm build:fast` to build the English interface without localis
 
 - IndieAuth uses indieauth.com.
 - Build-time Webmentions come from webmention.io.
+- The books page fetches public library data from the Hardcover GraphQL API once per production build or on demand via `pnpm sync:books` and loads covers from assets.hardcover.app.
 - The homepage loads listening data from Libre.fm and status updates from status.cafe. imood provides the mood indicator.
+- The about page embeds a MapTiler map.
+- The chat page embeds iframe.chat.
 - Netlify and Vercel proxy the Umami analytics script under `/stats/*`.

@@ -18,6 +18,7 @@ See the site in action:
 - Nine interface languages, with RSS, Atom, and JSON feeds
 - IndieWeb support for h-card, IndieAuth, and Webmention
 - Global command palette and keyboard shortcuts
+- Reading list synced from Hardcover
 - 2048 and Tetris
 - Random tools at my disposal
 

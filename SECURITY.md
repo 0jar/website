@@ -8,7 +8,7 @@ In scope:
 
 - The domains: jarema.me, z.is-a.dev, jarema.neocities.org
 - This repository, including:
-  - All code inside the `src/` folder
+  - All code inside the `src/` and `scripts/` folders
   - The build and deploy pipeline (Netlify adapter, `astro.config.mjs`, `vercel.json`, `netlify.toml`)
   - Content collection handling, middleware, i18n routing logic
   - Client-side TypeScript modules (command bar, 2048, Tetris, browser tools)
@@ -17,7 +17,7 @@ In scope:
 Out of scope:
 
 - Third-party services the site integrates with but doesn't control. Please report those issues directly to their maintainers, but you can still notify me *after reporting upstream* so I could try to mitigate it in the meantime.
-- Generic Astro, React, Preact, or Tailwind framework bugs with no site-specific exploit. Same as above, please report those upstream.
+- Generic Astro or Tailwind framework bugs with no site-specific exploit. Same as above, please report those upstream.
 - Issues that only affect outdated forks and not applicable to the latest codebase in the `main` branch.
 - Denial of service via brute-force traffic or rate-limit exhaustion against third-party APIs
 - Anything that requires physical access to my devices or social engineering against me personally
