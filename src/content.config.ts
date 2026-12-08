@@ -122,6 +122,25 @@ export const collections = {
     }),
   }),
 
+  guestbook: defineCollection({
+    loader: single("guestbook"),
+    schema: z.object({
+      messages: z.array(
+        z.object({
+          name: z.string(),
+          website: z.string().optional(),
+          social: z.string().optional(),
+          location: z.string().optional(),
+          camefrom: z.string().optional(),
+          created_at: z.string(),
+          message: z.string(),
+          reply: z.string().optional(),
+          reply_date: z.string().optional(),
+        }),
+      ),
+    }),
+  }),
+
   now: defineCollection({ loader: list("now"), schema: nowSchema }),
 
   scrapbook: defineCollection({
