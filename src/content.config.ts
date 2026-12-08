@@ -98,6 +98,39 @@ export const collections = {
     }),
   }),
 
+  books: defineCollection({
+    loader: single("books"),
+    schema: z.object({
+      username: z.string(),
+      name: z.string(),
+      syncedAt: z.string().nullable(),
+      books: z.array(
+        z.object({
+          id: z.number(),
+          status: z.enum(["reading", "read", "want", "paused", "dnf"]),
+          rating: z.number().nullable(),
+          review: z.string().nullable(),
+          hasSpoilers: z.boolean(),
+          starred: z.boolean(),
+          dateAdded: z.string().nullable(),
+          lastReadDate: z.string().nullable(),
+          updatedAt: z.string().nullable(),
+          title: z.string(),
+          slug: z.string().nullable(),
+          authors: z.array(z.string()),
+          pages: z.number().nullable(),
+          releaseYear: z.number().nullable(),
+          releaseDate: z.string().nullable(),
+          format: z.string().nullable(),
+          progress: z.number().nullable(),
+          progressPages: z.number().nullable(),
+          coverUrl: z.string().nullable(),
+          coverColor: z.string().nullable(),
+        }),
+      ),
+    }),
+  }),
+
   brand: defineCollection({
     loader: single("brand"),
     schema: z.object({

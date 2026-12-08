@@ -5,7 +5,7 @@ export async function getData<C extends "now" | "webrings" | "badges" | "scrapbo
   return entries.map((entry): CollectionEntry<C>["data"] => entry.data);
 }
 
-export async function getSingle<C extends "about" | "brand" | "contact" | "guestbook" | "uses">(name: C): Promise<CollectionEntry<C>["data"]> {
+export async function getSingle<C extends "about" | "books" | "brand" | "contact" | "guestbook" | "uses">(name: C): Promise<CollectionEntry<C>["data"]> {
   return (await getEntry(name, name))!.data;
 }
 

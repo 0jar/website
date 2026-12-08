@@ -1,0 +1,6495 @@
+username: jar
+name: Jar
+syncedAt: "2026-12-09T17:31:20.043Z"
+books:
+  - id: 21276290
+    status: reading
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-12-09T17:26:39.80986+00:00"
+    title: "Crime and Punishment"
+    slug: crime-and-punishment
+    authors:
+      - "Fyodor Dostoevsky"
+      - "David McDuff"
+    pages: 669
+    releaseYear: 1866
+    releaseDate: "1866-01-01"
+    format: Paperback
+    progress: 9
+    progressPages: 62
+    coverUrl: https://assets.hardcover.app/edition/31561173/856facd1791ef20a87e9918e0806835e181db24d.jpeg
+    coverColor: "#97904c"
+  - id: 21463442
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T18:17:42.400646+00:00"
+    title: "Governing the Commons: The Evolution of Institutions for Collective Action"
+    slug: governing-the-commons
+    authors:
+      - "Elinor Ostrom"
+    pages: 308
+    releaseYear: 1990
+    releaseDate: "1990-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30423749/548fb84edb6be3e1d6b8843752519f2f8d498d04.jpeg
+    coverColor: "#f0f4f6"
+  - id: 21463436
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T18:16:57.915602+00:00"
+    title: "The Logic of Collective Action: Public Goods and the Theory of Groups, With a New Preface and Appendix (Harvard Economic Studies)"
+    slug: the-logic-of-collective-action
+    authors:
+      - "Mancur Olson"
+    pages: 186
+    releaseYear: 1965
+    releaseDate: "1965-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30631846/9dc6318579f237db12cd364f4c3b064cdd2e8ea9.jpeg
+    coverColor: "#b3b2bb"
+  - id: 21463433
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T18:16:34.215163+00:00"
+    title: "Distinction: A Social Critique of the Judgement of Taste"
+    slug: distinction
+    authors:
+      - "Pierre Bourdieu"
+      - "Richard Nice"
+    pages: 613
+    releaseYear: 1979
+    releaseDate: "1979-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/45920883/710be71f4b4ffc4abc563783ee80bbbec2e629af.jpeg
+    coverColor: "#e0e1e2"
+  - id: 21463429
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T18:16:07.813382+00:00"
+    title: "The Protestant Ethic and the Spirit of Capitalism"
+    slug: the-protestant-ethic-and-the-spirit-of-capitalism
+    authors:
+      - "Max Weber"
+      - "Talcott Parsons"
+    pages: 321
+    releaseYear: 1904
+    releaseDate: "1904-11-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30423920/e9d0409e567d75422b81ec13386727409f272488.jpeg
+    coverColor: "#c0cbca"
+  - id: 21463424
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T18:15:48.965856+00:00"
+    title: "Economy and Society: An Outline of Interpretive Sociology"
+    slug: economy-and-society
+    authors:
+      - "Max Weber"
+    pages: null
+    releaseYear: 1922
+    releaseDate: "1922-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: null
+    coverColor: null
+  - id: 21463419
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T18:15:19.055503+00:00"
+    title: "Weapons of the Weak"
+    slug: weapons-of-the-weak
+    authors:
+      - "James C. Scott"
+    pages: 392
+    releaseYear: 1985
+    releaseDate: "1985-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30639558/3705cdbdb298a03481baa631a167380f0fbf6e68.jpeg
+    coverColor: "#d3cdbf"
+  - id: 21463411
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T18:14:22.565117+00:00"
+    title: "Eichmann in Jerusalem: A Report on the Banality of Evil"
+    slug: eichmann-in-jerusalem
+    authors:
+      - "Hannah Arendt"
+    pages: 312
+    releaseYear: 1963
+    releaseDate: "1963-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/2834912/6ec01d5fb1aced994ecf51162e96ffbe72aa89b3.jpeg
+    coverColor: "#f0f0eb"
+  - id: 21463404
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T18:13:42.373806+00:00"
+    title: "The Origins of Totalitarianism"
+    slug: the-origins-of-totalitarianism
+    authors:
+      - "Hannah Arendt"
+    pages: 580
+    releaseYear: 1951
+    releaseDate: "1951-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/3470320/e1d4a08fd6ea6e1ba89aa2ecac820cb59218e9e0.jpeg
+    coverColor: "#f9f9f9"
+  - id: 21463388
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T18:13:13.572338+00:00"
+    title: "The History of Sexuality"
+    slug: the-history-of-sexuality-1976
+    authors:
+      - "Michel Foucault"
+      - "Robert Hurley"
+    pages: 176
+    releaseYear: 1976
+    releaseDate: "1976-11-17"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/32035229/fee0c51286f787c19137d39d808fee167fe66041.jpeg
+    coverColor: "#dde0d2"
+  - id: 21463373
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T18:12:30.658772+00:00"
+    title: "Prison Notebooks"
+    slug: prison-notebooks-1947
+    authors:
+      - "Antonio Gramsci"
+      - "Joseph A. Buttigieg"
+    pages: 2032
+    releaseYear: 1947
+    releaseDate: "1947-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/1044406/4734b4f74f0ab7f448345a618dd6160d8a2a0b87.jpeg
+    coverColor: "#f2f2f2"
+  - id: 21462634
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T17:34:32.442737+00:00"
+    title: "The Fall of Language in the Age of English"
+    slug: the-fall-of-language-in-the-age-of-english
+    authors:
+      - "Minae Mizumura"
+    pages: 238
+    releaseYear: 2015
+    releaseDate: "2015-01-06"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/59824877/788fa39e03cb35a2e11b4acb3b1302ca377d0a96.jpeg
+    coverColor: "#dedfdf"
+  - id: 21462632
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T17:33:59.034128+00:00"
+    title: "Decolonising the Mind: The Politics of Language in African Literature"
+    slug: decolonising-the-mind
+    authors:
+      - "Ngũgĩ wa Thiong'o"
+    pages: 114
+    releaseYear: 1981
+    releaseDate: "1981-07-18"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/61297552/f216b14a1bb97858a984c8d317f3ac316e446e92.jpeg
+    coverColor: "#dcc98e"
+  - id: 21462628
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T17:33:37.51333+00:00"
+    title: "The Intimate Enemy: Loss and Recovery of Self Under Colonialism"
+    slug: the-intimate-enemy
+    authors:
+      - "Ashis Nandy"
+    pages: null
+    releaseYear: 1983
+    releaseDate: "1983-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/60281961/68282014203af31fe259ea47166b64998730b937.jpeg
+    coverColor: "#b19477"
+  - id: 21462623
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T17:33:23.114875+00:00"
+    title: "The Myth of the Lazy Native: A Study of the Image of the Malays, Filipinos and Javanese from the 16th to the 20th Century and Its Function in the Ideology of Colonial Capitalism"
+    slug: the-myth-of-the-lazy-native
+    authors:
+      - "Syed Hussein Alatas"
+    pages: 266
+    releaseYear: 1977
+    releaseDate: "1977-01-21"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/2326754/f322622a4bf907560fb4b188cde84210820aa230.jpeg
+    coverColor: "#d31306"
+  - id: 21462619
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T17:33:05.315047+00:00"
+    title: "On the postcolony"
+    slug: on-the-postcolony
+    authors:
+      - "J.-A Mbembé"
+    pages: null
+    releaseYear: null
+    releaseDate: null
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/60699523/73fe2365317aade73bcdb99fa711c72bc8a5b93c.jpeg
+    coverColor: "#636363"
+  - id: 21462609
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T17:32:26.64745+00:00"
+    title: "From the Soil: The Foundations of Chinese Society"
+    slug: from-the-soil
+    authors:
+      - "Fei Xiaotong"
+      - "Gary G. Hamilton"
+      - "Wang Zheng"
+    pages: null
+    releaseYear: 1992
+    releaseDate: "1992-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/60485638/fe44297f3dd5ff2c88ccac023681f097bf4aa0a2.jpeg
+    coverColor: "#252525"
+  - id: 21462606
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T17:32:19.571435+00:00"
+    title: "Siam Mapped: A History of the Geo-Body of a Nation"
+    slug: siam-mapped
+    authors:
+      - "Thongchai Winichakul"
+    pages: null
+    releaseYear: null
+    releaseDate: null
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: null
+    coverColor: null
+  - id: 21462562
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T17:30:17.567516+00:00"
+    title: "Steps to an Ecology of Mind"
+    slug: steps-to-an-ecology-of-mind
+    authors:
+      - "Gregory Bateson"
+    pages: 565
+    releaseYear: 1972
+    releaseDate: "1972-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30564356/7282f6cc23115e0357ebf55ae7c27bf8a1fe1f74.jpeg
+    coverColor: "#81a076"
+  - id: 21462555
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T17:29:38.14159+00:00"
+    title: Asylums
+    slug: asylums
+    authors:
+      - "Erving Goffman"
+    pages: 408
+    releaseYear: 1961
+    releaseDate: "1961-10-18"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30527951/content.jpeg
+    coverColor: "#ac9f91"
+  - id: 21462548
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T17:29:04.957354+00:00"
+    title: "The Future of Nostalgia"
+    slug: the-future-of-nostalgia
+    authors:
+      - "Svetlana Boym"
+    pages: 432
+    releaseYear: 2001
+    releaseDate: "2001-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/59483682/bef18b1d93940f11a7a1b19be3f1549ab5276a12.jpeg
+    coverColor: "#ebedcc"
+  - id: 21462543
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T17:28:35.95957+00:00"
+    title: "The Conquest of America: The Question of the Other"
+    slug: the-conquest-of-america
+    authors:
+      - "Tzvetan Todorov"
+      - "Aldo Serafini"
+    pages: 320
+    releaseYear: 1982
+    releaseDate: "1982-04-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/3047378/c22985f9415921434d60da1644c5413eb72dbc83.jpeg
+    coverColor: "#f0cb76"
+  - id: 21462490
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T17:27:19.11109+00:00"
+    title: "Language of the Third Reich"
+    slug: language-of-the-third-reich
+    authors:
+      - "Victor Klemperer"
+    pages: 285
+    releaseYear: 2006
+    releaseDate: "2006-07-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30574548/content.jpeg
+    coverColor: "#7b1402"
+  - id: 21462160
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T17:26:04.5175+00:00"
+    title: "The Captive Mind"
+    slug: the-captive-mind-1900
+    authors:
+      - "Czesław Miłosz"
+      - "Jane Zielonko"
+    pages: 265
+    releaseYear: 1900
+    releaseDate: "1900-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/2945611/e39cbcaa5f08413e69cadd50070a03ce5694cf96.jpeg
+    coverColor: "#fefefe"
+  - id: 21462076
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T17:25:35.853025+00:00"
+    title: "Exit, Voice, and Loyalty: Responses to Decline in Firms, Organizations, and States"
+    slug: exit-voice-and-loyalty
+    authors:
+      - "Albert O. Hirschman"
+    pages: 180
+    releaseYear: 1970
+    releaseDate: "1970-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/14281085/d3c0ab6148e7290a46db10333b5d9e2b7307e08a.jpeg
+    coverColor: "#c4c6c5"
+  - id: 21462037
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T17:25:10.922064+00:00"
+    title: "Seeing Like a State: How Certain Schemes to Improve the Human Condition Have Failed"
+    slug: seeing-like-a-state
+    authors:
+      - "James C. Scott"
+    pages: 445
+    releaseYear: 1998
+    releaseDate: "1998-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30382555/110d4272aabbec30dbdf7a7bb689c9047bd7a507.jpeg
+    coverColor: "#e6d9b3"
+  - id: 21460228
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:48:20.043497+00:00"
+    title: "Capitalist Realism: Is There No Alternative?"
+    slug: capitalist-realism
+    authors:
+      - "Mark Fisher"
+    pages: 81
+    releaseYear: 2009
+    releaseDate: "2009-11-27"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/41542972/205ba6a58d42566d6c6c27e341962df21dcd9f22.jpeg
+    coverColor: "#625755"
+  - id: 21460195
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:45:50.628462+00:00"
+    title: "A Promised Land"
+    slug: a-promised-land
+    authors:
+      - "Barack Obama"
+    pages: 768
+    releaseYear: 2020
+    releaseDate: "2020-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/59515200/de42995b2297fe11eee38bd9039609862c46d8c1.jpeg
+    coverColor: "#666664"
+  - id: 21460193
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:45:45.561982+00:00"
+    title: "The Fifth Season"
+    slug: the-fifth-season
+    authors:
+      - "N. K. Jemisin"
+    pages: 421
+    releaseYear: 2015
+    releaseDate: "2015-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/20057999/4004d6e17127afcaca1de907dd9beb31e764b650.jpeg
+    coverColor: "#244748"
+  - id: 21460173
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:43:18.045499+00:00"
+    title: "Digital Minimalism: Choosing a Focused Life in a Noisy World"
+    slug: digital-minimalism
+    authors:
+      - "Cal Newport"
+    pages: 284
+    releaseYear: 2019
+    releaseDate: "2019-02-15"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/50334510/3f0d0b91d803ec94ac3e2bead2786af02691741d.jpeg
+    coverColor: "#bddff4"
+  - id: 21460167
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:42:49.145222+00:00"
+    title: "The Bogleheads' Guide to Investing"
+    slug: the-bogleheads-guide-to-investing
+    authors:
+      - "Taylor Larimore"
+      - "Mel Lindauer"
+      - "Michael LeBoeuf"
+    pages: 336
+    releaseYear: 2006
+    releaseDate: "2006-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30564595/a00cfba1111f82b1945f3b7447e1433b2ec4df80.jpeg
+    coverColor: "#f2f1f0"
+  - id: 21460164
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:42:19.425116+00:00"
+    title: "The Psychology of Money"
+    slug: the-psychology-of-money
+    authors:
+      - "Morgan Housel"
+    pages: 242
+    releaseYear: 2020
+    releaseDate: "2020-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30433918/ad2c16ca6b70267a1b5f52ad69e40e7668f95f5a.jpeg
+    coverColor: "#f3f4f3"
+  - id: 21460160
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:41:50.309112+00:00"
+    title: "The Priory of the Orange Tree"
+    slug: the-priory-of-the-orange-tree
+    authors:
+      - "Samantha Shannon"
+    pages: 849
+    releaseYear: 2019
+    releaseDate: "2019-02-26"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/4053666/9e03e87f65f23ba830557adaa53d838ec5275f07.jpeg
+    coverColor: "#fab10a"
+  - id: 21460154
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:41:10.217105+00:00"
+    title: Coraline
+    slug: coraline
+    authors:
+      - "Neil Gaiman"
+    pages: 176
+    releaseYear: 2002
+    releaseDate: "2002-07-02"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/editions/30432385/1521826581986394-lf.jpeg
+    coverColor: "#d05603"
+  - id: 21460151
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:40:59.523795+00:00"
+    title: "Interview with the Vampire"
+    slug: interview-with-the-vampire
+    authors:
+      - "Anne Rice"
+    pages: 356
+    releaseYear: 1976
+    releaseDate: "1976-04-12"
+    format: "Mass Market Paperback"
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/22881580/fd1018848b2681b800fc5c9ceab1595878885e6d.jpeg
+    coverColor: "#d9d7d5"
+  - id: 21460120
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:39:23.133438+00:00"
+    title: "My Sweet Orange Tree"
+    slug: my-sweet-orange-tree
+    authors:
+      - "José Mauro de Vasconcelos"
+      - "Alison Entrekin"
+    pages: 208
+    releaseYear: 1968
+    releaseDate: "1968-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30706534/1dbce737-87eb-43de-b142-c7952c6b49c5.jpg
+    coverColor: "#f1ede4"
+  - id: 21460106
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:37:10.657137+00:00"
+    title: "The Lightning Thief"
+    slug: the-lightning-thief
+    authors:
+      - "Rick Riordan"
+    pages: 377
+    releaseYear: 2008
+    releaseDate: "2008-09-16"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/11185124/b076b406ccdf683e9fb871f8aa24c041ae354514.jpeg
+    coverColor: "#03412c"
+  - id: 21460099
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:36:30.450279+00:00"
+    title: "Gone Girl"
+    slug: gone-girl
+    authors:
+      - "Gillian Flynn"
+    pages: 466
+    releaseYear: 2012
+    releaseDate: "2012-06-05"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/61512062/19e07409a9bf85422ebfd78f62558f3dc61d1427.jpeg
+    coverColor: "#af1e03"
+  - id: 21460097
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:36:21.400435+00:00"
+    title: "Othello, the Moor of Venice"
+    slug: othello-the-moor-of-venice-revised-edition-1603
+    authors:
+      - "William Shakespeare"
+    pages: 226
+    releaseYear: 1603
+    releaseDate: "1603-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/4252460/60347a9dea13c987414c5bb159cca0dd6215b6ef.jpeg
+    coverColor: "#571920"
+  - id: 21460096
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:36:11.959783+00:00"
+    title: It
+    slug: it
+    authors:
+      - "Stephen King"
+    pages: 1376
+    releaseYear: 1986
+    releaseDate: "1986-09-15"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/8943980/122ac0cfc4b131affedd32c2aff08463199bec1e.jpeg
+    coverColor: "#203f67"
+  - id: 21460095
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:35:50.9293+00:00"
+    title: "Into Thin Air: A Personal Account of the Mt. Everest Disaster"
+    slug: into-thin-air-a-personal-account-of-the-mt-everest-disaster-a-personal-account-of-the-mt-everest-disaster-1997
+    authors:
+      - "Jon Krakauer"
+    pages: 368
+    releaseYear: 1997
+    releaseDate: "1997-04-22"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/19462359/6916941-L.jpg
+    coverColor: "#5f5d52"
+  - id: 21460090
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:34:48.600527+00:00"
+    title: "Before the Coffee Gets Cold"
+    slug: before-the-coffee-gets-cold
+    authors:
+      - "Toshikazu Kawaguchi"
+      - "Geoffrey Trousselot"
+    pages: 224
+    releaseYear: 2015
+    releaseDate: "2015-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: "https://assets.hardcover.app/editions/24086923/8822767016251445-81GoE0na35L._AC_UF1000,1000_QL80_.jpg"
+    coverColor: "#f5ece6"
+  - id: 21460083
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:34:08.11633+00:00"
+    title: "A Psalm for the Wild-Built"
+    slug: a-psalm-for-the-wild-built
+    authors:
+      - "Becky Chambers"
+    pages: 147
+    releaseYear: 2021
+    releaseDate: "2021-07-13"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/editions/28452919/1694923853483346.jpg
+    coverColor: "#432d12"
+  - id: 21460081
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:34:05.738411+00:00"
+    title: "All Systems Red"
+    slug: all-systems-red
+    authors:
+      - "Martha Wells"
+    pages: 176
+    releaseYear: 2017
+    releaseDate: "2017-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/31608045/3c51e2999ec8dc7e94fdd569d083d45f2d46dd3b.jpeg
+    coverColor: "#5b655d"
+  - id: 21459984
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:31:25.706897+00:00"
+    title: "Design for How People Learn"
+    slug: design-for-how-people-learn
+    authors:
+      - "Julie Dirksen"
+    pages: 259
+    releaseYear: 2011
+    releaseDate: "2011-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/35448918/2684298e58c8ceef28000d1b7910fad2a9d79e9e.jpeg
+    coverColor: "#fcfdfd"
+  - id: 21459982
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:30:31.412219+00:00"
+    title: "The Three-Body Problem Trilogy"
+    slug: the-three-body-problem-trilogy
+    authors:
+      - "Cixin Liu"
+    pages: 1515
+    releaseYear: 2012
+    releaseDate: "2012-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/38399372/a3fcecb92ecf45be5e0618c5134011790186273a.jpeg
+    coverColor: "#e3e4e3"
+  - id: 21459978
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:29:51.404046+00:00"
+    title: Recursion
+    slug: recursion
+    authors:
+      - "Blake Crouch"
+    pages: 329
+    releaseYear: 2018
+    releaseDate: "2018-03-17"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/31968027/91983cb00d2a53d0c88cf8b9eacf2d7714428465.jpeg
+    coverColor: "#f3dd01"
+  - id: 21459977
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:29:39.939984+00:00"
+    title: "There Is No Antimemetics Division"
+    slug: there-is-no-antimemetics-division
+    authors:
+      - qntm
+    pages: 275
+    releaseYear: 2020
+    releaseDate: "2020-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/193765/b3af02e08dc537afe1627e9cc6a20131874e056d.jpeg
+    coverColor: "#46280c"
+  - id: 21459975
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:28:41.914473+00:00"
+    title: "The Plague"
+    slug: the-plague
+    authors:
+      - "Albert Camus"
+      - "Stuart Gilbert"
+    pages: 304
+    releaseYear: 1947
+    releaseDate: "1947-06-10"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/3255270/893794bc847c2d3034bae86af0fd9e6c9271c53e.jpeg
+    coverColor: "#f4f4f4"
+  - id: 21459972
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:28:30.192508+00:00"
+    title: "How Fascism Works: The Politics of Us and Them"
+    slug: how-fascism-works
+    authors:
+      - "Jason Stanley"
+    pages: 258
+    releaseYear: 2018
+    releaseDate: "2018-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/48544602/9e1d8a58b13db4e7393e5f3e0097099fffa729cb.jpeg
+    coverColor: "#e3ceb0"
+  - id: 21459959
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:25:36.50912+00:00"
+    title: Piranesi
+    slug: piranesi
+    authors:
+      - "Susanna Clarke"
+    pages: 272
+    releaseYear: 2019
+    releaseDate: "2019-04-08"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/14621059/1680cee3-a4cb-4576-b8ab-0cdcc7dd79fc.jpg
+    coverColor: "#cfcbc1"
+  - id: 21459957
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:24:36.6793+00:00"
+    title: Ishmael
+    slug: ishmael
+    authors:
+      - "Daniel Quinn"
+    pages: 263
+    releaseYear: 1992
+    releaseDate: "1992-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/19508504/840d7e68702601ed0f569374dc2c13ae0df9f4ef.jpeg
+    coverColor: "#f7d8b0"
+  - id: 21459954
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:24:11.977861+00:00"
+    title: Cosmos
+    slug: cosmos
+    authors:
+      - "Carl Sagan"
+      - "Paulo Geiger"
+    pages: 450
+    releaseYear: 1980
+    releaseDate: "1980-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30405706/2ff2b3f7c52439133219623498812f604d38ca68.jpeg
+    coverColor: "#511c0e"
+  - id: 21459947
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:22:58.834617+00:00"
+    title: Meditations
+    slug: meditations
+    authors:
+      - "Marcus Aurelius"
+      - "Martin Hammond"
+      - "Albert Wittstock"
+      - "عادل مصطفى"
+      - "Simone Mooij-Valk"
+    pages: 304
+    releaseYear: 180
+    releaseDate: "0180-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/47659608/cee064c51e9acb6a09bb7158794ef45e231dde6e.jpeg
+    coverColor: "#3e3528"
+  - id: 21459946
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:22:53.319634+00:00"
+    title: Night
+    slug: night-1955
+    authors:
+      - "Elie Wiesel"
+      - "Stella Rodway"
+    pages: 126
+    releaseYear: 1955
+    releaseDate: "1955-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/editions/4917006/9609279739425578.jpg
+    coverColor: "#f8f6dd"
+  - id: 21459929
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:20:11.627815+00:00"
+    title: "Dungeon Crawler Carl"
+    slug: dungeon-crawler-carl
+    authors:
+      - "Matt Dinniman"
+    pages: 622
+    releaseYear: 2020
+    releaseDate: "2020-09-10"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/32130845/69028b14-c32e-4028-ad97-ffefa56b432a.png
+    coverColor: "#fba30d"
+  - id: 21459921
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:19:40.013267+00:00"
+    title: "The Making of the Atomic Bomb"
+    slug: the-making-of-the-atomic-bomb
+    authors:
+      - "Richard Rhodes"
+    pages: 886
+    releaseYear: 1985
+    releaseDate: "1985-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/12820640/1aed26a760a7b065854776c21265be88cedecf36.jpeg
+    coverColor: "#ac8663"
+  - id: 21459912
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:19:04.880137+00:00"
+    title: "Educated: A Memoir"
+    slug: educated
+    authors:
+      - "Tara Westover"
+    pages: 352
+    releaseYear: 2018
+    releaseDate: "2018-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/book_mappings/7332324/e6fe1a74bff78e323bef5a82bc505aed21ca4724.jpeg
+    coverColor: "#e0d7b4"
+  - id: 21459905
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:18:34.076783+00:00"
+    title: "The Hunchback of Notre Dame"
+    slug: the-hunchback-of-notre-dame
+    authors:
+      - "Victor Hugo"
+      - "Tim Wynne-Jones"
+    pages: 40
+    releaseYear: 1831
+    releaseDate: "1831-01-14"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/41589217/c9b9d4321855c4ef5647d67a31c7c79da53e6510.jpeg
+    coverColor: "#716041"
+  - id: 21459897
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:17:22.89161+00:00"
+    title: "Смерть в кредит"
+    slug: 1936-caeb8d58-3c90-44fb-bbe3-0fb8011959b6
+    authors:
+      - "Louis-Ferdinand Céline"
+    pages: 544
+    releaseYear: 1936
+    releaseDate: "1936-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: null
+    coverColor: null
+  - id: 21459896
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:17:05.498206+00:00"
+    title: "If Cats Disappeared From The World"
+    slug: if-cats-disappeared-from-the-world
+    authors:
+      - "Genki Kawamura"
+      - "Eric Selland"
+    pages: 202
+    releaseYear: 2012
+    releaseDate: "2012-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/books/449485/9378253-L.jpg
+    coverColor: "#eeecc9"
+  - id: 21459887
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:15:44.335042+00:00"
+    title: "All Quiet on the Western Front"
+    slug: all-quiet-on-the-western-front
+    authors:
+      - "Erich Maria Remarque"
+      - "A.W. Wheen"
+    pages: 248
+    releaseYear: 1928
+    releaseDate: "1928-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/3239672/6c47e1aac19c8b08afef8e19373be9fc9878cdef.jpeg
+    coverColor: "#f8f9e1"
+  - id: 21459886
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:15:38.082449+00:00"
+    title: "The Book Thief"
+    slug: the-book-thief
+    authors:
+      - "Markus Zusak"
+    pages: 552
+    releaseYear: 2005
+    releaseDate: "2005-09-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/editions/30399827/3081662300594446.jpg
+    coverColor: "#5a2005"
+  - id: 21459862
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:13:48.390912+00:00"
+    title: "Enshittification: Why Everything Suddenly Got Worse and What to Do About It"
+    slug: enshittification
+    authors:
+      - "Cory Doctorow"
+    pages: 352
+    releaseYear: 2025
+    releaseDate: "2025-10-07"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/32209337/825022aba6548731b3171ce509f5f469ed903d2a.jpeg
+    coverColor: "#e2e3e2"
+  - id: 21459854
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:13:22.757115+00:00"
+    title: "Adult Children of Emotionally Immature Parents"
+    slug: adult-children-of-emotionally-immature-parents
+    authors:
+      - "Lindsay C. Gibson"
+    pages: 201
+    releaseYear: 2015
+    releaseDate: "2015-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/41549765/6c6f7ea22215111389446a672c72de619d8bff21.jpeg
+    coverColor: "#a09b95"
+  - id: 21459850
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:13:18.944863+00:00"
+    title: "Quiet : The Power of Introverts in a World That Can't Stop Talking"
+    slug: quiet-the-power-of-introverts-in-a-world-that-cant-stop-talking
+    authors:
+      - "Susan Cain"
+    pages: 333
+    releaseYear: 2011
+    releaseDate: "2011-01-27"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/5979998/aac2659c6345c4a8e951d424ff8861584e225997.jpeg
+    coverColor: "#f7f7f7"
+  - id: 21459604
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:00:52.637806+00:00"
+    title: "The Return of the King"
+    slug: the-return-of-the-king
+    authors:
+      - "J.R.R. Tolkien"
+    pages: 323
+    releaseYear: 1955
+    releaseDate: "1955-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/10474552/44475d80-8c89-492e-bf73-6d1a17254249.jpg
+    coverColor: "#7b7b7b"
+  - id: 21459603
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T16:00:50.532769+00:00"
+    title: "The Two Towers"
+    slug: the-two-towers
+    authors:
+      - "J.R.R. Tolkien"
+    pages: 323
+    releaseYear: 1954
+    releaseDate: "1954-07-29"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/25616931/cd5d5770785ed7174f4649b06ff4feb6cbdb800e.jpeg
+    coverColor: "#c28f29"
+  - id: 21459557
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:56:33.435021+00:00"
+    title: "Blood Over Bright Haven"
+    slug: blood-over-bright-haven
+    authors:
+      - "M.L. Wang"
+    pages: 429
+    releaseYear: 2023
+    releaseDate: "2023-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30513794/12f48168-cda6-4a8e-b9a9-1781352d0f65.jpg
+    coverColor: "#4e3e27"
+  - id: 21459548
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:56:15.362259+00:00"
+    title: "Babel, or The Necessity of Violence: An Arcane History of the Oxford Translators' Revolution"
+    slug: babel
+    authors:
+      - "R.F. Kuang"
+    pages: 544
+    releaseYear: 2022
+    releaseDate: "2022-08-23"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/book_mappings/7332611/bbb44be9ff044379e6934ceae26be2405e3efdd6.jpeg
+    coverColor: "#35373b"
+  - id: 21459545
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:56:07.484521+00:00"
+    title: "Everything Is Tuberculosis: The History and Persistence of Our Deadliest Infection"
+    slug: everything-is-tuberculosis
+    authors:
+      - "John Green"
+    pages: 208
+    releaseYear: 2025
+    releaseDate: "2025-03-18"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/31644832/102a23c34f0417397aa37fe390c125789b0a81e5.jpeg
+    coverColor: "#e3bc26"
+  - id: 21459533
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:55:26.449459+00:00"
+    title: "Beautiful World, Where Are You"
+    slug: beautiful-world-where-are-you
+    authors:
+      - "Sally Rooney"
+    pages: 352
+    releaseYear: 2021
+    releaseDate: "2021-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/16054307/391f1f94eb939ee13b163099f5e95657093fa2b9.jpeg
+    coverColor: "#2982b3"
+  - id: 21459483
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:54:07.611355+00:00"
+    title: "The Witch Boy"
+    slug: the-witch-boy
+    authors:
+      - "Lee Knox Ostertag"
+    pages: 224
+    releaseYear: 2017
+    releaseDate: "2017-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/3699160/613dd32cea1394f7d1f565a15d07acbcec248b12.jpeg
+    coverColor: "#781815"
+  - id: 21459480
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:53:56.897703+00:00"
+    title: "Always Human, Vol 1"
+    slug: always-human-vol-1
+    authors:
+      - "Ari North"
+    pages: 258
+    releaseYear: 2015
+    releaseDate: "2015-10-10"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/60190837/4f551c4476e98f4452053af21c5730869a368a10.jpeg
+    coverColor: "#cad2de"
+  - id: 21459461
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:53:02.040717+00:00"
+    title: "You Know Me Well"
+    slug: you-know-me-well
+    authors:
+      - "Nina LaCour"
+      - "David Levithan"
+    pages: 257
+    releaseYear: 2001
+    releaseDate: "2001-05-05"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/21250943/cb5b78b996b8edb2f2c91649d47fc17c7e46392c.jpeg
+    coverColor: "#105a6a"
+  - id: 21459408
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:48:48.938394+00:00"
+    title: "The Gravity of Us"
+    slug: the-gravity-of-us
+    authors:
+      - "Phil Stamper"
+    pages: 336
+    releaseYear: 2020
+    releaseDate: "2020-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/7175392/d8b106ec0ca2ea39d837478b1bfb985c17388cdf.jpeg
+    coverColor: "#c45d5c"
+  - id: 21459331
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:44:26.40663+00:00"
+    title: "The Prince and the Dressmaker"
+    slug: the-prince-and-the-dressmaker
+    authors:
+      - "Jen Wang"
+    pages: 283
+    releaseYear: 2018
+    releaseDate: "2018-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/editions/30400837/990655837089067.jpg
+    coverColor: "#e95649"
+  - id: 21459283
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:43:15.998704+00:00"
+    title: "Mob Psycho 100, Vol. 1"
+    slug: mob-psycho-100-vol-1
+    authors:
+      - ONE
+      - "Kumar Sivasubramanian"
+    pages: 200
+    releaseYear: 2012
+    releaseDate: "2012-11-16"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/32311461/7fa3e1db-b1f5-434a-b685-c79f369b1a5a.jpg
+    coverColor: "#c6c6c6"
+  - id: 21459265
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:42:54.439337+00:00"
+    title: "Chainsaw Man, Vol. 4: The Gun is Mightier"
+    slug: chainsaw-man-vol-4
+    authors:
+      - "Tatsuki Fujimoto"
+    pages: 192
+    releaseYear: 2019
+    releaseDate: "2019-10-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30536180/2fefc3038b310defca0d378861446e7bf24298cf.jpeg
+    coverColor: "#848d9f"
+  - id: 21459260
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:42:35.682109+00:00"
+    title: "Sakamoto Days, Vol. 1"
+    slug: sakamoto-days-vol-1
+    authors:
+      - "Yuto Suzuki"
+    pages: 200
+    releaseYear: 2021
+    releaseDate: "2021-04-02"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/1434268/d278a84f9c73366cb20c0a84d757439c906a7a00.jpeg
+    coverColor: "#e4ded8"
+  - id: 21459252
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:42:17.896504+00:00"
+    title: "One Piece, Vol. 18: Ace Arrives"
+    slug: one-piece-vol-18
+    authors:
+      - "Eiichiro Oda"
+      - "JN Productions"
+    pages: 232
+    releaseYear: 2001
+    releaseDate: "2001-02-15"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/20874755/3bb19562-4f81-4ab8-8ae1-f70cfe4df142.jpg
+    coverColor: "#512206"
+  - id: 21459249
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:42:04.962162+00:00"
+    title: "Hunter x Hunter, Vol. 1"
+    slug: hunter-x-hunter-vol-1-1998
+    authors:
+      - "Yoshihiro Togashi"
+      - "Lillian Olsen"
+    pages: 184
+    releaseYear: 1998
+    releaseDate: "1998-06-09"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/19157502/6ae76a81-5fde-4424-9b98-a9f4118a9455.jpg
+    coverColor: "#f8f7f3"
+  - id: 21459247
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:41:51.723175+00:00"
+    title: "Frieren: Beyond Journey’s End, Vol. 8"
+    slug: frieren-beyond-journey-s-end-vol-8
+    authors:
+      - "Kanehito Yamada"
+    pages: 192
+    releaseYear: 2022
+    releaseDate: "2022-06-17"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/32122361/6faf53cf-8e6a-454b-a0c3-9be431ee03aa.jpg
+    coverColor: "#906a60"
+  - id: 21459244
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:41:36.383633+00:00"
+    title: "My Hero Academia, Vol. 5: Shoto Todoroki: Origin"
+    slug: my-hero-academia-vol-5-shoto-todoroki-origin
+    authors:
+      - "Kohei Horikoshi"
+    pages: 192
+    releaseYear: 2015
+    releaseDate: "2015-07-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/34024188/ce9cb74814fa829a840f915851680df24a54833a.jpeg
+    coverColor: "#e6e6e2"
+  - id: 21459241
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:41:16.394422+00:00"
+    title: "Jujutsu Kaisen, Vol. 1"
+    slug: jujutsu-kaisen-vol-1
+    authors:
+      - "Gege Akutami"
+    pages: 192
+    releaseYear: 2018
+    releaseDate: "2018-07-04"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/editions/30690354/3309693154336322.jpg
+    coverColor: "#ab9875"
+  - id: 21459239
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:41:09.642218+00:00"
+    title: "Jujutsu Kaisen, Vol. 0"
+    slug: jujutsu-kaisen-vol-0-2018
+    authors:
+      - "Gege Akutami"
+    pages: 200
+    releaseYear: 2018
+    releaseDate: "2018-12-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/37936119/d032b71ee727382f725dfebbeeb9980cc8b12938.jpeg
+    coverColor: "#dcd3c1"
+  - id: 21459236
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:41:02.667862+00:00"
+    title: "Jujutsu Kaisen, Vol. 12 : The Shibuya Incident ーSummonー"
+    slug: jujutsu-kaisen-vol-12-the-shibuya-incident-summon
+    authors:
+      - "Gege Akutami"
+    pages: 192
+    releaseYear: 2020
+    releaseDate: "2020-08-04"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/645262/c0fbe3d2e5a4329f94b8c165424a481568f15102.jpeg
+    coverColor: "#e1cec6"
+  - id: 21459226
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:40:42.875672+00:00"
+    title: "Tokyo Ghoul, Vol. 1"
+    slug: tokyo-ghoul-vol-1
+    authors:
+      - "Sui Ishida"
+    pages: 224
+    releaseYear: 2012
+    releaseDate: "2012-02-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30473717/e4460e72841d777949ecd73e40b90df734777010.jpeg
+    coverColor: "#e2eded"
+  - id: 21459209
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:39:45.896723+00:00"
+    title: "Harry Potter and the Order of the Phoenix"
+    slug: harry-potter-and-the-order-of-the-phoenix
+    authors:
+      - "J.K. Rowling"
+    pages: 896
+    releaseYear: 2003
+    releaseDate: "2003-06-21"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/editions/29262698/2170450621507933-58613451.jpg
+    coverColor: "#044a92"
+  - id: 21459205
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:39:17.313269+00:00"
+    title: Katabasis
+    slug: katabasis-2025
+    authors:
+      - "R.F. Kuang"
+    pages: 541
+    releaseYear: 2025
+    releaseDate: "2025-08-26"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/editions/31147378/6272729711218434.jpg
+    coverColor: "#879778"
+  - id: 21459203
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:39:08.01113+00:00"
+    title: "This Is How You Lose the Time War"
+    slug: this-is-how-you-lose-the-time-war
+    authors:
+      - "Amal El-Mohtar"
+      - "Max Gladstone"
+    pages: 198
+    releaseYear: 2019
+    releaseDate: "2019-07-16"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/44204908/47b512a8e31cb3c55f8957b2659c59be05a2dbc5.jpeg
+    coverColor: "#8acbd6"
+  - id: 21459181
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:38:24.998831+00:00"
+    title: "The Executioner's Song"
+    slug: the-executioners-song
+    authors:
+      - "Norman Mailer"
+    pages: 1109
+    releaseYear: 1979
+    releaseDate: "1979-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/39832819/7ca1c845cd9403fb5c8cef43a82a06da71b7cf82.jpeg
+    coverColor: "#babed6"
+  - id: 21458478
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:34:34.922591+00:00"
+    title: "I'm Glad My Mom Died"
+    slug: im-glad-my-mom-died
+    authors:
+      - "Jennette McCurdy"
+    pages: 320
+    releaseYear: 2022
+    releaseDate: "2022-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/60814586/87ee130895ed6cd597b0372b817522a151e37c60.jpeg
+    coverColor: "#f0dc5c"
+  - id: 21458336
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:29:11.541862+00:00"
+    title: "The Sparrow"
+    slug: the-sparrow
+    authors:
+      - "Mary Doria Russell"
+    pages: 515
+    releaseYear: 1996
+    releaseDate: "1996-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/book_mappings/7333094/3ecac6076e305cebd907d629e9d6d6e230ab0bbf.jpeg
+    coverColor: "#8bb6b7"
+  - id: 21458332
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:28:51.600557+00:00"
+    title: "Flowers for Algernon"
+    slug: flowers-for-algernon
+    authors:
+      - "Daniel Keyes"
+    pages: 311
+    releaseYear: 1959
+    releaseDate: "1959-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30399194/0eb4c038-3e89-4807-84c8-293f4d1242db.jpg
+    coverColor: "#eaeef1"
+  - id: 21458328
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:28:14.220295+00:00"
+    title: "The Stand"
+    slug: the-stand
+    authors:
+      - "Stephen King"
+    pages: 1344
+    releaseYear: 1978
+    releaseDate: "1978-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/21840079/da029af124d14c28d6ade5a3b69bfcf8d4a17472.jpeg
+    coverColor: "#e5ebef"
+  - id: 21458326
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:28:07.973539+00:00"
+    title: "Dark Matter"
+    slug: dark-matter
+    authors:
+      - "Blake Crouch"
+    pages: 340
+    releaseYear: 2016
+    releaseDate: "2016-07-26"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/10826328/cf2a46e38272500aa60e04cb670eb265f06c6ee4.jpeg
+    coverColor: "#f00a0b"
+  - id: 21458323
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:27:25.633137+00:00"
+    title: "The Art of War"
+    slug: the-art-of-war
+    authors:
+      - "Sun Tzu"
+      - "Thomas Cleary"
+    pages: 108
+    releaseYear: -500
+    releaseDate: "0501-01-01 BC"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/268337/3aa1939a3ce9c839e7ef923b6387b46fe71b4dba.jpeg
+    coverColor: "#f5950a"
+  - id: 21458314
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:24:50.879066+00:00"
+    title: "Bobby Fischer Teaches Chess"
+    slug: bobby-fischer-teaches-chess-1966
+    authors:
+      - "Bobby Fischer"
+      - "Stuart Margulies"
+      - "Don Mosenfelder"
+    pages: 362
+    releaseYear: 1966
+    releaseDate: "1966-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/2709850/0691bcdf-7b33-4de4-b9e3-a4ccc09e2ec0.jpg
+    coverColor: "#e7e3de"
+  - id: 21458312
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:24:42.824643+00:00"
+    title: "The Queen's Gambit"
+    slug: the-queens-gambit
+    authors:
+      - "Walter Tevis"
+    pages: 257
+    releaseYear: 1983
+    releaseDate: "1983-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/24813051/785bbca8c598d43554d5e91f5c75e582045fc6dd.jpeg
+    coverColor: "#738ca3"
+  - id: 21458028
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:19:29.96819+00:00"
+    title: "The Idiot"
+    slug: the-idiot-1869
+    authors:
+      - "Fyodor Dostoevsky"
+    pages: 692
+    releaseYear: 1869
+    releaseDate: "1869-01-01"
+    format: "Kindle Edition"
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/3360141/0ec16c44dd12c446d63c970560b81c1de26c3cdf.jpeg
+    coverColor: "#f6f3c2"
+  - id: 21458017
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:18:14.410838+00:00"
+    title: "Thinking, Fast and Slow"
+    slug: thinking-fast-and-slow
+    authors:
+      - "Daniel Kahneman"
+    pages: 499
+    releaseYear: 2011
+    releaseDate: "2011-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30399502/f9f5def53c01af8389068e12f25b8c1d603bb5b9.jpeg
+    coverColor: "#f0efe5"
+  - id: 21458015
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:17:59.253363+00:00"
+    title: "The Midnight Library"
+    slug: the-midnight-library
+    authors:
+      - "Matt Haig"
+    pages: 304
+    releaseYear: 2020
+    releaseDate: "2020-08-13"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/30206313/f95c74793bcdd7925758f16a6f6f5f423a2ec81d.jpeg
+    coverColor: "#e5e8dc"
+  - id: 21458014
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:17:52.4811+00:00"
+    title: "The Godfather"
+    slug: the-godfather
+    authors:
+      - "Mario Puzo"
+    pages: 479
+    releaseYear: 1969
+    releaseDate: "1969-03-10"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/9396774/e96c6707ecc4dd4371457a4af71d72eb255b2d16.jpeg
+    coverColor: "#cb0606"
+  - id: 21458013
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:17:45.191056+00:00"
+    title: "Gödel, Escher, Bach: An Eternal Golden Braid"
+    slug: godel-escher-bach
+    authors:
+      - "Douglas R. Hofstadter"
+    pages: 832
+    releaseYear: 1979
+    releaseDate: "1979-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/3662971/b8e58d517c72ceaf857b7e58a247d2314576b74a.jpeg
+    coverColor: "#fefefe"
+  - id: 21458012
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:17:42.632906+00:00"
+    title: "The Road"
+    slug: the-road
+    authors:
+      - "Cormac McCarthy"
+    pages: 287
+    releaseYear: 2006
+    releaseDate: "2006-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/editions/642392/7620614454245640-cormacmcarthytheroad.jpg
+    coverColor: "#e4e4e4"
+  - id: 21458011
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:17:35.99185+00:00"
+    title: "Cat's Cradle"
+    slug: cats-cradle
+    authors:
+      - "Kurt Vonnegut"
+    pages: 198
+    releaseYear: 1963
+    releaseDate: "1963-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/2232430/3228ec27f3605d160fed96e79fc0e3e0b5313e55.jpeg
+    coverColor: "#8b4d0c"
+  - id: 21458010
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:17:23.937867+00:00"
+    title: "I Have No Mouth and I Must Scream"
+    slug: i-have-no-mouth-and-i-must-scream
+    authors:
+      - "Harlan Ellison"
+    pages: 180
+    releaseYear: 1967
+    releaseDate: "1967-03-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/editions/816386/bed12fa2-c6f7-47cc-a33f-5c2c78b70b9c.jpg
+    coverColor: "#927d61"
+  - id: 21458009
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:17:22.195147+00:00"
+    title: "The Man in the High Castle"
+    slug: the-man-in-the-high-castle
+    authors:
+      - "Philip K. Dick"
+    pages: 392
+    releaseYear: 1962
+    releaseDate: "1962-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/book_mappings/7332681/aa5b4dfefa5a601437734c17811e6547ed2dc5a9.jpeg
+    coverColor: "#e6e0d7"
+  - id: 21458008
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:17:18.478137+00:00"
+    title: "The Time Machine"
+    slug: the-time-machine
+    authors:
+      - "H. G. Wells"
+    pages: 144
+    releaseYear: 1895
+    releaseDate: "1895-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/3506383/31160771ca684ebdee7bd21e6aeabfcec88b4bf7.jpeg
+    coverColor: "#1245ae"
+  - id: 21458006
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:17:12.284554+00:00"
+    title: Neuromancer
+    slug: neuromancer
+    authors:
+      - "William Gibson"
+      - "Giampaolo Cossato"
+      - "Sandro Sandrelli"
+    pages: 271
+    releaseYear: 1984
+    releaseDate: "1984-07-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/editions/30401722/203725739738019-PxOL.jpg
+    coverColor: "#00cb00"
+  - id: 21458005
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:17:08.637803+00:00"
+    title: "Moby Dick"
+    slug: moby-dick
+    authors:
+      - "Herman Melville"
+    pages: 549
+    releaseYear: 1851
+    releaseDate: "1851-10-18"
+    format: Kindle
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/4310435/04aaed006ca317fc84c0f2ae77cfbb0e2158f797.jpeg
+    coverColor: "#79634b"
+  - id: 21458003
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:16:53.882503+00:00"
+    title: Foundation
+    slug: foundation
+    authors:
+      - "Isaac Asimov"
+    pages: 272
+    releaseYear: 1951
+    releaseDate: "1951-08-30"
+    format: "Trade Paperback"
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/16870525/d73ddcc9-ecca-4b1c-8db5-133076d2725b.jpg
+    coverColor: "#4d170c"
+  - id: 21458001
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:16:34.839639+00:00"
+    title: "Frankenstein: The 1818 Text"
+    slug: frankenstein-the-1818-text
+    authors:
+      - "Mary Shelley"
+    pages: 290
+    releaseYear: 1818
+    releaseDate: "1818-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/22433812/11466753-L.jpg
+    coverColor: "#212115"
+  - id: 21457999
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:16:30.550783+00:00"
+    title: "Atlas Shrugged"
+    slug: atlas-shrugged
+    authors:
+      - "Ayn Rand"
+    pages: 946
+    releaseYear: 1957
+    releaseDate: "1957-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/book_mappings/7332596/2fa893c1afc323f67e0706b831d0eb9f417ac97e.jpeg
+    coverColor: "#76170b"
+  - id: 21457997
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:16:27.395884+00:00"
+    title: "A Short History of Nearly Everything"
+    slug: a-short-history-of-nearly-everything
+    authors:
+      - "Bill Bryson"
+    pages: 624
+    releaseYear: 2003
+    releaseDate: "2003-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/1863921/7935543-L.jpg
+    coverColor: "#432c1c"
+  - id: 21457993
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:16:13.951055+00:00"
+    title: "Lord of the Flies"
+    slug: lord-of-the-flies
+    authors:
+      - "William Golding"
+    pages: 208
+    releaseYear: 1954
+    releaseDate: "1954-09-17"
+    format: "Mass Market Paperback"
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/editions/5311461/6685526815468095-8016155.jpg
+    coverColor: "#e8eee1"
+  - id: 21457992
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:16:09.789592+00:00"
+    title: "2001: A Space Odyssey"
+    slug: "2001"
+    authors:
+      - "Arthur C. Clarke"
+    pages: 240
+    releaseYear: 1968
+    releaseDate: "1968-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/61587160/e046ab6c63d0f4682a5b4515fa4c5bf39def04fa.jpeg
+    coverColor: "#759eb1"
+  - id: 21457990
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:16:02.959254+00:00"
+    title: "Romeo and Juliet"
+    slug: romeo-and-juliet
+    authors:
+      - "William Shakespeare"
+    pages: 336
+    releaseYear: 1590
+    releaseDate: "1590-01-01"
+    format: "Mass Market Paperback"
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/12291085/a3d96064-7a5b-4143-a213-597c5a46f0a1.jpg
+    coverColor: "#ce436e"
+  - id: 21457989
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:15:52.380344+00:00"
+    title: "Hamlet, Prince of Denmark"
+    slug: hamlet
+    authors:
+      - "William Shakespeare"
+    pages: 508
+    releaseYear: 1601
+    releaseDate: "1601-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30400920/6fed5605d789a2b4d6597c19810fb99d063eab71.jpeg
+    coverColor: "#29240f"
+  - id: 21457984
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:15:31.468427+00:00"
+    title: "White Nights"
+    slug: white-nights
+    authors:
+      - "Fyodor Dostoevsky"
+      - "Constance Garnett"
+    pages: 160
+    releaseYear: 1848
+    releaseDate: "1848-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/4200304/61369e3c5c978d2ede4e215cfaba582cc7961024.jpeg
+    coverColor: "#31465e"
+  - id: 21457981
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:15:18.855544+00:00"
+    title: "And Then There Were None"
+    slug: and-then-there-were-none
+    authors:
+      - "Agatha Christie"
+    pages: 50
+    releaseYear: 1939
+    releaseDate: "1939-11-06"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/21236724/a00557fa454ac00b8a3e852c5f2e082f3e8d054b.jpeg
+    coverColor: "#003e09"
+  - id: 21457980
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:15:13.826127+00:00"
+    title: "The Handmaid’s Tale"
+    slug: the-handmaid-s-tale-1985
+    authors:
+      - "Margaret Atwood"
+    pages: 324
+    releaseYear: 1985
+    releaseDate: "1985-04-17"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/20879993/7be97c9457dd0572c4cf915cddc844a91a24dc24.jpeg
+    coverColor: "#ba0502"
+  - id: 21457978
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:15:08.699891+00:00"
+    title: "East of Eden"
+    slug: east-of-eden
+    authors:
+      - "John Steinbeck"
+    pages: 602
+    releaseYear: 1952
+    releaseDate: "1952-09-19"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/20848856/06911ab87746c2e7b2bb210d86367eb10783478c.jpeg
+    coverColor: "#b96d11"
+  - id: 21457975
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:15:04.90284+00:00"
+    title: "Of Mice and Men"
+    slug: of-mice-and-men
+    authors:
+      - "John Steinbeck"
+    pages: 144
+    releaseYear: 1937
+    releaseDate: "1937-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/27634375/af33235703feb40de3d74a630a4430c8ee1e344d.jpeg
+    coverColor: "#5d1e05"
+  - id: 21457972
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:14:50.478444+00:00"
+    title: "The Subtle Art of Not Giving a F*ck: A Counterintuitive Approach to Living a Good Life"
+    slug: the-subtle-art-of-not-giving-a-f-ck
+    authors:
+      - "Mark Manson"
+    pages: 6
+    releaseYear: 2016
+    releaseDate: "2016-09-13"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30332615/4ae45211df49f6bcc02e0754b11820d183ef70b7.jpeg
+    coverColor: "#cc1b05"
+  - id: 21457970
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:14:46.328959+00:00"
+    title: "The Metamorphosis"
+    slug: the-metamorphosis
+    authors:
+      - "Franz Kafka"
+      - "Michael Hofmann"
+    pages: 126
+    releaseYear: 1915
+    releaseDate: "1915-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/editions/17816895/5163383686484999.jpg
+    coverColor: "#d9c99e"
+  - id: 21457969
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:14:42.897739+00:00"
+    title: Siddhartha
+    slug: siddhartha
+    authors:
+      - "Hermann Hesse"
+    pages: 162
+    releaseYear: 1922
+    releaseDate: "1922-10-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/50274696/e3583a30c2bfb1df9ed66f024b0f249f19028b9e.jpeg
+    coverColor: "#263c3d"
+  - id: 21457967
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:14:38.270913+00:00"
+    title: "Kafka on the Shore"
+    slug: kafka-on-the-shore
+    authors:
+      - "Haruki Murakami"
+      - "Philip Gabriel"
+    pages: 528
+    releaseYear: 2002
+    releaseDate: "2002-09-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/editions/16906984/5710900980964919.jpg
+    coverColor: "#cbbc06"
+  - id: 21457963
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:14:04.926028+00:00"
+    title: "Red Rising"
+    slug: red-rising
+    authors:
+      - "Pierce Brown"
+    pages: 382
+    releaseYear: 2014
+    releaseDate: "2014-01-28"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/44204850/3cd7cb94fd1ef7a3a205a91bac179ffc3707527e.jpeg
+    coverColor: "#910707"
+  - id: 21457962
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:13:57.626093+00:00"
+    title: "The Hunger Games"
+    slug: the-hunger-games
+    authors:
+      - "Suzanne Collins"
+    pages: 374
+    releaseYear: 2008
+    releaseDate: "2008-09-14"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: "https://assets.hardcover.app/editions/1589497/2979196565308831-lf%202.jpeg"
+    coverColor: "#e9dfdf"
+  - id: 21457960
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:13:51.088837+00:00"
+    title: "Animal Farm"
+    slug: animal-farm
+    authors:
+      - "George Orwell"
+    pages: 112
+    releaseYear: 1945
+    releaseDate: "1945-08-17"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/22658835/7019472-L.jpg
+    coverColor: "#8b5816"
+  - id: 21457952
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:12:56.430402+00:00"
+    title: "Game Changer"
+    slug: game-changer-2018
+    authors:
+      - "Rachel Reid"
+    pages: 368
+    releaseYear: 2018
+    releaseDate: "2018-10-22"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30478872/80c27efd73b01e56e2c6405846656be0e608f959.jpeg
+    coverColor: "#418bba"
+  - id: 21457946
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:12:28.115835+00:00"
+    title: "The Long Game"
+    slug: the-long-game
+    authors:
+      - "Rachel Reid"
+    pages: 414
+    releaseYear: 2022
+    releaseDate: "2022-04-26"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/31750734/7ca8ca91-e226-4d65-905d-425b4586523c.jpg
+    coverColor: "#00755a"
+  - id: 21457941
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:11:43.39697+00:00"
+    title: "Notes of a Crocodile"
+    slug: notes-of-a-crocodile
+    authors:
+      - "Qiu Miaojin"
+      - "Bonnie Huie"
+    pages: 242
+    releaseYear: 1994
+    releaseDate: "1994-05-11"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/3278406/9fdb8cb99c5f5d6d9e3f3566059afa3f20f94fc2.jpeg
+    coverColor: "#be9631"
+  - id: 21457940
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:11:32.805066+00:00"
+    title: "Heartstopper: Volume Four"
+    slug: heartstopper-volume-four
+    authors:
+      - "Alice Oseman"
+    pages: 384
+    releaseYear: 2021
+    releaseDate: "2021-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/editions/31240655/9565386258024940.jpg
+    coverColor: "#292466"
+  - id: 21457935
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:11:19.183792+00:00"
+    title: "Heartstopper - The Mini-Comics"
+    slug: heartstopper-the-mini-comics
+    authors:
+      - "Alice Oseman"
+    pages: 73
+    releaseYear: 2017
+    releaseDate: "2017-10-01"
+    format: "Kindle Edition"
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/31208481/489253cc-dbd0-4f70-8de4-bedb7da3e200.jpg
+    coverColor: "#edd2cc"
+  - id: 21457932
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:11:07.11403+00:00"
+    title: "Heated Rivalry"
+    slug: heated-rivalry
+    authors:
+      - "Rachel Reid"
+    pages: 368
+    releaseYear: 2019
+    releaseDate: "2019-03-25"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/32508798/62c09422-138d-42ef-81d9-a9599e2fba5c.jpg
+    coverColor: "#599dc7"
+  - id: 21457930
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:11:03.837758+00:00"
+    title: "Heartstopper: Volume Three"
+    slug: heartstopper-volume-three
+    authors:
+      - "Alice Oseman"
+    pages: 380
+    releaseYear: 2020
+    releaseDate: "2020-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/editions/12136746/6986392609479202.jpg
+    coverColor: "#e8bc5a"
+  - id: 21457928
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:10:50.725375+00:00"
+    title: "In Memoriam"
+    slug: in-memoriam-2023
+    authors:
+      - "Alice Winn"
+    pages: 386
+    releaseYear: 2023
+    releaseDate: "2023-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/editions/30581045/1447974531704550.jpg
+    coverColor: "#a11d19"
+  - id: 21457918
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:09:48.062896+00:00"
+    title: "The Guy She Was Interested in Wasn't a Guy at All, Vol. 3"
+    slug: the-guy-she-was-interested-in-wasnt-a-guy-at-all-vol-3-2025
+    authors:
+      - "Sumiko Arai"
+      - "Ajani Oloye"
+    pages: 184
+    releaseYear: 2025
+    releaseDate: "2025-02-20"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/32181618/bd38785a-aafe-4838-b08b-ec5338e4036c.jpg
+    coverColor: "#74a50f"
+  - id: 21457915
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:09:43.457562+00:00"
+    title: "The Guy She Was Interested In Wasn't a Guy at All, Vol. 2"
+    slug: the-guy-she-was-interested-in-wasnt-a-guy-at-all-vol-2-2024
+    authors:
+      - "Sumiko Arai"
+      - "Ajani Oloye"
+    pages: 168
+    releaseYear: 2024
+    releaseDate: "2024-02-27"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/31785843/9d364b3504f7dc980680f8b708c731cb03344264.jpeg
+    coverColor: "#94d806"
+  - id: 21457913
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:09:39.549798+00:00"
+    title: "The Guy She Was Interested In Wasn't a Guy at All, Vol. 1"
+    slug: the-guy-she-was-interested-in-wasnt-a-guy-at-all-vol-1
+    authors:
+      - "Sumiko Arai"
+    pages: 184
+    releaseYear: 2023
+    releaseDate: "2023-04-19"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/31303319/478fc87236be1c0715ed8a0eef7e15ef17f7f2da.jpeg
+    coverColor: "#92d506"
+  - id: 21457907
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:09:24.095625+00:00"
+    title: "The Song of Achilles"
+    slug: the-song-of-achilles
+    authors:
+      - "Madeline Miller"
+    pages: 384
+    releaseYear: 2011
+    releaseDate: "2011-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/editions/8933288/8719175186248367.jpg
+    coverColor: "#743e09"
+  - id: 21457901
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-12-01"
+    lastReadDate: null
+    updatedAt: "2026-12-01T15:09:13.446038+00:00"
+    title: "Heartstopper: Volume Two"
+    slug: heartstopper-volume-two
+    authors:
+      - "Alice Oseman"
+    pages: 320
+    releaseYear: 2019
+    releaseDate: "2019-07-11"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/editions/31425039/394282433822630.jpg
+    coverColor: "#dbcbb4"
+  - id: 21346108
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:59:44.199171+00:00"
+    title: "Làm Sao Để…?"
+    slug: lam-sao-d
+    authors:
+      - "Randall Munroe"
+      - "Anh Vũ"
+    pages: 408
+    releaseYear: 2019
+    releaseDate: "2019-09-03"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/4174421/d0dadebcec28129d16fbee4f9445eed316c5452e.jpeg
+    coverColor: "#0e7071"
+  - id: 21276871
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: "2026-11-29"
+    updatedAt: "2026-11-29T08:56:31.217119+00:00"
+    title: xkcd
+    slug: xkcd
+    authors:
+      - "Randall Munroe"
+    pages: 120
+    releaseYear: 2009
+    releaseDate: "2009-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30400105/87b342000488e11bada629daf8430aa774a47158.jpeg
+    coverColor: "#fdfdfd"
+  - id: 21346039
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:47:06.6522+00:00"
+    title: "The Ropewalker"
+    slug: the-ropewalker-1970
+    authors:
+      - "Jaan Kross"
+      - "Merike Lepasaar Beecher"
+    pages: 544
+    releaseYear: 1970
+    releaseDate: "1970-01-01"
+    format: "Kindle Edition"
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/908563/3565cb9ec2f71832b8e28b94a59a80ae03118ca4.jpeg
+    coverColor: "#5d251a"
+  - id: 21346036
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:46:09.422675+00:00"
+    title: "When the Doves Disappeared"
+    slug: when-the-doves-disappeared
+    authors:
+      - "Sofi Oksanen"
+      - "Lola Rogers"
+    pages: 410
+    releaseYear: 2012
+    releaseDate: "2012-08-30"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/60148031/43a8f9bdf3d554aeca91633a9e919c680d97d72c.jpeg
+    coverColor: "#5091ba"
+  - id: 21346033
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:45:57.779618+00:00"
+    title: "Stalinin lehmät"
+    slug: stalinin-lehmat
+    authors:
+      - "Sofi Oksanen"
+    pages: 477
+    releaseYear: 2003
+    releaseDate: "2003-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/31478961/5423a7f9f1197170fde05fea87d76499cc424e4d.jpeg
+    coverColor: "#685341"
+  - id: 21346031
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:45:41.636325+00:00"
+    title: Purga
+    slug: purga
+    authors:
+      - "Sofi Oksanen"
+    pages: 352
+    releaseYear: 2008
+    releaseDate: "2008-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/60004795/a079f68cef7a426ae7985ac150e735e9d76c4c18.jpeg
+    coverColor: "#f9f8f8"
+  - id: 21346029
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:45:34.959785+00:00"
+    title: "Puhdistus : romaani"
+    slug: puhdistus
+    authors:
+      - "Sofi Oksanen"
+    pages: 381
+    releaseYear: 2008
+    releaseDate: "2008-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30438217/edadd1dd8afdc2cbf99944c16c2113f4757e080d.jpeg
+    coverColor: "#432c14"
+  - id: 21346026
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:45:08.427082+00:00"
+    title: Purge
+    slug: purge-2008
+    authors:
+      - "Sofi Oksanen"
+    pages: 407
+    releaseYear: 2008
+    releaseDate: "2008-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/59852406/c13baa9ac9586e27fb36f4a6be71894defdeadfc.jpeg
+    coverColor: "#6f8e90"
+  - id: 21346009
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:42:11.898827+00:00"
+    title: "Arvo Pärt: Out of Silence"
+    slug: arvo-part
+    authors:
+      - "Peter C. Bouteneff"
+    pages: 231
+    releaseYear: 2015
+    releaseDate: "2015-04-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/3248066/b9e2c5ae8c96d4aab468e870cb3f21821e0d9aba.jpeg
+    coverColor: "#e7e9e8"
+  - id: 21346007
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:41:54.406676+00:00"
+    title: "Kahe heli vahel: Graafiline romaan Arvo Pärdist"
+    slug: kahe-heli-vahel
+    authors:
+      - "Joonas Sildre"
+    pages: 222
+    releaseYear: 2018
+    releaseDate: "2018-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/859394/d7c3c21e51353bcc2a23bf460777bccc2c20c933.jpeg
+    coverColor: "#888270"
+  - id: 21346005
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:41:21.214617+00:00"
+    title: "Rehepapp ehk november"
+    slug: rehepapp-ehk-november
+    authors:
+      - "Andrus Kivirähk"
+    pages: 199
+    releaseYear: 2000
+    releaseDate: "2000-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/31322645/77a4653ce8c765d60b34ddc361693fb9e295fe2f.jpeg
+    coverColor: "#aeb5c4"
+  - id: 21346004
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:41:00.557221+00:00"
+    title: "Mees, kes teadis ussisõnu"
+    slug: mees-kes-teadis-ussisonu
+    authors:
+      - "Andrus Kivirähk"
+    pages: 384
+    releaseYear: 2007
+    releaseDate: "2007-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/60317094/7248dda0055dc70ac993925dc70d661bdf0186d6.jpeg
+    coverColor: "#144a9a"
+  - id: 21345998
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:39:49.909046+00:00"
+    title: "Sügisball"
+    slug: sugisball
+    authors:
+      - "Mati Unt"
+    pages: 184
+    releaseYear: 1979
+    releaseDate: "1979-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: null
+    coverColor: null
+  - id: 21345997
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:39:32.696668+00:00"
+    title: Piiririik
+    slug: piiririik
+    authors:
+      - "Emil Tode"
+      - "Tõnu Õnnepalu"
+    pages: 144
+    releaseYear: 1993
+    releaseDate: "1993-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/60317037/9319ecd0384199284c709727bfa9659b36c4342e.jpeg
+    coverColor: "#9d3001"
+  - id: 21345995
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:39:12.044316+00:00"
+    title: "Kolme katku vahel"
+    slug: kolme-katku-vahel
+    authors:
+      - "Jaan Kross"
+    pages: 1070
+    releaseYear: 2020
+    releaseDate: "2020-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/editions/32153137/d895b38c-06ba-4eec-b061-9f6101193ad3.png
+    coverColor: "#5f1d0c"
+  - id: 21345994
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:38:49.804678+00:00"
+    title: "Keisri hull"
+    slug: keisri-hull
+    authors:
+      - "Jaan Kross"
+    pages: 352
+    releaseYear: 1978
+    releaseDate: "1978-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/60317100/49e1f9c968a57e2f2a317b071874bf91a99c8747.jpeg
+    coverColor: "#464229"
+  - id: 21345991
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:38:29.44636+00:00"
+    title: "Naksitrallid. Esimene raamat"
+    slug: naksitrallid-esimene-raamat
+    authors:
+      - "Eno Raud"
+    pages: 92
+    releaseYear: 1972
+    releaseDate: "1972-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/60545680/ae8827ab19c778bebf5381b59ca9565caba4ccc9.jpeg
+    coverColor: "#839e78"
+  - id: 21345986
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:38:13.081753+00:00"
+    title: "Naksitrallid. Esimene ja teine raamat"
+    slug: naksitrallid-esimene-ja-teine-raamat
+    authors:
+      - "Eno Raud"
+    pages: 298
+    releaseYear: 1972
+    releaseDate: "1972-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: null
+    coverColor: null
+  - id: 21345981
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:37:52.645081+00:00"
+    title: Sipsik
+    slug: sipsik
+    authors:
+      - "Eno Raud"
+    pages: 111
+    releaseYear: 1962
+    releaseDate: "1962-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/32248041/def724daa1c917386179e5de15bfc284bbc0606a.jpeg
+    coverColor: "#223f45"
+  - id: 21345979
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:37:23.995594+00:00"
+    title: Tasuja
+    slug: tasuja
+    authors:
+      - "Eduard Bornhöhe"
+    pages: 103
+    releaseYear: 1880
+    releaseDate: "1880-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: null
+    coverColor: null
+  - id: 21345970
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:36:33.795164+00:00"
+    title: "Kõrboja peremees"
+    slug: korboja-peremees-1922
+    authors:
+      - "A.H. Tammsaare"
+    pages: 151
+    releaseYear: 1922
+    releaseDate: "1922-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: null
+    coverColor: null
+  - id: 21345966
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:35:20.576706+00:00"
+    title: "The Misadventures of the New Satan"
+    slug: the-misadventures-of-the-new-satan-1939
+    authors:
+      - "A. H. Tammsaare"
+      - "Olga Shartse"
+    pages: 255
+    releaseYear: 1939
+    releaseDate: "1939-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/32167391/66d36cad991887649ce50cc32e4be59fa945fa8a.jpeg
+    coverColor: "#9a7e63"
+  - id: 21345959
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:34:43.803238+00:00"
+    title: Lastejutud
+    slug: lastejutud
+    authors:
+      - "Oskar Luts"
+    pages: 112
+    releaseYear: 1987
+    releaseDate: "1987-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/user/143413/74e86a4b-3ca9-426a-8cf3-04a222472f16.jpg
+    coverColor: "#1e3a0d"
+  - id: 21345955
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:34:28.52571+00:00"
+    title: "Sügis"
+    slug: sugis
+    authors:
+      - "Oskar Luts"
+    pages: 248
+    releaseYear: 1988
+    releaseDate: "1988-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/60433369/3d7df541bd0c52cb3ba749041febd912a189d546.jpeg
+    coverColor: "#a08f7d"
+  - id: 21345952
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:34:09.209973+00:00"
+    title: Talve
+    slug: talve
+    authors:
+      - "Oskar Luts"
+    pages: 271
+    releaseYear: 1994
+    releaseDate: "1994-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/4388247/121a89e6dc9843e4c667b82d4857318c7958ebf8.jpeg
+    coverColor: "#e3d0a4"
+  - id: 21345950
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:33:44.341171+00:00"
+    title: Kevade
+    slug: kevade
+    authors:
+      - "Oskar Luts"
+    pages: 328
+    releaseYear: 1912
+    releaseDate: "1912-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/59874938/3d7df541bd0c52cb3ba749041febd912a189d546.jpeg
+    coverColor: "#a08f7d"
+  - id: 21345949
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:33:18.679612+00:00"
+    title: Kalevipoeg
+    slug: kalevipoeg-1997
+    authors:
+      - "Andrus Kivirähk"
+    pages: 95
+    releaseYear: 1997
+    releaseDate: "1997-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/4088498/f83d2dcb1729ba9706e25eb4b008b24ed8b83fdd.jpeg
+    coverColor: "#f4e074"
+  - id: 21345944
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:32:55.868937+00:00"
+    title: "Tõde ja õigus V"
+    slug: tode-ja-oigus-v
+    authors:
+      - "A. H. Tammsaare"
+    pages: 376
+    releaseYear: 1933
+    releaseDate: "1933-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/4088476/e517ecfba7ded4df308c56f43a1c6eb44e716c56.jpeg
+    coverColor: "#4338CA"
+  - id: 21345943
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:32:44.180251+00:00"
+    title: "Tõde ja õigus IV"
+    slug: tode-ja-oigus-iv
+    authors:
+      - "A. H. Tammsaare"
+    pages: 375
+    releaseYear: 1932
+    releaseDate: "1932-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/60433391/463e5c5749206d85e7d67ea96fb3dc44d8664b86.jpeg
+    coverColor: "#232315"
+  - id: 21345942
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:32:37.998804+00:00"
+    title: "Tõde ja õigus III"
+    slug: tode-ja-oigus-iii
+    authors:
+      - "A. H. Tammsaare"
+    pages: 256
+    releaseYear: 1931
+    releaseDate: "1931-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/4088430/ace29e282f107421f7d84c26df2002adec557170.jpeg
+    coverColor: "#db1007"
+  - id: 21345941
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:32:32.273721+00:00"
+    title: "Tõde ja õigus II"
+    slug: tode-ja-oigus-ii
+    authors:
+      - "A. H. Tammsaare"
+    pages: 352
+    releaseYear: 1929
+    releaseDate: "1929-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/4088496/916555ec391f766b3107827b26861e34b653db2e.jpeg
+    coverColor: "#232215"
+  - id: 21345940
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:32:26.79025+00:00"
+    title: "Tõde ja õigus I"
+    slug: tode-ja-oigus-i
+    authors:
+      - "A. H. Tammsaare"
+    pages: 495
+    releaseYear: 1926
+    releaseDate: "1926-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/61193260/5e83405ab420544d1faaf6b901e0a25916c34d78.jpeg
+    coverColor: "#152514"
+  - id: 21345931
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:31:03.231377+00:00"
+    title: "Đất Rừng Phương Nam"
+    slug: d-t-r-ng-ph-ng-nam
+    authors:
+      - "Đoàn Giỏi"
+    pages: 305
+    releaseYear: 1957
+    releaseDate: "1957-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30817095/a3c33aae-c2f4-47c6-82d7-b9d6e38b791e.jpeg
+    coverColor: "#f4d814"
+  - id: 21345843
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:27:13.745392+00:00"
+    title: "Selected Ho Chi Minh"
+    slug: selected-ho-chi-minh
+    authors:
+      - "Hồ Chí Minh"
+    pages: 317
+    releaseYear: 2022
+    releaseDate: "2022-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/60473447/3454e81161f9c636f77047b1c027718e0c3a94ab.jpeg
+    coverColor: "#e2e7e3"
+  - id: 21345842
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:26:52.645436+00:00"
+    title: "The Case Against French Colonization"
+    slug: the-case-against-french-colonization
+    authors:
+      - "Hồ Chí Minh"
+      - "Joshua Leinsdorf"
+    pages: 150
+    releaseYear: 1925
+    releaseDate: "1925-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/61677795/d00f2bff31fce0865ab0a4cf1283ddb4c363754f.jpeg
+    coverColor: "#c8a659"
+  - id: 21345841
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:26:40.115056+00:00"
+    title: "Down with Colonialism!"
+    slug: down-with-colonialism
+    authors:
+      - "Hồ Chí Minh"
+    pages: 226
+    releaseYear: 2007
+    releaseDate: "2007-11-19"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30574350/1607970._SX98_.jpg
+    coverColor: "#d0e9f0"
+  - id: 21345828
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:25:58.624231+00:00"
+    title: "Truyền kỳ mạn lục"
+    slug: truy-n-k-m-n-l-c
+    authors:
+      - "Nguyễn  Dữ"
+    pages: 254
+    releaseYear: 1527
+    releaseDate: "1527-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/255158/8c03b3fc654b76141f1c894099b87b2ff477d910.jpeg
+    coverColor: "#605a59"
+  - id: 21345471
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:24:05.705866+00:00"
+    title: "Lặng Lẽ Sapa"
+    slug: l-ng-l-sapa
+    authors:
+      - "Nguyễn Thành Long"
+    pages: 10
+    releaseYear: 1970
+    releaseDate: "1970-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/2049928/6611997d57c02a8201886152c111ec6c92ab7fee.jpeg
+    coverColor: "#b8c5bc"
+  - id: 21345469
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:23:43.803103+00:00"
+    title: "Đất lửa"
+    slug: d-t-l-a
+    authors:
+      - "Nguyễn Quang Sáng"
+    pages: 313
+    releaseYear: 1960
+    releaseDate: "1960-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/255325/4a6a9d2cc9573c26e623e75ac9bde0c90a44f462.jpeg
+    coverColor: "#efede4"
+  - id: 21345467
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:23:31.164314+00:00"
+    title: "Chiếc lược ngà"
+    slug: chi-c-l-c-nga
+    authors:
+      - "Nguyễn Quang Sáng"
+    pages: 160
+    releaseYear: 2004
+    releaseDate: "2004-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/255341/9a693067116dac2d5aead2e5518ccd96ae69df0a.jpeg
+    coverColor: "#e14d13"
+  - id: 21345466
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:22:59.99326+00:00"
+    title: "Gió lạnh đầu mùa"
+    slug: gio-l-nh-d-u-mua
+    authors:
+      - "Thạch Lam"
+    pages: 218
+    releaseYear: 1937
+    releaseDate: "1937-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/2750189/a1958d26830ad673e855b557532a469c35859a59.jpeg
+    coverColor: "#eef5f6"
+  - id: 21345465
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:22:54.103035+00:00"
+    title: "Gió đầu mùa"
+    slug: gio-d-u-mua
+    authors:
+      - "Thạch Lam"
+    pages: 184
+    releaseYear: 1937
+    releaseDate: "1937-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/255388/f438cb0c63d2b4f6f8c721a8e3ba1caa562883dd.jpeg
+    coverColor: "#c5baa0"
+  - id: 21345463
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:22:44.295656+00:00"
+    title: "Hà Nội 36 Phố Phường"
+    slug: ha-n-i-36-ph-ph-ng
+    authors:
+      - "Thạch Lam"
+    pages: 228
+    releaseYear: 1943
+    releaseDate: "1943-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/60923643/88fed7fd39c9d2397ce988d7420dce252d1b3e6c.jpeg
+    coverColor: "#c36b14"
+  - id: 21345460
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:22:00.905518+00:00"
+    title: "Vợ chồng A Phủ"
+    slug: v-ch-ng-a-ph
+    authors:
+      - "Tô Hoài"
+    pages: 10
+    releaseYear: null
+    releaseDate: null
+    format: "Unknown Binding"
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/2750321/9faff85d414325e3fe91177322a2b760c4500d66.jpeg
+    coverColor: "#615d54"
+  - id: 21345459
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:21:54.787563+00:00"
+    title: "Kim Đồng"
+    slug: kim-d-ng
+    authors:
+      - "Tô Hoài"
+    pages: 124
+    releaseYear: null
+    releaseDate: null
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/255285/512f66d9ad8181825a5f0abc111c043dd026c4cf.jpeg
+    coverColor: "#d2d7d6"
+  - id: 21345453
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:19:37.36733+00:00"
+    title: "Kính vạn hoa"
+    slug: kinh-v-n-hoa
+    authors:
+      - "Nguyễn Nhật Ánh"
+    pages: 164
+    releaseYear: 2005
+    releaseDate: "2005-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/255282/a329d2603c7384258654e79e31238ef511af6934.jpeg
+    coverColor: "#0c899c"
+  - id: 21345451
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:19:24.567727+00:00"
+    title: "Ticket to Childhood"
+    slug: ticket-to-childhood
+    authors:
+      - "Nguyễn Nhật Ánh"
+      - "Will Naythons"
+    pages: 160
+    releaseYear: 2008
+    releaseDate: "2008-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/4266396/85b480f9c794ecdef4533b8ba37a6535ab7eb444.jpeg
+    coverColor: "#d2b56f"
+  - id: 21345450
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:19:14.060938+00:00"
+    title: "Mắt Biếc"
+    slug: m-t-bi-c
+    authors:
+      - "Nguyễn Nhật Ánh"
+    pages: null
+    releaseYear: null
+    releaseDate: null
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/60995247/22e35768f5404f0c546c8896c3d8acc1cea5395d.jpeg
+    coverColor: "#0055eb"
+  - id: 21345448
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:18:48.690691+00:00"
+    title: "Paradise of the Blind"
+    slug: paradise-of-the-blind
+    authors:
+      - "Dương Thu Hương"
+    pages: 270
+    releaseYear: 1988
+    releaseDate: "1988-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30385296/3998630-L.jpg
+    coverColor: "#fefefe"
+  - id: 21345446
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:18:31.66471+00:00"
+    title: "The Sorrow Of War: A Novel of North Vietnam"
+    slug: the-sorrow-of-war-a-novel-of-north-vietnam
+    authors:
+      - "Bao Ninh"
+      - "Phan Thanh Hảo"
+    pages: 233
+    releaseYear: 1987
+    releaseDate: "1987-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30510390/67398eea8bf50a6da91c88c78e2a94eb899710c3.jpeg
+    coverColor: "#4b2a0d"
+  - id: 21345444
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:18:15.163118+00:00"
+    title: "Những Ngày Thơ Ấu"
+    slug: nh-ng-ngay-th-u
+    authors:
+      - "Nguyên Hồng"
+    pages: 291
+    releaseYear: 1940
+    releaseDate: "1940-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/60923639/74599018639937b531baf1d85cef9e11d2ac40dc.jpeg
+    coverColor: "#e16d4d"
+  - id: 21345440
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:17:49.608302+00:00"
+    title: "Hà Nội băm sáu phố phường"
+    slug: ha-n-i-bam-sau-ph-ph-ng
+    authors:
+      - "Thạch Lam"
+    pages: 130
+    releaseYear: 1943
+    releaseDate: "1943-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/2750149/c73ac7e70330be70f622e5f89da9613e7f799736.jpeg
+    coverColor: "#eed296"
+  - id: 21345436
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:17:30.551479+00:00"
+    title: "Vang bóng một thời"
+    slug: vang-bong-mot-thoi
+    authors:
+      - "Nguyễn Tuân"
+    pages: 219
+    releaseYear: 1940
+    releaseDate: "1940-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/255613/1d0229ece1e9191a5a5140a4dcba7c8392c1ccc1.jpeg
+    coverColor: "#e2e4de"
+  - id: 21345426
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:16:40.340637+00:00"
+    title: "When The Light Is Out"
+    slug: when-the-light-is-out
+    authors:
+      - "Ngô Tất Tố"
+    pages: 146
+    releaseYear: 1937
+    releaseDate: "1937-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/4240703/fc6d8c28ef495a0acedb8c37acb75bdf61cbf5d8.jpeg
+    coverColor: "#deceb1"
+  - id: 21345422
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:16:21.77186+00:00"
+    title: "Lão Hạc"
+    slug: lao-h-c
+    authors:
+      - "Nam Cao"
+    pages: 238
+    releaseYear: 1943
+    releaseDate: "1943-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/1448394/ffeccfb8f9ef90437c44883182824fe799661abc.jpeg
+    coverColor: "#edece8"
+  - id: 21345421
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:16:14.255002+00:00"
+    title: "Chí Phèo"
+    slug: chi-pheo
+    authors:
+      - "Nam Cao"
+    pages: 327
+    releaseYear: 1941
+    releaseDate: "1941-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/4273080/47832c3642edd62b46c3ec0d7aef4d7233468988.jpeg
+    coverColor: "#edd7bd"
+  - id: 21345415
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:15:20.817451+00:00"
+    title: "Making a Whore"
+    slug: making-a-whore
+    authors:
+      - "Vũ Trọng Phụng"
+    pages: 220
+    releaseYear: 1936
+    releaseDate: "1936-03-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/32630595/51e07cdfab9be28d5811b0871d46d52896557721.jpeg
+    coverColor: "#c81e1f"
+  - id: 21345412
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:15:10.746688+00:00"
+    title: "Dumb Luck"
+    slug: dumb-luck-1936
+    authors:
+      - "Vũ Trọng Phụng"
+      - "Nguyễn Nguyệt Cầm"
+      - "Peter Zinoman"
+    pages: 204
+    releaseYear: 1936
+    releaseDate: "1936-10-07"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/book_mappings/7335407/31243bb887621c071e7205f1463e2b667982766d.jpeg
+    coverColor: "#af0606"
+  - id: 21345411
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:14:50.261385+00:00"
+    title: "Chinh phụ ngâm khúc"
+    slug: chinh-ph-ngam-khuc
+    authors:
+      - "Đặng Trần Côn"
+      - "Đoàn Thị Điểm"
+    pages: null
+    releaseYear: 1986
+    releaseDate: "1986-06-01"
+    format: "Unknown Binding"
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/4285786/1bbeea80d6e98f9846bbab087df25232792c5c64.jpeg
+    coverColor: "#5b5017"
+  - id: 21345408
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:14:16.433443+00:00"
+    title: "Spring Essence: The Poetry of Hô Xuân Huong"
+    slug: spring-essence
+    authors:
+      - "Hồ Xuân Hương"
+      - "John Balaban"
+    pages: 134
+    releaseYear: 1801
+    releaseDate: "1801-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/60079210/171feadf6c98bd87bf2ca2215047d5cddb6495d2.jpeg
+    coverColor: "#212014"
+  - id: 21345405
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:13:41.515683+00:00"
+    title: "The Tale of Kiều"
+    slug: the-tale-of-ki-u
+    authors:
+      - "Nguyễn Du"
+      - "Huỳnh Sanh Thông"
+    pages: 211
+    releaseYear: 1820
+    releaseDate: "1820-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30668049/522888._SX98_.jpg
+    coverColor: "#838383"
+  - id: 21345400
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:12:42.957198+00:00"
+    title: "Les Misérables"
+    slug: les-miserables
+    authors:
+      - "Victor Hugo"
+    pages: 1846
+    releaseYear: 1862
+    releaseDate: "1862-03-31"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/24658018/c01b390f-7444-4cd0-ae6b-4ee0ea5ddf1b.jpg
+    coverColor: "#dcd4c2"
+  - id: 21345398
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:12:27.455063+00:00"
+    title: "Don Quixote"
+    slug: don-quixote
+    authors:
+      - "Miguel de Cervantes Saavedra"
+    pages: 1021
+    releaseYear: 1605
+    releaseDate: "1605-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/4051986/ede2aa8ad48543687867db76b43d84ea8828e140.jpeg
+    coverColor: "#895107"
+  - id: 21345394
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:12:08.542498+00:00"
+    title: "The Brothers Karamazov"
+    slug: the-brothers-karamazov
+    authors:
+      - "Fyodor Dostoevsky"
+      - "David McDuff"
+    pages: 1013
+    releaseYear: 1879
+    releaseDate: "1879-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/7304748/719c99853cad843c1883ec4c717b58bda0351e5d.jpeg
+    coverColor: "#eeece7"
+  - id: 21345393
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:11:49.68778+00:00"
+    title: "The Count of Monte Cristo"
+    slug: the-count-of-monte-cristo
+    authors:
+      - "Alexandre Dumas"
+      - "Robin Buss"
+    pages: 1276
+    releaseYear: 1846
+    releaseDate: "1846-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/22062767/3432f1033b04d23e47edea3a864bb956f3b6346e.jpeg
+    coverColor: "#dbdbd9"
+  - id: 21345391
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:11:20.765596+00:00"
+    title: "The Odyssey"
+    slug: the-odyssey
+    authors:
+      - Homer
+    pages: 541
+    releaseYear: -800
+    releaseDate: "0801-01-01 BC"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/27665794/e1cee359-68d9-4580-92ed-4000a4eb9f92.jpg
+    coverColor: "#d35b02"
+  - id: 21345388
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:11:03.103713+00:00"
+    title: "The Picture of Dorian Gray"
+    slug: the-picture-of-dorian-gray
+    authors:
+      - "Oscar Wilde"
+    pages: 305
+    releaseYear: 1890
+    releaseDate: "1890-07-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/25403534/25aad411adf5c70ceab52ba339ea701564cb93d6.jpeg
+    coverColor: "#4e2615"
+  - id: 21345383
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:10:41.277233+00:00"
+    title: "Jane Eyre"
+    slug: jane-eyre
+    authors:
+      - "Charlotte Brontë"
+    pages: 555
+    releaseYear: 1847
+    releaseDate: "1847-10-19"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/41549656/aa8022ec54a9cd5440302f413ed9deb3b401e318.jpeg
+    coverColor: "#5c1f0e"
+  - id: 21345376
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:09:48.225025+00:00"
+    title: "One Hundred Years of Solitude"
+    slug: one-hundred-years-of-solitude
+    authors:
+      - "Gabriel García Márquez"
+      - "Gregory Rabassa"
+    pages: 448
+    releaseYear: 1967
+    releaseDate: "1967-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/10866645/2804d2cd-8026-485f-9a1b-e50c914d28e4.jpg
+    coverColor: "#245007"
+  - id: 21345368
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:09:31.372632+00:00"
+    title: "The Catcher in the Rye"
+    slug: the-catcher-in-the-rye
+    authors:
+      - "J. D. Salinger"
+    pages: 277
+    releaseYear: 1951
+    releaseDate: "1951-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/editions/20025793/2524829738512264-91YXaY-I9VS._SL1500_.jpg
+    coverColor: "#ba140a"
+  - id: 21345355
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:07:43.664152+00:00"
+    title: "The Little Prince"
+    slug: the-little-prince
+    authors:
+      - "Antoine de Saint-Exupéry"
+    pages: 136
+    releaseYear: 1943
+    releaseDate: "1943-04-06"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/editions/30426444/4807756302554780-157993.jpg
+    coverColor: "#baa5a3"
+  - id: 21345344
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:06:21.593585+00:00"
+    title: "The Intelligent Investor"
+    slug: the-intelligent-investor
+    authors:
+      - "Benjamin Graham"
+    pages: 640
+    releaseYear: 1949
+    releaseDate: "1949-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/book_mappings/7333362/38cb672879a8ee3a8fc8244d813445d76c444a07.jpeg
+    coverColor: "#ac5c31"
+  - id: 21345343
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:06:05.099021+00:00"
+    title: "The Old Man and the Sea"
+    slug: the-old-man-and-the-sea
+    authors:
+      - "Ernest Hemingway"
+    pages: 127
+    releaseYear: 1952
+    releaseDate: "1952-09-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/4515554/808cf20566ea53d4113d3094a4d8e95425ad03a9.jpeg
+    coverColor: "#6f2b15"
+  - id: 21345340
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:05:43.439938+00:00"
+    title: "The Alchemist"
+    slug: the-alchemist
+    authors:
+      - "Paulo Coelho"
+    pages: 192
+    releaseYear: 1988
+    releaseDate: "1988-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/25814085/00bc10e45c23eb88abd22ff107cb4d265b438f6c.jpeg
+    coverColor: "#632305"
+  - id: 21345336
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:05:24.73062+00:00"
+    title: "The Richest Man in Babylon"
+    slug: the-richest-man-in-babylon
+    authors:
+      - "George S. Clason"
+    pages: 226
+    releaseYear: 1926
+    releaseDate: "1926-01-01"
+    format: Audiobook
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/4162695/10873e97cdfa1d66eebc11193f25dab0711c2aa7.jpeg
+    coverColor: "#d26c01"
+  - id: 21345330
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:04:32.88519+00:00"
+    title: "How to Stop Worrying and Start Living"
+    slug: how-to-stop-worrying-and-start-living
+    authors:
+      - "Dale Carnegie"
+    pages: 389
+    releaseYear: 1944
+    releaseDate: "1944-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/4425693/a854a844162eeb4280accfc35bf9448ae02b6d7b.jpeg
+    coverColor: "#f5f4f4"
+  - id: 21345326
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:04:05.93224+00:00"
+    title: "The 7 Habits of Highly Effective People"
+    slug: the-7-habits-of-highly-effective-people
+    authors:
+      - "Stephen R. Covey"
+    pages: 432
+    releaseYear: 2003
+    releaseDate: "2003-12-02"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30401530/7546032f43cdce8a7219ee6676cc3273e288e879.jpeg
+    coverColor: "#f4f4f2"
+  - id: 21345324
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:03:44.017653+00:00"
+    title: "How to Lie with Statistics by Darrell Huff, W. W. Norton & Company"
+    slug: how-to-lie-with-statistics-by-darrell-huff-w-w-norton-company
+    authors:
+      - "Darrell Huff"
+    pages: 144
+    releaseYear: 1954
+    releaseDate: "1954-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/615579/c5f9f2822f4cdd2efce8fcbb932ec50e73f5407c.jpeg
+    coverColor: "#f0e8e6"
+  - id: 21345321
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:02:38.257658+00:00"
+    title: "Letters to a Young Poet"
+    slug: letters-to-a-young-poet
+    authors:
+      - "Rainer Maria Rilke"
+    pages: 82
+    releaseYear: 1929
+    releaseDate: "1929-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/7422868/1ff5475dcf47ba19c3c6460670556d5590c60c5a.jpeg
+    coverColor: "#b0d0ed"
+  - id: 21345318
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:02:23.421557+00:00"
+    title: "Metro 2033"
+    slug: metro-2033
+    authors:
+      - "Dmitry Glukhovsky"
+      - "Σταυρούλα Αργυροπούλου"
+    pages: 461
+    releaseYear: 2002
+    releaseDate: "2002-04-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/editions/9056536/5109bfbf-ad96-4650-b18f-5f274aeedbbf.jpg
+    coverColor: "#7c6e60"
+  - id: 21345315
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:02:08.447378+00:00"
+    title: "Letter to the Father"
+    slug: letter-to-the-father
+    authors:
+      - "Franz Kafka"
+      - "Ernst Kaiser"
+      - "Eithne Wilkins"
+    pages: 146
+    releaseYear: 1919
+    releaseDate: "1919-11-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/2186515/0651f5f91815e8de18e962426246ac29e85ac9c3.jpeg
+    coverColor: "#fd9a08"
+  - id: 21345312
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:01:41.430106+00:00"
+    title: "As Long as the Lemon Trees Grow"
+    slug: as-long-as-the-lemon-trees-grow
+    authors:
+      - "Zoulfa Katouh"
+    pages: 416
+    releaseYear: 2022
+    releaseDate: "2022-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30465713/f746f3a268bb128dddac74e68c28b301c36c1a44.jpeg
+    coverColor: "#165777"
+  - id: 21345309
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:01:25.760754+00:00"
+    title: "The Talisman"
+    slug: the-talisman
+    authors:
+      - "Stephen King"
+      - "Peter Straub"
+    pages: 784
+    releaseYear: 1984
+    releaseDate: "1984-11-08"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/4795277/ae0c7ea73dc495a6051129f7c4a0b0c50761e535.png
+    coverColor: "#5e665b"
+  - id: 21345308
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:01:07.036737+00:00"
+    title: "Roadside Picnic"
+    slug: roadside-picnic
+    authors:
+      - "Arkady Strugatsky"
+      - "Boris Strugatsky"
+      - "Olena Bormashenko"
+    pages: 226
+    releaseYear: 1972
+    releaseDate: "1972-01-01"
+    format: "Kindle Edition"
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/4101590/7876863131b73b500e9bfc0b0827a7aa971b510c.jpeg
+    coverColor: "#ddbf15"
+  - id: 21345307
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:01:04.391899+00:00"
+    title: "The Blind Owl"
+    slug: the-blind-owl
+    authors:
+      - "Sadegh Hedayat"
+      - "Naveed Noori"
+    pages: 108
+    releaseYear: 1936
+    releaseDate: "1936-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/25849126/99081a63da3ef230a7940743953c6a3c412672c4.jpeg
+    coverColor: "#402d13"
+  - id: 21345303
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:00:36.986134+00:00"
+    title: Sula
+    slug: sula
+    authors:
+      - "Toni Morrison"
+    pages: 174
+    releaseYear: 1973
+    releaseDate: "1973-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/59579825/7f2571fb05241c570f90bb4b75237367ed6c1e77.jpeg
+    coverColor: "#133315"
+  - id: 21345301
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:00:27.285212+00:00"
+    title: "A Study in Scarlet"
+    slug: a-study-in-scarlet
+    authors:
+      - "Arthur Conan Doyle"
+    pages: 108
+    releaseYear: 1887
+    releaseDate: "1887-12-27"
+    format: "Kindle Edition"
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/4141218/f09c7dad2a42d0416f9c76a34417375bcd4d0a88.jpeg
+    coverColor: "#e4c957"
+  - id: 21345298
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T08:00:23.839633+00:00"
+    title: "Paladin's Grace"
+    slug: paladins-grace
+    authors:
+      - "T. Kingfisher"
+    pages: 416
+    releaseYear: 2020
+    releaseDate: "2020-02-11"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/31616697/f6d02864f30f09d61d845f0a71056eac0888679b.jpeg
+    coverColor: "#044b53"
+  - id: 21345296
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T07:59:45.500379+00:00"
+    title: "The Mountain in the Sea"
+    slug: the-mountain-in-the-sea
+    authors:
+      - "Ray Nayler"
+    pages: 464
+    releaseYear: 2022
+    releaseDate: "2022-10-04"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30481803/0e184bfd2a186a892824be6c6aa4b0354b2fb4f8.jpeg
+    coverColor: "#0155f3"
+  - id: 21345294
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T07:59:27.65412+00:00"
+    title: "Totto-chan: The Little Girl at the Window"
+    slug: totto-chan
+    authors:
+      - "Tetsuko Kuroyanagi"
+      - "Dorothy Britton"
+    pages: 232
+    releaseYear: 1981
+    releaseDate: "1981-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/22945655/bad4e02848ea0fb6c27a61bb3e00fc5952ae6715.jpeg
+    coverColor: "#f7f5f4"
+  - id: 21345293
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T07:59:26.446047+00:00"
+    title: "A Midsummer-Night’s Dream"
+    slug: a-midsummer-nights-dream
+    authors:
+      - "William Shakespeare"
+      - "Roma Gill"
+    pages: 298
+    releaseYear: 1595
+    releaseDate: "1595-01-01"
+    format: "Mass Market Paperback"
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/7796402/41b97beb-9383-4757-91ea-0c6f9d872ec7.jpg
+    coverColor: "#9aa531"
+  - id: 21345291
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T07:59:02.1927+00:00"
+    title: "The Scarlet Letter"
+    slug: the-scarlet-letter
+    authors:
+      - "Nathaniel Hawthorne"
+    pages: 279
+    releaseYear: 1850
+    releaseDate: "1850-03-16"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/14578565/56c1577f9c7585fea94971807a011892fcb22173.jpeg
+    coverColor: "#9a651e"
+  - id: 21345290
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T07:58:53.805503+00:00"
+    title: "Peter Pan"
+    slug: peter-pan
+    authors:
+      - "J. M. Barrie"
+    pages: 164
+    releaseYear: 1911
+    releaseDate: "1911-12-27"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/4186168/56cecc6b13ab02e538bd0cebfc2579283580db2a.jpeg
+    coverColor: "#003e46"
+  - id: 21345286
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T07:58:24.391181+00:00"
+    title: "The Wonderful Wizard of Oz"
+    slug: the-wonderful-wizard-of-oz
+    authors:
+      - "L. Frank Baum"
+    pages: 244
+    releaseYear: 1900
+    releaseDate: "1900-05-17"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/4186615/b3462a0ebca0b679add1abe5676940822afd8464.jpeg
+    coverColor: "#026b0a"
+  - id: 21345284
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T07:58:14.089483+00:00"
+    title: "The Giving Tree"
+    slug: the-giving-tree
+    authors:
+      - "Shel Silverstein"
+    pages: 64
+    releaseYear: 1964
+    releaseDate: "1964-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/31488792/206b01f4-6696-43c0-adfb-0e9a2cd3beaa.jpg
+    coverColor: "#5fa01b"
+  - id: 21345282
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T07:58:05.749493+00:00"
+    title: "Humankind: A Hopeful History"
+    slug: humankind
+    authors:
+      - "Rutger Bregman"
+    pages: 498
+    releaseYear: 2019
+    releaseDate: "2019-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/39440706/a086a399255ae908aaeb8b825028240a1cbeb3d6.jpeg
+    coverColor: "#faf7db"
+  - id: 21345280
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T07:57:59.378066+00:00"
+    title: "The Story of a New Name"
+    slug: the-story-of-a-new-name
+    authors:
+      - "Elena Ferrante"
+      - "Ann Goldstein"
+    pages: 471
+    releaseYear: 2012
+    releaseDate: "2012-09-22"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/18164204/f2efbbd8659a29babad4ee7da36ce170ce3a3c1c.jpeg
+    coverColor: "#c2dacd"
+  - id: 21345272
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T07:57:42.713421+00:00"
+    title: "When Breath Becomes Air"
+    slug: when-breath-becomes-air
+    authors:
+      - "Paul Kalanithi"
+    pages: 256
+    releaseYear: 2016
+    releaseDate: "2016-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/21004859/e8a733432939da45e4d2a3ce7fa0dd48fc18002e.jpeg
+    coverColor: "#f8e9de"
+  - id: 21345266
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T07:57:04.021665+00:00"
+    title: "Welcome to the Hyunam-Dong Bookshop"
+    slug: welcome-to-the-hyunam-dong-bookshop
+    authors:
+      - "Hwang Bo-reum"
+      - "Shanna Tan"
+    pages: 320
+    releaseYear: 2022
+    releaseDate: "2022-01-17"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/31051027/d7be3395b54aa3899984308ff383f11574def202.jpeg
+    coverColor: "#592618"
+  - id: 21345265
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T07:56:55.203799+00:00"
+    title: "A Room of One's Own"
+    slug: a-room-of-ones-own
+    authors:
+      - "Virginia Woolf"
+    pages: 148
+    releaseYear: 1903
+    releaseDate: "1903-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/25853662/f79a24e0823647c0ad41abab07f59a8b66b63ede.jpeg
+    coverColor: "#6d6546"
+  - id: 21345264
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T07:56:45.080835+00:00"
+    title: "Getting Things Done: The Art of Stress-Free Productivity"
+    slug: getting-things-done
+    authors:
+      - "David    Allen"
+    pages: 292
+    releaseYear: 2001
+    releaseDate: "2001-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/23863441/a426cd6b-da89-4126-a5b3-97a2a9e35df5.jpg
+    coverColor: "#f3f3f4"
+  - id: 21345261
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T07:56:35.291148+00:00"
+    title: "The Communist Manifesto"
+    slug: the-communist-manifesto
+    authors:
+      - "Karl Marx"
+      - "Friedrich Engels"
+      - "Samuel Moore"
+      - "Erkin Özalp"
+      - "Amanda Lee"
+      - "Antonio Carlos Braga"
+      - "Aldrin Alexander Evies"
+    pages: 305
+    releaseYear: 1848
+    releaseDate: "1848-02-21"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/16294758/21b5cfeb45e2bcaa189ab131168f6477f4515c85.jpeg
+    coverColor: "#a27641"
+  - id: 21345260
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T07:56:20.207699+00:00"
+    title: "Two Twisted Crowns"
+    slug: two-twisted-crowns
+    authors:
+      - "Rachel Gillig"
+    pages: 430
+    releaseYear: 2023
+    releaseDate: "2023-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30664843/bbe77294-0c40-4214-97c1-790358f36bd3.jpg
+    coverColor: "#b7bfba"
+  - id: 21345259
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T07:56:09.857771+00:00"
+    title: "The Bear and the Nightingale"
+    slug: the-bear-and-the-nightingale
+    authors:
+      - "Katherine Arden"
+    pages: 322
+    releaseYear: 2017
+    releaseDate: "2017-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30400414/4abb6f42-516f-41d7-98e7-7fc506ef36f8.jpg
+    coverColor: "#4b240e"
+  - id: 21345256
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T07:54:57.089311+00:00"
+    title: "The Travelling Cat Chronicles"
+    slug: the-travelling-cat-chronicles
+    authors:
+      - "Hiro Arikawa"
+      - "Philip Gabriel"
+    pages: 246
+    releaseYear: 2012
+    releaseDate: "2012-11-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/61242096/a62fef28ee2472f9e68b6eee25687cbaaa7c5950.jpeg
+    coverColor: "#b8d9ce"
+  - id: 21345254
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T07:54:35.667122+00:00"
+    title: "The Martian Chronicles"
+    slug: the-martian-chronicles
+    authors:
+      - "Ray Bradbury"
+    pages: 182
+    releaseYear: 1950
+    releaseDate: "1950-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/book_mappings/7332674/0acf6282b03c56c91ee95d99cdbc7075e595786f.jpeg
+    coverColor: "#a11505"
+  - id: 21345253
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T07:54:20.512904+00:00"
+    title: "Assassin's Fate"
+    slug: assassins-fate
+    authors:
+      - "Robin Hobb"
+    pages: 997
+    releaseYear: 2017
+    releaseDate: "2017-01-01"
+    format: Audiobook
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/574204/c9b87fb969d800fe877412bc346c3ee8e20079b4.jpeg
+    coverColor: "#a9b6c4"
+  - id: 21345250
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T07:53:35.044771+00:00"
+    title: "Call Me By Your Name"
+    slug: call-me-by-your-name
+    authors:
+      - "Andre Aciman"
+    pages: 256
+    releaseYear: 2007
+    releaseDate: "2007-01-23"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/28576362/ed06cb6d0b913afdd73eb7b39f8bc4d72928d8bc.jpeg
+    coverColor: "#54361e"
+  - id: 21344372
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T07:52:07.301522+00:00"
+    title: "The Three-Body Problem"
+    slug: the-three-body-problem
+    authors:
+      - "Cixin Liu"
+      - "Ken Liu"
+    pages: 399
+    releaseYear: 2006
+    releaseDate: "2006-05-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/45909987/5ce2fde9b5bde24f1d500f507477fc0120c6e45c.jpeg
+    coverColor: "#114c7b"
+  - id: 21344329
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-29"
+    lastReadDate: null
+    updatedAt: "2026-11-29T07:52:00.993469+00:00"
+    title: "Dune Messiah"
+    slug: dune-messiah
+    authors:
+      - "Frank Herbert"
+    pages: 352
+    releaseYear: 1969
+    releaseDate: "1969-01-01"
+    format: ebook
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30447906/3d068963494d031eeeb168a4b94344214b912793.jpeg
+    coverColor: "#014e7f"
+  - id: 21277223
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:25:13.216142+00:00"
+    title: "Tôi Thấy Hoa Vàng Trên Cỏ Xanh"
+    slug: toi-th-y-hoa-vang-tren-c-xanh
+    authors:
+      - "Nguyễn Nhật Ánh"
+    pages: 380
+    releaseYear: 2010
+    releaseDate: "2010-12-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/61328964/e53228d4c79a794dca9fe92ba31791e8a503f3f2.jpeg
+    coverColor: "#619e0a"
+  - id: 21277111
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:24:12.905953+00:00"
+    title: "The Panama Papers: Breaking the Story of How the Rich and Powerful Hide Their Money"
+    slug: the-panama-papers-breaking-the-story-of-how-the-rich-and-powerful-hide-their-money
+    authors:
+      - "Frederik Obermaier"
+      - "Bastian Obermayer"
+    pages: 366
+    releaseYear: 2016
+    releaseDate: "2016-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30714690/e91a9cf4910698de4dcb8bf079115e92b7e08260.jpeg
+    coverColor: "#f2edec"
+  - id: 21277094
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:23:04.492927+00:00"
+    title: "Diary of a Cricket"
+    slug: diary-of-a-cricket
+    authors:
+      - "Tô Hoài"
+    pages: 148
+    releaseYear: 1955
+    releaseDate: "1955-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/4239856/6dc188a6b228282bce85af96602f3fbb33a258f5.jpeg
+    coverColor: "#f3e815"
+  - id: 21277078
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:22:28.642028+00:00"
+    title: "Tuổi Trẻ Đáng Giá Bao Nhiêu"
+    slug: tu-i-tr-dang-gia-bao-nhieu
+    authors:
+      - "Rosie Nguyễn"
+    pages: 285
+    releaseYear: 2017
+    releaseDate: "2017-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/60923650/745c37537618a56b23daecf1464201bf7cc78203.jpeg
+    coverColor: "#8e9fc1"
+  - id: 21277055
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:22:01.824664+00:00"
+    title: "Genius on the Left, Lunatic on the Right"
+    slug: genius-on-the-left-lunatic-on-the-right
+    authors:
+      - "Gao Ming"
+    pages: 299
+    releaseYear: 2010
+    releaseDate: "2010-01-02"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/4333074/6489d03811028068bd0d774a1e2f435b27829e5d.jpeg
+    coverColor: "#e2dedc"
+  - id: 21276974
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:16:58.943148+00:00"
+    title: "101 Essays That Will Change The Way You Think"
+    slug: 101-essays-that-will-change-the-way-you-think
+    authors:
+      - "Brianna Wiest"
+    pages: 160
+    releaseYear: 2016
+    releaseDate: "2016-11-14"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30545058/168b5ec695bc97713049b3d66af20ceab8f0e819.jpeg
+    coverColor: "#f9f9f9"
+  - id: 21276972
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:16:52.649477+00:00"
+    title: "Think and Grow Rich"
+    slug: think-and-grow-rich
+    authors:
+      - "Napoleon Hill"
+    pages: 270
+    releaseYear: 1937
+    releaseDate: "1937-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/59570333/5b092b0ee176a8b8723debaff7fda37b33956ed0.jpeg
+    coverColor: "#e8ebe8"
+  - id: 21276953
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:15:43.389165+00:00"
+    title: "How to Train Your Dragon"
+    slug: how-to-train-your-dragon
+    authors:
+      - "Cressida Cowell"
+    pages: 214
+    releaseYear: 2003
+    releaseDate: "2003-03-13"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/books/262232/190086-L.jpg
+    coverColor: "#791a0d"
+  - id: 21276947
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:15:29.856997+00:00"
+    title: "Designing Your Life: How to Build a Well-Lived, Joyful Life"
+    slug: designing-your-life
+    authors:
+      - "Bill Burnett"
+      - "Dave Evans"
+    pages: 242
+    releaseYear: 2013
+    releaseDate: "2013-12-24"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/24955354/943e984f3f20d96224cfafc22e662046ad08b302.jpeg
+    coverColor: "#fcfcfb"
+  - id: 21276945
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:15:18.24977+00:00"
+    title: "How To"
+    slug: how-to
+    authors:
+      - "Randall Munroe"
+    pages: 304
+    releaseYear: 2019
+    releaseDate: "2019-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30402269/83cb40e344f94c2c55a3a751bb74e8b7b30d4c7f.jpeg
+    coverColor: "#08a095"
+  - id: 21276942
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:15:06.824116+00:00"
+    title: "How to Win Friends and Influence People"
+    slug: how-to-win-friends-and-influence-people
+    authors:
+      - "Dale Carnegie"
+    pages: 276
+    releaseYear: 1936
+    releaseDate: "1936-10-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/4427422/46f810c242de4d0b2ff73a92665d3d43a1b8f444.jpeg
+    coverColor: "#f6f3f2"
+  - id: 21276859
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:14:23.72332+00:00"
+    title: "Thing Explainer"
+    slug: thing-explainer
+    authors:
+      - "Randall Munroe"
+    pages: 64
+    releaseYear: 2015
+    releaseDate: "2015-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30405424/da5c6aa96cf502c5d7c0a4ba56beca25f77906ba.jpeg
+    coverColor: "#ecebed"
+  - id: 21276849
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:14:19.333085+00:00"
+    title: "What If? 2: Additional Serious Scientific Answers to Absurd Hypothetical Questions"
+    slug: what-if-2
+    authors:
+      - "Randall Munroe"
+    pages: 369
+    releaseYear: 2019
+    releaseDate: "2019-09-03"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30477951/dc27ff18862d69bce1db1d4691acf0aa7a2d405c.jpeg
+    coverColor: "#f30503"
+  - id: 21276794
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:14:00.758193+00:00"
+    title: "What If? Serious Scientific Answers to Absurd Hypothetical Questions"
+    slug: what-if-serious-scientific-answers-to-absurd-hypothetical-questions
+    authors:
+      - "Randall Munroe"
+    pages: 305
+    releaseYear: 2014
+    releaseDate: "2014-09-02"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/6690325/3e171478-ac40-4d1f-a646-d51b3193abd3.jpg
+    coverColor: "#f9f4ba"
+  - id: 21276786
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:13:15.301034+00:00"
+    title: "The Squiggly Career: Ditch the Ladder, Embrace Opportunity and Carve Your Own Path Through the Squiggly World of Work"
+    slug: the-squiggly-career
+    authors:
+      - "Helen Tupper"
+      - "Sarah Ellis"
+    pages: 240
+    releaseYear: 2020
+    releaseDate: "2020-01-02"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/25377147/7eb723fdbb32c12f509c50635d58725443b36c65.jpeg
+    coverColor: "#f7c700"
+  - id: 21276777
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:11:58.914017+00:00"
+    title: Uzumaki
+    slug: uzumaki
+    authors:
+      - "Junji Ito"
+      - "Yuji Oniki"
+    pages: 648
+    releaseYear: 1998
+    releaseDate: "1998-08-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/9646788/b9a83c53c48337723972d9f288b5dad3164cabd0.jpeg
+    coverColor: "#555658"
+  - id: 21276767
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:11:21.104781+00:00"
+    title: "The Myth of Sisyphus"
+    slug: the-myth-of-sisyphus
+    authors:
+      - "Albert Camus"
+      - "Justin O'Brien"
+    pages: 162
+    releaseYear: 1942
+    releaseDate: "1942-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/48503761/f6334fc1456e9d9b5043c833710aae40fa83d4f1.jpeg
+    coverColor: "#f6f6f6"
+  - id: 21276751
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:10:53.168589+00:00"
+    title: Solaris
+    slug: solaris
+    authors:
+      - "Stanisław Lem"
+      - "Steve Cox"
+      - "Joanna Kilmartin"
+    pages: 222
+    releaseYear: 1961
+    releaseDate: "1961-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/15545828/c908afb9139ca70866af560bfdd021c655ad53f3.jpeg
+    coverColor: "#df1404"
+  - id: 21276740
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:10:44.162965+00:00"
+    title: "Gone with the Wind"
+    slug: gone-with-the-wind
+    authors:
+      - "Margaret Mitchell"
+    pages: 976
+    releaseYear: 1936
+    releaseDate: "1936-06-30"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/14515215/f2b91d0f82ed5b4b9f8c20dae302f2b211f3636c.jpeg
+    coverColor: "#c20b04"
+  - id: 21276720
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:10:20.059816+00:00"
+    title: "Man's Search for Meaning"
+    slug: mans-search-for-meaning
+    authors:
+      - "Viktor E. Frankl"
+    pages: 240
+    releaseYear: 1946
+    releaseDate: "1946-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30443934/9e06b9cfae5eb17e4d071c9caaeda029fcf353df.jpeg
+    coverColor: "#bfbebd"
+  - id: 21276718
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:10:15.850996+00:00"
+    title: "No Longer Human"
+    slug: no-longer-human
+    authors:
+      - "Osamu Dazai"
+      - "Donald Keene"
+    pages: 177
+    releaseYear: 1948
+    releaseDate: "1948-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/editions/15248233/9349133283420308.jpg
+    coverColor: "#ab0b2b"
+  - id: 21276713
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:10:05.240269+00:00"
+    title: "The Trial"
+    slug: the-trial
+    authors:
+      - "Franz Kafka"
+      - "Breon Mitchell"
+    pages: 231
+    releaseYear: 1925
+    releaseDate: "1925-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30738162/8140099c-e36f-4279-a914-d5156141079b.jpeg
+    coverColor: "#fe0f04"
+  - id: 21276702
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:09:51.042404+00:00"
+    title: "The Nightingale"
+    slug: the-nightingale
+    authors:
+      - "Kristin Hannah"
+    pages: 448
+    releaseYear: 2015
+    releaseDate: "2015-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/book_mappings/7332672/168acd4901b25bd789a96e8d1b1053b3c9db25ba.jpeg
+    coverColor: "#0b2a3a"
+  - id: 21276681
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:09:37.526012+00:00"
+    title: "Sapiens: A Brief History of Humankind"
+    slug: sapiens
+    authors:
+      - "Yuval Noah Harari"
+    pages: 443
+    releaseYear: 2011
+    releaseDate: "2011-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/1014761/175a425a-fb6c-4cb6-afdc-6e1818246f9d.jpg
+    coverColor: "#f6e7d3"
+  - id: 21276679
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:09:20.348684+00:00"
+    title: "Heartstopper: Volume One"
+    slug: heartstopper-volume-one
+    authors:
+      - "Alice Oseman"
+    pages: 263
+    releaseYear: 2018
+    releaseDate: "2018-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/21247303/9020805-L.jpg
+    coverColor: "#193a31"
+  - id: 21276673
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:09:10.95977+00:00"
+    title: "War and Peace"
+    slug: war-and-peace
+    authors:
+      - "Leo Tolstoy"
+    pages: 838
+    releaseYear: 1865
+    releaseDate: "1865-01-01"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/47670796/d86eae7170a187576f6783fbc691c82f3c42ce6b.jpeg
+    coverColor: "#fefefe"
+  - id: 21276672
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:09:05.389919+00:00"
+    title: "Red, White & Royal Blue"
+    slug: red-white-royal-blue
+    authors:
+      - "Casey McQuiston"
+    pages: 448
+    releaseYear: 2017
+    releaseDate: "2017-10-17"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/1648299/5869034759fdbfe0ccc5e1c834483213738d09fc.jpeg
+    coverColor: "#e96677"
+  - id: 21276650
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:08:45.152754+00:00"
+    title: "Atomic habits: An Easy & Proven Way to Build Good Habits & Break Bad Ones"
+    slug: atomic-habits
+    authors:
+      - "James Clear"
+    pages: 305
+    releaseYear: 2018
+    releaseDate: "2018-10-18"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/12605395/629717fe-df46-40b8-8529-dca0323bf699.jpg
+    coverColor: "#e9e7d5"
+  - id: 21276617
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:08:33.008337+00:00"
+    title: "Normal People"
+    slug: normal-people
+    authors:
+      - "Sally Rooney"
+    pages: 273
+    releaseYear: 2018
+    releaseDate: "2018-08-28"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/editions/30402559/2802629647590855.jpeg
+    coverColor: "#2b4e89"
+  - id: 21276578
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:08:05.988165+00:00"
+    title: "The Wind-Up Bird Chronicle"
+    slug: the-wind-up-bird-chronicle
+    authors:
+      - "Haruki Murakami"
+      - "Jay Rubin"
+    pages: 607
+    releaseYear: 1994
+    releaseDate: "1994-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/editions/30387653/7f3a72c2-328a-494c-bfea-0c884f8fcf47.jpg
+    coverColor: "#698fba"
+  - id: 21276564
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:07:47.280902+00:00"
+    title: "Norwegian Wood"
+    slug: norwegian-wood
+    authors:
+      - "Haruki Murakami"
+      - "Jay Rubin"
+    pages: 298
+    releaseYear: 1987
+    releaseDate: "1987-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/11016885/93eb5a84-c963-4cd6-8599-593c6c792f5c.jpg
+    coverColor: "#0d260e"
+  - id: 21276548
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:07:31.429929+00:00"
+    title: "House of Leaves"
+    slug: house-of-leaves
+    authors:
+      - "Mark Z. Danielewski"
+    pages: 709
+    releaseYear: 2000
+    releaseDate: "2000-02-29"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30496249/35f243520f8801a93728f653e67f68a31b7b47fc.jpeg
+    coverColor: "#ebe9b5"
+  - id: 21276531
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:07:17.746427+00:00"
+    title: "The Stranger"
+    slug: the-stranger
+    authors:
+      - "Albert Camus"
+      - "Matthew Ward"
+    pages: 134
+    releaseYear: 1942
+    releaseDate: "1942-05-19"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/15655608/419742-L.jpg
+    coverColor: "#f1f1f1"
+  - id: 21276510
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:07:02.954813+00:00"
+    title: "Brave New World"
+    slug: brave-new-world
+    authors:
+      - "Aldous Huxley"
+    pages: 332
+    releaseYear: 1932
+    releaseDate: "1932-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/3299811/3e542fb1d6aed92c0f4e9cd0ac9b2f6892ca97a3.jpeg
+    coverColor: "#f3f3f3"
+  - id: 21276498
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:06:52.380331+00:00"
+    title: "Jurassic Park"
+    slug: jurassic-park
+    authors:
+      - "Michael Crichton"
+    pages: 448
+    releaseYear: 1990
+    releaseDate: "1990-11-20"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: "https://assets.hardcover.app/editions/30401767/7336843016391221-81rBVCDfrgL._AC_UF1000,1000_QL80_.jpg"
+    coverColor: "#f3eeee"
+  - id: 21276492
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:06:46.467549+00:00"
+    title: Catch-22
+    slug: catch-22
+    authors:
+      - "Joseph Heller"
+    pages: 472
+    releaseYear: 1961
+    releaseDate: "1961-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/2487014/4d22c606-a1c0-4a82-9570-32a6a0464cae.jpg
+    coverColor: "#f1da9e"
+  - id: 21276444
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:06:03.478401+00:00"
+    title: Frankenstein
+    slug: frankenstein
+    authors:
+      - "Mary Shelley"
+    pages: 352
+    releaseYear: 1818
+    releaseDate: "1818-01-01"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/18780509/93b1a8ec-174f-4224-87a4-53b400d5df13.jpg
+    coverColor: "#c56d17"
+  - id: 21276433
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:05:50.56938+00:00"
+    title: "Harry Potter and the Philosopher's Stone"
+    slug: harry-potter-and-the-philosophers-stone
+    authors:
+      - "J.K. Rowling"
+    pages: 332
+    releaseYear: 1997
+    releaseDate: "1997-06-26"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/1724641/8535565-L.jpg
+    coverColor: "#4b261e"
+  - id: 21276427
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:05:46.515799+00:00"
+    title: "Mistborn: The Final Empire"
+    slug: mistborn
+    authors:
+      - "Brandon Sanderson"
+    pages: 541
+    releaseYear: 2006
+    releaseDate: "2006-07-17"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/5195452/8c6af4492dd7ef9eed7c1e40abefc79f23df2d2f.jpeg
+    coverColor: "#935b67"
+  - id: 21276419
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:05:34.421582+00:00"
+    title: "The Hobbit, or There and Back Again"
+    slug: the-hobbit
+    authors:
+      - "J.R.R. Tolkien"
+    pages: 365
+    releaseYear: 1937
+    releaseDate: "1937-09-21"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/16193290/af6c35a5-087b-4f9a-a72d-4435e80c36af.jpg
+    coverColor: "#881809"
+  - id: 21276350
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:05:16.56391+00:00"
+    title: "Project Hail Mary"
+    slug: project-hail-mary
+    authors:
+      - "Andy Weir"
+    pages: 476
+    releaseYear: 2021
+    releaseDate: "2021-01-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/editions/3274049/8741341047797682-91mYu67RfUL._SL1500_.jpg
+    coverColor: "#8b640a"
+  - id: 21276339
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:05:15.283764+00:00"
+    title: "The Hitchhiker's Guide to the Galaxy"
+    slug: the-hitchhikers-guide-to-the-galaxy
+    authors:
+      - "Douglas Adams"
+    pages: 199
+    releaseYear: 1979
+    releaseDate: "1979-10-12"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/21490281/d9b48333ac7a69ebe0aa5573fe0ff032e6f97508.jpeg
+    coverColor: "#c60902"
+  - id: 21276308
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:05:09.263611+00:00"
+    title: "Pride and Prejudice"
+    slug: pride-and-prejudice
+    authors:
+      - "Jane Austen"
+    pages: 304
+    releaseYear: 1813
+    releaseDate: "1813-01-28"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/book_mappings/7332301/456361817ad11e17ca66e8936900d8612911324e.jpeg
+    coverColor: "#dccbb0"
+  - id: 21276300
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:05:05.060381+00:00"
+    title: "A Game of Thrones"
+    slug: a-game-of-thrones
+    authors:
+      - "George R.R. Martin"
+    pages: 835
+    releaseYear: 1996
+    releaseDate: "1996-08-06"
+    format: "Mass Market Paperback"
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/24949259/9d081ca8-8f94-43c2-a2cc-1fab7cb58d7f.jpg
+    coverColor: "#5a1e07"
+  - id: 21276294
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:04:11.182548+00:00"
+    title: "The Great Gatsby"
+    slug: the-great-gatsby
+    authors:
+      - "F. Scott Fitzgerald"
+    pages: 240
+    releaseYear: 1925
+    releaseDate: "1925-04-10"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/17929032/6d23ccfd5f19b61688a91faa842bcf5647c48b3c.jpeg
+    coverColor: "#d50207"
+  - id: 21276284
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:03:19.577971+00:00"
+    title: "Fahrenheit 451"
+    slug: fahrenheit-451
+    authors:
+      - "Ray Bradbury"
+    pages: 227
+    releaseYear: 1963
+    releaseDate: "1963-05-01"
+    format: Hardcover
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/6336191/3d353406f14fd36043a8bdfb8c3288f90ee4f96c.jpeg
+    coverColor: "#7d1a08"
+  - id: 21276281
+    status: read
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:03:06.142851+00:00"
+    title: "To Kill A Mockingbird"
+    slug: to-kill-a-mockingbird
+    authors:
+      - "Harper Lee"
+    pages: 323
+    releaseYear: 1960
+    releaseDate: "1960-07-11"
+    format: Physical
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/30693277/455a0b65656d149dd5ab2e49e1a64fcf17ae5849.jpeg
+    coverColor: "#6aa26c"
+  - id: 21276278
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:02:34.891669+00:00"
+    title: Dune
+    slug: dune
+    authors:
+      - "Frank Herbert"
+    pages: 896
+    releaseYear: 1965
+    releaseDate: "1965-06-01"
+    format: "Mass Market Paperback"
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/books/312460/b054ec07-7893-4f0c-94ef-de4ca2bf47d6.jpg
+    coverColor: "#be1705"
+  - id: 21276277
+    status: want
+    rating: null
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:02:30.483574+00:00"
+    title: "The Lord of the Rings"
+    slug: the-lord-of-the-rings
+    authors:
+      - "J.R.R. Tolkien"
+    pages: 1536
+    releaseYear: 1955
+    releaseDate: "1955-10-20"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/external_data/3859815/11f99dda3d87cad2900534d5d29b2c5c3624bf50.jpeg
+    coverColor: "#90999e"
+  - id: 21276275
+    status: read
+    rating: 5
+    review: null
+    hasSpoilers: false
+    starred: false
+    dateAdded: "2026-11-28"
+    lastReadDate: null
+    updatedAt: "2026-11-28T13:02:15.859746+00:00"
+    title: "1984"
+    slug: "1984"
+    authors:
+      - "George Orwell"
+    pages: 336
+    releaseYear: 1949
+    releaseDate: "1949-06-08"
+    format: Paperback
+    progress: null
+    progressPages: null
+    coverUrl: https://assets.hardcover.app/edition/29258002/fb69559e-7c34-40cb-8518-3ef4898b830c.jpg
+    coverColor: "#9f0204"
