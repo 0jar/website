@@ -47,6 +47,7 @@ const navIcons: Record<string, IconName> = {
   home: "home",
   about: "user",
   blog: "book-open",
+  books: "book-open",
   now: "clock",
   uses: "wrench",
   contact: "mail",

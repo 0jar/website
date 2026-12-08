@@ -36,6 +36,7 @@ export const author = {
   libreFmUsername: "jarema",
   iMoodUsername: "jarema",
   statusCafeUsername: "jar",
+  hardcoverUsername: "jar",
 } as const;
 
 export const socialLinks = {
@@ -75,6 +76,9 @@ export const services = {
   },
   statusCafe: {
     profileUrl: "https://status.cafe/users/jar",
+  },
+  hardcover: {
+    profileUrl: "https://hardcover.app/@jar",
   },
   mapTiler: {
     embedUrl: "https://api.maptiler.com/tiles/satellite-night/?key=ZtNe0LkdF7pMF24Pxqme#4/21/105.8",
@@ -140,6 +144,7 @@ export const routes = {
   home: "/",
   about: "/about/",
   blog: "/blog/",
+  books: "/books/",
   now: "/now/",
   uses: "/uses/",
   contact: "/contact/",
@@ -166,6 +171,7 @@ export const keyboardShortcuts: Record<string, string> = {
   home: "h",
   about: "a",
   blog: "b",
+  books: "o",
   now: "n",
   uses: "u",
   contact: "c",

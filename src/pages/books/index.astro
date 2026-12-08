@@ -1,0 +1,583 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Icon from "@/components/ui/Icon.astro";
+import T from "@/components/ui/T.astro";
+import { t } from "@/i18n";
+import { getBookshelf, statusOrder, type BookStatus } from "@/lib/hardcover";
+import { normalizeSearch } from "@/lib/utils/text";
+import { dateLong, formatDate } from "@/lib/utils/timezone";
+
+const lang = Astro.locals.lang;
+const shelf = await getBookshelf();
+const profileUrl = `https://hardcover.app/@${encodeURIComponent(shelf.username)}`;
+
+const statusLabelKey: Record<BookStatus, string> = {
+  reading: "books.statuses.reading",
+  read: "books.statuses.read",
+  want: "books.statuses.want",
+  paused: "books.statuses.paused",
+  dnf: "books.statuses.dnf",
+};
+
+const formatLabelKey: Record<string, string> = {
+  paperback: "books.formats.paperback",
+  "mass market paperback": "books.formats.paperback",
+  "trade paperback": "books.formats.paperback",
+  hardcover: "books.formats.hardcover",
+  physical: "books.formats.physical",
+  ebook: "books.formats.ebook",
+  kindle: "books.formats.ebook",
+  "kindle edition": "books.formats.ebook",
+  audiobook: "books.formats.audiobook",
+  "physical & audio": "books.formats.physicalAudio",
+};
+
+const sortOptions: readonly [string, string][] = [
+  ["recent", "books.sort.recent"],
+  ["status", "books.sort.status"],
+  ["title", "books.sort.title"],
+  ["author", "books.sort.author"],
+  ["rating", "books.sort.rating"],
+  ["yearNewest", "books.sort.yearNewest"],
+  ["yearOldest", "books.sort.yearOldest"],
+  ["pages", "books.sort.pages"],
+];
+
+function localizeFormat(raw: string | null): string | null {
+  if (!raw) return null;
+  const key = raw.trim().toLowerCase();
+  if (!key || key === "unknown binding") return null;
+  return formatLabelKey[key] ? t(lang, formatLabelKey[key]) : raw;
+}
+
+const statusCounts: Record<BookStatus, number> = { reading: 0, read: 0, want: 0, paused: 0, dnf: 0 };
+let pagesRead = 0;
+for (const book of shelf.books) {
+  statusCounts[book.status] += 1;
+  if (book.status === "read" && book.pages) pagesRead += book.pages;
+}
+
+const activeStatuses = statusOrder.filter((s) => statusCounts[s] > 0);
+const headerStats = [
+  ...(statusCounts.reading > 0 ? [{ value: String(statusCounts.reading), key: "books.statuses.reading" }] : []),
+  { value: String(statusCounts.read), key: "books.statuses.read" },
+  { value: String(statusCounts.want), key: "books.statuses.want" },
+  ...(pagesRead > 0 ? [{ value: pagesRead.toLocaleString(lang), key: "books.stats.pagesRead" }] : []),
+];
+
+const pageTitle = t(lang, "books.title");
+const pageDescription = t(lang, "books.description");
+const pagesUnit = t(lang, "books.pagesShort");
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": `${Astro.url.href}#collection-page`,
+  url: Astro.url.href,
+  name: pageTitle,
+  description: pageDescription,
+  inLanguage: lang,
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: shelf.books.length,
+    itemListElement: shelf.books.slice(0, 50).map((book, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "Book",
+        name: book.title,
+        ...(book.authors.length ? { author: book.authors.map((name) => ({ "@type": "Person", name })) } : {}),
+        ...(book.slug ? { url: `https://hardcover.app/books/${encodeURIComponent(book.slug)}` } : {}),
+      },
+    })),
+  },
+};
+
+const safeColor = (c: string | null) => (c && /^#[0-9a-fA-F]{3,8}$/.test(c) ? c : null);
+const safeCover = (u: string | null) => (u && u.startsWith("https://") ? u : null);
+---
+
+<BaseLayout clientSections={["books"]} title={pageTitle} description={pageDescription} structuredData={structuredData}>
+  <div class="py-8 lg:py-12">
+    <div class="max-w-4xl mx-auto px-4">
+      <header class="mb-6">
+        <div class="flex justify-between items-center gap-4 mb-2">
+          <T key="books.title" tag="h1" class="text-4xl font-bold" />
+          <a
+            href={profileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t(lang, "books.profileLink", { username: shelf.username })}
+            class="flex items-center gap-1.5 px-3 py-2 text-sm border rounded-lg shadow-[0_2px_0_0_hsl(var(--border))] active:translate-y-[1px] active:shadow-none hover:border-primary/60 hover:bg-accent transition-all shrink-0"
+          >
+            <span>@{shelf.username}</span>
+            <Icon name="external-link" size={14} />
+          </a>
+        </div>
+        <T key="books.description" tag="p" class="text-muted-foreground text-base sm:text-lg" />
+
+        {
+          shelf.books.length > 0 && (
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm text-muted-foreground tabular-nums">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                {headerStats.map((stat, i) => (
+                  <>
+                    {i > 0 && (
+                      <span aria-hidden="true" class="text-border">
+                        |
+                      </span>
+                    )}
+                    <span>
+                      <strong class="font-medium text-foreground">{stat.value}</strong> <T key={stat.key} />
+                    </span>
+                  </>
+                ))}
+              </div>
+              {shelf.syncedAt && (
+                <p>
+                  <T key="books.syncedAt" />{" "}
+                  <time datetime={shelf.syncedAt} data-date={shelf.syncedAt}>
+                    {formatDate(shelf.syncedAt, lang, dateLong)}
+                  </time>
+                </p>
+              )}
+            </div>
+          )
+        }
+      </header>
+
+      {
+        shelf.books.length === 0 ? (
+          <p class="text-sm text-muted-foreground py-8">
+            <T key="books.empty" />
+          </p>
+        ) : (
+          <>
+            <div class="mb-6 space-y-3">
+              <div class="flex flex-wrap gap-2">
+                <div class="relative flex-1 min-w-40">
+                  <label for="book-search" class="sr-only">
+                    <T key="books.searchPlaceholder" />
+                  </label>
+                  <Icon name="search" size={16} class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                  <input
+                    type="search"
+                    id="book-search"
+                    placeholder={t(lang, "books.searchPlaceholder")}
+                    class="w-full pl-10 pr-4 py-2 text-sm border rounded-lg bg-background"
+                  />
+                </div>
+
+                <label for="book-sort" class="sr-only">
+                  <T key="books.sortLabel" />
+                </label>
+                <select id="book-sort" class="px-3 py-2 text-sm border rounded-lg bg-background min-w-[150px]">
+                  {sortOptions.map(([value, key]) => (
+                    <option value={value}>{t(lang, key)}</option>
+                  ))}
+                </select>
+
+                <div class="ui-segmented h-[38px] shrink-0" role="group" aria-label={t(lang, "books.viewLabel")}>
+                  <button type="button" data-view-btn="list" aria-pressed="true" class="view-btn ui-segmented-btn px-3 text-sm">
+                    <T key="books.views.list" />
+                  </button>
+                  <button type="button" data-view-btn="grid" aria-pressed="false" class="view-btn ui-segmented-btn px-3 text-sm">
+                    <T key="books.views.grid" />
+                  </button>
+                </div>
+              </div>
+
+              <div class="ui-segmented h-[38px] max-w-full overflow-x-auto" role="group" aria-label={t(lang, "books.filterLabel")}>
+                <button type="button" data-shelf="all" aria-pressed="true" class="shelf-btn ui-segmented-btn px-3 text-sm whitespace-nowrap gap-1.5">
+                  <T key="books.statuses.all" />
+                  <span class="text-xs opacity-75 tabular-nums">{shelf.books.length}</span>
+                </button>
+                {activeStatuses.map((status) => (
+                  <button type="button" data-shelf={status} aria-pressed="false" class="shelf-btn ui-segmented-btn px-3 text-sm whitespace-nowrap gap-1.5">
+                    <T key={statusLabelKey[status]} />
+                    <span class="text-xs opacity-75 tabular-nums">{statusCounts[status]}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <T
+              tag="p"
+              id="books-count"
+              role="status"
+              class="mb-4 text-sm text-muted-foreground"
+              key="books.showingCount"
+              params={{ count: shelf.books.length }}
+            />
+
+            <div id="books-container" data-view="list">
+              {shelf.books.map((book, index) => {
+                const bookUrl = book.slug ? `https://hardcover.app/books/${encodeURIComponent(book.slug)}` : profileUrl;
+                const authorLine = book.authors.join(", ");
+                const formatLabel = localizeFormat(book.format);
+                const coverUrl = safeCover(book.coverUrl);
+                const coverTint = safeColor(book.coverColor);
+                const searchKey = normalizeSearch(`${book.title} ${authorLine} ${formatLabel ?? ""} ${book.format ?? ""}`);
+                const sortTime = Date.parse(book.lastReadDate || book.updatedAt || book.dateAdded || "") || 0;
+                const releaseSortTime = book.releaseDate ? Date.parse(book.releaseDate) : book.releaseYear ? Date.UTC(book.releaseYear, 0, 1) : null;
+                const hasExactRelease = Boolean(book.releaseDate && !book.releaseDate.endsWith("-01-01"));
+                const releaseLabel = hasExactRelease ? formatDate(book.releaseDate!, lang, dateLong) : book.releaseYear ? String(book.releaseYear) : null;
+                const pagesText = book.pages ? `${book.pages} ${pagesUnit}` : null;
+                const ratingAria = book.rating !== null ? t(lang, "books.ratingOutOf", { rating: book.rating }) : undefined;
+                const gridMeta: { text: string; accent?: boolean; aria?: string }[] = [
+                  ...(book.releaseYear ? [{ text: String(book.releaseYear) }] : []),
+                  ...(formatLabel ? [{ text: formatLabel }] : []),
+                  ...(pagesText ? [{ text: pagesText }] : []),
+                  ...(book.rating !== null ? [{ text: `★ ${book.rating}`, accent: true, aria: ratingAria }] : []),
+                ];
+                const listDates = [
+                  ...(book.lastReadDate ? [{ key: "books.finishedOn", date: book.lastReadDate }] : []),
+                  ...(book.dateAdded ? [{ key: "books.addedOn", date: book.dateAdded }] : []),
+                ];
+
+                return (
+                  <article
+                    class="book-card group"
+                    data-status={book.status}
+                    data-status-order={statusOrder.indexOf(book.status)}
+                    data-search={searchKey}
+                    data-title={book.title.toLowerCase()}
+                    data-author={authorLine.toLowerCase()}
+                    data-rating={book.rating ?? -1}
+                    data-year={releaseSortTime ?? ""}
+                    data-pages={book.pages ?? ""}
+                    data-recent={sortTime}
+                  >
+                    <a
+                      href={bookUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="book-cover relative block aspect-[2/3] overflow-hidden rounded-lg border bg-muted/40"
+                      style={coverTint ? `background-color: color-mix(in srgb, ${coverTint} 22%, hsl(var(--muted)))` : undefined}
+                    >
+                      {coverUrl ? (
+                        <img
+                          src={coverUrl}
+                          alt={book.title}
+                          width={180}
+                          height={270}
+                          loading={index < 2 ? undefined : "lazy"}
+                          fetchpriority={index < 2 ? "high" : undefined}
+                          decoding="async"
+                          referrerpolicy="no-referrer"
+                          class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        />
+                      ) : (
+                        <div class="w-full h-full p-2.5 flex flex-col justify-between text-left border-l-4 border-primary/50">
+                          <p class="font-medium text-xs leading-snug line-clamp-4">{book.title}</p>
+                          {authorLine && <p class="text-xs text-muted-foreground line-clamp-2">{authorLine}</p>}
+                        </div>
+                      )}
+
+                      <div class="book-overlay">
+                        <p class="text-base sm:text-sm font-bold leading-snug line-clamp-5 text-foreground">{book.title}</p>
+                        {authorLine && <p class="text-sm sm:text-xs text-muted-foreground line-clamp-3 mt-1">{authorLine}</p>}
+                        <div class="mt-auto pt-2 flex flex-col gap-0.5 text-sm sm:text-xs text-muted-foreground tabular-nums">
+                          <div class="flex flex-wrap items-center gap-x-1.5">
+                            <span>
+                              <T key={statusLabelKey[book.status]} />
+                            </span>
+                            {book.status === "reading" && book.progress !== null && (
+                              <>
+                                <span aria-hidden="true" class="text-border">
+                                  |
+                                </span>
+                                <span class="font-medium text-primary">{book.progress}%</span>
+                              </>
+                            )}
+                          </div>
+                          {gridMeta.length > 0 && (
+                            <div class="flex flex-wrap items-center gap-x-1.5">
+                              {gridMeta.map((item, i) => (
+                                <>
+                                  {i > 0 && (
+                                    <span aria-hidden="true" class="text-border">
+                                      |
+                                    </span>
+                                  )}
+                                  <span class={item.accent ? "font-medium text-primary" : undefined} aria-label={item.aria}>
+                                    {item.text}
+                                  </span>
+                                </>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </a>
+
+                    <div class="book-details min-w-0 flex-1 flex flex-col justify-between gap-3">
+                      <div class="min-w-0">
+                        <h2 class="text-base sm:text-lg font-bold leading-snug group-hover:text-primary group-hover:translate-x-1 transition-all">
+                          <a href={bookUrl} target="_blank" rel="noopener noreferrer">
+                            {book.title}
+                          </a>
+                        </h2>
+                        {authorLine && <p class="text-sm sm:text-base text-muted-foreground mt-1">{authorLine}</p>}
+                      </div>
+
+                      <div class="flex flex-col gap-1.5 text-xs sm:text-sm text-muted-foreground">
+                        {book.status === "reading" && book.progress !== null && (
+                          <div class="flex items-center gap-2.5 max-w-xs tabular-nums">
+                            <div
+                              class="h-1.5 flex-1 rounded-full bg-muted overflow-hidden"
+                              role="progressbar"
+                              aria-label={t(lang, "books.progressLabel", { progress: book.progress })}
+                              aria-valuenow={book.progress}
+                              aria-valuemin={0}
+                              aria-valuemax={100}
+                            >
+                              <div class="h-full rounded-full bg-primary" style={`width: ${book.progress}%`} />
+                            </div>
+                            <span class="font-medium text-primary shrink-0">
+                              {book.progress}%{book.progressPages !== null && book.pages ? ` (${book.progressPages}/${book.pages})` : ""}
+                            </span>
+                          </div>
+                        )}
+
+                        {listDates.length > 0 && (
+                          <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                            {listDates.map((item, i) => (
+                              <>
+                                {i > 0 && (
+                                  <span aria-hidden="true" class="text-border">
+                                    |
+                                  </span>
+                                )}
+                                <span>
+                                  <T key={item.key} />{" "}
+                                  <time datetime={item.date} data-date={item.date}>
+                                    {formatDate(item.date, lang, dateLong)}
+                                  </time>
+                                </span>
+                              </>
+                            ))}
+                          </div>
+                        )}
+
+                        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 tabular-nums">
+                          <span class="text-foreground">
+                            <T key={statusLabelKey[book.status]} />
+                          </span>
+                          {releaseLabel && (
+                            <>
+                              <span aria-hidden="true" class="text-border">
+                                |
+                              </span>
+                              {hasExactRelease ? (
+                                <time datetime={book.releaseDate!} data-date={book.releaseDate!}>
+                                  {releaseLabel}
+                                </time>
+                              ) : (
+                                <span>{releaseLabel}</span>
+                              )}
+                            </>
+                          )}
+                          {formatLabel && (
+                            <>
+                              <span aria-hidden="true" class="text-border">
+                                |
+                              </span>
+                              <span>{formatLabel}</span>
+                            </>
+                          )}
+                          {pagesText && (
+                            <>
+                              <span aria-hidden="true" class="text-border">
+                                |
+                              </span>
+                              <span>{pagesText}</span>
+                            </>
+                          )}
+                          {book.rating !== null && (
+                            <>
+                              <span aria-hidden="true" class="text-border">
+                                |
+                              </span>
+                              <span class="font-medium text-primary" aria-label={ratingAria}>
+                                ★ {book.rating}
+                              </span>
+                            </>
+                          )}
+                        </div>
+
+                        {book.review && (
+                          <details class="mt-1">
+                            <summary class="cursor-pointer hover:text-foreground select-none">
+                              <T key={book.hasSpoilers ? "books.reviewSpoilers" : "books.review"} />
+                            </summary>
+                            <p class="mt-1.5 whitespace-pre-line leading-relaxed text-foreground/90">{book.review}</p>
+                          </details>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            <p id="books-no-results" class="hidden text-sm text-muted-foreground py-8 text-center">
+              <T key="books.noResults" />
+            </p>
+          </>
+        )
+      }
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  #books-container[data-view="list"] {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid hsl(var(--border));
+    border-bottom: 1px solid hsl(var(--border));
+  }
+  #books-container[data-view="list"] .book-card {
+    display: flex;
+    align-items: stretch;
+    gap: 1.25rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px dashed hsl(var(--border));
+  }
+  #books-container[data-view="list"] .book-card:last-child {
+    border-bottom: none;
+  }
+  #books-container[data-view="list"] .book-cover {
+    width: 5rem;
+    flex-shrink: 0;
+    align-self: flex-start;
+  }
+  @media (min-width: 640px) {
+    #books-container[data-view="list"] .book-cover {
+      width: 6rem;
+    }
+  }
+  #books-container[data-view="list"] .book-overlay,
+  #books-container[data-view="grid"] .book-details,
+  #books-container .book-card[hidden] {
+    display: none;
+  }
+  #books-container[data-view="grid"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.875rem;
+  }
+  @media (min-width: 640px) {
+    #books-container[data-view="grid"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 768px) {
+    #books-container[data-view="grid"] {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    #books-container[data-view="grid"] {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+  #books-container[data-view="grid"] .book-cover {
+    width: 100%;
+  }
+  #books-container[data-view="grid"] .book-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    padding: 0.625rem;
+    background-color: hsl(var(--background) / 0.92);
+    opacity: 0;
+    transition: opacity 150ms ease;
+    --text-bg: transparent;
+  }
+  #books-container[data-view="grid"] .book-card:hover .book-overlay,
+  #books-container[data-view="grid"] .book-cover:hover .book-overlay,
+  #books-container[data-view="grid"] .book-cover:focus-visible .book-overlay,
+  #books-container[data-view="grid"] .book-cover:active .book-overlay {
+    opacity: 1;
+  }
+</style>
+
+<script>
+  import { getPageLocale, t } from "@/i18n/client";
+  import { normalizeSearch } from "@/lib/utils/text";
+  import { bindTimezoneUpdates } from "@/lib/utils/timezone";
+
+  bindTimezoneUpdates(document, getPageLocale());
+
+  const container = document.getElementById("books-container");
+  const searchInput = document.getElementById("book-search") as HTMLInputElement | null;
+  const sortSelect = document.getElementById("book-sort") as HTMLSelectElement | null;
+  const countEl = document.getElementById("books-count");
+  const noResultsEl = document.getElementById("books-no-results");
+  const shelfButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(".shelf-btn"));
+  const viewButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(".view-btn"));
+
+  if (container && shelfButtons.length > 0) {
+    const cards = Array.from(container.querySelectorAll<HTMLElement>(".book-card"));
+    let activeShelf = "all";
+
+    const num = (v: string | undefined, fallback: number) => (v ? Number(v) : fallback);
+    const comparators: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+      recent: (a, b) => num(b.dataset.recent, 0) - num(a.dataset.recent, 0),
+      status: (a, b) => num(a.dataset.statusOrder, 99) - num(b.dataset.statusOrder, 99) || num(b.dataset.recent, 0) - num(a.dataset.recent, 0),
+      title: (a, b) => (a.dataset.title ?? "").localeCompare(b.dataset.title ?? ""),
+      author: (a, b) => (a.dataset.author ?? "").localeCompare(b.dataset.author ?? ""),
+      rating: (a, b) => num(b.dataset.rating, -1) - num(a.dataset.rating, -1),
+      yearNewest: (a, b) => num(b.dataset.year, -Infinity) - num(a.dataset.year, -Infinity),
+      yearOldest: (a, b) => num(a.dataset.year, Infinity) - num(b.dataset.year, Infinity),
+      pages: (a, b) => num(b.dataset.pages, -Infinity) - num(a.dataset.pages, -Infinity),
+    };
+
+    const applyFilter = () => {
+      const query = normalizeSearch(searchInput?.value ?? "");
+      let visible = 0;
+      for (const card of cards) {
+        const show = (activeShelf === "all" || card.dataset.status === activeShelf) && (!query || (card.dataset.search ?? "").includes(query));
+        card.hidden = !show;
+        if (show) visible += 1;
+      }
+      if (countEl) {
+        countEl.textContent =
+          visible === cards.length && activeShelf === "all" && !query
+            ? t("books.showingCount", { count: cards.length })
+            : t("books.showingFiltered", { filtered: visible, total: cards.length });
+      }
+      noResultsEl?.classList.toggle("hidden", visible > 0);
+    };
+
+    const applySort = () => {
+      const cmp = comparators[sortSelect?.value ?? "recent"] ?? comparators.recent;
+      const frag = document.createDocumentFragment();
+      for (const card of [...cards].sort(cmp)) frag.appendChild(card);
+      container.appendChild(frag);
+    };
+
+    const bindGroup = (buttons: HTMLButtonElement[], onPick: (btn: HTMLButtonElement) => void) => {
+      for (const btn of buttons) {
+        btn.addEventListener("click", () => {
+          for (const other of buttons) other.setAttribute("aria-pressed", String(other === btn));
+          onPick(btn);
+        });
+      }
+    };
+
+    bindGroup(shelfButtons, (btn) => {
+      activeShelf = btn.dataset.shelf ?? "all";
+      applyFilter();
+    });
+    bindGroup(viewButtons, (btn) => {
+      container.dataset.view = btn.dataset.viewBtn ?? "list";
+    });
+    searchInput?.addEventListener("input", applyFilter);
+    sortSelect?.addEventListener("change", applySort);
+  }
+</script>
