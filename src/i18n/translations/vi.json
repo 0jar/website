@@ -34,6 +34,7 @@
     "home": "Trang chủ",
     "about": "Giới thiệu",
     "blog": "Blog",
+    "books": "Sách",
     "now": "Hiện tại",
     "uses": "Công cụ",
     "contact": "Liên hệ",
@@ -233,6 +234,60 @@
     },
     "writtenOn": "Viết",
     "postedOn": "Đăng"
+  },
+  "books": {
+    "title": "Sách",
+    "description": "Những cuốn sách mình đã đọc và đang muốn đọc.",
+    "profileLink": "Trang Hardcover (@{{username}})",
+    "syncedAt": "Đã đồng bộ lúc",
+    "empty": "Chưa tải được cuốn nào.",
+    "noResults": "Không có cuốn nào khớp bộ lọc đó.",
+    "filterLabel": "Lọc theo trạng thái đọc",
+    "searchPlaceholder": "Tìm theo tên sách hoặc tác giả...",
+    "sortLabel": "Sắp xếp sách",
+    "viewLabel": "Chế độ hiển thị",
+    "views": {
+      "list": "Danh sách",
+      "grid": "Lưới"
+    },
+    "showingCount": "Đang hiện {{count}} cuốn",
+    "showingFiltered": "Đang hiện {{filtered}} trên {{total}} cuốn",
+    "pagesShort": "trang",
+    "addedOn": "Đã thêm vào",
+    "finishedOn": "Đọc xong vào",
+    "ratingOutOf": "{{rating}} trên 5",
+    "progressLabel": "Tiến độ đọc: {{progress}}%",
+    "review": "Đọc cảm nhận",
+    "reviewSpoilers": "Đọc cảm nhận (có tiết lộ nội dung)",
+    "stats": {
+      "pagesRead": "trang đã đọc"
+    },
+    "formats": {
+      "paperback": "Bìa mềm",
+      "hardcover": "Bìa cứng",
+      "physical": "Sách giấy",
+      "ebook": "Sách điện tử",
+      "audiobook": "Sách nói",
+      "physicalAudio": "Sách giấy và sách nói"
+    },
+    "statuses": {
+      "all": "Tất cả",
+      "reading": "Đang đọc",
+      "read": "Đã đọc",
+      "want": "Muốn đọc",
+      "paused": "Tạm dừng",
+      "dnf": "Bỏ dở"
+    },
+    "sort": {
+      "recent": "Cập nhật gần nhất",
+      "status": "Trạng thái đọc",
+      "title": "Tên sách (A-Z)",
+      "author": "Tác giả (A-Z)",
+      "rating": "Đánh giá cao nhất",
+      "yearNewest": "Năm xuất bản (mới nhất)",
+      "yearOldest": "Năm xuất bản (cũ nhất)",
+      "pages": "Số trang"
+    }
   },
   "now": {
     "title": "Hiện tại",

@@ -34,6 +34,7 @@
     "home": "Home",
     "about": "About",
     "blog": "Blog",
+    "books": "Books",
     "now": "Now",
     "uses": "Uses",
     "contact": "Contact",
@@ -234,6 +235,60 @@
     },
     "writtenOn": "Written on",
     "postedOn": "Posted on"
+  },
+  "books": {
+    "title": "Books",
+    "description": "What I've read and what I'm looking forward to reading next.",
+    "profileLink": "Hardcover profile (@{{username}})",
+    "syncedAt": "Synced on",
+    "empty": "No books loaded yet.",
+    "noResults": "No books match that filter.",
+    "filterLabel": "Filter by reading status",
+    "searchPlaceholder": "Search by title or author...",
+    "sortLabel": "Sort books",
+    "viewLabel": "Display mode",
+    "views": {
+      "list": "List",
+      "grid": "Grid"
+    },
+    "showingCount": "Showing {{count}} books",
+    "showingFiltered": "Showing {{filtered}} of {{total}} books",
+    "pagesShort": "pages",
+    "addedOn": "Added on",
+    "finishedOn": "Finished on",
+    "ratingOutOf": "{{rating}} out of 5",
+    "progressLabel": "Reading progress: {{progress}}%",
+    "review": "Read review",
+    "reviewSpoilers": "Read review (spoilers)",
+    "stats": {
+      "pagesRead": "pages read"
+    },
+    "formats": {
+      "paperback": "Paperback",
+      "hardcover": "Hardcover",
+      "physical": "Physical",
+      "ebook": "Ebook",
+      "audiobook": "Audiobook",
+      "physicalAudio": "Physical & audio"
+    },
+    "statuses": {
+      "all": "All",
+      "reading": "Currently reading",
+      "read": "Read",
+      "want": "Want to read",
+      "paused": "Paused",
+      "dnf": "Did not finish"
+    },
+    "sort": {
+      "recent": "Recently updated",
+      "status": "Reading status",
+      "title": "Title (A-Z)",
+      "author": "Author (A-Z)",
+      "rating": "Highest rated",
+      "yearNewest": "Release year (newest)",
+      "yearOldest": "Release year (oldest)",
+      "pages": "Number of pages"
+    }
   },
   "now": {
     "title": "Now",
