@@ -17,7 +17,7 @@
       ]
     },
     {
-      "source": "/:locale(vi|ru|et|da|zh|pl|tok|vi-Hani)/:path((?!(?:retro|about|blog|records|now|guestbook|chat)(?:/|$)).+)/",
+      "source": "/:locale(vi|ru|et|da|zh|pl|tok|vi-Hani)/:path((?!(?:retro|about|blog|books|records|now|guestbook|chat)(?:/|$)).+)/",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -26,7 +26,7 @@
       ]
     },
     {
-      "source": "/:path((?!(?:retro|about|blog|records|now|guestbook|chat)(?:/|$)).+)/",
+      "source": "/:path((?!(?:retro|about|blog|books|records|now|guestbook|chat)(?:/|$)).+)/",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -193,6 +193,24 @@
         {
           "key": "Content-Security-Policy",
           "value": "default-src 'none'; connect-src 'self' jarema.me gateway.umami.is cloud.umami.is; font-src 'self'; img-src 'self' moods.imood.com lastfm-img.freetls.fastly.net lastfm.freetls.fastly.net; manifest-src 'self'; media-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https: geekring.net kagi.com; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/books/:path*/",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; connect-src 'self' jarema.me gateway.umami.is cloud.umami.is; font-src 'self'; img-src 'self' assets.hardcover.app; manifest-src 'self'; media-src 'self'; script-src 'self' 'unsafe-inline' vercel.live; style-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'none'; frame-ancestors 'self' https: geekring.net kagi.com; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/:locale(vi|ru|et|da|zh|pl|tok|vi-Hani)/books/:path*/",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; connect-src 'self' jarema.me gateway.umami.is cloud.umami.is; font-src 'self'; img-src 'self' assets.hardcover.app; manifest-src 'self'; media-src 'self'; script-src 'self' 'unsafe-inline' vercel.live; style-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'none'; frame-ancestors 'self' https: geekring.net kagi.com; upgrade-insecure-requests"
         }
       ]
     }
