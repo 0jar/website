@@ -119,10 +119,14 @@ Run `NEOCITIES=1 pnpm build:fast` to build the English interface without localis
 
 ## External integrations
 
-- IndieAuth uses indieauth.com.
-- Build-time Webmentions come from webmention.io.
-- The books page fetches public library data from the Hardcover GraphQL API once per production build or on demand via `pnpm sync:books` and loads covers from assets.hardcover.app.
-- The homepage loads listening data from Libre.fm and status updates from status.cafe. imood provides the mood indicator.
-- The about page embeds a MapTiler map.
-- The chat page embeds iframe.chat.
+- [IndieAuth](https://indieauth.com)
+- Webmentions from [webmention.io](https://webmention.io)
+- The homepage loads:
+  + Listening data from [ListenBrainz](https://listenbrainz.org)
+  + Cover art from the [iTunes Search API](https://itunes.apple.com), rendered via *.mzstatic.com
+  + Status updates from [status.cafe](https://status.cafe)
+  + Mood indicator from [imood](https://imood.com)
+- The books page fetches my profile's library data from the [Hardcover](https://hardcover.app) [GraphQL API](https://docs.hardcover.app/api/getting-started/) once per production build or on demand via `pnpm sync:books`. Book covers are loaded from assets.hardcover.app.
+- The about page embeds a [MapTiler](https://www.maptiler.com/) map.
+- The chat page embeds [iframe.chat](https://iframe.chat).
 - Netlify and Vercel proxy the Umami analytics script under `/stats/*`.

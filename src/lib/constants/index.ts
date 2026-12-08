@@ -33,7 +33,7 @@ export const author = {
   repoName: "website",
   country: "Vietnam/Estonia",
   category: "student",
-  libreFmUsername: "jarema",
+  listenBrainzUsername: "jarema",
   iMoodUsername: "jarema",
   statusCafeUsername: "jar",
   hardcoverUsername: "jar",
@@ -66,9 +66,10 @@ export const services = {
     microsubEndpoint: "https://aperture.p3k.io/microsub/1060",
     pingbackEndpoint: "https://webmention.io/jarema.me/xmlrpc",
   },
-  libreFm: {
-    apiUrl: "https://libre.fm/2.0/",
-    coverUrl: "https://turtle.libre.fm/cover.php",
+  listenBrainz: {
+    apiUrl: "https://api.listenbrainz.org/1",
+    profileUrl: "https://listenbrainz.org/user",
+    artworkSearchUrl: "https://itunes.apple.com/search",
   },
   iMood: {
     profileUrl: "https://www.imood.com/users/jarema",
@@ -81,7 +82,7 @@ export const services = {
     profileUrl: "https://hardcover.app/@jar",
   },
   mapTiler: {
-    embedUrl: "https://api.maptiler.com/tiles/satellite-night/?key=ZtNe0LkdF7pMF24Pxqme#4/21/105.8",
+    embedUrl: "https://api.maptiler.com/tiles/satellite-night/?key=ZtNe0LkdF7pMF24Pxqme#3/58.38/26.72",
   },
   analytics: {
     scriptUrl: "/stats/script.js",
