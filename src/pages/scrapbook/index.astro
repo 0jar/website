@@ -3,21 +3,21 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import Icon from "@/components/ui/Icon.astro";
 import T from "@/components/ui/T.astro";
 import CommitTimeline from "@/components/widgets/CommitTimeline.astro";
-import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
 import { pickLocalized, t } from "@/i18n";
 import { author, socialLinks } from "@/lib/constants";
+import { getData } from "@/lib/data";
 import type { IconName } from "@/lib/constants/icons";
 import { formatDate, dateLong } from "@/lib/utils/timezone";
 
 const lang = Astro.locals.lang;
-const commits = (await getCollection("scrapbook"))
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+const commits = (await getData("scrapbook"))
+  .sort((a, b) => b.date.getTime() - a.date.getTime())
   .map((entry) => ({
-    hash: entry.data.hash,
-    msg: pickLocalized(entry.data.content, lang),
-    date: formatDate(entry.data.date, lang, dateLong),
-    isoDate: entry.data.date.toISOString(),
+    hash: entry.hash,
+    msg: pickLocalized(entry.content, lang),
+    date: formatDate(entry.date, lang, dateLong),
+    isoDate: entry.date.toISOString(),
     author: author.name,
     badges: [],
   }));
@@ -107,7 +107,7 @@ const stats: readonly { value: number; label: string; icon: IconName; strong?: b
         commits.length ? (
           <CommitTimeline commits={commits} />
         ) : (
-          <p class="text-muted-foreground">
+          <p class="text-sm text-muted-foreground">
             <T key="scrapbook.noEntries" />
           </p>
         )

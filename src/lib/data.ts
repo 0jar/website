@@ -1,11 +1,11 @@
 import { getCollection, getEntry, type CollectionEntry } from "astro:content";
 
-export async function getData<C extends "now" | "uses" | "webrings">(name: C) {
+export async function getData<C extends "now" | "webrings" | "badges" | "scrapbook">(name: C) {
   const entries = await getCollection(name);
   return entries.map((entry): CollectionEntry<C>["data"] => entry.data);
 }
 
-export async function getSingle<C extends "about">(name: C): Promise<CollectionEntry<C>["data"]> {
+export async function getSingle<C extends "about" | "brand" | "contact" | "uses">(name: C): Promise<CollectionEntry<C>["data"]> {
   return (await getEntry(name, name))!.data;
 }
 

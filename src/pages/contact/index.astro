@@ -5,10 +5,10 @@ import T from "@/components/ui/T.astro";
 import { Image } from "astro:assets";
 import { t } from "@/i18n";
 import type { IconName } from "@/lib/constants/icons";
-import contactData from "@/content/data/contact.json";
+import { getSingle } from "@/lib/data";
 
 const lang = Astro.locals.lang;
-const { contactLinks, socialLinksData, pronounsUrls, otherLinks, qrConfigs } = contactData;
+const { contactLinks, socialLinksData, pronounsUrls, otherLinks, qrConfigs } = await getSingle("contact");
 
 const iconName = (name: string, fallback: IconName): IconName => (name as IconName) || fallback;
 
@@ -62,14 +62,14 @@ const sections: { titleKey: string; items: LinkItem[]; showQr?: boolean }[] = [
       <header class="mb-10">
         <T key="contact.title" tag="h1" class="text-4xl font-bold mb-3" />
         <T key="contact.description" tag="p" class="text-muted-foreground text-lg" />
-        <T key="contact.message" tag="p" class="text-base mt-4 lowercase" />
-        <T key="contact.disclaimer" tag="p" class="text-sm text-muted-foreground/70 mt-1.5 italic lowercase" />
+        <T key="contact.message" tag="p" class="text-sm mt-4 lowercase" />
+        <T key="contact.disclaimer" tag="p" class="text-xs text-muted-foreground/70 mt-1.5 italic lowercase" />
       </header>
 
       {
         sections.map(({ titleKey, items, showQr }) => (
           <section class="mb-10">
-            <T key={titleKey} tag="h2" class="text-xl font-bold pb-2 border-b" />
+            <T key={titleKey} tag="h2" class="text-2xl font-bold pb-2 border-b" />
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8">
               {items.map(({ url, icon, name, rel, note }) => {
                 const isMail = url.startsWith("mailto:");

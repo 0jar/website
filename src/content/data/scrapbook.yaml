@@ -1,0 +1,368 @@
+- id: 2026-06-23-1958
+  hash: 0a65beecabbfa4d92af2744ebdb7c17ffbcb6743
+  date: "2026-06-23T19:58:16Z"
+  content:
+    en: restructured components and custom libraries for better organization :3
+    vi: sắp xếp lại mấy cái component với thư viện tự viết cho gọn hơn :3
+    ru: причесал компоненты и кастомные либы наконец :3
+    et: panin komponendid ja kohandatud teegid lõpuks korda :3
+- id: 2026-06-23-1722
+  hash: 5ee753338c8d29adf75ba6786bc577e8881d62db
+  date: "2026-06-23T17:22:29Z"
+  content:
+    en: added replies, dates, and i18n support to the guestbook
+    vi: thêm trả lời, ngày tháng với i18n vào guestbook luôn :v
+    ru: запилил ответы, даты и i18n в гостевую :3
+    et: lisasin külalisteraamatule vastused, kuupäevad ja i18n toe
+- id: 2026-06-23-1501
+  hash: e666ebd6a423d0bccf2798ae5d2911ae8312e3ce
+  date: "2026-06-23T15:01:07Z"
+  content:
+    en: added guestbook pages and switched to using netlify forms
+    vi: thêm trang guestbook rồi đổi sang xài form của netlify
+    ru: запилил страницы гостевой книги и перешел на формы netlify наконец
+    et: lisasin külalisteraamatu lehed ja läksin üle netlify vormidele
+- id: "2026-06-23"
+  hash: c7c686d71e7115b059d910ed97aa74d6501ca51e
+  date: "2026-06-23"
+  content:
+    en: moved cards to dedicated component and updated neocities build
+    vi: chuyển mấy cái card sang component riêng rồi fix lại cái build cho neocities
+    ru: вынес карточки в отдельный компонент и подправил билд для neocities
+    et: viisin kaardid eraldi komponenti ja uuendasin neocities ehitust
+- id: "2026-06-22"
+  hash: 3d547a2886237a3882254b86e6f7fedf59cb9547
+  date: "2026-06-22"
+  content:
+    en: updated to astro 7 and removed server adapters
+    vi: cập nhật lên astro 7 rồi gỡ mấy cái server adapter đi luôn cho nhẹ :))
+    ru: обновился до astro 7 и выкинул серверные адаптеры наконец-то
+    et: uuendasin astro 7-le ja viskasin serveri adapterid minema
+- id: "2026-06-12"
+  hash: 7eb9a85e111eed604f79bf03b34701c0a54f703d
+  date: "2026-06-12"
+  content:
+    en: updated badges and moved hardcoded data to constants
+    vi: cập nhật mấy cái badge với chuyển mấy cái dữ liệu hardcode vào constants
+    ru: обновил значки и запихнул хардкоженные данные в константы
+    et: uuendasin märke ja kolisin hardcode'itud andmed konstantidesse
+- id: "2026-06-11"
+  hash: 20262153f89e622f92cc4fcec45873f52b2c4725
+  date: "2026-06-11"
+  content:
+    en: cleaned up codebase and removed unused libraries
+    vi: dọn dẹp code với xóa mấy cái thư viện không đụng tới nữa :))
+    ru: подчистил кодовую базу и выкинул ненужные либы наконец
+    et: koristasin koodibaasi ja viskasin kasutamata teegid välja lol
+- id: "2026-05-30"
+  hash: 43f55b571bad5e510f0cc5b00290add637980f78
+  date: "2026-05-30"
+  content:
+    en: made the scrapbook page mimic Codeberg layout
+    vi: làm lại trang scrapbook giống Codeberg
+    ru: сделал страницу буклета похожей на Codeberg
+    et: tegin scrapbook lehekülje Codeberg stiili
+- id: 2026-05-23-1246
+  hash: 2814142481362e9ed6e5bca4993d9490e736d12b
+  date: "2026-05-23T12:46:00Z"
+  content:
+    en: made a public chat page :3
+    vi: có trang chat công khai rồi nè :3
+    ru: запилил публичную страничку чата, заходите
+    et: tegin avaliku vestluse lehe
+- id: "2026-05-23"
+  hash: 21d344dddb7a0e1f0ee7b014ab154953cf5d33ba
+  date: "2026-05-23"
+  content:
+    en: moved some unnecessary typescript back to javascript
+    vi: đưa mấy cái TypeScript dư thừa về lại JavaScript thôi :))
+    ru: убрал лишний typescript, вернул в нормальный javascript как у людей лол
+    et: viisin üleliigse TypeScripti tagasi JavaScripti
+- id: "2026-05-21"
+  hash: cea05e27d7e770d1099875429c6e5c360828d25c
+  date: "2026-05-21"
+  content:
+    en: chained webmention replies to their direct parent
+    vi: xâu chuỗi mấy cái webmention reply lồng nhau theo đúng cấp rồi nè
+    ru: прикрутил вложенные webmention ответы по уровням в блоге
+    et: ahelas webmention vastused õigetele tasemetele blogis
+- id: 2026-05-16-1215
+  hash: 3565b3f7485544dcc61434796b4d405e03e6cc36
+  date: "2026-05-16T12:15:00Z"
+  content:
+    en: added proper devlog entries finally yay
+    vi: cuối cùng cũng thêm xong devlog chuẩn chỉnh rồi hehe
+    ru: наконец-то запилил нормальные devlog записи \o/
+    et: lõpuks sain korralikud devlogi kirjed juurde woo
+- id: "2026-05-16"
+  hash: adb235be000fa937964ff8d2f6ebef1604fa3ef9
+  date: "2026-05-16"
+  content:
+    en: removed hardcodes for translations for items in /uses and interests in /about
+    vi: bỏ hardcode phần dịch item trong trang /uses và phần quan tâm trong trang /about
+    ru: убрал хардкоды для переводов айтемов в /uses и интересов в /about
+    et: eemaldasin hardcode'id /uses asjade ja /about huvide tõlgetelt
+- id: "2026-05-15"
+  hash: 2f258275daf51a03a86a8f17ba26b25cf1a96c7e
+  date: "2026-05-15"
+  content:
+    en: refactored the commit timeline logic for the about page and this page
+    vi: tối ưu xong cái logic của timeline commit trong trang này và trang giới thiệu rồi nè
+    ru: отрефакторил логику таймлайна коммитов для страницы about и этой страницы
+    et: refaktoreerisin commitide ajajoone loogikat about lehe ja selle lehe jaoks
+- id: "2026-05-12"
+  hash: adb235be000fa937964ff8d2f6ebef1604fa3ef9
+  date: "2026-05-12"
+  content:
+    en: implemented algorithmic permashortlinks, now my blog URLs look shorter and i can flex about that lol
+    vi: mới triển khai xong cái link rút gọn bằng thuật toán nè. giờ link blog trông ngắn hơn hẳn rồi đấy, mang đi flex được rồi :))
+    ru: запилил алгоритмические постоянные короткие ссылки, теперь урлы моего блога короче и я могу выпендриваться этим лол
+    et: lisasin algoritmilised püsivad lühilingid, nüüd on mu blogi URL-id lühemad ja saan sellega eputada
+- id: "2026-05-11"
+  hash: 8035aa9da03ba4a1d5e00fe24a06bb5c9c486e6c
+  date: "2026-05-11T15:44:39Z"
+  content:
+    en: added redirects for the blog
+    vi: thêm link chuyển hướng cho blog
+    ru: добавил редиректы для блога
+    et: lisasin blogile redirectid
+- id: "2026-05-08"
+  hash: 0b6224ecd571b7589879dee75a002db8847c4a38
+  date: "2026-05-08T23:38:06Z"
+  content:
+    en: added footer status pages
+    vi: thêm trang trạng thái vào footer
+    ru: добавил статусные страницы в футер
+    et: lisasin jalusesse staatuse lehed
+- id: 2026-05-05-1224
+  hash: adb235be000fa937964ff8d2f6ebef1604fa3ef9
+  date: "2026-05-05T12:24:42Z"
+  content:
+    en: added ascii art for the fastfetch command terminal to the about page. peak terminal aesthetics lmao
+    vi: thêm ascii art cho cái terminal gõ lệnh fastfetch vào trang giới thiệu. terminal peak rồi nhé :3
+    ru: добавил ascii арт для fastfetch на страницу about. красота, не иначе лол
+    et: lisasin about lehele fastfetch terminali ascii kunsti. puhas esteetika lol
+- id: "2026-05-02"
+  hash: 17bc5e0dc9dac5b5980c64df053bdcebd5b6f413
+  date: "2026-05-02T04:54:44Z"
+  content:
+    en: removed the redundant notes thing from contact page
+    vi: bỏ phần ghi chú thừa trên trang liên hệ
+    ru: удалил лишнюю штуку с заметками со страницы контактов
+    et: eemaldasin kontaktilehelt üleliigse märkmete asja
+- id: "2026-04-27"
+  hash: 6cb107842de652241453c5bc916eec1717de9c1a
+  date: "2026-04-27T22:52:02Z"
+  content:
+    en: linked mirror repos in the readme since im moving repo to Codeberg
+    vi: thêm link mấy repo mirror vào readme vì tôi đang chuyển repo sang Codeberg
+    ru: добавил ссылки на зеркальные репозитории в readme так как переезжаю на Codeberg
+    et: lisasin readme-sse peegelrepode lingid, kuna kolin repo Codebergi
+- id: 2026-04-01-0808
+  hash: 483a54718c11047594f8b92ca891c480d2e25a82
+  date: "2026-04-01T08:08:58Z"
+  content:
+    en: added a link to melonland forum. alive internet theory!?
+    vi: thêm link đến diễn đàn melonland. internet sống dậy lại rồi ư!?
+    ru: добавил ссылку на форум melonland. теория живого интернета!?
+    et: lisasin lingi melonlandi foorumisse. elava interneti teooria!?
+- id: "2026-04-01"
+  hash: 38cbde13048bf089dbe05b49b01e9e97b2725605
+  date: "2026-04-01T04:55:54Z"
+  content:
+    en: tinkered with the homepage and threw in some more buttons
+    vi: thay đổi trang chủ chút chút và thêm vài cái huy hiệu nữa
+    ru: поколдовал над главной страницей и накинул еще кнопок
+    et: nokitsesin kodulehe kallal ja viskasin veel mõned nupud juurde
+- id: "2026-03-15"
+  hash: 70dedcb589b52612cdfe7d7ea859fee97c8d4177
+  date: "2026-03-15T14:44:50Z"
+  content:
+    en: removed unused cursors from the css, liked them but had to make site lighter
+    vi: bỏ mấy cái cursor không dùng đến khỏi css, thích thì thích thật nhưng phải làm cho web nhẹ hơn thôi
+    ru: удалил неиспользуемые курсоры из css, жалко конечно, но сайт надо было облегчить
+    et: eemaldasin css-ist kasutamata kursorid, meeldisid, aga pidin saidi kergemaks tegema
+- id: "2026-02-26"
+  hash: cff8cacecb8cf7a6623b5fa42d519e5d52c34a1d
+  date: "2026-02-26T12:25:19Z"
+  content:
+    en: blocked bot scanning on secret path
+    vi: chặn bot dò link trên link bí mật
+    ru: прикрыл секретный роут от ботов
+    et: blokeerisin bottide skannimise salajasel marsruudil
+- id: "2026-02-16"
+  hash: 16627b8ec75baeb407c020c62737bab7e410ce52
+  date: "2026-02-16T09:15:32Z"
+  content:
+    en: removed the command palette toast hint on first visit on desktop. felt it was more intrusive than helpful, and users can figure it out as an easter egg :3
+    vi: bỏ cái toast giới thiệu command palette khi lần đầu vào trên máy tính. t tự thấy nó hơi gây khó chịu hơn là hữu ích, với lại người dùng cũng có thể tự khám phá ra nó như một easter egg mà :3
+    ru: убрал подсказку палитры команд при первом визите на десктопе. показалось что она скорее мешает, пользователи и так найдут как пасхалку :3
+    et: eemaldasin käsurea paleti vihje esimesel külastusel arvutis. tundus pigem häiriv kui abistav, kasutajad leiavad selle niigi easter egg'ina :3
+- id: "2025-12-20"
+  hash: f8c9407b6f30ff3570bfca350e228cb61f2657d7
+  date: "2025-12-20T10:10:08Z"
+  content:
+    en: added a guestbook! please sign it so i know im not alone here
+    vi: thêm sổ lưu bút rồi nha, vào ký đi pls để tôi biết ở đây không có mỗi mình tôi
+    ru: добавил гостевую книгу. ну напишите там что-нибудь что ли, хочу знать что я тут не один
+    et: lisasin külalisteraamatu, kirjuta sinna, muidu arvan et olen siin üksi
+- id: "2025-12-19"
+  hash: 768736a0aecd0d72880157006d2fcdef0056b2c6
+  date: "2025-12-19T21:27:14Z"
+  content:
+    en: added h-card to the avatar
+    vi: thêm h-card vào avatar
+    ru: добавил h-card к аватарке
+    et: lisasin avatarile h-card'i
+- id: "2025-12-13"
+  hash: 78e9b095e8da594685cdab28b2e38f74b6c3570b
+  date: "2025-12-13T03:32:41Z"
+  content:
+    en: microsub support added
+    vi: thêm hỗ trợ microsub
+    ru: добавлена поддержка microsub
+    et: lisatud microsubi tugi
+- id: 2025-12-13-0309
+  hash: 63fd565b0725a184031405cdc92feacdf0d36957
+  date: "2025-12-13T03:09:49Z"
+  content:
+    en: added indieauth support again
+    vi: thêm lại indieauth
+    ru: снова добавил поддержку indieauth
+    et: lisasin uuesti indieauth toe
+- id: 2025-12-13-0206
+  hash: 2f258275daf51a03a86a8f17ba26b25cf1a96c7e
+  date: "2025-12-13T02:06:03Z"
+  content:
+    en: 'big refactor: tidied up the feed library'
+    vi: 'refactor lớn: dọn dẹp lại đống thư viện cho feed'
+    ru: 'большой рефакторинг: привел в порядок библиотеку фидов'
+    et: 'suur refaktor: tegin voo raamatukogu korda'
+- id: 2025-12-13-0021
+  hash: 2f258275daf51a03a86a8f17ba26b25cf1a96c7e
+  date: "2025-12-13T00:21:19Z"
+  content:
+    en: ripped out MotionProvider, big refactor. had enough of it.
+    vi: gỡ MotionProvider và refactor lại code. mình cũng chán nó rồi.
+    ru: выдрал MotionProvider, большой рефакторинг. с меня хватит.
+    et: kiskusin MotionProvideri välja, suur refaktor. mul on sellest kõrini.
+- id: "2025-11-27"
+  hash: 0ed618f7f4b7355a91de7bbaef95036d11cb2699
+  date: "2025-11-27T07:41:09Z"
+  content:
+    en: removed eslint because apparently it is no longer supported in nextjs? wild.
+    vi: phải xóa eslint vì nó không còn được hỗ trợ trong nextjs nữa? lạ v
+    ru: удалил eslint потому что видимо он больше не поддерживается в nextjs? дичь.
+    et: eemaldasin eslinti, sest ilmselt seda nextjs-is enam ei toetata? hull
+- id: "2025-11-10"
+  hash: f8ec143a3ad38a8e6394663bc7640eeabce962e6
+  date: "2025-11-10T14:45:00Z"
+  content:
+    en: consolidated rss/atom feed routes and added some redirects
+    vi: hợp nhất các route của feed rss/atom và thêm một số link chuyển hướng
+    ru: объединил роуты rss/atom фидов и добавил пару редиректов
+    et: koondasin rss/atom voo marsruudid ja lisasin mõned redirectid
+- id: "2025-09-28"
+  hash: 98ee45cb8ac7eaa5c0321397a3bf7eec85d85835
+  date: "2025-09-28T12:22:25Z"
+  content:
+    en: added fuzzysort for, well, fuzzy search lol
+    vi: thêm fuzzysort để tìm fuzzy (là tìm mờ nhé :)))
+    ru: запилил fuzzysort, ну то есть нечёткий поиск лол
+    et: lisasin fuzzysorti, noh, hägusa otsingu jaoks lol
+- id: "2025-04-12"
+  hash: 3565b3f7485544dcc61434796b4d405e03e6cc36
+  date: "2025-04-12"
+  content:
+    en: added this devlog. mostly so i can scream into the void.
+    vi: thêm cái devlog này, cũng để tôi hét vào khoảng không thôi.
+    ru: запилил этот девлог. в основном чтобы было куда орать в пустоту.
+    et: lisasin selle devlogi. ikka selleks, et tühjusesse karjuda.
+- id: "2025-04-10"
+  hash: 932fd1d63db1c313e9056412d88cbac9ec8d50d0
+  date: "2025-04-10"
+  content:
+    en: deployed preview, then spent twenty minutes staring at the site. felt proud, then felt empty. classic.
+    vi: mới triển khai xong bản xem trước. mất 20 phút chỉ chằm chằm vào cái trang. ban đầu thấy tự hào lắm, xong lại thấy trống rỗng lạ thường. ôi đúng là tôi mà.
+    ru: задеплоил превью, минут двадцать тупил перед сайтом. сначала гордость, потом какая-то пустота. ну, классика.
+    et: laadisin eelvaate üles. vahtasin 20 minutit saiti. uhkus, siis tühjus. no klassika.
+- id: "2025-04-04"
+  hash: 5f53be3cccff5a30301d574984edb9c6627898fb
+  date: "2025-04-04"
+  content:
+    en: added a hidden route. easter egg. if you find it, congrats. no prize. just my respect.
+    vi: thêm một trang ẩn rồi đấy, bí mật nha. nếu bạn tìm thấy, xin chúc mừng. không có giải gì hết. nhưng bạn tìm được thì tôi nể bạn lắm đó.
+    ru: добавил скрытый роут. пасхалка. если найдешь, поздравляю. приза нет. только мое уважение.
+    et: lisasin peidetud marsruudi. easter egg. leiad ära, õnnitlen. auhinda pole, respekt on olemas.
+- id: "2025-03-26"
+  hash: bfbfe64c53bad068c6284f909a5ce47c597f9bea
+  date: "2025-03-26"
+  content:
+    en: finally figured out how to get the header to stick. still can't get my life to stick though.
+    vi: cuối cùng cũng biết cách ghim header trên đầu trang, nhưng vẫn chưa biết ghim mấy đứa lười teamwork.
+    ru: наконец-то закрепил хедер, а сам так и не закрепился.
+    et: lõpuks sain päise paika, oma elu ikka paika ei saa.
+- id: "2025-03-21"
+  hash: ea2e57b5568f5ce73276c535537e9ba56e69238a
+  date: "2025-03-21"
+  content:
+    en: changed font to something less boring. looked at it for five minutes. changed it back. i am insane.
+    vi: tôi đổi font chữ sang cái font cute hơn tí. ngắm chắc được 5 phút xong lại phải đổi lại. tôi điên thật rồi.
+    ru: поменял шрифт на что-то менее скучное. смотрел на него пять минут. поменял обратно. я псих.
+    et: vahetasin fondi millegi vähem igava vastu. vaatasin seda viis minutit. vahetasin tagasi. ma olen peast soe.
+- id: "2025-01-20"
+  hash: 3288686e3cd13a522da34cf6bfaa218b3b9467c1
+  date: "2025-01-20T10:15:00Z"
+  content:
+    en: added a js disabled notice, cause let's be real i kinda hate js too
+    vi: thêm một cái thông báo khi javascript bị tắt, vì thật ra mình cũng hơi ghét js mà
+    ru: добавил уведомление об отключенном js, потому что если честно, я тоже немного ненавижу js
+    et: lisasin ilma js-ita teate, sest olgem ausad, ma vist vihkan ka natuke js-i
+- id: "2024-12-15"
+  hash: 232d8d02a9ca8f621a0062f68bc17799da07d7c2
+  date: "2024-12-15T15:30:00Z"
+  content:
+    en: added a dedicated badges page with search and filter functionality. also added a humans.txt.
+    vi: thêm một trang huy hiệu riêng, có chức năng tìm và lọc luôn. cũng thêm file humans.txt.
+    ru: добавил отдельную страницу значков с поиском и фильтром. а еще добавил humans.txt.
+    et: lisasin eraldi märkide lehe otsingu ja filtriga. lisasin ka humans.txt.
+- id: 2024-07-31-1354
+  hash: 9994dc5acdc6b950506c2c3fcbc995cd4df226d3
+  date: "2024-07-31T13:54:47+07:00"
+  content:
+    en: removed Svelte. sorry Svelte, but Astro is just better for this.
+    vi: bỏ Svelte rồi. xin lỗi Svelte nhé, nhưng Astro hợp hơn cho cái web này.
+    ru: удалил Svelte. сорри Svelte, но Astro просто лучше для этого.
+    et: eemaldasin Svelte. vabandust Svelte, aga Astro on lihtsalt parem selle jaoks.
+- id: "2024-07-31"
+  hash: 10ee64135c5ef5df3be2f6720d1d0b00f19ca00c
+  date: "2024-07-31T12:13:54+07:00"
+  content:
+    en: implemented security HTTP headers for the site
+    vi: thêm cái http header bảo mật cho trang web
+    ru: внедрил security HTTP заголовки для сайта
+    et: lisasin saidile turvalisuse HTTP päised
+- id: "2024-07-21"
+  hash: 977b7b230e10f23e86c6721b703cb2325f74c6a0
+  date: "2024-07-21T08:44:59+08:00"
+  content:
+    en: indieauth implementation! taking back the web mwehehe >:3
+    vi: làm xong indieauth rồi nè! web này là của t hehehe >:3
+    ru: запилил indieauth, возвращаю себе веб мвехехе >:3
+    et: indieauth implementatsioon, võtan veebi tagasi mwehehe >:3
+- id: "2024-07-07"
+  hash: 7320e9c92e6528ce466d0e800f8796c6a518b0d8
+  date: "2024-07-07T05:33:46+07:00"
+  content:
+    en: accidentally nuked the homepage footer entirely lol
+    vi: lỡ tay xóa mất cái footer luôn rồi oimeoi
+    ru: случайно снёс весь футер на главной лол
+    et: kogemata lasin kodulehe jaluse täiega õhku lol
+- id: "2024-06-25"
+  hash: ba27c781afa3ee9c842ce7d720497d6ca074255d
+  date: "2024-06-25T22:08:30Z"
+  content:
+    en: initial setup of the Astro v3 repository, just as i wanted to move away from Caard lmao
+    vi: tạo repo v3 để chuyển từ trang bên Caard sang
+    ru: первоначальная настройка репозитория Astro v3, как раз когда я хотел свалить с Caard
+    et: Astro v3 repo algne seadistamine, just siis kui tahtsin Caardist ära saada

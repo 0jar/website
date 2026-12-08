@@ -1,0 +1,79 @@
+contactLinks:
+  - id: signal
+    name: Signal
+    url: https://jar.tf/sn
+    icon: phone
+  - id: matrix
+    name: Matrix
+    url: https://jar.tf/mx
+    icon: mail
+  - id: email
+    name: Email
+    url: mailto:hi@jarema.me
+    icon: mail
+  - id: calendar
+    name: Cal.com
+    url: https://jar.tf/mt
+    icon: calendar
+socialLinksData:
+  - id: akkoma
+    name: Akkoma
+    url: https://jar.tf/tt
+    icon: message-square
+  - id: mastodon
+    name: Mastodon
+    url: https://jar.tf/ms
+    icon: message-square
+  - id: bluesky
+    name: Bluesky
+    url: https://jar.tf/bl
+    icon: cloud
+  - id: discord
+    name: Discord
+    url: https://jar.tf/ds
+    icon: message-square
+  - id: telegram
+    name: Telegram
+    url: https://jar.tf/tg
+    icon: send
+  - id: twitter
+    name: Twitter/X
+    url: https://jar.tf/tw
+    icon: twitter
+pronounsUrls:
+  ru: https://ru.pronouns.page/@jerryv
+  vi: https://vi.pronouns.page/@jerryv
+  zh: https://zh.pronouns.page/@jerryv
+  default: https://en.pronouns.page/@jerryv
+otherLinks:
+  - id: pronouns
+    name: Pronouns.page
+    usePronounsUrls: true
+    icon: user
+  - id: codeberg
+    name: Codeberg
+    url: https://jar.tf/cd
+    icon: code
+  - id: github
+    name: GitHub
+    url: https://jar.tf/gh
+    icon: github
+  - id: gitlab
+    name: GitLab
+    url: https://jar.tf/gl
+    icon: code
+  - id: indieweb
+    name: IndieWeb
+    url: https://jar.tf/iw
+    icon: globe
+qrConfigs:
+  - id: zalo
+    name: Zalo
+    img: /zalo-qr.jpeg
+    desc: Quét mã QR để kết nối với tôi trên Zalo
+    link: https://zaloapp.com/qr/p/ryw96g1vmzmw
+    linkText: Mở Zalo
+  - id: wechat
+    name: 微信
+    img: /wechat-qr.png
+    desc: 扫一扫上面的二维码图案，加我为朋友。

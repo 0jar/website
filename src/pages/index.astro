@@ -5,14 +5,13 @@ import Card from "@/components/ui/Card.astro";
 import T from "@/components/ui/T.astro";
 import { routes, getSiteName, author, services, authorTimezone, authorTimezoneLabel } from "@/lib/constants";
 import { getData } from "@/lib/data";
-import badges from "@/content/data/badges.json";
 import MoodCat from "@/components/home/MoodCat.astro";
 import NowSection from "@/components/home/NowSection.astro";
 import RecentPosts from "@/components/home/RecentPosts.astro";
 import { localePath } from "@/i18n/routing";
 
 const activeWebringItems = (await getData("webrings")).filter((w) => w.status === "active");
-const friendSites = badges.filter((badge) => badge.category === "friend");
+const friendSites = (await getData("badges")).filter((badge) => badge.category === "friend");
 const lang = Astro.locals.lang;
 const resolvedSiteName = getSiteName(lang);
 const btn =
@@ -48,7 +47,7 @@ const btnOutline =
 
       <div class="grid grid-cols-1 sm:grid-cols-[1.75fr_1fr_1.75fr] gap-4">
         <Card as="section" padding="sm" hover={false} class="text-center flex flex-col justify-center" aria-labelledby="status-cafe-heading">
-          <T key="home.currentStatus" tag="h2" id="status-cafe-heading" class="text-sm font-semibold mb-2" />
+          <T key="home.currentStatus" tag="h2" id="status-cafe-heading" class="text-base font-semibold mb-2" />
           <div id="statuscafe" class="text-sm">
             <a id="status-author" href={services.statusCafe.profileUrl} target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">
               @{author.statusCafeUsername}
@@ -59,14 +58,14 @@ const btnOutline =
         </Card>
 
         <Card as="section" padding="sm" hover={false} class="text-center flex flex-col items-center justify-center" aria-labelledby="current-mood-heading">
-          <T key="home.currentMood" tag="h2" id="current-mood-heading" class="text-sm font-semibold mb-2" />
+          <T key="home.currentMood" tag="h2" id="current-mood-heading" class="text-base font-semibold mb-2" />
           <a href={services.iMood.profileUrl} target="_blank" rel="noopener noreferrer">
             <img src={services.iMood.widgetUrl} alt="Current mood" class="inline-block pixelated h-[25px] w-auto" loading="lazy" decoding="async" />
           </a>
         </Card>
 
         <Card as="section" padding="sm" hover={false} class="text-center flex flex-col justify-center" aria-labelledby="timezone-heading">
-          <T key="home.time" tag="h2" id="timezone-heading" class="text-sm font-semibold mb-2" />
+          <T key="home.time" tag="h2" id="timezone-heading" class="text-base font-semibold mb-2" />
           <div class="flex items-center justify-center gap-6">
             <div>
               <Clock id="user-time" class="text-lg font-bold tabular-nums" />
@@ -134,7 +133,7 @@ const btnOutline =
                   {ring.random ? (
                     <a
                       href={ring.random}
-                      class="w-5 text-center text-muted-foreground hover:text-primary font-monaspice text-xs shrink-0"
+                      class="w-5 text-center text-muted-foreground hover:text-primary font-monaspice shrink-0"
                       title="Random site"
                       aria-label={`Random site in ${ring.name}`}
                     >

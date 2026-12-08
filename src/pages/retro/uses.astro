@@ -1,10 +1,10 @@
 ---
 import RetroLayout from "@/layouts/RetroLayout.astro";
 import { pickLocalized } from "@/i18n";
-import { getData } from "@/lib/data";
+import { getSingle } from "@/lib/data";
 import { author } from "@/lib/constants";
 
-const usesCategories = await getData("uses");
+const { categories: usesCategories } = await getSingle("uses");
 ---
 
 <RetroLayout title={`Uses - ${author.name}'s Retro Site`}>

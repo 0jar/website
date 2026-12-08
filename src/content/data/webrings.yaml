@@ -1,0 +1,120 @@
+- id: 144mb
+  name: 💾 1.44MB webring
+  url: https://1.44mb.club/
+  previous: https://1.44mb.club/prev
+  random: https://1.44mb.club/random
+  next: https://1.44mb.club/next
+  description: '"Whether you use floppy disks to make art or just like to keep them around because they''re pretty, this is the webring for you."'
+  status: active
+- id: a11y-webring-club
+  name: a11y-webring.club
+  url: https://a11y-webring.club/
+  previous: https://a11y-webring.club/prev
+  random: https://a11y-webring.club/random
+  next: https://a11y-webring.club/next
+  description: '"A webring for digital accessibility practitioners."'
+  status: active
+- id: bucket-webring
+  name: Bucket webring
+  url: https://webring.bucketfish.me
+  previous: https://webring.bucketfish.me/redirect.html?to=prev&name=Jarema
+  random: https://webring.bucketfish.me/redirect.html?to=random&name=Jarema
+  next: https://webring.bucketfish.me/redirect.html?to=next&name=Jarema
+  description: '"A webring for cool people who like to make things!"'
+  status: active
+- id: epic-webring
+  name: Epic WebRing
+  url: https://epic1.nekoweb.org/webring/
+  previous: https://links.app.tc/noJS/?d=prev&url=https://jarema.me
+  random: https://links.app.tc/noJS/?d=rand&url=https://jarema.me
+  next: https://links.app.tc/noJS/?d=next&url=https://jarema.me
+  description: '"This webring is for anyone who is tired of how boring and same-y the internet is today."'
+  status: pending
+- id: fediring
+  name: Fediring
+  url: https://fediring.net/
+  previous: https://fediring.net/previous?host=jarema.me
+  random: https://fediring.net/random
+  next: https://fediring.net/next?host=jarema.me
+  description: '"Personal sites of any member of the fediverse (also known as fedizens)."'
+  status: active
+- id: geekring
+  name: Geekring
+  url: http://geekring.net/
+  previous: http://geekring.net/site/553/previous
+  random: http://geekring.net/site/553/random
+  next: http://geekring.net/site/553/next
+  description: '"This is a webring for geeks of all sorts, except those who feel excluded by the use of the word geek."'
+  status: active
+- id: hotline-webring
+  name: Hotline Webring
+  url: https://hotlinewebring.club/
+  previous: https://hotlinewebring.club/jar/previous
+  random: null
+  next: https://hotlinewebring.club/jar/next
+  description: '"Do you long for a simpler time, when America was Online and the only person you could Ask was Jeeves? Hotline Webring is bringing that time back!"'
+  status: active
+- id: indieweb-webring
+  name: IndieWeb Webring 🕸💍
+  url: https://xn--sr8hvo.ws
+  previous: https://xn--sr8hvo.ws/previous
+  random: https://xn--sr8hvo.ws/random
+  next: https://xn--sr8hvo.ws/next
+  description: A webring for "folks adding IndieWeb building blocks to their personal websites to find other folks with IndieWeb building blocks on their sites!"
+  status: active
+- id: linuxring
+  name: '*nixRing'
+  url: https://teethinvitro.neocities.org/webring/linuxring
+  previous: https://teethinvitro.neocities.org/webring/linuxring/redirect/jaremaprev.html
+  random: null
+  next: https://teethinvitro.neocities.org/webring/linuxring/redirect/jaremanext.html
+  description: '"Do you own a website? Do you use a Unix-like operating system? Or maybe you use an obscure non-Unix system like KolibriOS, Haiku, or Plan9. This place is for you!"'
+  status: active
+- id: meta-ring
+  name: Meta Ring
+  url: https://meta-ring.hedy.dev/
+  previous: https://meta-ring.hedy.dev/previous
+  random: https://meta-ring.hedy.dev/random
+  next: https://meta-ring.hedy.dev/next
+  description: A webring for "personal website tinkerers; those with meta pages or colophons".
+  status: active
+- id: ssgring
+  name: SSGRing
+  url: https://jbc.lol/webrings/ssgring/
+  previous: https://jbc.lol/webrings/ssgring/redirect?slug=jarema&way=prev
+  random: https://jbc.lol/webrings/ssgring/redirect?slug=jarema&way=rand
+  next: https://jbc.lol/webrings/ssgring/redirect?slug=jarema&way=next
+  description: '"Webring for sites that uses any Static Site Generation frameworks."'
+  status: active
+- id: static-quest
+  name: Static.Quest
+  url: https://static.quest/
+  previous: https://static.quest/previous/?host=jarema.me
+  random: https://static.quest/random
+  next: https://static.quest/next/?host=jarema.me
+  description: '"A web ring focused to list all the amazing static websites."'
+  status: active
+- id: the-online-webring
+  name: The Online webring
+  url: https://webring.ghostk.id/online/
+  previous: https://webring.ghostk.id/online/jarema/previous
+  random: https://webring.ghostk.id/online/random
+  next: https://webring.ghostk.id/online/jarema/next
+  description: A webring for "websites that are actively maintained and updated. No ghost towns here!"
+  status: active
+- id: the-retronaut-webring
+  name: The retronaut webring
+  url: https://webring.dinhe.net/
+  previous: https://webring.dinhe.net/prev/https://jarema.me
+  random: https://webring.dinhe.net/random
+  next: https://webring.dinhe.net/next/https://jarema.me
+  description: '"Some of us miss the messy old days of the Internet where we tried to get along and we''d link to each other''s sites and it was all so much fun."'
+  status: active
+- id: webmaster-webring
+  name: ☆ Webmaster Webring ☆
+  url: https://webmasterwebring.netlify.app/
+  previous: https://webmasterwebring.netlify.app?jarema-previous
+  random: https://webmasterwebring.netlify.app?jarema-random
+  next: https://webmasterwebring.netlify.app?jarema-next
+  description: '"This is a webring for folks with websites, and for people who want to make their own!"'
+  status: active

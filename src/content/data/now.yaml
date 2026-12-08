@@ -1,0 +1,79 @@
+- id: 1
+  category: listening
+  icon: Headphones
+  image: https://lastfm-img.freetls.fastly.net/i/u/174s/ffe558874e4cc465100f6236228d342b.jpg
+  content:
+    en: 流光记 (Liuguang Ji)
+    vi: Lưu Quang Ký (流光记)
+    vi-Hani: 流光记
+    zh: 流光记
+  contentSecondary:
+    en: Hatsune Miku, Yin Lin
+    zh: 初音未来 (初音ミク)/银临
+    vi: Hatsune Miku, Ngân Lâm
+    vi-Hani: 初音未来 (初音ミク)、银临
+  date: "2026-12-05T17:14:22+02:00"
+- id: 3
+  category: planning
+  icon: Lightbulb
+  content:
+    en: My end-of-year self-review to look back at what went well and what didn't
+    et: Aastalõpu eneseanalüüs, et tagasi vaadata, mis läks hästi ja mis mitte
+    vi: Tổng kết cuối năm cho chính mình để nhìn lại xem năm nay được gì và chưa được gì
+    ru: Свой итоговый разбор года, чтобы оглянуться на то, что получилось, а что нет
+  date: "2026-12-05T13:47:05+02:00"
+- id: 4
+  category: reading
+  icon: BookOpen
+  content:
+    en: '"What If?: Serious Scientific Answers to Absurd Hypothetical Questions" by Randall Munroe (xkcd)'
+    vi: '"What If?: Serious Scientific Answers to Absurd Hypothetical Questions" (Điều gì sẽ xảy ra nếu...?: Các câu trả lời khoa học nghiêm túc cho các câu hỏi giả định vô lý) của Randall Munroe (xkcd)'
+    ru: '"What If?: Serious Scientific Answers to Absurd Hypothetical Questions" (Что, если?: Серьезные научные ответы на абсурдные гипотетические вопросы) автора Рэндалла Манро (xkcd)'
+    et: '"What If?: Serious Scientific Answers to Absurd Hypothetical Questions" (Mis kui: Tõsised teaduslikud vastused absurdsetele hüpoteetilistele küsimustele), autor Randall Munroe (xkcd)'
+    da: '"What If?: Serious Scientific Answers to Absurd Hypothetical Questions" (Hvad nu hvis?: Alvorlige videnskabelige svar på absurde hypotetiske spørgsmål) af Randall Munroe (xkcd)'
+    zh: '兰德尔·门罗 (Randall Munroe，xkcd) 的《What If?: Serious Scientific Answers to Absurd Hypothetical Questions》（如果...会怎样？：对荒谬假设性问题的严肃科学回答）'
+    pl: '"What If?: Serious Scientific Answers to Absurd Hypothetical Questions" (Co jeśli?: Poważne naukowe odpowiedzi na absurdalne pytania hipotetyczne) autorstwa Randalla Munroe''a (xkcd)'
+    tok: '"What If?: Serious Scientific Answers to Absurd Hypothetical Questions" tan jan Randall Munroe (xkcd)'
+    vi-Hani: '「What If?: Serious Scientific Answers to Absurd Hypothetical Questions」（假使⋯⋯會怎樣？：對荒謬假設性問題的嚴肅科學回答）𧕑 Randall Munroe'
+  date: "2026-12-05T16:18:45+02:00"
+- id: 5
+  category: coding
+  icon: Code
+  content:
+    en: Re-optimising this website again because I can never just leave it alone
+    et: Selle veebisaidi uuesti optimeerimine, sest ma ei suuda seda lihtsalt rahule jätta
+    vi: Lại tối ưu lại cái trang web này tại không để yên nó được ấy =))
+    ru: Опять переделываю и оптимизирую этот сайт, просто не могу оставить его в покое
+  date: "2026-12-05T14:23:17+02:00"
+- id: 6
+  category: drinking
+  icon: Coffee
+  content:
+    en: Some refreshing water
+    vi: Một chút nước mát lạnh
+    ru: Немного освежающей воды
+    et: Veidi värskendavat vett
+    da: Lidt forfriskende vand
+    zh: 一些清爽的水
+    pl: Trochę orzeźwiającej wody
+    tok: telo lete pona
+    vi-Hani: 𠬠𡭧渃𠖾冷
+  date: "2026-12-05T16:52:10+02:00"
+- id: 7
+  category: thinking
+  icon: Brain
+  content:
+    en: About my love :3
+    et: Oma armastusest :3
+    vi: Về người mình thương :3
+    ru: О своей любви :3
+  date: "2026-12-05T15:41:09+02:00"
+- id: 8
+  category: studying
+  icon: GraduationCap
+  content:
+    en: Economic diplomacy, trying to get it all into my head before the final exam
+    et: Majandusdiplomaatia, üritan enne lõpueksamit kõik pähe saada
+    vi: Ngoại giao kinh tế, đang cố nhồi hết vào đầu trước kỳ thi cuối kỳ
+    ru: Экономическую дипломатию, пытаюсь впихнуть всё это в голову перед итоговым экзаменом
+  date: "2026-12-05T14:55:30+02:00"

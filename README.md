@@ -29,4 +29,4 @@ This repo is mostly for my personal site, feel free to experiment with it though
 
 Source code is licensed under the [GNU Affero General Public License, version 3 or later](LICENSE). All non-code content is licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Please credit Jarema and link to [the original site](https://jarema.me).
 
-Third-party works retain their own terms. Font licenses are in [public/fonts/LICENSES.txt](public/fonts/LICENSES.txt). The [cursor credits](public/cursor/info.txt), [badge catalog](src/content/data/badges.json) and [mood cat source links](src/lib/constants/cats.ts) all have links to external creators and sources.
+Third-party works retain their own terms. Font licenses are in [public/fonts/LICENSES.txt](public/fonts/LICENSES.txt). The [cursor credits](public/cursor/info.txt), [badge catalog](src/content/data/badges.yaml) and [mood cat source links](src/lib/constants/cats.ts) all have links to external creators and sources.

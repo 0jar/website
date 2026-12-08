@@ -124,7 +124,11 @@ def collect_keys(en_keys):
   for kind in ("Like", "Repost", "Reply", "Mention"):
     required.add(f"blog.webmention{kind}")
 
-  brand = json.loads((root / "content/data/brand.json").read_text())
+  def yaml_section(text, name):
+    m = re.search(rf"^{name}:\s*\n(.*?)(?=^\S|\Z)", text, re.M | re.S)
+    return m.group(1) if m else ""
+
+  brand_yaml = (root / "content/data/brand.yaml").read_text()
   required.update([
     "brand.name.nameLabel",
     "brand.name.displayNameLabel",
@@ -133,20 +137,23 @@ def collect_keys(en_keys):
     "brand.logo.formats.png",
     "brand.logo.formats.svg",
   ])
-  for color in brand["colors"]:
-    required.add(f"brand.colors.names.{color['key']}")
-    required.add(f"brand.colors.descriptions.{color['key']}")
-  for logo in brand["logos"]:
-    required.add(f"brand.logo.{logo['key']}")
-    required.add(f"brand.logo.{logo['dimKey']}")
-  for sample in brand["fontSamples"]:
-    required.add(f"brand.fonts.languages.{sample['key']}")
-  for font in brand["fonts"]:
-    required.add(f"brand.fonts.names.{font['key']}")
-    required.add(f"brand.fonts.usage.{font['key']}")
-    for sample in font.get("customSamples", []):
-      required.add(f"brand.fonts.languages.{sample['key']}")
-  for pt in brand["usagePoints"]:
+  for key in re.findall(r"^\s*-\s*key:\s*(\S+)", yaml_section(brand_yaml, "colors"), re.M):
+    required.add(f"brand.colors.names.{key}")
+    required.add(f"brand.colors.descriptions.{key}")
+  logos_sec = yaml_section(brand_yaml, "logos")
+  for key in re.findall(r"^\s*-\s*key:\s*(\S+)", logos_sec, re.M):
+    required.add(f"brand.logo.{key}")
+  for dim in re.findall(r"^\s*dimKey:\s*(\S+)", logos_sec, re.M):
+    required.add(f"brand.logo.{dim}")
+  for key in re.findall(r"^\s*-\s*key:\s*(\S+)", yaml_section(brand_yaml, "fontSamples"), re.M):
+    required.add(f"brand.fonts.languages.{key}")
+  fonts_sec = yaml_section(brand_yaml, "fonts")
+  for key in re.findall(r"^  -\s*key:\s*(\S+)", fonts_sec, re.M):
+    required.add(f"brand.fonts.names.{key}")
+    required.add(f"brand.fonts.usage.{key}")
+  for key in re.findall(r"^      -\s*key:\s*(\S+)", fonts_sec, re.M):
+    required.add(f"brand.fonts.languages.{key}")
+  for pt in re.findall(r"^\s*-\s*(\S+)", yaml_section(brand_yaml, "usagePoints"), re.M):
     required.add(f"brand.usage.{pt}Title")
     required.add(f"brand.usage.{pt}Text")
 
@@ -183,17 +190,13 @@ def collect_keys(en_keys):
     required.add(f"tools.items.{slug}.title")
     required.add(f"tools.items.{slug}.description")
 
-  for path in (root / "content/now").rglob("*.json"):
-    data = json.loads(path.read_text())
-    items = data if isinstance(data, list) else data.get("items", [data])
-    for item in items:
-      if isinstance(item, dict) and "category" in item:
-        required.add(f"now.categories.{item['category']}")
+  now_yaml = (root / "content/data/now.yaml").read_text()
+  for cat in re.findall(r"^\s*(?:-\s*)?category:\s*(\S+)", now_yaml, re.M):
+    required.add(f"now.categories.{cat}")
 
-  for path in (root / "content/uses").glob("*.json"):
-    data = json.loads(path.read_text())
-    if isinstance(data, dict) and "title" in data:
-      required.add(f"uses.categories.{data['title']}")
+  uses_yaml = (root / "content/data/uses.yaml").read_text()
+  for title in re.findall(r"^  -\s*title:\s*(\S+)", yaml_section(uses_yaml, "categories"), re.M):
+    required.add(f"uses.categories.{title}")
 
   consts = (root / "lib/constants/index.ts").read_text()
   for key in re.findall(r'key:\s*"(\w+)"', re.search(r"export const navItems\s*=\s*\[([^\]]+)\]", consts, re.S).group(1)):

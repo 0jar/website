@@ -1,9 +1,0 @@
-{
-  "name": "Static.Quest",
-  "url": "https://static.quest/",
-  "previous": "https://static.quest/previous/?host=jarema.me",
-  "random": "https://static.quest/random",
-  "next": "https://static.quest/next/?host=jarema.me",
-  "description": "\"A web ring focused to list all the amazing static websites.\"",
-  "status": "active"
-}

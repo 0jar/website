@@ -2,11 +2,10 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import T from "@/components/ui/T.astro";
 import { pickLocalized, t } from "@/i18n";
-import { getData } from "@/lib/data";
-import platformData from "@/content/uses/hidden.json";
+import { getSingle } from "@/lib/data";
 
 const lang = Astro.locals.lang;
-const usesCategories = await getData("uses");
+const { categories: usesCategories, hidden: platformData } = await getSingle("uses");
 const isHiddenPlatform = (name: string) => name.startsWith("Unspeakable");
 const getHiddenPlatform = (name: string) => platformData[name === "Unspeakable Platform 1" ? "revanced" : "stremio"];
 ---
@@ -27,7 +26,7 @@ const getHiddenPlatform = (name: string) => platformData[name === "Unspeakable P
         {
           usesCategories.map((category) => (
             <section id={category.title} class="scroll-mt-20">
-              <T key={`uses.categories.${category.title}`} tag="h2" class="text-xl font-bold pb-2 mb-4 border-b" />
+              <T key={`uses.categories.${category.title}`} tag="h2" class="text-2xl font-bold pb-2 mb-4 border-b" />
 
               {category.items.length > 0 && (
                 <ul class="space-y-4">

@@ -1,13 +1,13 @@
 ---
 import Icon from "@/components/ui/Icon.astro";
 import T from "@/components/ui/T.astro";
-import badges from "@/content/data/badges.json";
 import { Image } from "astro:assets";
 import { flagColors, footerLinks, routes } from "@/lib/constants";
+import { getData } from "@/lib/data";
 import { localePath } from "@/i18n/routing";
 
 const lang = Astro.locals.lang;
-const footerBadges = badges.filter((badge) => badge.footer);
+const footerBadges = (await getData("badges")).filter((badge) => badge.footer);
 ---
 
 <footer class="w-full border-t border-dashed pt-1 xl:py-0">

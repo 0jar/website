@@ -6,11 +6,11 @@ import T from "@/components/ui/T.astro";
 import { Image } from "astro:assets";
 import { t } from "@/i18n";
 import { siteUrl, getSiteName, author } from "@/lib/constants";
-import brandData from "@/content/data/brand.json";
+import { getSingle } from "@/lib/data";
 
 const lang = Astro.locals.lang;
 const resolvedSiteName = getSiteName(lang);
-const { colors, logos, fontSamples, fonts: rawFonts, usagePoints } = brandData;
+const { colors, logos, fontSamples, fonts: rawFonts, usagePoints } = await getSingle("brand");
 const fonts = rawFonts.map((f) => ({
   ...f,
   samples: ("customSamples" in f ? f.customSamples : fontSamples) ?? fontSamples,
@@ -55,13 +55,13 @@ const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badg
         {
           logos.map(({ key, src, alt, dimKey }) => (
             <Card as="div" hover={false}>
-              <p class="text-sm font-medium mb-3">
+              <p class="text-base font-semibold mb-3">
                 <T key={`brand.logo.${key}`} />
               </p>
               <div class="bg-background rounded p-8 mb-4 flex items-center justify-center">
                 <Image src={`${src}.png`} alt={alt} width={128} height={128} class="pixelated" />
               </div>
-              <div class="flex items-center justify-between gap-3 text-sm">
+              <div class="flex items-center justify-between gap-3">
                 <p class="text-xs text-muted-foreground">
                   <T key={`brand.logo.${dimKey}`} />
                 </p>
@@ -100,7 +100,7 @@ const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badg
         {
           colors.map(({ key, dark, light }) => (
             <Card as="div" padding="sm" hover={false}>
-              <T key={`brand.colors.names.${key}`} tag="h3" class="font-medium" />
+              <T key={`brand.colors.names.${key}`} tag="h3" class="text-base font-semibold" />
               <T key={`brand.colors.descriptions.${key}`} tag="p" class="text-xs text-muted-foreground mb-3" />
               <div class="space-y-2.5">
                 {[
@@ -131,7 +131,7 @@ const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badg
             <Card as="div" hover={false}>
               <div class="mb-4 flex items-baseline justify-between gap-4">
                 <div>
-                  <T key={`brand.fonts.names.${key}`} tag="h3" class="font-bold text-lg" />
+                  <T key={`brand.fonts.names.${key}`} tag="h3" class="text-base font-semibold" />
                   <T key={`brand.fonts.usage.${key}`} tag="p" class="text-sm text-muted-foreground" />
                   <p class="text-sm text-muted-foreground">
                     <T key="brand.fonts.weight" /> {weight}
@@ -161,7 +161,7 @@ const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badg
         {
           usagePoints.map((point) => (
             <div>
-              <dt class="font-medium mb-1">
+              <dt class="text-base font-semibold mb-1">
                 <T key={`brand.usage.${point}Title`} />
               </dt>
               <dd class="text-sm text-muted-foreground">
