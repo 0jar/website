@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fetchHardcoverBookshelf } from "../src/lib/hardcover-api.ts";
 
@@ -23,17 +23,6 @@ const scalarKeys = [
   "coverUrl",
   "coverColor",
 ];
-
-function loadToken() {
-  if (process.env.HARDCOVER_API_TOKEN) return process.env.HARDCOVER_API_TOKEN;
-  const envPath = resolve(process.cwd(), ".env");
-  if (!existsSync(envPath)) return "";
-  for (const line of readFileSync(envPath, "utf8").split(/\r?\n/)) {
-    const match = line.match(/^\s*(?:export\s+)?HARDCOVER_API_TOKEN\s*=\s*(.*)\s*$/);
-    if (match) return match[1].trim().replace(/^["']|["']$/g, "");
-  }
-  return "";
-}
 
 const yamlScalar = (val) => {
   if (val === null || val === undefined) return "null";
@@ -65,7 +54,7 @@ function toBooksYaml(snapshot) {
   return `${lines.join("\n")}\n`;
 }
 
-const token = loadToken();
+const token = process.env.HARDCOVER_API_TOKEN?.trim() ?? "";
 if (!token) {
   console.error("HARDCOVER_API_TOKEN is not set in the environment or .env");
   process.exit(1);

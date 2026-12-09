@@ -10,7 +10,7 @@
     "build": "astro build",
     "build:fast": "SKIP_WEBMENTIONS=1 SKIP_HARDCOVER=1 astro build",
     "build:neo": "NEOCITIES=1 SKIP_HARDCOVER=1 astro build && neocities push --prune dist",
-    "sync:books": "node scripts/sync-books.mjs",
+    "sync:books": "node --env-file-if-exists=.env scripts/sync-books.mjs",
     "astro": "astro",
     "check": "astro check",
     "lint": "prettier --check \"src/**/*.{astro,ts,js,css}\"",
