@@ -234,7 +234,7 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground text-sm sm:text-base leading-relaxed;
     font-feature-settings:
       "rlig" 1,
       "calt" 1;
@@ -675,6 +675,11 @@
 }
 
 /* Blog styles */
+@media (max-width: 639px) {
+  .prose {
+    font-size: 0.875rem;
+  }
+}
 .prose a {
   @apply text-primary underline underline-offset-4 decoration-primary/50 hover:decoration-primary transition-colors;
 }

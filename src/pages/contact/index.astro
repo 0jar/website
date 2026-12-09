@@ -62,7 +62,7 @@ const sections: { titleKey: string; items: LinkItem[]; showQr?: boolean }[] = [
       <header class="mb-10">
         <T key="contact.title" tag="h1" class="text-4xl font-bold mb-3" />
         <T key="contact.description" tag="p" class="text-muted-foreground text-lg" />
-        <T key="contact.message" tag="p" class="text-sm mt-4 lowercase" />
+        <T key="contact.message" tag="p" class="mt-4 lowercase" />
         <T key="contact.disclaimer" tag="p" class="text-xs text-muted-foreground/70 mt-1.5 italic lowercase" />
       </header>
 
@@ -114,9 +114,9 @@ const sections: { titleKey: string; items: LinkItem[]; showQr?: boolean }[] = [
                   </summary>
                   <div class="py-6 flex flex-col items-center text-center">
                     <Image src={img} alt={`${name} QR Code`} width={192} height={192} class="w-48 h-48 object-contain mb-3" />
-                    <p class="text-sm text-muted-foreground">{desc}</p>
+                    <p class="text-muted-foreground">{desc}</p>
                     {link && (
-                      <a href={link} target="_blank" rel="noopener noreferrer" class="mt-2 text-sm text-primary hover:underline">
+                      <a href={link} target="_blank" rel="noopener noreferrer" class="mt-2 text-primary hover:underline">
                         {linkText}
                       </a>
                     )}

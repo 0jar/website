@@ -152,12 +152,12 @@ const controls = [
 
         <aside class="bg-card border rounded-lg p-6 w-full max-w-md">
           <T key="2048.howToPlay" tag="h2" class="text-lg font-bold mb-3" />
-          <div class="space-y-2.5 text-sm text-muted-foreground">
+          <div class="space-y-2.5 text-muted-foreground">
             {[1, 2, 3, 4].map((num) => <T key={`2048.instructions${num}`} tag="p" />)}
           </div>
 
           <T key="2048.controls" tag="h3" class="text-base font-semibold mt-6 mb-3" />
-          <ul class="space-y-2 text-sm">
+          <ul class="space-y-2">
             {
               controls.map(({ keys, key }) => (
                 <li class="flex items-center gap-2.5">

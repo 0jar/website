@@ -42,7 +42,7 @@ const vibeLists = [
   { id: "hills", titleKey: "about.vibes.hillsTitle", prefix: "hills", count: 5 },
 ] as const;
 const dabblingList = aboutData.dabblingLanguages.map((code) => t(lang, `language.${code}`)).join(", ");
-const sectionHeading = "text-base font-semibold pb-2 mb-3.5 border-b border-border/60";
+const sectionHeading = "text-xl font-bold pb-2 mb-3.5 border-b border-border/60";
 ---
 
 <BaseLayout title={t(lang, "about.title")} description={t(lang, "about.description")}>
@@ -53,7 +53,7 @@ const sectionHeading = "text-base font-semibold pb-2 mb-3.5 border-b border-bord
     </header>
 
     <div class="grid grid-cols-1 lg:grid-cols-[22.5rem_minmax(0,1fr)] gap-10 items-start">
-      <aside class="h-card lg:sticky lg:top-24 border border-dashed rounded-lg overflow-hidden bg-card text-sm">
+      <aside class="h-card lg:sticky lg:top-24 border border-dashed rounded-lg overflow-hidden bg-card">
         <div class="p-5 border-b border-dashed">
           <div class="flex items-center gap-4">
             <Image src={author.image} alt={author.name} width={80} height={80} class="u-photo w-20 h-20 rounded-md object-cover border shrink-0" />
@@ -122,7 +122,7 @@ const sectionHeading = "text-base font-semibold pb-2 mb-3.5 border-b border-bord
         </div>
       </aside>
 
-      <div class="min-w-0 space-y-8 text-sm">
+      <div class="min-w-0 space-y-8">
         <section id="bio" class="scroll-mt-24">
           <h2 class={sectionHeading}>{t(lang, "about.bio.title")}</h2>
           <div class="space-y-3 leading-relaxed text-muted-foreground">
@@ -207,8 +207,8 @@ const sectionHeading = "text-base font-semibold pb-2 mb-3.5 border-b border-bord
       <CommitTimeline commits={commits} />
     </section>
 
-    <section id="elsewhere" class="mt-12 pt-8 border-t border-dashed scroll-mt-24 text-sm">
-      <h2 class="text-base font-semibold mb-4">{t(lang, "about.elsewhere.title")}</h2>
+    <section id="elsewhere" class="mt-12 pt-8 border-t border-dashed scroll-mt-24">
+      <h2 class="text-xl font-bold mb-4">{t(lang, "about.elsewhere.title")}</h2>
       <nav aria-label={t(lang, "about.elsewhere.title")} class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5">
         {
           aboutData.elsewhere.map((key) => (

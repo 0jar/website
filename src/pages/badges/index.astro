@@ -29,7 +29,7 @@ const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badg
             <T key="badges.myBadgeTitle" />
           </summary>
           <div class="p-6 border-t">
-            <T key="badges.myBadgeIntro" tag="p" class="text-sm text-muted-foreground mb-4" />
+            <T key="badges.myBadgeIntro" tag="p" class="text-muted-foreground mb-4" />
             <div class="mb-5">
               <img src="/badges/badge.png" alt={`${author.name}'s badge`} width="176" height="62" class="pixelated" />
             </div>
@@ -135,7 +135,7 @@ const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badg
                   )}
                   <div class="badge-details">
                     <h3 class="text-base font-medium">{badge.name}</h3>
-                    <p class="text-sm text-muted-foreground">{badge.description}</p>
+                    <p class="text-muted-foreground">{badge.description}</p>
                   </div>
                 </div>
               );
@@ -144,7 +144,7 @@ const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badg
         </div>
 
         <div id="no-results" class="hidden text-center py-12 border rounded-md">
-          <T key="badges.noResults" tag="p" class="text-sm text-muted-foreground" />
+          <T key="badges.noResults" tag="p" class="text-muted-foreground" />
         </div>
       </section>
     </div>

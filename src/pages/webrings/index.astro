@@ -22,7 +22,7 @@ const navBtnClass =
       <T key="webrings.description" tag="p" class="text-muted-foreground text-lg" />
     </header>
 
-    <div class="mb-10 p-5 rounded-xl border border-dashed bg-muted/25 space-y-2 text-sm text-muted-foreground">
+    <div class="mb-10 p-5 rounded-xl border border-dashed bg-muted/25 space-y-2 text-muted-foreground">
       <T key="webrings.intro1" tag="p" />
       <T key="webrings.intro2" tag="p" />
     </div>
@@ -33,7 +33,7 @@ const navBtnClass =
           {pending && (
             <header class="mb-4">
               <T key="webrings.pending.title" tag="h2" class="text-2xl font-bold mb-1" />
-              <T key="webrings.pending.description" tag="p" class="text-muted-foreground text-sm" />
+              <T key="webrings.pending.description" tag="p" class="text-muted-foreground" />
             </header>
           )}
           <ul class="divide-y divide-dashed border-y">
@@ -43,7 +43,7 @@ const navBtnClass =
                   <a href={ring.url} target="_blank" rel="noopener noreferrer" class="text-primary hover:underline font-semibold">
                     {ring.name}
                   </a>
-                  {ring.description && <p class="text-sm text-muted-foreground mt-0.5 line-clamp-2">{ring.description}</p>}
+                  {ring.description && <p class="text-muted-foreground mt-0.5 line-clamp-2">{ring.description}</p>}
                 </div>
                 <nav class="flex items-center gap-1.5 shrink-0" aria-label={`Navigate ${ring.name}${pending ? " (pending)" : ""}`}>
                   <a href={ring.previous} class={navBtnClass} title="Previous site" aria-label={`Previous site in ${ring.name}`}>

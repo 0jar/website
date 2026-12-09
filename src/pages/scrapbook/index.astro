@@ -99,7 +99,7 @@ const stats: readonly { value: number; label: string; icon: IconName; strong?: b
               <T key="scrapbook.commitGraph" tag="Fragment" />
             </a>
           </div>
-          <T key="scrapbook.description" tag="p" class="text-sm text-muted-foreground" />
+          <T key="scrapbook.description" tag="p" class="text-muted-foreground" />
         </div>
       </header>
 
@@ -107,7 +107,7 @@ const stats: readonly { value: number; label: string; icon: IconName; strong?: b
         commits.length ? (
           <CommitTimeline commits={commits} />
         ) : (
-          <p class="text-sm text-muted-foreground">
+          <p class="text-muted-foreground">
             <T key="scrapbook.noEntries" />
           </p>
         )
