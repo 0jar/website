@@ -193,7 +193,6 @@ export const keyboardShortcuts: Record<string, string> = {
 };
 
 export const navItems = [
-  { href: routes.home, key: "home" },
   { href: routes.about, key: "about" },
   { href: routes.blog, key: "blog" },
   { href: routes.now, key: "now" },
@@ -202,7 +201,6 @@ export const navItems = [
   { href: routes.guestbook, key: "guestbook" },
   { href: routes.chat, key: "chat" },
   { href: routes.colophon, key: "colophon" },
-  { href: routes.webring, key: "webring" },
   { href: routes.slashes, key: "slashes" },
 ] as const;
 
