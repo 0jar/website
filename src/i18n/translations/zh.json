@@ -251,11 +251,11 @@
       "grid": "网格"
     },
     "showingCount": "显示 {{count}} 本书",
-    "showingFiltered": "显示 {{filtered}} / {{total}} 本书",
+    "showingFiltered": "显示 {{filtered}} 本，共 {{total}} 本",
     "pagesShort": "页",
     "addedOn": "添加于",
     "finishedOn": "读完于",
-    "ratingOutOf": "{{rating}} / 5 分",
+    "ratingOutOf": "{{rating}} 分（满分 5 分）",
     "progressLabel": "阅读进度：{{progress}}%",
     "review": "查看书评",
     "reviewSpoilers": "查看书评（含剧透）",
@@ -287,6 +287,15 @@
       "yearNewest": "出版年份（最新）",
       "yearOldest": "出版年份（最早）",
       "pages": "页数"
+    },
+    "perPageLabel": "每页显示书数",
+    "perPageAuto": "自动",
+    "perPageOption": "每页 {{count}} 本",
+    "pagination": {
+      "label": "书目分页",
+      "prev": "上一页",
+      "next": "下一页",
+      "pageOf": "第 {{page}} 页，共 {{total}} 页"
     }
   },
   "now": {

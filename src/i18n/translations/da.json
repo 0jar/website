@@ -287,6 +287,15 @@
       "yearNewest": "Udgivelsesår (nyeste)",
       "yearOldest": "Udgivelsesår (ældste)",
       "pages": "Antal sider"
+    },
+    "perPageLabel": "Bøger pr. side",
+    "perPageAuto": "Auto",
+    "perPageOption": "{{count}} pr. side",
+    "pagination": {
+      "label": "Sideinddeling for bøger",
+      "prev": "Forrige",
+      "next": "Næste",
+      "pageOf": "Side {{page}} af {{total}}"
     }
   },
   "now": {

@@ -251,11 +251,11 @@
       "grid": "Ruudustik"
     },
     "showingCount": "Kuvatud {{count}} raamatut",
-    "showingFiltered": "Kuvatud {{filtered}} / {{total}} raamatust",
+    "showingFiltered": "Kuvatud {{filtered}} {{total}}-st raamatust",
     "pagesShort": "lehekülge",
     "addedOn": "Lisatud",
     "finishedOn": "Lõpetatud",
-    "ratingOutOf": "{{rating}} / 5",
+    "ratingOutOf": "{{rating}} 5-st",
     "progressLabel": "Lugemise edenemine: {{progress}}%",
     "review": "Loe arvustust",
     "reviewSpoilers": "Loe arvustust (sisaldab spoilereid)",
@@ -287,6 +287,15 @@
       "yearNewest": "Ilmumisaasta (uuemad)",
       "yearOldest": "Ilmumisaasta (vanemad)",
       "pages": "Lehekülgede arv"
+    },
+    "perPageLabel": "Raamatuid lehel",
+    "perPageAuto": "Automaatne",
+    "perPageOption": "{{count}} lehel",
+    "pagination": {
+      "label": "Raamatute leheküljed",
+      "prev": "Eelmine",
+      "next": "Järgmine",
+      "pageOf": "{{page}}. leht {{total}}-st"
     }
   },
   "now": {

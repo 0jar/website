@@ -288,6 +288,15 @@
       "yearNewest": "Release year (newest)",
       "yearOldest": "Release year (oldest)",
       "pages": "Number of pages"
+    },
+    "perPageLabel": "Books per page",
+    "perPageAuto": "Auto",
+    "perPageOption": "{{count}} per page",
+    "pagination": {
+      "label": "Book pagination",
+      "prev": "Previous",
+      "next": "Next",
+      "pageOf": "Page {{page}} of {{total}}"
     }
   },
   "now": {

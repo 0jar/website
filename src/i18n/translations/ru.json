@@ -287,6 +287,15 @@
       "yearNewest": "Год выхода (новее)",
       "yearOldest": "Год выхода (старше)",
       "pages": "Количество страниц"
+    },
+    "perPageLabel": "Книг на странице",
+    "perPageAuto": "Авто",
+    "perPageOption": "{{count}} на стр.",
+    "pagination": {
+      "label": "Страницы списка книг",
+      "prev": "Назад",
+      "next": "Вперёд",
+      "pageOf": "Страница {{page}} из {{total}}"
     }
   },
   "now": {

@@ -287,6 +287,15 @@
       "yearNewest": "tenpo sike sin",
       "yearOldest": "tenpo sike majuna",
       "pages": "mute lipu"
+    },
+    "perPageLabel": "mute lipu lon lipu wan",
+    "perPageAuto": "nasin ilo",
+    "perPageOption": "{{count}} lon lipu wan",
+    "pagination": {
+      "label": "tawa lipu",
+      "prev": "pini",
+      "next": "kama",
+      "pageOf": "lipu {{page}} tan {{total}}"
     }
   },
   "now": {

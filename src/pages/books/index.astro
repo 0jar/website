@@ -43,6 +43,8 @@ const sortOptions: readonly [string, string][] = [
   ["pages", "books.sort.pages"],
 ];
 
+const perPageChoices = [10, 15, 20, 30, 60] as const;
+
 function localizeFormat(raw: string | null): string | null {
   if (!raw) return null;
   const key = raw.trim().toLowerCase();
@@ -174,6 +176,16 @@ const safeCover = (u: string | null) => (u && u.startsWith("https://") ? u : nul
                 <select id="book-sort" class="px-3 py-2 text-sm border rounded-lg bg-background min-w-[150px]">
                   {sortOptions.map(([value, key]) => (
                     <option value={value}>{t(lang, key)}</option>
+                  ))}
+                </select>
+
+                <label for="book-per-page" class="sr-only">
+                  <T key="books.perPageLabel" />
+                </label>
+                <select id="book-per-page" class="px-3 py-2 text-sm border rounded-lg bg-background">
+                  <option value="auto">{t(lang, "books.perPageAuto")}</option>
+                  {perPageChoices.map((n) => (
+                    <option value={String(n)}>{t(lang, "books.perPageOption", { count: n })}</option>
                   ))}
                 </select>
 
@@ -424,6 +436,26 @@ const safeCover = (u: string | null) => (u && u.startsWith("https://") ? u : nul
             <p id="books-no-results" class="hidden text-sm text-muted-foreground py-8 text-center">
               <T key="books.noResults" />
             </p>
+
+            <nav id="books-pagination" aria-label={t(lang, "books.pagination.label")} class="mt-8 flex items-center justify-between gap-4" hidden>
+              <button
+                id="books-prev"
+                type="button"
+                class="flex items-center gap-1.5 px-3 py-2 text-sm border rounded-lg shadow-[0_2px_0_0_hsl(var(--border))] active:translate-y-[1px] active:shadow-none hover:border-primary/60 hover:bg-accent transition-all disabled:opacity-40 disabled:pointer-events-none"
+              >
+                <Icon name="arrow-left" size={16} />
+                <T key="books.pagination.prev" />
+              </button>
+              <p id="books-page-info" class="text-sm text-muted-foreground tabular-nums" aria-live="polite" />
+              <button
+                id="books-next"
+                type="button"
+                class="flex items-center gap-1.5 px-3 py-2 text-sm border rounded-lg shadow-[0_2px_0_0_hsl(var(--border))] active:translate-y-[1px] active:shadow-none hover:border-primary/60 hover:bg-accent transition-all disabled:opacity-40 disabled:pointer-events-none"
+              >
+                <T key="books.pagination.next" />
+                <Icon name="arrow-right" size={16} />
+              </button>
+            </nav>
           </>
         )
       }
@@ -516,14 +548,22 @@ const safeCover = (u: string | null) => (u && u.startsWith("https://") ? u : nul
   const container = document.getElementById("books-container");
   const searchInput = document.getElementById("book-search") as HTMLInputElement | null;
   const sortSelect = document.getElementById("book-sort") as HTMLSelectElement | null;
+  const perPageSelect = document.getElementById("book-per-page") as HTMLSelectElement | null;
   const countEl = document.getElementById("books-count");
   const noResultsEl = document.getElementById("books-no-results");
+  const paginationNav = document.getElementById("books-pagination");
+  const prevBtn = document.getElementById("books-prev") as HTMLButtonElement | null;
+  const nextBtn = document.getElementById("books-next") as HTMLButtonElement | null;
+  const pageInfoEl = document.getElementById("books-page-info");
   const shelfButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(".shelf-btn"));
   const viewButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(".view-btn"));
 
   if (container && shelfButtons.length > 0) {
-    const cards = Array.from(container.querySelectorAll<HTMLElement>(".book-card"));
+    let cards = Array.from(container.querySelectorAll<HTMLElement>(".book-card"));
+    const tabletGrid = window.matchMedia("(min-width: 768px)");
+    const desktopGrid = window.matchMedia("(min-width: 1024px)");
     let activeShelf = "all";
+    let currentPage = 1;
 
     const num = (v: string | undefined, fallback: number) => (v ? Number(v) : fallback);
     const comparators: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
@@ -537,28 +577,53 @@ const safeCover = (u: string | null) => (u && u.startsWith("https://") ? u : nul
       pages: (a, b) => num(b.dataset.pages, -Infinity) - num(a.dataset.pages, -Infinity),
     };
 
-    const applyFilter = () => {
+    const pageSize = () => {
+      const value = perPageSelect?.value ?? "auto";
+      if (value !== "auto") return Math.max(1, Number(value) || 15);
+      if (container.dataset.view === "grid") return desktopGrid.matches ? 30 : tabletGrid.matches ? 20 : 10;
+      return 15;
+    };
+
+    const render = (resetPage = false) => {
+      if (resetPage) currentPage = 1;
       const query = normalizeSearch(searchInput?.value ?? "");
-      let visible = 0;
+      const matched: HTMLElement[] = [];
       for (const card of cards) {
-        const show = (activeShelf === "all" || card.dataset.status === activeShelf) && (!query || (card.dataset.search ?? "").includes(query));
-        card.hidden = !show;
-        if (show) visible += 1;
+        const ok = (activeShelf === "all" || card.dataset.status === activeShelf) && (!query || (card.dataset.search ?? "").includes(query));
+        if (ok) matched.push(card);
+        else card.hidden = true;
       }
+
+      const size = pageSize();
+      const totalPages = Math.max(1, Math.ceil(matched.length / size));
+      currentPage = Math.min(Math.max(1, currentPage), totalPages);
+      const start = (currentPage - 1) * size;
+      const end = start + size;
+
+      matched.forEach((card, i) => {
+        card.hidden = i < start || i >= end;
+      });
+
       if (countEl) {
         countEl.textContent =
-          visible === cards.length && activeShelf === "all" && !query
+          matched.length === cards.length && activeShelf === "all" && !query
             ? t("books.showingCount", { count: cards.length })
-            : t("books.showingFiltered", { filtered: visible, total: cards.length });
+            : t("books.showingFiltered", { filtered: matched.length, total: cards.length });
       }
-      noResultsEl?.classList.toggle("hidden", visible > 0);
+      noResultsEl?.classList.toggle("hidden", matched.length > 0);
+      if (paginationNav) paginationNav.hidden = totalPages <= 1;
+      if (pageInfoEl) pageInfoEl.textContent = t("books.pagination.pageOf", { page: currentPage, total: totalPages });
+      if (prevBtn) prevBtn.disabled = currentPage <= 1;
+      if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
     };
 
     const applySort = () => {
       const cmp = comparators[sortSelect?.value ?? "recent"] ?? comparators.recent;
+      cards = [...cards].sort(cmp);
       const frag = document.createDocumentFragment();
-      for (const card of [...cards].sort(cmp)) frag.appendChild(card);
+      for (const card of cards) frag.appendChild(card);
       container.appendChild(frag);
+      render(true);
     };
 
     const bindGroup = (buttons: HTMLButtonElement[], onPick: (btn: HTMLButtonElement) => void) => {
@@ -570,14 +635,31 @@ const safeCover = (u: string | null) => (u && u.startsWith("https://") ? u : nul
       }
     };
 
+    const goToPage = (delta: number) => {
+      currentPage += delta;
+      render();
+      countEl?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+
     bindGroup(shelfButtons, (btn) => {
       activeShelf = btn.dataset.shelf ?? "all";
-      applyFilter();
+      render(true);
     });
     bindGroup(viewButtons, (btn) => {
       container.dataset.view = btn.dataset.viewBtn ?? "list";
+      render(true);
     });
-    searchInput?.addEventListener("input", applyFilter);
+    searchInput?.addEventListener("input", () => render(true));
     sortSelect?.addEventListener("change", applySort);
+    perPageSelect?.addEventListener("change", () => render(true));
+    prevBtn?.addEventListener("click", () => goToPage(-1));
+    nextBtn?.addEventListener("click", () => goToPage(1));
+    const onBreakpoint = () => {
+      if ((perPageSelect?.value ?? "auto") === "auto" && container.dataset.view === "grid") render();
+    };
+    tabletGrid.addEventListener("change", onBreakpoint);
+    desktopGrid.addEventListener("change", onBreakpoint);
+
+    render();
   }
 </script>

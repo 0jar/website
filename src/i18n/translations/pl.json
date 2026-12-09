@@ -287,6 +287,15 @@
       "yearNewest": "Rok wydania (najnowsze)",
       "yearOldest": "Rok wydania (najstarsze)",
       "pages": "Liczba stron"
+    },
+    "perPageLabel": "Książek na stronie",
+    "perPageAuto": "Auto",
+    "perPageOption": "{{count}} na stronę",
+    "pagination": {
+      "label": "Stronicowanie książek",
+      "prev": "Poprzednia",
+      "next": "Następna",
+      "pageOf": "Strona {{page}} z {{total}}"
     }
   },
   "now": {

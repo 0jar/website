@@ -166,6 +166,15 @@
       "yearNewest": "Năm xuất bản (mới nhất)",
       "yearOldest": "Năm xuất bản (cũ nhất)",
       "pages": "Số trang"
+    },
+    "perPageLabel": "Số cuốn mỗi trang",
+    "perPageAuto": "Tự động",
+    "perPageOption": "{{count}} mỗi trang",
+    "pagination": {
+      "label": "Phân trang sách",
+      "prev": "Trước",
+      "next": "Sau",
+      "pageOf": "Trang {{page}} trên {{total}}"
     }
   },
   "now": {
