@@ -11,7 +11,7 @@ const footerBadges = (await getData("badges")).filter((badge) => badge.footer);
 ---
 
 <footer class="w-full border-t border-dashed pt-1 xl:py-0">
-  <div class="container flex flex-col items-center justify-center gap-2 py-2 xl:flex-row xl:gap-1 relative">
+  <div class="container flex flex-col items-center justify-center gap-2 py-3 xl:flex-row xl:gap-1.5 relative">
     <svg
       width="64"
       height="26"
@@ -31,14 +31,24 @@ const footerBadges = (await getData("badges")).filter((badge) => badge.footer);
       <path d="M7 23 Q7 19 10.5 19 Q14 19 14 23" fill="hsl(var(--background))" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
       <path d="M50 23 Q50 19 53.5 19 Q57 19 57 23" fill="hsl(var(--background))" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
     </svg>
-    <div class="flex flex-col xl:flex-row items-center gap-2 xl:gap-1 text-sm text-muted-foreground select-none cursor-default">
+    <div class="flex flex-col xl:flex-row items-center gap-2 xl:gap-1.5 text-sm text-muted-foreground select-none cursor-default">
       <T key="footer.copyright" tag="p" />
       <span class="hidden xl:inline" aria-hidden="true">•</span>
-      <p class="group flex items-center gap-1.5 lowercase">
-        <T key="footer.madeWith" />
-        <Icon name="heart" size={12} class="text-pink-500 transition-transform duration-200 group-hover:scale-125" />
+      <p class="group text-center lowercase">
+        <T key="footer.madeWith" />{" "}
+        <Icon name="heart" size={12} class="inline-block align-[-1px] mx-0.5 text-pink-500 transition-transform duration-200 group-hover:scale-125" />{" "}
         <T key="footer.andChaos" />
       </p>
+      <span class="hidden xl:inline" aria-hidden="true">•</span>
+      <div class="flex flex-wrap justify-center items-center gap-1.5">
+        <a href={footerLinks.uptime} target="_blank" rel="noopener noreferrer" class="hover:text-foreground transition-colors">
+          <T key="footer.uptime" />
+        </a>
+        <span aria-hidden="true">•</span>
+        <a href={footerLinks.icpUrl} target="_blank" rel="noopener noreferrer" lang="zh" class="hover:text-foreground transition-colors">
+          {footerLinks.icpLabel}
+        </a>
+      </div>
     </div>
 
     <div class="hidden xl:block xl:absolute xl:right-4">
@@ -53,16 +63,6 @@ const footerBadges = (await getData("badges")).filter((badge) => badge.footer);
         <Icon name="keyboard" size={16} />
       </button>
     </div>
-  </div>
-
-  <div class="flex flex-wrap justify-center gap-2 px-4 pb-3 text-sm text-muted-foreground">
-    <a href={footerLinks.uptime} target="_blank" rel="noopener noreferrer" class="hover:text-foreground transition-colors">
-      <T key="footer.uptime" />
-    </a>
-    <span aria-hidden="true">•</span>
-    <a href={footerLinks.icpUrl} target="_blank" rel="noopener noreferrer" lang="zh" class="hover:text-foreground transition-colors">
-      {footerLinks.icpLabel}
-    </a>
   </div>
 
   <nav class="pt-1 flex justify-center flex-wrap gap-2 mx-auto max-w-[670px]" aria-label="Web badges and external links">
