@@ -57,7 +57,6 @@ export const collections = {
   about: defineCollection({
     loader: single("about"),
     schema: z.object({
-      hardcoverUrl: z.string(),
       languages: z.array(z.object({ langKey: z.string(), level: z.string() })),
       dabblingLanguages: z.array(z.string()),
       mrz: z.array(z.string()),

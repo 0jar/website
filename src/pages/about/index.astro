@@ -128,9 +128,9 @@ const sectionHeading = "text-base font-semibold pb-2 mb-3.5 border-b border-bord
           <div class="space-y-3 leading-relaxed text-muted-foreground">
             <p>{t(lang, "about.bio.p1")}</p>
             <p>
-              {t(lang, "about.bio.p2Before")}<a href={aboutData.hardcoverUrl} target="_blank" rel="noopener noreferrer" class="text-primary hover:underline"
-                >{t(lang, "about.bio.p2Link")}</a
-              >{t(lang, "about.bio.p2After")}
+              {t(lang, "about.bio.p2Before")}<a href={localePath(lang, routes.books)} class="text-primary hover:underline">{t(lang, "about.bio.p2Link")}</a>{
+                t(lang, "about.bio.p2After")
+              }
             </p>
           </div>
         </section>
