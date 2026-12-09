@@ -316,8 +316,7 @@
   },
   "uses": {
     "title": "Używam",
-    "description": "Rzeczy, których używam na co dzień. Też na",
-    "websiteDescription": "ludzie wrzucają tam swoje setupy.",
+    "description": "Rzeczy, których używam na co dzień.",
     "categories": {
       "hardware": "Sprzęt",
       "mobile": "Mobilne",
@@ -335,8 +334,14 @@
     "hidden": {
       "clickToReveal": "Kliknij 5 razy, by pokazać",
       "clicksLeft": "(jeszcze {{clicks}} kliknięć, by pokazać)",
-      "platformPrefix": "Ukryta Platforma"
-    }
+      "platformPrefix": "Ukryta Platforma",
+      "clickLeft": "(jeszcze 1 kliknięcie, by pokazać)"
+    },
+    "listedBefore": "Też na ",
+    "listedAfter": ", gdzie ludzie wrzucają swoje setupy.",
+    "searchPlaceholder": "Szukaj narzędzi, sprzętu albo aplikacji...",
+    "noResults": "Nic nie pasuje do tego wyszukiwania.",
+    "jumpLabel": "Przejdź do kategorii"
   },
   "contact": {
     "title": "Kontakt",

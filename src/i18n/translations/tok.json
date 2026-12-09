@@ -316,8 +316,7 @@
   },
   "uses": {
     "title": "kepeken",
-    "description": "ijo mi kepeken lon tenpo suno ale. ona li lon lipu ni kin:",
-    "websiteDescription": "jan li pana e ilo kepeken ona lon ni.",
+    "description": "ijo mi kepeken lon tenpo suno ale.",
     "categories": {
       "hardware": "ilo suli",
       "mobile": "ilo tawa",
@@ -335,8 +334,14 @@
     "hidden": {
       "clickToReveal": "o luka 5 tawa lukin",
       "clicksLeft": "(luka {{clicks}} sin tawa lukin)",
-      "platformPrefix": "lipu len"
-    }
+      "platformPrefix": "lipu len",
+      "clickLeft": "(luka 1 sin tawa lukin)"
+    },
+    "listedBefore": "ona li lon ",
+    "listedAfter": " kin, jan li pana e ilo ona lon ni.",
+    "searchPlaceholder": "o alasa e ilo...",
+    "noResults": "ijo ala li sama alasa sina.",
+    "jumpLabel": "tawa kulupu"
   },
   "contact": {
     "title": "toki tawa",

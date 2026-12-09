@@ -1,87 +1,115 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import Icon from "@/components/ui/Icon.astro";
 import T from "@/components/ui/T.astro";
 import { pickLocalized, t } from "@/i18n";
 import { getSingle } from "@/lib/data";
+import { normalizeSearch } from "@/lib/utils/text";
 
 const lang = Astro.locals.lang;
-const { categories: usesCategories, hidden: platformData } = await getSingle("uses");
-const isHiddenPlatform = (name: string) => name.startsWith("Unspeakable");
-const getHiddenPlatform = (name: string) => platformData[name === "Unspeakable Platform 1" ? "revanced" : "stremio"];
+const { categories: usesCategories } = await getSingle("uses");
+let hiddenIndex = 0;
 ---
 
 <BaseLayout title={t(lang, "uses.title")} description={t(lang, "uses.description")}>
   <div class="container mx-auto px-4 py-8 lg:py-12">
     <div class="max-w-4xl mx-auto">
-      <header class="mb-10 pb-8 border-b">
-        <T key="uses.title" tag="h1" class="text-4xl font-bold mb-3" />
+      <header class="pb-6 mb-8 border-b border-dashed">
+        <T key="uses.title" tag="h1" class="text-4xl font-bold mb-2" />
         <p class="text-muted-foreground text-lg">
           <T key="uses.description" />{" "}
-          <a href="https://uses.tech" target="_blank" rel="noopener noreferrer" class="text-primary underline">uses.tech</a>,{" "}
-          <T key="uses.websiteDescription" />
+          <T key="uses.listedBefore" /><a href="https://uses.tech" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">uses.tech</a
+          ><T key="uses.listedAfter" />
         </p>
       </header>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-10">
+      <div class="mb-8 space-y-3">
+        <div class="relative">
+          <label for="uses-search" class="sr-only">
+            <T key="uses.searchPlaceholder" />
+          </label>
+          <Icon name="search" size={16} class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
+          <input
+            type="search"
+            id="uses-search"
+            placeholder={t(lang, "uses.searchPlaceholder")}
+            class="w-full pl-10 pr-4 py-2 text-sm sm:text-base border rounded-lg bg-background"
+          />
+        </div>
+
+        <nav aria-label={t(lang, "uses.jumpLabel")} class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-muted-foreground">
+          {
+            usesCategories.map((category, i) => (
+              <>
+                {i > 0 && (
+                  <span aria-hidden="true" class="text-border">
+                    |
+                  </span>
+                )}
+                <a href={`#${category.title}`} class="hover:text-primary hover:underline transition-colors">
+                  <T key={`uses.categories.${category.title}`} />
+                </a>
+              </>
+            ))
+          }
+        </nav>
+      </div>
+
+      <div id="uses-grid" class="lg:columns-2 lg:gap-12">
         {
           usesCategories.map((category) => (
-            <section id={category.title} class="scroll-mt-20">
-              <T key={`uses.categories.${category.title}`} tag="h2" class="text-2xl font-bold pb-2 mb-4 border-b" />
+            <section id={category.title} class="uses-category scroll-mt-24 break-inside-avoid mb-10">
+              <T key={`uses.categories.${category.title}`} tag="h2" class="text-xl sm:text-2xl font-bold pb-2 mb-4 border-b border-border/60" />
 
               {category.items.length > 0 && (
                 <ul class="space-y-4">
                   {category.items.map((item) => {
-                    if (isHiddenPlatform(item.name)) {
-                      const platform = getHiddenPlatform(item.name);
-                      return (
-                        <li class="hidden-platform">
-                          <button type="button" class="text-left group" data-counter={t(lang, "uses.hidden.clicksLeft")}>
-                            <span class="font-medium group-hover:text-primary transition-colors">
-                              <T key="uses.hidden.platformPrefix" /> {item.name.endsWith("1") ? "1" : "2"}
-                            </span>
-                            <span class="text-xs text-muted-foreground ml-2" aria-live="polite">
-                              <T key="uses.hidden.clicksLeft" params={{ clicks: 5 }} />
-                            </span>
-                            <T key="uses.hidden.clickToReveal" class="block text-sm text-muted-foreground mt-0.5" />
-                          </button>
-                          <div hidden>
-                            <a
-                              class="font-medium hover:text-primary hover:underline inline-flex items-baseline gap-1"
-                              href={platform.link}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                            >
-                              {platform.name}
-                              <span class="text-xs opacity-60" aria-hidden="true">
-                                ↗
-                              </span>
-                            </a>
-                            <p class="text-sm text-muted-foreground mt-0.5">{platform.description}</p>
-                          </div>
-                        </li>
-                      );
-                    }
                     const desc = typeof item.description === "string" ? item.description : item.description ? pickLocalized(item.description, lang) : "";
+                    const itemSearch = normalizeSearch(`${item.name} ${desc}`);
+                    const placeholder = item.hidden ? `${t(lang, "uses.hidden.platformPrefix")} ${(hiddenIndex += 1)}` : null;
                     return (
-                      <li>
-                        <div class="font-medium">
-                          {item.link ? (
-                            <a
-                              href={item.link}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              class="hover:text-primary hover:underline inline-flex items-baseline gap-1"
+                      <li
+                        class:list={["uses-item", item.hidden && "hidden-platform"]}
+                        data-search={placeholder ? normalizeSearch(placeholder) : itemSearch}
+                        data-revealed-search={placeholder ? itemSearch : undefined}
+                      >
+                        {placeholder && (
+                          <>
+                            <button
+                              type="button"
+                              class="text-left group"
+                              data-counter={t(lang, "uses.hidden.clicksLeft")}
+                              data-counter-one={t(lang, "uses.hidden.clickLeft")}
                             >
-                              {item.name}
-                              <span class="text-xs opacity-60" aria-hidden="true">
-                                ↗
+                              <span class="font-medium group-hover:text-primary transition-colors">{placeholder}</span>
+                              <span class="clicks-label text-sm text-muted-foreground ml-1.5">
+                                <T key="uses.hidden.clicksLeft" params={{ clicks: 5 }} />
                               </span>
-                            </a>
-                          ) : (
-                            item.name
-                          )}
+                              <T key="uses.hidden.clickToReveal" class="block text-muted-foreground mt-0.5" />
+                            </button>
+                            <span class="sr-only" aria-live="polite" />
+                          </>
+                        )}
+                        <div hidden={item.hidden || undefined}>
+                          <div class="font-medium">
+                            {item.link ? (
+                              <a
+                                href={item.link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="hover:text-primary hover:underline inline-flex items-baseline gap-1"
+                              >
+                                {item.name}
+                                <span class="text-xs opacity-60" aria-hidden="true">
+                                  ↗
+                                </span>
+                              </a>
+                            ) : (
+                              item.name
+                            )}
+                          </div>
+                          {desc && <p class="text-muted-foreground mt-0.5">{desc}</p>}
                         </div>
-                        {desc && <p class="text-sm text-muted-foreground mt-0.5">{desc}</p>}
                       </li>
                     );
                   })}
@@ -91,23 +119,60 @@ const getHiddenPlatform = (name: string) => platformData[name === "Unspeakable P
           ))
         }
       </div>
+
+      <p id="uses-no-results" class="hidden text-muted-foreground py-8 text-center">
+        <T key="uses.noResults" />
+      </p>
     </div>
   </div>
 </BaseLayout>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>(".hidden-platform button").forEach((button) => {
+  import { normalizeSearch } from "@/lib/utils/text";
+
+  document.querySelectorAll<HTMLLIElement>(".hidden-platform").forEach((item) => {
+    const button = item.querySelector<HTMLButtonElement>("button");
+    const label = item.querySelector<HTMLElement>(".clicks-label");
+    const live = item.querySelector<HTMLElement>("[aria-live]");
+    const details = item.querySelector<HTMLElement>("div[hidden]");
+    if (!button || !details) return;
+
     let remaining = 5;
     button.addEventListener("click", () => {
-      remaining--;
+      remaining -= 1;
       if (remaining > 0) {
-        button.querySelector("[aria-live]")!.textContent = button.dataset.counter!.replace("{{clicks}}", String(remaining));
+        const template = remaining === 1 ? (button.dataset.counterOne ?? button.dataset.counter ?? "") : (button.dataset.counter ?? "");
+        const message = template.replace("{{clicks}}", String(remaining));
+        if (label) label.textContent = message;
+        if (live) live.textContent = message;
         return;
       }
-      const details = button.nextElementSibling as HTMLElement;
       details.hidden = false;
       button.hidden = true;
+      if (item.dataset.revealedSearch) item.dataset.search = item.dataset.revealedSearch;
       details.querySelector("a")?.focus();
     });
+  });
+
+  const searchInput = document.getElementById("uses-search") as HTMLInputElement | null;
+  const noResults = document.getElementById("uses-no-results");
+  const categories = Array.from(document.querySelectorAll<HTMLElement>(".uses-category"));
+
+  searchInput?.addEventListener("input", () => {
+    const query = normalizeSearch(searchInput.value);
+    let visibleCategories = 0;
+
+    for (const section of categories) {
+      let visibleItems = 0;
+      for (const item of section.querySelectorAll<HTMLElement>(".uses-item")) {
+        const match = !query || (item.dataset.search ?? "").includes(query);
+        item.hidden = !match;
+        if (match) visibleItems += 1;
+      }
+      section.hidden = visibleItems === 0;
+      if (visibleItems > 0) visibleCategories += 1;
+    }
+
+    noResults?.classList.toggle("hidden", visibleCategories > 0);
   });
 </script>

@@ -316,8 +316,7 @@
   },
   "uses": {
     "title": "Công cụ",
-    "description": "Mấy thứ mình dùng hàng ngày. Cũng có mặt trên",
-    "websiteDescription": "ở đó mọi người khoe đồ nghề của họ.",
+    "description": "Mấy thứ mình dùng hàng ngày.",
     "categories": {
       "hardware": "Thiết bị",
       "mobile": "Đồ di động",
@@ -335,8 +334,14 @@
     "hidden": {
       "clickToReveal": "Nhấn 5 lần để hiện",
       "clicksLeft": "(còn {{clicks}} lần nhấn nữa để hiện)",
-      "platformPrefix": "Nền tảng ẩn"
-    }
+      "platformPrefix": "Nền tảng ẩn",
+      "clickLeft": "(còn 1 lần nhấn nữa để hiện)"
+    },
+    "listedBefore": "Cũng có mặt trên ",
+    "listedAfter": ", nơi mọi người khoe đồ nghề của họ.",
+    "searchPlaceholder": "Tìm công cụ, thiết bị hoặc ứng dụng...",
+    "noResults": "Không có mục nào khớp với tìm kiếm đó.",
+    "jumpLabel": "Chuyển nhanh tới mục"
   },
   "contact": {
     "title": "Liên hệ",

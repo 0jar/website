@@ -316,8 +316,7 @@
   },
   "uses": {
     "title": "Kasutused",
-    "description": "Asjad, mida ma igapäevaselt kasutan. Üleval ka lehel",
-    "websiteDescription": "kus inimesed oma tööriistu jagavad.",
+    "description": "Asjad, mida ma igapäevaselt kasutan.",
     "categories": {
       "hardware": "Riistvara",
       "mobile": "Mobiil",
@@ -335,8 +334,14 @@
     "hidden": {
       "clickToReveal": "Vajutage 5 korda, et kuvada",
       "clicksLeft": "({{clicks}} klõpsu veel, et paljastada)",
-      "platformPrefix": "Peidetud platvorm"
-    }
+      "platformPrefix": "Peidetud platvorm",
+      "clickLeft": "(1 klõps veel, et paljastada)"
+    },
+    "listedBefore": "Üleval ka lehel ",
+    "listedAfter": ", kus inimesed oma tööriistu jagavad.",
+    "searchPlaceholder": "Otsi tööriistu, riistvara või rakendusi...",
+    "noResults": "Ükski kirje ei vasta sellele otsingule.",
+    "jumpLabel": "Hüppa kategooriasse"
   },
   "contact": {
     "title": "Kontakt",

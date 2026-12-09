@@ -1,81 +1,209 @@
 categories:
-  - title: design
-    icon: palette
+  - title: hardware
     items:
-      - name: Inkscape
-        link: https://inkscape.org/
+      - name: 15.6" laptop
         description:
-          da: Vektorgrafikeditor
-          en: Vector graphics editor
-          et: Vektorgraafika redaktor
-          pl: Edytor grafiki wektorowej
-          ru: Редактор векторной графики
-          tok: ilo sitelen linja
-          vi-Hani: Trình vẽ đồ họa vector
-          vi: Trình vẽ đồ họa vector
-          zh: 矢量图形编辑器
-      - name: Figma
-        link: https://www.figma.com/
+          da: Ryzen 5 5500U, 16GB RAM, 1TB SSD
+          en: Ryzen 5 5500U, 16GB RAM, 1TB SSD
+          et: Ryzen 5 5500U, 16GB RAM, 1TB SSD
+          pl: Ryzen 5 5500U, RAM 16GB, dysk 1TB SSD
+          ru: Ryzen 5 5500U, 16GB RAM, 1TB SSD
+          tok: Ryzen 5 5500U, 16GB RAM, 1TB SSD
+          vi-Hani: Ryzen 5 5500U, 16GB RAM, 1TB SSD
+          vi: Ryzen 5 5500U, 16GB RAM, 1TB SSD
+          zh: Ryzen 5 5500U, 16GB RAM, 1TB 固态硬盘
+      - name: 1TB passport
         description:
-          da: UI/UX-designværktøj
-          en: UI/UX design tool
-          et: UI/UX disaini tööriist
-          pl: Narzędzie do projektowania UI/UX
-          ru: Инструмент для UI/UX дизайна
-          tok: ilo sitelen UI/UX
-          vi-Hani: Công cụ thiết kế UI/UX
-          vi: Công cụ thiết kế UI/UX
-          zh: UI/UX 设计工具
-      - name: Canva
-        link: https://www.canva.com/
+          da: Ekstern HDD til sikkerhedskopier
+          en: External HDD for backups
+          et: Väline kõvaketas varundamiseks
+          pl: Zewnętrzny dysk HDD do kopii zapasowych
+          ru: Внешний HDD для бэкапов
+          tok: ilo poki tawa awen
+          vi-Hani: Ổ cứng ngoài để sao lưu dữ liệu
+          vi: Ổ cứng ngoài để sao lưu dữ liệu
+          zh: 用于数据备份的外置硬盘
+      - name: Leaven K780 RGB
         description:
-          da: Grafisk designplatform
-          en: Graphic design platform
-          et: Graafilise disaini platvorm
-          pl: Platforma do projektowania graficznego
-          ru: Платформа для графического дизайна
-          tok: lipu sitelen pi kulupu
-          vi-Hani: Thiết kế đồ họa cho nhóm
-          vi: Thiết kế đồ họa cho nhóm
-          zh: 团队图形设计
-      - name: Krita
-        link: https://krita.org/
+          da: Mekanisk tastatur med Røde Kontakter
+          en: Mechanical keyboard with Red Switch
+          et: Mehaaniline klaviatuur Punaste lülititega
+          pl: Klawiatura mechaniczna z czerwonymi switchami
+          ru: Механическая клавиатура с Red Switch
+          tok: ilo sitelen nena pi kiwen loje
+          vi-Hani: Bàn phím cơ với switch đỏ
+          vi: Bàn phím cơ với switch đỏ
+          zh: 红轴机械键盘
+      - name: Logi M650
+        link: https://www.logitech.com/en-us/products/mice/m650-signature-for-business.html
         description:
-          da: Digital maling (desktop)
-          en: Digital painting (desktop)
-          et: Digitaalne maalimine (töölaud)
-          pl: Cyfrowe malowanie (PC)
-          ru: Цифровое рисование (десктоп)
-          tok: sitelen lon ilo suli
-          vi-Hani: Vẽ vời trên máy tính
-          vi: Vẽ vời trên máy tính
-          zh: 数字绘画（电脑）
-      - name: ibisPaint X
-        link: https://ibispaint.com/
+          da: Trådløs produktivitetsmus
+          en: Wireless productivity mouse
+          et: Juhtmevaba tööhiir
+          pl: Bezprzewodowa mysz do pracy
+          ru: Беспроводная мышь для работы
+          tok: ilo noka ala linja tawa pali
+          vi-Hani: Chuột làm việc không dây
+          vi: Chuột làm việc không dây
+          zh: 无线办公鼠标
+      - name: XPPen Deco 640
+        link: https://www.xp-pen.com/product/deco-640.html
         description:
-          da: Digital maling (mobil)
-          en: Digital painting (mobile)
-          et: Digitaalne maalimine (mobiil)
-          pl: Cyfrowe malowanie (mobilne)
-          ru: Цифровое рисование (мобильное)
-          tok: sitelen lon ilo tawa
-          vi-Hani: Vẽ vời trên điện thoại
-          vi: Vẽ vời trên điện thoại
-          zh: 数字绘画（手机）
-      - name: GIMP
-        link: https://www.gimp.org/
+          da: Tegnetablet
+          en: Drawing tablet
+          et: Joonistustahvel
+          pl: Tablet graficzny
+          ru: Графический планшет
+          tok: supa sitelen
+          vi-Hani: Bảng vẽ điện tử
+          vi: Bảng vẽ điện tử
+          zh: 绘画板
+      - name: Samsung Galaxy Buds2
+        link: https://www.samsung.com/us/app/mobile-audio/galaxy-buds2/
         description:
-          da: Open source-fotoredigeringsprogram
-          en: Open-source photo editor
-          et: Avatud lähtekoodiga fototöötleja
-          pl: Edytor zdjęć open source
-          ru: Фоторедактор с открытым исходным кодом
-          tok: ilo ante sitelen open source
-          vi-Hani: Trình sửa ảnh mã nguồn mở
-          vi: Trình sửa ảnh mã nguồn mở
-          zh: 开源照片编辑器
+          da: Primære trådløse ørepropper
+          en: Primary wireless earbuds
+          et: Peamised juhtmevabad kõrvaklapid
+          pl: Główne bezprzewodowe słuchawki
+          ru: Основные беспроводные наушники
+          tok: ilo kute ala linja nanpa wan
+          vi-Hani: 𦖻𦖑空絏正
+          vi: Tai nghe không dây chính
+          zh: 主用无线耳机
+      - name: Soundcore R50i
+        link: https://versus.com/en/anker-soundcore-r50i
+        description:
+          da: Backup ørepropper
+          en: Backup earbuds
+          et: Varukõrvaklapid
+          pl: Słuchawki zapasowe
+          ru: Запасные наушники
+          tok: ilo kute awen
+          vi-Hani: 𦖻𦖑預防
+          vi: Tai nghe dự phòng
+          zh: 备用耳机
+      - name: JBL Quantum 610 Wireless
+        link: https://www.jbl.com/QUANTUM610WIRELESS.html
+        description:
+          da: Headset
+          en: Headset
+          et: Peakomplekt
+          pl: Zestaw słuchawkowy
+          ru: Гарнитура
+          tok: ilo kute
+          vi-Hani: 𦖻𦖑
+          vi: Tai nghe chụp tai
+          zh: 头戴式耳机
+  - title: mobile
+    items:
+      - name: Samsung Galaxy S Ultra
+        description:
+          da: Primær telefon
+          en: Main phone
+          et: Peamine telefon
+          pl: Telefon główny
+          ru: Основной телефон
+          tok: ilo tawa nanpa wan
+          vi-Hani: 電話正
+          vi: Điện thoại chính
+          zh: 主用手机
+      - name: LG ThinQ 5G
+        description:
+          da: Sekundær telefon
+          en: Secondary phone
+          et: Teine telefon töö jaoks
+          pl: Telefon zapasowy
+          ru: Запасной телефон
+          tok: ilo tawa nanpa tu
+          vi-Hani: 電話工役
+          vi: Điện thoại phụ
+          zh: 备用手机
+      - name: Samsung Galaxy Watch
+        description:
+          da: Smartwatch der kører Wear OS
+          en: Smartwatch running Wear OS
+          et: Wear OS-il töötav nutikell
+          pl: Smartwatch z Wear OS
+          ru: Умные часы на Wear OS
+          tok: ilo tenpo lon palisa kepeken Wear OS
+          vi-Hani: 銅壺聰明𧺄 Wear OS
+          vi: Đồng hồ thông minh chạy Wear OS
+          zh: 运行 Wear OS 的智能手表
+  - title: os
+    items:
+      - name: Fedora Linux
+        link: https://fedoraproject.org/
+        description:
+          da: Primært desktop OS
+          en: Primary desktop OS
+          et: Peamine töölaua OS
+          pl: Główny system operacyjny
+          ru: Основная десктопная ОС
+          tok: ilo lawa suli nanpa wan
+          vi-Hani: Hệ điều hành máy tính chính
+          vi: Hệ điều hành máy tính chính
+          zh: 主用桌面操作系统
+      - name: LineageOS
+        link: https://www.lineageos.org/
+        description:
+          da: Mobil OS
+          en: Mobile OS
+          et: Mobiilne OS
+          pl: Mobilny system operacyjny
+          ru: Мобильная ОС
+          tok: ilo lawa tawa
+          vi-Hani: Hệ điều hành điện thoại
+          vi: Hệ điều hành điện thoại
+          zh: 移动操作系统
+      - name: Firefox
+        link: https://www.mozilla.org/firefox/
+        description:
+          da: Primær webbrowser
+          en: Primary web browser
+          et: Peamine veebibrauser
+          pl: Główna przeglądarka
+          ru: Основной веб-браузер
+          tok: ilo lukin nanpa wan
+          vi-Hani: 程閱䇼正
+          vi: Trình duyệt web chính
+          zh: 主用网页浏览器
+      - name: Brave
+        link: https://brave.com/
+        description:
+          da: Sekundær webbrowser
+          en: Secondary web browser
+          et: Teisene veebibrauser
+          pl: Przeglądarka zapasowa
+          ru: Запасной веб-браузер
+          tok: ilo lukin nanpa tu
+          vi-Hani: 程閱䇼恪
+          vi: Trình duyệt web phụ
+          zh: 备用网页浏览器
+      - name: Vivaldi
+        link: https://vivaldi.com/
+        description:
+          da: Arbejdswebbrowser
+          en: Work web browser
+          et: Töö veebibrauser
+          pl: Przeglądarka do pracy
+          ru: Рабочий веб-браузер
+          tok: ilo lukin pi pali
+          vi-Hani: Trình duyệt web cho công việc
+          vi: Trình duyệt web cho công việc
+          zh: 工作网页浏览器
+      - name: Bottles
+        link: https://github.com/bottlesdevs/Bottles
+        description:
+          da: Kører Windows-software på Linux
+          en: Running Windows software on Linux
+          et: Windowsi tarkvara käivitamine Linuxis
+          pl: Uruchamianie oprogramowania Windows na Linuksie
+          ru: Запуск ПО Windows на Linux
+          tok: ilo Windows lon Linux
+          vi-Hani: Chạy phần mềm Windows trên Linux
+          vi: Chạy phần mềm Windows trên Linux
+          zh: 在 Linux 上运行 Windows 软件
   - title: development
-    icon: code
     items:
       - name: Zed
         link: https://zed.dev/
@@ -104,11 +232,11 @@ categories:
       - name: Ptyxis
         link: https://gitlab.gnome.org/chergert/ptyxis
         description:
-          da: Terminalemulatorer
-          en: Terminal emulators
-          et: Terminalimulaatorid
-          pl: Emulatory terminala
-          ru: Эмуляторы терминала
+          da: Terminalemulator
+          en: Terminal emulator
+          et: Terminalimulaator
+          pl: Emulator terminala
+          ru: Эмулятор терминала
           tok: ilo Termina
           vi-Hani: Trình giả lập terminal
           vi: Trình giả lập terminal
@@ -186,7 +314,6 @@ categories:
           vi: Bảo vệ khỏi DDoS và cung cấp CDN
           zh: DDoS 防护和 CDN 服务
   - title: email
-    icon: mail
     items:
       - name: Aerion
         link: https://github.com/hkdb/aerion/
@@ -296,507 +423,7 @@ categories:
           vi-Hani: Bộ ứng dụng văn phòng
           vi: Bộ ứng dụng văn phòng
           zh: 办公套件
-  - title: gaming
-    icon: gamepad-2
-    items:
-      - name: Prism Launcher
-        link: https://prismlauncher.org/
-        description:
-          da: Minecraft-klient
-          en: Minecraft client and launcher
-          et: Minecrafti klient ja käivitaja
-          pl: Klient Minecraft
-          ru: Клиент Minecraft
-          tok: Minecraft client & launcher
-          vi-Hani: Ứng dụng chơi Minecraft Java
-          vi: Ứng dụng chơi Minecraft Java
-          zh: Minecraft 客户端
-      - name: Steam
-        link: https://store.steampowered.com/
-        description:
-          da: Spildistributionsplatform
-          en: Game distribution platform
-          et: Mängude levitamise platvorm
-          pl: Platforma dystrybucji gier
-          ru: Платформа дистрибуции игр
-          tok: poki musi
-          vi-Hani: Nền tảng phân phối trò chơi
-          vi: Nền tảng phân phối trò chơi
-          zh: 游戏分发平台
-      - name: Epic Games
-        link: https://www.epicgames.com/
-        description:
-          da: Spilbutik og launcher
-          en: Game store and launcher
-          et: Mängupood ja käivitaja
-          pl: Sklep i launcher gier
-          ru: Магазин и лаунчер игр
-          tok: esun musi & launcher
-          vi-Hani: Cửa hàng trò chơi
-          vi: Cửa hàng trò chơi
-          zh: 游戏商店
-      - name: itch.io
-        link: https://itch.io/
-        description:
-          da: Indie-spilmarkedsplads
-          en: Indie game marketplace
-          et: Indiemängude turg
-          pl: Rynek gier indie
-          ru: Рынок инди-игр
-          tok: esun musi indie
-          vi-Hani: Cửa hàng trò chơi indie
-          vi: Cửa hàng trò chơi indie
-          zh: 独立游戏商店
-      - name: Sunshine
-        link: https://github.com/LizardByte/Sunshine
-        description:
-          da: Spil-streaming vært
-          en: Game streaming host
-          et: Mängude voogesituse host
-          pl: Host strumieniowania gier
-          ru: Хост стриминга игр
-          tok: ilo pana musi
-          vi-Hani: Máy chủ stream trò chơi
-          vi: Máy chủ stream trò chơi
-          zh: 游戏串流主机
-      - name: Moonlight
-        link: https://github.com/moonlight-stream/moonlight-qt
-        description:
-          da: Spil-streaming klient
-          en: Game streaming client
-          et: Mängude voogesituse klient
-          pl: Klient strumieniowania gier
-          ru: Клиент стриминга игр
-          tok: ilo alasa musi
-          vi-Hani: Máy khách stream trò chơi
-          vi: Máy khách stream trò chơi
-          zh: 游戏串流客户端
-  - title: hardware
-    icon: laptop
-    items:
-      - name: 15.6" laptop
-        description:
-          da: Ryzen 5 5500U, 16GB RAM, 1TB SSD
-          en: Ryzen 5 5500U, 16GB RAM, 1TB SSD
-          et: Ryzen 5 5500U, 16GB RAM, 1TB SSD
-          pl: Ryzen 5 5500U, RAM 16GB, dysk 1TB SSD
-          ru: Ryzen 5 5500U, 16GB RAM, 1TB SSD
-          tok: Ryzen 5 5500U, 16GB RAM, 1TB SSD
-          vi-Hani: Ryzen 5 5500U, 16GB RAM, 1TB SSD
-          vi: Ryzen 5 5500U, 16GB RAM, 1TB SSD
-          zh: Ryzen 5 5500U, 16GB RAM, 1TB 固态硬盘
-      - name: 1TB passport
-        description:
-          da: Ekstern HDD til sikkerhedskopier
-          en: External HDD for backups
-          et: Väline kõvaketas varundamiseks
-          pl: Zewnętrzny dysk HDD do kopii zapasowych
-          ru: Внешний HDD для бэкапов
-          tok: ilo poki tawa awen
-          vi-Hani: Ổ cứng ngoài để sao lưu dữ liệu
-          vi: Ổ cứng ngoài để sao lưu dữ liệu
-          zh: 用于数据备份的外置硬盘
-      - name: Leaven K780 RGB
-        description:
-          da: Mekanisk tastatur med Røde Kontakter
-          en: Mechanical keyboard with Red Switch
-          et: Mehaaniline klaviatuur Punaste lülititega
-          pl: Klawiatura mechaniczna z czerwonymi switchami
-          ru: Механическая клавиатура с Red Switch
-          tok: ilo sitelen nena pi kiwen loje
-          vi-Hani: Bàn phím cơ với switch đỏ
-          vi: Bàn phím cơ với switch đỏ
-          zh: 红轴机械键盘
-      - name: Logi M650
-        link: https://www.logitech.com/en-us/products/mice/m650-signature-for-business.html
-        description:
-          da: Trådløs produktivitetsmus
-          en: Wireless productivity mouse
-          et: Juhtmevaba tööhiir
-          pl: Bezprzewodowa mysz do pracy
-          ru: Беспроводная мышь для работы
-          tok: ilo noka ala linja tawa pali
-          vi-Hani: Chuột làm việc không dây
-          vi: Chuột làm việc không dây
-          zh: 无线办公鼠标
-      - name: XPPen Deco 640
-        link: https://www.xp-pen.com/product/deco-640.html
-        description:
-          da: Tegnetablet
-          en: Drawing tablet
-          et: Joonistustahvel
-          pl: Tablet graficzny
-          ru: Графический планшет
-          tok: supa sitelen
-          vi-Hani: Bảng vẽ điện tử
-          vi: Bảng vẽ điện tử
-          zh: 绘画板
-      - name: Samsung Galaxy Buds2
-        link: https://www.samsung.com/us/app/mobile-audio/galaxy-buds2/
-        description:
-          da: Primære trådløse ørepropper
-          en: Primary wireless earbuds
-          et: Peamised juhtmevabad kõrvaklapid
-          pl: Główne bezprzewodowe słuchawki
-          ru: Основные беспроводные наушники
-          tok: ilo kute ala linja nanpa wan
-          vi-Hani: 𦖻𦖑空絏正
-          vi: Tai nghe không dây chính
-          zh: 主用无线耳机
-      - name: Soundcore R50i
-        link: https://versus.com/en/anker-soundcore-r50i
-        description:
-          da: Backup ørepropper
-          en: Backup earbuds
-          et: Varukõrvaklapid
-          pl: Słuchawki zapasowe
-          ru: Запасные наушники
-          tok: ilo kute awen
-          vi-Hani: 𦖻𦖑預防
-          vi: Tai nghe dự phòng
-          zh: 备用耳机
-      - name: JBL Quantum 610 Wireless
-        link: https://www.jbl.com/QUANTUM610WIRELESS.html
-        description:
-          da: Headset
-          en: Headset
-          et: Peakomplekt
-          pl: Zestaw słuchawkowy
-          ru: Гарнитура
-          tok: ilo kute
-          vi-Hani: 𦖻𦖑
-          vi: Tai nghe chụp tai
-          zh: 头戴式耳机
-  - title: mapping
-    icon: map
-    items:
-      - name: QGIS
-        link: https://qgis.org/
-        description:
-          da: Geografisk Informationssystem
-          en: Geographic Information System
-          et: Geograafiline infosüsteem
-          pl: System informacji geograficznej
-          ru: Географическая информационная система
-          tok: ilo sona ma
-          vi-Hani: Hệ thống thông tin địa lý
-          vi: Hệ thống thông tin địa lý
-          zh: 地理信息系统
-      - name: iD Editor
-        link: https://wiki.openstreetmap.org/wiki/ID
-        description:
-          da: Webbaseret OpenStreetMap-editor
-          en: Web-based OpenStreetMap editor
-          et: Veebipõhine OpenStreetMap redaktor
-          pl: Edytor OpenStreetMap online
-          ru: Веб-редактор OpenStreetMap
-          tok: ilo OpenStreetMap lon ilo lukin
-          vi-Hani: Trình sửa OpenStreetMap trên web
-          vi: Trình sửa OpenStreetMap trên web
-          zh: 网页版 OpenStreetMap 编辑器
-      - name: JOSM
-        link: https://josm.openstreetmap.de/
-        description:
-          da: Desktop OpenStreetMap-editor
-          en: Desktop OpenStreetMap editor
-          et: Töölaua OpenStreetMap redaktor
-          pl: Edytor OpenStreetMap na komputer
-          ru: Десктопный редактор OpenStreetMap
-          tok: ilo OpenStreetMap lon ilo suli
-          vi-Hani: Trình sửa OpenStreetMap trên máy tính
-          vi: Trình sửa OpenStreetMap trên máy tính
-          zh: 桌面版 OpenStreetMap 编辑器
-      - name: Vespucci
-        link: https://vespucci.io/
-        description:
-          da: Mobil OpenStreetMap-editor
-          en: Mobile OpenStreetMap editor
-          et: Mobiilne OpenStreetMap redaktor
-          pl: Edytor OpenStreetMap na telefon
-          ru: Мобильный редактор OpenStreetMap
-          tok: ilo OpenStreetMap lon ilo tawa
-          vi-Hani: Trình sửa OpenStreetMap trên điện thoại
-          vi: Trình sửa OpenStreetMap trên điện thoại
-          zh: 移动版 OpenStreetMap 编辑器
-      - name: StreetComplete
-        link: https://streetcomplete.app/
-        description:
-          da: Mobil OpenStreetMap-bidragyder
-          en: Mobile OpenStreetMap contributor
-          et: Mobiilne OpenStreetMap panustaja
-          pl: Mobilny kontrybutor OpenStreetMap
-          ru: Мобильный контрибьютор OpenStreetMap
-          tok: jan pana OpenStreetMap lon ilo tawa
-          vi-Hani: Đóng góp OpenStreetMap trên điện thoại
-          vi: Đóng góp OpenStreetMap trên điện thoại
-          zh: 移动版 OpenStreetMap 贡献
-      - name: Organic Maps
-        link: https://organicmaps.app/
-        description:
-          da: Offline navigation
-          en: Offline navigation
-          et: Võrguühenduseta navigeerimine
-          pl: Nawigacja offline
-          ru: Офлайн-навигация
-          tok: linja ma pi ala kon
-          vi-Hani: Bản đồ ngoại tuyến
-          vi: Bản đồ ngoại tuyến
-          zh: 离线导航
-      - name: Waze
-        link: https://www.waze.com/
-        description:
-          da: Kørenavigation
-          en: Driving navigation
-          et: Sõidunavigatsioon
-          pl: Nawigacja samochodowa
-          ru: Автомобильная навигация
-          tok: linja ma pi tawa tomo
-          vi-Hani: Bản đồ lái xe
-          vi: Bản đồ lái xe
-          zh: 驾驶导航
-      - name: Waze Map Editor
-        link: https://www.waze.com/en/user/editor/vanhv
-        description:
-          da: Fællesskabsbaseret navigation og korteditor
-          en: Community-based navigation and map editor
-          et: Kogukonnapõhine navigatsioon ja kaardiredaktor
-          pl: Nawigacja społecznościowa i edytor map
-          ru: Навигация и редактор карт на основе сообщества
-          tok: linja & sitelen ma pi kulupu
-          vi-Hani: Sửa bản đồ và điều hướng
-          vi: Sửa bản đồ và điều hướng
-          zh: 地图编辑和导航
-  - title: media
-    icon: music
-    items:
-      - name: YouTube Music
-        link: https://music.youtube.com/
-        description:
-          da: Musikstreamingtjeneste
-          en: Music streaming service
-          et: Muusika voogedastusteenus
-          pl: Serwis streamingowy muzyki
-          ru: Сервис потоковой передачи музыки
-          tok: ilo kalama musi
-          vi-Hani: Dịch vụ phát nhạc trực tuyến
-          vi: Dịch vụ phát nhạc trực tuyến
-          zh: 在线音乐流媒体服务
-      - name: YouTube
-        link: https://www.youtube.com/
-        description:
-          da: Videostreamingplatform
-          en: Video streaming platform
-          et: Video voogedastusplatvorm
-          pl: Platforma streamingowa wideo
-          ru: Платформа потокового видео
-          tok: ilo tawa sitelen tawa
-          vi-Hani: Nền tảng phát video trực tuyến
-          vi: Nền tảng phát video trực tuyến
-          zh: 在线视频流媒体平台
-      - name: GNOME Podcasts
-        link: https://apps.gnome.org/Podcasts/
-        description:
-          da: Desktop podcastklient
-          en: Desktop podcast client
-          et: Töölaua taskuhäälinguklient
-          pl: Klient podcastów na komputer
-          ru: Десктопный подкаст-клиент
-          tok: ilo kute podcast lon ilo suli
-          vi-Hani: Ứng dụng podcast trên máy tính
-          vi: Ứng dụng podcast trên máy tính
-          zh: 桌面播客客户端
-      - name: AntennaPod
-        link: https://antennapod.org/
-        description:
-          da: Mobil podcastklient
-          en: Mobile podcast client
-          et: Mobiilne taskuhäälinguklient
-          pl: Mobilny klient podcastów
-          ru: Мобильный подкаст-клиент
-          tok: ilo kute podcast lon ilo tawa
-          vi-Hani: Ứng dụng podcast trên điện thoại
-          vi: Ứng dụng podcast trên điện thoại
-          zh: 移动播客客户端
-      - name: Unspeakable Platform 1
-        description: Click 5 times to reveal
-      - name: Unspeakable Platform 2
-        description: Click 5 times to reveal
-  - title: mobile_tools
-    icon: settings
-    items:
-      - name: LGUP
-        link: https://xdaforums.com/t/lgup-1-16-3-patched-setup-installer-w-lgmobile-drivers-and-common_dll.4304181/
-        description:
-          da: LG firmware-flashværktøj
-          en: LG firmware flashing tool
-          et: LG püsivara vilkumise tööriist
-          pl: Narzędzie do flashowania LG
-          ru: Инструмент для прошивки LG
-          tok: ilo pana firmware LG
-          vi-Hani: Công cụ cài firmware LG
-          vi: Công cụ cài firmware LG
-          zh: LG 固件刷写工具
-      - name: QFIL
-        link: https://qfiltool.com/
-        description:
-          da: Qualcomm Flash Image Loader
-          en: Qualcomm Flash Image Loader
-          et: Qualcomm Flash Image Loader
-          pl: Qualcomm Flash Image Loader
-          ru: Qualcomm Flash Image Loader
-          tok: Qualcomm Flash Image Loader
-          vi-Hani: Công cụ cài firmware Qualcomm
-          vi: Công cụ cài firmware Qualcomm
-          zh: 高通固件刷写工具
-      - name: Odin
-        link: https://xdaforums.com/t/patched-odin-3-13-1.3762572/
-        description:
-          da: Samsung firmware-flashværktøj
-          en: Samsung firmware flashing tool
-          et: Samsungi püsivara vilkumise tööriist
-          pl: Narzędzie do flashowania Samsung
-          ru: Инструмент для прошивки Samsung
-          tok: ilo pana firmware Samsung
-          vi-Hani: Công cụ cài firmware Samsung
-          vi: Công cụ cài firmware Samsung
-          zh: 三星固件刷写工具
-      - name: SamFW
-        link: https://samfw.com/
-        description:
-          da: Samsung firmware-downloadside
-          en: Samsung firmware download site
-          et: Samsungi püsivara allalaadimissait
-          pl: Strona pobierania firmware Samsung
-          ru: Сайт для загрузки прошивок Samsung
-          tok: lipu tawa firmware Samsung
-          vi-Hani: Trang tải firmware Samsung
-          vi: Trang tải firmware Samsung
-          zh: 三星固件下载网站
-      - name: 3uTools
-        link: https://www.3u.com/
-        description:
-          da: iOS-enhedsstyring
-          en: iOS device management
-          et: iOS seadme haldus
-          pl: Zarządzanie urządzeniami iOS
-          ru: Управление устройствами iOS
-          tok: lawa ilo iOS
-          vi-Hani: Quản lý thiết bị iOS
-          vi: Quản lý thiết bị iOS
-          zh: iOS 设备管理
-  - title: mobile
-    icon: smartphone
-    items:
-      - name: Samsung Galaxy S Ultra
-        description:
-          da: Primær telefon
-          en: Main phone
-          et: Peamine telefon
-          pl: Telefon główny
-          ru: Основной телефон
-          tok: ilo tawa nanpa wan
-          vi-Hani: 電話正
-          vi: Điện thoại chính
-          zh: 主用手机
-      - name: LG ThinQ 5G
-        description:
-          da: Sekundær telefon
-          en: Secondary phone
-          et: Teine telefon töö jaoks
-          pl: Telefon zapasowy
-          ru: Запасной телефон
-          tok: ilo tawa nanpa tu
-          vi-Hani: 電話工役
-          vi: Điện thoại phụ
-          zh: 备用手机
-      - name: Samsung Galaxy Watch
-        description:
-          da: Smartwatch der kører Wear OS
-          en: Smartwatch running Wear OS
-          et: Wear OS-il töötav nutikell
-          pl: Smartwatch z Wear OS
-          ru: Умные часы на Wear OS
-          tok: ilo tenpo lon palisa kepeken Wear OS
-          vi-Hani: 銅壺聰明𧺄 Wear OS
-          vi: Đồng hồ thông minh chạy Wear OS
-          zh: 运行 Wear OS 的智能手表
-  - title: os
-    icon: globe
-    items:
-      - name: Fedora Linux
-        link: https://fedoraproject.org/
-        description:
-          da: Primært desktop OS
-          en: Primary desktop OS
-          et: Peamine töölaua OS
-          pl: Główny system operacyjny
-          ru: Основная десктопная ОС
-          tok: ilo lawa suli nanpa wan
-          vi-Hani: Hệ điều hành máy tính chính
-          vi: Hệ điều hành máy tính chính
-          zh: 主用桌面操作系统
-      - name: LineageOS
-        link: https://www.lineageos.org/
-        description:
-          da: Mobil OS
-          en: Mobile OS
-          et: Mobiilne OS
-          pl: Mobilny system operacyjny
-          ru: Мобильная ОС
-          tok: ilo lawa tawa
-          vi-Hani: Hệ điều hành điện thoại
-          vi: Hệ điều hành điện thoại
-          zh: 移动操作系统
-      - name: Firefox
-        link: https://www.mozilla.org/firefox/
-        description:
-          da: Primær webbrowser
-          en: Primary web browser
-          et: Peamine veebibrauser
-          pl: Główna przeglądarka
-          ru: Основной веб-браузер
-          tok: ilo lukin nanpa wan
-          vi-Hani: 程閱䇼正
-          vi: Trình duyệt web chính
-          zh: 主用网页浏览器
-      - name: Brave
-        link: https://brave.com/
-        description:
-          da: Sekundær webbrowser
-          en: Secondary web browser
-          et: Teisene veebibrauser
-          pl: Przeglądarka zapasowa
-          ru: Запасной веб-браузер
-          tok: ilo lukin nanpa tu
-          vi-Hani: 程閱䇼恪
-          vi: Trình duyệt web phụ
-          zh: 备用网页浏览器
-      - name: Vivaldi
-        link: https://vivaldi.com/
-        description:
-          da: Arbejdswebbrowser
-          en: Work web browser
-          et: Töö veebibrauser
-          pl: Przeglądarka do pracy
-          ru: Рабочий веб-браузер
-          tok: ilo lukin pi pali
-          vi-Hani: Trình duyệt web cho công việc
-          vi: Trình duyệt web cho công việc
-          zh: 工作网页浏览器
-      - name: Bottles
-        link: https://github.com/bottlesdevs/Bottles
-        description:
-          da: Kører Windows-software på Linux
-          en: Running Windows software on Linux
-          et: Windowsi tarkvara käivitamine Linuxis
-          pl: Uruchamianie oprogramowania Windows na Linuksie
-          ru: Запуск ПО Windows на Linux
-          tok: ilo Windows lon Linux
-          vi-Hani: Chạy phần mềm Windows trên Linux
-          vi: Chạy phần mềm Windows trên Linux
-          zh: 在 Linux 上运行 Windows 软件
   - title: privacy
-    icon: shield
     items:
       - name: Mullvad
         link: https://mullvad.net/
@@ -906,8 +533,219 @@ categories:
           vi-Hani: VPN kết nối mạng lưới thiết bị
           vi: VPN kết nối mạng lưới thiết bị
           zh: 连接设备网络的 VPN
+  - title: mobile_tools
+    items:
+      - name: LGUP
+        link: https://xdaforums.com/t/lgup-1-16-3-patched-setup-installer-w-lgmobile-drivers-and-common_dll.4304181/
+        description:
+          da: LG firmware-flashværktøj
+          en: LG firmware flashing tool
+          et: LG püsivara vilkumise tööriist
+          pl: Narzędzie do flashowania LG
+          ru: Инструмент для прошивки LG
+          tok: ilo pana firmware LG
+          vi-Hani: Công cụ cài firmware LG
+          vi: Công cụ cài firmware LG
+          zh: LG 固件刷写工具
+      - name: QFIL
+        link: https://qfiltool.com/
+        description:
+          da: Qualcomm Flash Image Loader
+          en: Qualcomm Flash Image Loader
+          et: Qualcomm Flash Image Loader
+          pl: Qualcomm Flash Image Loader
+          ru: Qualcomm Flash Image Loader
+          tok: Qualcomm Flash Image Loader
+          vi-Hani: Công cụ cài firmware Qualcomm
+          vi: Công cụ cài firmware Qualcomm
+          zh: 高通固件刷写工具
+      - name: Odin
+        link: https://xdaforums.com/t/patched-odin-3-13-1.3762572/
+        description:
+          da: Samsung firmware-flashværktøj
+          en: Samsung firmware flashing tool
+          et: Samsungi püsivara vilkumise tööriist
+          pl: Narzędzie do flashowania Samsung
+          ru: Инструмент для прошивки Samsung
+          tok: ilo pana firmware Samsung
+          vi-Hani: Công cụ cài firmware Samsung
+          vi: Công cụ cài firmware Samsung
+          zh: 三星固件刷写工具
+      - name: SamFW
+        link: https://samfw.com/
+        description:
+          da: Samsung firmware-downloadside
+          en: Samsung firmware download site
+          et: Samsungi püsivara allalaadimissait
+          pl: Strona pobierania firmware Samsung
+          ru: Сайт для загрузки прошивок Samsung
+          tok: lipu tawa firmware Samsung
+          vi-Hani: Trang tải firmware Samsung
+          vi: Trang tải firmware Samsung
+          zh: 三星固件下载网站
+      - name: 3uTools
+        link: https://www.3u.com/
+        description:
+          da: iOS-enhedsstyring
+          en: iOS device management
+          et: iOS seadme haldus
+          pl: Zarządzanie urządzeniami iOS
+          ru: Управление устройствами iOS
+          tok: lawa ilo iOS
+          vi-Hani: Quản lý thiết bị iOS
+          vi: Quản lý thiết bị iOS
+          zh: iOS 设备管理
+  - title: media
+    items:
+      - name: YouTube Music
+        link: https://music.youtube.com/
+        description:
+          da: Musikstreamingtjeneste
+          en: Music streaming service
+          et: Muusika voogedastusteenus
+          pl: Serwis streamingowy muzyki
+          ru: Сервис потоковой передачи музыки
+          tok: ilo kalama musi
+          vi-Hani: Dịch vụ phát nhạc trực tuyến
+          vi: Dịch vụ phát nhạc trực tuyến
+          zh: 在线音乐流媒体服务
+      - name: YouTube
+        link: https://www.youtube.com/
+        description:
+          da: Videostreamingplatform
+          en: Video streaming platform
+          et: Video voogedastusplatvorm
+          pl: Platforma streamingowa wideo
+          ru: Платформа потокового видео
+          tok: ilo tawa sitelen tawa
+          vi-Hani: Nền tảng phát video trực tuyến
+          vi: Nền tảng phát video trực tuyến
+          zh: 在线视频流媒体平台
+      - name: GNOME Podcasts
+        link: https://apps.gnome.org/Podcasts/
+        description:
+          da: Desktop podcastklient
+          en: Desktop podcast client
+          et: Töölaua taskuhäälinguklient
+          pl: Klient podcastów na komputer
+          ru: Десктопный подкаст-клиент
+          tok: ilo kute podcast lon ilo suli
+          vi-Hani: Ứng dụng podcast trên máy tính
+          vi: Ứng dụng podcast trên máy tính
+          zh: 桌面播客客户端
+      - name: AntennaPod
+        link: https://antennapod.org/
+        description:
+          da: Mobil podcastklient
+          en: Mobile podcast client
+          et: Mobiilne taskuhäälinguklient
+          pl: Mobilny klient podcastów
+          ru: Мобильный подкаст-клиент
+          tok: ilo kute podcast lon ilo tawa
+          vi-Hani: Ứng dụng podcast trên điện thoại
+          vi: Ứng dụng podcast trên điện thoại
+          zh: 移动播客客户端
+      - name: ReVanced
+        link: https://revanced.app/
+        hidden: true
+        description:
+          da: En patcher til YouTube, der fjerner reklamer og tilføjer funktioner
+          en: A patcher for YouTube that removes ads and adds features
+          et: YouTube'i paikaja, mis eemaldab reklaamid ja lisab funktsioone
+          pl: Patcher do YouTube'a, który usuwa reklamy i dodaje funkcje
+          ru: Патчер для YouTube, убирающий рекламу и добавляющий функции
+          tok: ilo ante pi ilo YouTube tawa weka e sitelen mani
+          vi-Hani: Công cụ vá YouTube giúp chặn quảng cáo và thêm tính năng
+          vi: Công cụ vá YouTube giúp chặn quảng cáo và thêm tính năng
+          zh: 去广告并增强功能的 YouTube 补丁工具
+      - name: Stremio
+        link: https://www.stremio.com/
+        hidden: true
+        description:
+          da: Et mediecenter til streaming af film og serier
+          en: A media centre for streaming movies and TV shows
+          et: Meediakeskus filmide ja sarjade voogedastamiseks
+          pl: Centrum multimedialne do streamingu filmów i seriali
+          ru: Медиацентр для стриминга фильмов и сериалов
+          tok: ilo lukin pi sitelen tawa mute
+          vi-Hani: Ứng dụng xem phim và chương trình truyền hình trực tuyến
+          vi: Ứng dụng xem phim và chương trình truyền hình trực tuyến
+          zh: 用于流式观看电影和剧集的媒体中心
+  - title: design
+    items:
+      - name: Inkscape
+        link: https://inkscape.org/
+        description:
+          da: Vektorgrafikeditor
+          en: Vector graphics editor
+          et: Vektorgraafika redaktor
+          pl: Edytor grafiki wektorowej
+          ru: Редактор векторной графики
+          tok: ilo sitelen linja
+          vi-Hani: Trình vẽ đồ họa vector
+          vi: Trình vẽ đồ họa vector
+          zh: 矢量图形编辑器
+      - name: Figma
+        link: https://www.figma.com/
+        description:
+          da: UI/UX-designværktøj
+          en: UI/UX design tool
+          et: UI/UX disaini tööriist
+          pl: Narzędzie do projektowania UI/UX
+          ru: Инструмент для UI/UX дизайна
+          tok: ilo sitelen UI/UX
+          vi-Hani: Công cụ thiết kế UI/UX
+          vi: Công cụ thiết kế UI/UX
+          zh: UI/UX 设计工具
+      - name: Canva
+        link: https://www.canva.com/
+        description:
+          da: Grafisk designplatform
+          en: Graphic design platform
+          et: Graafilise disaini platvorm
+          pl: Platforma do projektowania graficznego
+          ru: Платформа для графического дизайна
+          tok: lipu sitelen pi kulupu
+          vi-Hani: Thiết kế đồ họa cho nhóm
+          vi: Thiết kế đồ họa cho nhóm
+          zh: 团队图形设计
+      - name: Krita
+        link: https://krita.org/
+        description:
+          da: Digital maling (desktop)
+          en: Digital painting (desktop)
+          et: Digitaalne maalimine (töölaud)
+          pl: Cyfrowe malowanie (PC)
+          ru: Цифровое рисование (десктоп)
+          tok: sitelen lon ilo suli
+          vi-Hani: Vẽ vời trên máy tính
+          vi: Vẽ vời trên máy tính
+          zh: 数字绘画（电脑）
+      - name: ibisPaint X
+        link: https://ibispaint.com/
+        description:
+          da: Digital maling (mobil)
+          en: Digital painting (mobile)
+          et: Digitaalne maalimine (mobiil)
+          pl: Cyfrowe malowanie (mobilne)
+          ru: Цифровое рисование (мобильное)
+          tok: sitelen lon ilo tawa
+          vi-Hani: Vẽ vời trên điện thoại
+          vi: Vẽ vời trên điện thoại
+          zh: 数字绘画（手机）
+      - name: GIMP
+        link: https://www.gimp.org/
+        description:
+          da: Open source-fotoredigeringsprogram
+          en: Open-source photo editor
+          et: Avatud lähtekoodiga fototöötleja
+          pl: Edytor zdjęć open source
+          ru: Фоторедактор с открытым исходным кодом
+          tok: ilo ante sitelen open source
+          vi-Hani: Trình sửa ảnh mã nguồn mở
+          vi: Trình sửa ảnh mã nguồn mở
+          zh: 开源照片编辑器
   - title: video
-    icon: video
     items:
       - name: DaVinci Resolve
         link: https://www.blackmagicdesign.com/products/davinciresolve/
@@ -946,7 +784,7 @@ categories:
           vi: Trình sửa video
           zh: 视频编辑器
       - name: Aegisub
-        link: http://www.aegisub.org/
+        link: https://aegisub.org/
         description:
           da: Underteksteditor
           en: Subtitle editor
@@ -981,12 +819,175 @@ categories:
           vi-Hani: Trình sửa âm thanh
           vi: Trình sửa âm thanh
           zh: 音频编辑器
-hidden:
-  revanced:
-    name: ReVanced
-    description: A patcher for YouTube that removes ads and adds features
-    link: https://revanced.app/
-  stremio:
-    name: Stremio
-    description: A media center for streaming movies and TV shows
-    link: https://www.stremio.com/
+  - title: mapping
+    items:
+      - name: QGIS
+        link: https://qgis.org/
+        description:
+          da: Geografisk Informationssystem
+          en: Geographic Information System
+          et: Geograafiline infosüsteem
+          pl: System informacji geograficznej
+          ru: Географическая информационная система
+          tok: ilo sona ma
+          vi-Hani: Hệ thống thông tin địa lý
+          vi: Hệ thống thông tin địa lý
+          zh: 地理信息系统
+      - name: iD Editor
+        link: https://wiki.openstreetmap.org/wiki/ID
+        description:
+          da: Webbaseret OpenStreetMap-editor
+          en: Web-based OpenStreetMap editor
+          et: Veebipõhine OpenStreetMap redaktor
+          pl: Edytor OpenStreetMap online
+          ru: Веб-редактор OpenStreetMap
+          tok: ilo OpenStreetMap lon ilo lukin
+          vi-Hani: Trình sửa OpenStreetMap trên web
+          vi: Trình sửa OpenStreetMap trên web
+          zh: 网页版 OpenStreetMap 编辑器
+      - name: JOSM
+        link: https://josm.openstreetmap.de/
+        description:
+          da: Desktop OpenStreetMap-editor
+          en: Desktop OpenStreetMap editor
+          et: Töölaua OpenStreetMap redaktor
+          pl: Edytor OpenStreetMap na komputer
+          ru: Десктопный редактор OpenStreetMap
+          tok: ilo OpenStreetMap lon ilo suli
+          vi-Hani: Trình sửa OpenStreetMap trên máy tính
+          vi: Trình sửa OpenStreetMap trên máy tính
+          zh: 桌面版 OpenStreetMap 编辑器
+      - name: Vespucci
+        link: https://vespucci.io/
+        description:
+          da: Mobil OpenStreetMap-editor
+          en: Mobile OpenStreetMap editor
+          et: Mobiilne OpenStreetMap redaktor
+          pl: Edytor OpenStreetMap na telefon
+          ru: Мобильный редактор OpenStreetMap
+          tok: ilo OpenStreetMap lon ilo tawa
+          vi-Hani: Trình sửa OpenStreetMap trên điện thoại
+          vi: Trình sửa OpenStreetMap trên điện thoại
+          zh: 移动版 OpenStreetMap 编辑器
+      - name: StreetComplete
+        link: https://streetcomplete.app/
+        description:
+          da: Mobil OpenStreetMap-bidragyder
+          en: Mobile OpenStreetMap contributor
+          et: Mobiilne OpenStreetMap panustaja
+          pl: Mobilny kontrybutor OpenStreetMap
+          ru: Мобильный контрибьютор OpenStreetMap
+          tok: jan pana OpenStreetMap lon ilo tawa
+          vi-Hani: Đóng góp OpenStreetMap trên điện thoại
+          vi: Đóng góp OpenStreetMap trên điện thoại
+          zh: 移动版 OpenStreetMap 贡献
+      - name: Organic Maps
+        link: https://organicmaps.app/
+        description:
+          da: Offline navigation
+          en: Offline navigation
+          et: Võrguühenduseta navigeerimine
+          pl: Nawigacja offline
+          ru: Офлайн-навигация
+          tok: linja ma pi ala kon
+          vi-Hani: Bản đồ ngoại tuyến
+          vi: Bản đồ ngoại tuyến
+          zh: 离线导航
+      - name: Waze
+        link: https://www.waze.com/
+        description:
+          da: Kørenavigation
+          en: Driving navigation
+          et: Sõidunavigatsioon
+          pl: Nawigacja samochodowa
+          ru: Автомобильная навигация
+          tok: linja ma pi tawa tomo
+          vi-Hani: Bản đồ lái xe
+          vi: Bản đồ lái xe
+          zh: 驾驶导航
+      - name: Waze Map Editor
+        link: https://www.waze.com/en/user/editor/vanhv
+        description:
+          da: Fællesskabsbaseret navigation og korteditor
+          en: Community-based navigation and map editor
+          et: Kogukonnapõhine navigatsioon ja kaardiredaktor
+          pl: Nawigacja społecznościowa i edytor map
+          ru: Навигация и редактор карт на основе сообщества
+          tok: linja & sitelen ma pi kulupu
+          vi-Hani: Sửa bản đồ và điều hướng
+          vi: Sửa bản đồ và điều hướng
+          zh: 地图编辑和导航
+  - title: gaming
+    items:
+      - name: Prism Launcher
+        link: https://prismlauncher.org/
+        description:
+          da: Minecraft-klient
+          en: Minecraft client and launcher
+          et: Minecrafti klient ja käivitaja
+          pl: Klient Minecraft
+          ru: Клиент Minecraft
+          tok: Minecraft client & launcher
+          vi-Hani: Ứng dụng chơi Minecraft Java
+          vi: Ứng dụng chơi Minecraft Java
+          zh: Minecraft 客户端
+      - name: Steam
+        link: https://store.steampowered.com/
+        description:
+          da: Spildistributionsplatform
+          en: Game distribution platform
+          et: Mängude levitamise platvorm
+          pl: Platforma dystrybucji gier
+          ru: Платформа дистрибуции игр
+          tok: poki musi
+          vi-Hani: Nền tảng phân phối trò chơi
+          vi: Nền tảng phân phối trò chơi
+          zh: 游戏分发平台
+      - name: Epic Games
+        link: https://www.epicgames.com/
+        description:
+          da: Spilbutik og launcher
+          en: Game store and launcher
+          et: Mängupood ja käivitaja
+          pl: Sklep i launcher gier
+          ru: Магазин и лаунчер игр
+          tok: esun musi & launcher
+          vi-Hani: Cửa hàng trò chơi
+          vi: Cửa hàng trò chơi
+          zh: 游戏商店
+      - name: itch.io
+        link: https://itch.io/
+        description:
+          da: Indie-spilmarkedsplads
+          en: Indie game marketplace
+          et: Indiemängude turg
+          pl: Rynek gier indie
+          ru: Рынок инди-игр
+          tok: esun musi indie
+          vi-Hani: Cửa hàng trò chơi indie
+          vi: Cửa hàng trò chơi indie
+          zh: 独立游戏商店
+      - name: Sunshine
+        link: https://github.com/LizardByte/Sunshine
+        description:
+          da: Spil-streaming vært
+          en: Game streaming host
+          et: Mängude voogesituse host
+          pl: Host strumieniowania gier
+          ru: Хост стриминга игр
+          tok: ilo pana musi
+          vi-Hani: Máy chủ stream trò chơi
+          vi: Máy chủ stream trò chơi
+          zh: 游戏串流主机
+      - name: Moonlight
+        link: https://github.com/moonlight-stream/moonlight-qt
+        description:
+          da: Spil-streaming klient
+          en: Game streaming client
+          et: Mängude voogesituse klient
+          pl: Klient strumieniowania gier
+          ru: Клиент стриминга игр
+          tok: ilo alasa musi
+          vi-Hani: Máy khách stream trò chơi
+          vi: Máy khách stream trò chơi
+          zh: 游戏串流客户端

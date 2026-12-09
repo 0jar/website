@@ -316,8 +316,7 @@
   },
   "uses": {
     "title": "工具",
-    "description": "我平时真的在用的东西。也挂在了",
-    "websiteDescription": "大家会在那里晒自己的日常工具。",
+    "description": "我平时真的在用的东西。",
     "categories": {
       "hardware": "硬件设备",
       "mobile": "移动设备",
@@ -335,8 +334,14 @@
     "hidden": {
       "clickToReveal": "点击 5 次显示",
       "clicksLeft": "(还需点击 {{clicks}} 次才能显示)",
-      "platformPrefix": "隐藏平台"
-    }
+      "platformPrefix": "隐藏平台",
+      "clickLeft": "(还需点击 1 次才能显示)"
+    },
+    "listedBefore": "也挂在了 ",
+    "listedAfter": "，大家会在那里晒自己的日常工具。",
+    "searchPlaceholder": "搜索工具、硬件或应用...",
+    "noResults": "没有找到匹配的项目。",
+    "jumpLabel": "跳转到分类"
   },
   "contact": {
     "title": "联系",

@@ -41,28 +41,30 @@ const { categories: usesCategories } = await getSingle("uses");
               <font size="2">Description</font>
             </th>
           </tr>
-          {category.items.map((item) => (
-            <tr>
-              <td valign="top">
-                <font size="2">
-                  <b>{item.name}</b>
-                </font>
-              </td>
-              <td>
-                <font size="2">
-                  {typeof item.description === "string" ? item.description : item.description ? pickLocalized(item.description) : ""}
-                  {item.link && (
-                    <>
-                      {" "}
-                      <a href={item.link} aria-label={`Link to ${item.name}`}>
-                        [Link]
-                      </a>
-                    </>
-                  )}
-                </font>
-              </td>
-            </tr>
-          ))}
+          {category.items
+            .filter((item) => !item.hidden)
+            .map((item) => (
+              <tr>
+                <td valign="top">
+                  <font size="2">
+                    <b>{item.name}</b>
+                  </font>
+                </td>
+                <td>
+                  <font size="2">
+                    {typeof item.description === "string" ? item.description : item.description ? pickLocalized(item.description) : ""}
+                    {item.link && (
+                      <>
+                        {" "}
+                        <a href={item.link} aria-label={`Link to ${item.name}`}>
+                          [Link]
+                        </a>
+                      </>
+                    )}
+                  </font>
+                </td>
+              </tr>
+            ))}
         </table>
       </>
     ))

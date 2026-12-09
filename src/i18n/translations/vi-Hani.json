@@ -193,8 +193,7 @@
   },
   "uses": {
     "title": "工具",
-    "description": "Mấy thứ mình dùng hàng ngày. Cũng có mặt trên",
-    "websiteDescription": "ở đó mọi người khoe đồ nghề của họ.",
+    "description": "Mấy thứ mình dùng hàng ngày.",
     "categories": {
       "hardware": "設備",
       "mobile": "移動",
@@ -208,6 +207,17 @@
       "design": "設計吧𦘧",
       "video": "韋堤烏吧音聲",
       "media": "各役務方便"
+    },
+    "listedBefore": "Cũng có mặt trên ",
+    "listedAfter": ", nơi mọi người khoe đồ nghề của họ.",
+    "searchPlaceholder": "Tìm công cụ, thiết bị hoặc ứng dụng...",
+    "noResults": "Không có mục nào khớp với tìm kiếm đó.",
+    "jumpLabel": "Chuyển nhanh tới mục",
+    "hidden": {
+      "clickToReveal": "Nhấn 5 lần để hiện",
+      "clicksLeft": "(còn {{clicks}} lần nhấn nữa để hiện)",
+      "clickLeft": "(còn 1 lần nhấn nữa để hiện)",
+      "platformPrefix": "Nền tảng ẩn"
     }
   },
   "contact": {

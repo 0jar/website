@@ -186,11 +186,16 @@ export const collections = {
       categories: z.array(
         z.object({
           title: z.string(),
-          icon: z.string(),
-          items: z.array(z.object({ name: z.string(), description: z.union([z.string(), i18nContent]).optional(), link: z.string().optional() })),
+          items: z.array(
+            z.object({
+              name: z.string(),
+              description: z.union([z.string(), i18nContent]).optional(),
+              link: z.url({ protocol: /^https?$/ }).optional(),
+              hidden: z.boolean().optional(),
+            }),
+          ),
         }),
       ),
-      hidden: z.record(z.string(), z.object({ name: z.string(), description: z.string(), link: z.string() })),
     }),
   }),
 

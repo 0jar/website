@@ -317,8 +317,7 @@
   },
   "uses": {
     "title": "Uses",
-    "description": "Stuff I use day to day. Also listed on",
-    "websiteDescription": "people post their setups there.",
+    "description": "Stuff I use day to day.",
     "categories": {
       "hardware": "Hardware",
       "mobile": "Mobile",
@@ -336,8 +335,14 @@
     "hidden": {
       "clickToReveal": "Click 5 times to reveal",
       "clicksLeft": "({{clicks}} clicks to reveal)",
-      "platformPrefix": "Hidden platform"
-    }
+      "platformPrefix": "Hidden platform",
+      "clickLeft": "(1 click to reveal)"
+    },
+    "listedBefore": "Also listed on ",
+    "listedAfter": ", where people post their setups.",
+    "searchPlaceholder": "Search tools, hardware or apps...",
+    "noResults": "Nothing matches that search.",
+    "jumpLabel": "Jump to category"
   },
   "contact": {
     "title": "Contact",

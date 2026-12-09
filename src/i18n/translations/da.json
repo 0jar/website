@@ -316,8 +316,7 @@
   },
   "uses": {
     "title": "Bruger",
-    "description": "Ting jeg faktisk bruger i hverdagen. Også listet på",
-    "websiteDescription": "hvor folk deler deres setups.",
+    "description": "Ting jeg faktisk bruger i hverdagen.",
     "categories": {
       "hardware": "Hardware",
       "mobile": "Mobil",
@@ -335,8 +334,14 @@
     "hidden": {
       "clickToReveal": "Klik 5 gange for at afsløre",
       "clicksLeft": "({{clicks}} klik mere for at afsløre)",
-      "platformPrefix": "Skjult platform"
-    }
+      "platformPrefix": "Skjult platform",
+      "clickLeft": "(1 klik mere for at afsløre)"
+    },
+    "listedBefore": "Også listet på ",
+    "listedAfter": ", hvor folk deler deres setups.",
+    "searchPlaceholder": "Søg efter værktøjer, hardware eller apps...",
+    "noResults": "Intet matcher den søgning.",
+    "jumpLabel": "Gå til kategori"
   },
   "contact": {
     "title": "Kontakt",
