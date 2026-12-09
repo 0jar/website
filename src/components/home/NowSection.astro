@@ -15,7 +15,10 @@ const lang = Astro.locals.lang;
         <T key="home.latestNow" />
       </a>
     </h2>
-    <a href={localePath(lang, "/now/")} class="group inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary transition-colors">
+    <a
+      href={localePath(lang, "/now/")}
+      class="group inline-flex items-center gap-1 text-sm sm:text-base text-muted-foreground hover:text-primary transition-colors"
+    >
       <T key="nav.now" />
       <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
     </a>

@@ -37,7 +37,7 @@ const initial = cats[Math.floor(Math.random() * cats.length)];
           data-image
         />
         <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 pt-8 text-center" aria-live="polite">
-          <p class="text-white text-sm font-medium" data-caption>{initial.caption}</p>
+          <p class="text-white text-sm sm:text-base font-medium" data-caption>{initial.caption}</p>
           <p class:list={["text-white/80 text-xs mt-1", !initial.url && "hidden"]} data-attr>
             <a href={initial.url || "#"} target="_blank" rel="noopener noreferrer" class="hover:text-white underline"> Image source </a>
           </p>

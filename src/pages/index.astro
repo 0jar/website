@@ -8,6 +8,7 @@ import { getData } from "@/lib/data";
 import MoodCat from "@/components/home/MoodCat.astro";
 import NowSection from "@/components/home/NowSection.astro";
 import RecentPosts from "@/components/home/RecentPosts.astro";
+import { t } from "@/i18n";
 import { localePath } from "@/i18n/routing";
 
 const activeWebringItems = (await getData("webrings")).filter((w) => w.status === "active");
@@ -15,7 +16,7 @@ const friendSites = (await getData("badges")).filter((badge) => badge.category =
 const lang = Astro.locals.lang;
 const resolvedSiteName = getSiteName(lang);
 const btn =
-  "w-full sm:w-auto inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm font-medium transition-all h-10 px-6 active:translate-y-[2px]";
+  "w-full sm:w-auto inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm sm:text-base font-medium transition-all h-10 px-6 active:translate-y-[2px]";
 const btnOutline =
   "border border-input shadow-[0_2px_0_0_hsl(var(--border))] active:shadow-none hover:border-primary/60 hover:bg-accent hover:text-accent-foreground";
 ---
@@ -45,10 +46,21 @@ const btnOutline =
         </div>
       </header>
 
-      <div class="grid grid-cols-1 sm:grid-cols-[1.75fr_1fr_1.75fr] gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-[60fr_40fr] gap-4">
         <Card as="section" padding="sm" hover={false} class="text-center flex flex-col justify-center" aria-labelledby="status-cafe-heading">
-          <T key="home.currentStatus" tag="h2" id="status-cafe-heading" class="text-base font-semibold mb-2" />
-          <div id="statuscafe" class="text-sm">
+          <div class="flex items-center justify-center gap-2 mb-2 flex-wrap">
+            <T key="home.currentStatus" tag="h2" id="status-cafe-heading" class="text-base sm:text-lg font-semibold" />
+            <a href={services.iMood.profileUrl} target="_blank" rel="noopener noreferrer">
+              <img
+                src={services.iMood.widgetUrl}
+                alt={t(lang, "home.currentMood")}
+                class="inline-block pixelated h-[22px] w-auto"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+          </div>
+          <div id="statuscafe">
             <a id="status-author" href={services.statusCafe.profileUrl} target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">
               @{author.statusCafeUsername}
             </a>
@@ -57,23 +69,16 @@ const btnOutline =
           </div>
         </Card>
 
-        <Card as="section" padding="sm" hover={false} class="text-center flex flex-col items-center justify-center" aria-labelledby="current-mood-heading">
-          <T key="home.currentMood" tag="h2" id="current-mood-heading" class="text-base font-semibold mb-2" />
-          <a href={services.iMood.profileUrl} target="_blank" rel="noopener noreferrer">
-            <img src={services.iMood.widgetUrl} alt="Current mood" class="inline-block pixelated h-[25px] w-auto" loading="lazy" decoding="async" />
-          </a>
-        </Card>
-
         <Card as="section" padding="sm" hover={false} class="text-center flex flex-col justify-center" aria-labelledby="timezone-heading">
-          <T key="home.time" tag="h2" id="timezone-heading" class="text-base font-semibold mb-2" />
+          <T key="home.time" tag="h2" id="timezone-heading" class="text-base sm:text-lg font-semibold mb-2" />
           <div class="flex items-center justify-center gap-6">
             <div>
               <Clock id="user-time" class="text-lg font-bold tabular-nums" />
-              <p class="text-xs text-muted-foreground mt-0.5"><T key="home.yourTime" /></p>
+              <p class="text-xs sm:text-sm text-muted-foreground mt-0.5"><T key="home.yourTime" /></p>
             </div>
             <div>
               <Clock id="author-time" class="text-lg font-bold tabular-nums" timezone={authorTimezone} />
-              <p class="text-xs text-muted-foreground mt-0.5"><T key="home.myTime" /> ({authorTimezoneLabel})</p>
+              <p class="text-xs sm:text-sm text-muted-foreground mt-0.5"><T key="home.myTime" /> ({authorTimezoneLabel})</p>
             </div>
           </div>
         </Card>
@@ -100,20 +105,17 @@ const btnOutline =
           </h2>
           <a
             href={localePath(lang, routes.webring)}
-            class="group inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary transition-colors"
+            class="group inline-flex items-center gap-1 text-sm sm:text-base text-muted-foreground hover:text-primary transition-colors"
           >
             <T key="home.viewAllWebrings" />
             <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
           </a>
         </div>
         <div class="rounded-xl border bg-background shadow-[0_3px_0_0_hsl(var(--border)/0.65)] overflow-hidden">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 -mr-px -mb-px">
+          <div class="grid grid-cols-1 sm:grid-cols-2 -mr-px -mb-px">
             {
               activeWebringItems.map((ring) => (
-                <nav
-                  class="flex items-center gap-1.5 px-3 py-2.5 text-sm border-r border-b hover:bg-accent/50 transition-colors"
-                  aria-label={`Navigate ${ring.name}`}
-                >
+                <nav class="flex items-center gap-1.5 px-3 py-2.5 border-r border-b hover:bg-accent/50 transition-colors" aria-label={`Navigate ${ring.name}`}>
                   <a
                     href={ring.previous}
                     class="w-5 text-center text-muted-foreground hover:text-primary shrink-0"
@@ -192,7 +194,7 @@ const btnOutline =
               })}
             </div>
           ) : (
-            <p class="text-sm text-muted-foreground py-3 border-y">Nothing here yet :p</p>
+            <p class="text-muted-foreground py-3 border-y">Nothing here yet :p</p>
           )
         }
       </section>

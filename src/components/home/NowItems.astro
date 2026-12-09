@@ -19,16 +19,16 @@ const coverClass = "w-11 h-11 rounded-md flex-shrink-0 object-cover";
     items.map((item) => (
       <article class={compact ? "py-3.5" : "py-5"} data-category={item.category}>
         <div class="flex items-baseline justify-between gap-3 mb-1.5">
-          <Heading class="text-sm font-semibold text-muted-foreground">{t(lang, `now.categories.${item.category}`)}</Heading>
-          <time datetime={item.date} data-date={item.date} class="text-xs text-muted-foreground shrink-0">
+          <Heading class="text-sm sm:text-base font-semibold text-muted-foreground">{t(lang, `now.categories.${item.category}`)}</Heading>
+          <time datetime={item.date} data-date={item.date} class="text-xs sm:text-sm text-muted-foreground shrink-0">
             {formatDate(item.date, lang, dateFull)}
           </time>
         </div>
         <div class="flex items-center gap-3">
           {item.image && <img src={item.image} alt="" class={coverClass} loading="lazy" decoding="async" />}
-          <div class:list={["min-w-0 break-words", compact && "text-sm"]}>
+          <div class="min-w-0 break-words">
             <p class:list={[item.contentSecondary && "font-medium"]}>{pickLocalized(item.content, lang)}</p>
-            {item.contentSecondary && <p class="text-sm text-muted-foreground">{pickLocalized(item.contentSecondary, lang)}</p>}
+            {item.contentSecondary && <p class="text-muted-foreground">{pickLocalized(item.contentSecondary, lang)}</p>}
           </div>
         </div>
       </article>
@@ -39,17 +39,17 @@ const coverClass = "w-11 h-11 rounded-md flex-shrink-0 object-cover";
 <template id="listening-card">
   <article class={compact ? "py-3.5" : "py-5"} data-category="listening">
     <div class="flex items-baseline justify-between gap-3 mb-1.5">
-      <Heading class="text-sm font-semibold text-muted-foreground">
+      <Heading class="text-sm sm:text-base font-semibold text-muted-foreground">
         {t(lang, "now.categories.listening")}
-        <span data-live class="ml-1.5 text-xs font-normal text-primary">(live)</span>
+        <span data-live class="ml-1.5 text-xs sm:text-sm font-normal text-primary">(live)</span>
       </Heading>
-      <time class="text-xs text-muted-foreground shrink-0"></time>
+      <time class="text-xs sm:text-sm text-muted-foreground shrink-0"></time>
     </div>
     <div class="flex items-center gap-3">
       <img alt="" class={coverClass} decoding="async" referrerpolicy="no-referrer" />
-      <div class:list={["min-w-0 break-words", compact && "text-sm"]}>
+      <div class="min-w-0 break-words">
         <a target="_blank" rel="noopener noreferrer" class="font-medium hover:text-primary hover:underline"></a>
-        <p data-artist class="text-sm text-muted-foreground"></p>
+        <p data-artist class="text-muted-foreground"></p>
       </div>
     </div>
   </article>
