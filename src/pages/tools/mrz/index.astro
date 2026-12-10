@@ -6,8 +6,8 @@ import { icaoCountries } from "@/lib/constants/icao";
 
 const lang = Astro.locals.lang;
 const tl = (key: string) => t(lang, `mrz.${key}`);
-const controlCls = "mt-1 w-full px-3 py-2 text-sm rounded-md border bg-background text-foreground";
-const btnCls = "w-full sm:w-auto py-2 px-6 text-sm rounded-md font-medium transition-colors bg-primary text-primary-foreground hover:bg-primary/90";
+const controlCls = "mt-1 h-9 w-full px-3 rounded-[10px] border bg-background text-foreground block";
+const btnCls = "w-full sm:w-auto h-9 px-6 rounded-[10px] font-medium transition-colors bg-primary text-primary-foreground hover:bg-primary/90";
 
 const docTypes = ["td1", "td2", "td3"] as const;
 const sexOptions = ["M", "F", "X", "<"] as const;
@@ -21,33 +21,33 @@ const dynamicFields = [
 
 <BaseLayout clientSections={["mrz"]} title={tl("title")} description={tl("description")}>
   <div class="container mx-auto px-4 py-8 lg:py-12">
-    <div class="max-w-2xl mx-auto">
-      <header class="mb-8">
-        <T key="mrz.title" tag="h1" class="text-4xl font-bold mb-3" />
+    <div class="max-w-3xl mx-auto">
+      <header class="pb-6 mb-8 border-b border-dashed">
+        <T key="mrz.title" tag="h1" class="text-4xl font-bold mb-2" />
         <T key="mrz.description" tag="p" class="text-lg text-muted-foreground" />
       </header>
 
       <form id="mrz-form" class="space-y-4">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label for="docType" class="block text-sm font-medium"><T key="mrz.docType" /></label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="min-w-0">
+            <label for="docType" class="font-medium"><T key="mrz.docType" /></label>
             <select id="docType" name="docType" class={controlCls}>
               {docTypes.map((d) => <option value={d}>{tl(d)}</option>)}
             </select>
           </div>
-          <div>
-            <label for="code" class="block text-sm font-medium"><T key="mrz.code" /></label>
+          <div class="min-w-0">
+            <label for="code" class="font-medium"><T key="mrz.code" /></label>
             <input type="text" id="code" name="code" class={controlCls} maxlength="2" placeholder="P" />
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label for="state" class="block text-sm font-medium"><T key="mrz.state" /></label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="min-w-0">
+            <label for="state" class="font-medium"><T key="mrz.state" /></label>
             <input type="text" id="state" name="state" list="icao-list" autocomplete="off" required class={controlCls} placeholder="UTO" />
           </div>
-          <div>
-            <label for="nat" class="block text-sm font-medium"><T key="mrz.nat" /></label>
+          <div class="min-w-0">
+            <label for="nat" class="font-medium"><T key="mrz.nat" /></label>
             <input type="text" id="nat" name="nat" list="icao-list" autocomplete="off" required class={controlCls} placeholder="UTO" />
           </div>
           <datalist id="icao-list">
@@ -55,46 +55,46 @@ const dynamicFields = [
           </datalist>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label for="primary" class="block text-sm font-medium"><T key="mrz.primary" /></label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="min-w-0">
+            <label for="primary" class="font-medium"><T key="mrz.primary" /></label>
             <input type="text" id="primary" name="primary" required class={controlCls} placeholder="ERIKSSON" />
           </div>
-          <div>
-            <label for="secondary" class="block text-sm font-medium"><T key="mrz.secondary" /></label>
+          <div class="min-w-0">
+            <label for="secondary" class="font-medium"><T key="mrz.secondary" /></label>
             <input type="text" id="secondary" name="secondary" class={controlCls} placeholder="ANNA MARIA" />
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label for="docNum" class="block text-sm font-medium"><T key="mrz.docNum" /></label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="min-w-0">
+            <label for="docNum" class="font-medium"><T key="mrz.docNum" /></label>
             <input type="text" id="docNum" name="docNum" required class={controlCls} maxlength="9" placeholder="L898902C3" />
           </div>
-          <div>
-            <label for="sex" class="block text-sm font-medium"><T key="mrz.sex" /></label>
+          <div class="min-w-0">
+            <label for="sex" class="font-medium"><T key="mrz.sex" /></label>
             <select id="sex" name="sex" class={controlCls}>
               {sexOptions.map((s) => <option value={s}>{s}</option>)}
             </select>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label for="dob" class="block text-sm font-medium"><T key="mrz.dob" /></label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="min-w-0">
+            <label for="dob" class="font-medium"><T key="mrz.dob" /></label>
             <input type="text" id="dob" name="dob" required class={controlCls} maxlength="6" placeholder="740812" pattern="\d{6}" title="YYMMDD" />
           </div>
-          <div>
-            <label for="exp" class="block text-sm font-medium"><T key="mrz.exp" /></label>
+          <div class="min-w-0">
+            <label for="exp" class="font-medium"><T key="mrz.exp" /></label>
             <input type="text" id="exp" name="exp" required class={controlCls} maxlength="6" placeholder="120415" pattern="\d{6}" title="YYMMDD" />
           </div>
         </div>
 
-        <div id="dynamic-fields" class="grid grid-cols-1 md:grid-cols-2 gap-4 border-t pt-4">
+        <div id="dynamic-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-dashed pt-4">
           {
             dynamicFields.map((field) => (
-              <div data-type={field.type} hidden={field.type !== "td1"}>
-                <label for={field.id} class="block text-sm font-medium">
+              <div data-type={field.type} hidden={field.type !== "td1"} class="min-w-0">
+                <label for={field.id} class="font-medium">
                   {tl(field.id)}
                 </label>
                 <input id={field.id} name={field.id} class={controlCls} maxlength={field.length} />
@@ -103,7 +103,7 @@ const dynamicFields = [
           }
         </div>
 
-        <p id="mrz-error" role="alert" class="text-xs text-destructive mt-1 hidden"></p>
+        <p id="mrz-error" role="alert" class="text-destructive mt-1 hidden"></p>
         <noscript><p>Enable JavaScript to generate the MRZ in your browser.</p></noscript>
         <div class="pt-2">
           <button disabled type="submit" class={btnCls}><T key="mrz.generate" /></button>
@@ -111,24 +111,27 @@ const dynamicFields = [
       </form>
 
       <div id="result-container" class="mt-6 bg-card border rounded-xl p-6 hidden opacity-0 transition-opacity duration-300">
-        <label for="output-string" class="block text-sm font-medium mb-1"><T key="mrz.outputString" /></label>
-        <div class="relative">
-          <textarea id="output-string" readonly rows="3" class={`${controlCls} font-monaspice text-sm break-all resize-none bg-muted tracking-widest`}
-          ></textarea>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <label for="output-string" class="font-medium"><T key="mrz.outputString" /></label>
           <button
             id="copy-btn"
             type="button"
             data-copied={t(lang, "recase.copied")}
-            class="absolute top-2 right-2 text-xs px-2 py-1 rounded bg-background border text-foreground hover:bg-muted transition-colors"
+            class="px-2.5 py-1 rounded-md border bg-background text-foreground hover:bg-muted/60 transition-colors shrink-0"
           >
             <T key="mrz.copy" />
           </button>
         </div>
+        <textarea
+          id="output-string"
+          readonly
+          rows="3"
+          class="w-full p-3 rounded-xl border bg-muted/40 text-foreground font-monaspice whitespace-pre overflow-x-auto resize-none tracking-widest"></textarea>
       </div>
 
-      <details class="mt-8 pt-4 border-t text-sm text-muted-foreground">
+      <details class="mt-8 pt-4 border-t border-dashed text-muted-foreground">
         <T key="mrz.privacy.summary" tag="summary" class="cursor-pointer select-none font-medium text-foreground py-1" />
-        <div class="mt-2 space-y-2 text-xs leading-relaxed">
+        <div class="mt-2 space-y-2 leading-relaxed">
           <T key="mrz.privacy.body" tag="p" />
           <p><T key="mrz.privacy.technicalLabel" class="font-medium text-foreground" /> <T key="mrz.privacy.technical" /></p>
         </div>

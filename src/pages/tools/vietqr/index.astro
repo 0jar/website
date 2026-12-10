@@ -6,8 +6,8 @@ import { t } from "@/i18n";
 
 const lang = Astro.locals.lang;
 const tl = (key: string) => t(lang, `vietqr.${key}`);
-const controlCls = "mt-1 w-full px-3 py-2 text-sm rounded-md border bg-background text-foreground";
-const btnCls = "w-full sm:w-auto py-2 px-6 text-sm rounded-md font-medium transition-colors bg-primary text-primary-foreground hover:bg-primary/90";
+const controlCls = "mt-1 h-9 w-full px-3 rounded-[10px] border bg-background text-foreground block";
+const btnCls = "w-full sm:w-auto h-9 px-6 rounded-[10px] font-medium transition-colors bg-primary text-primary-foreground hover:bg-primary/90";
 
 const bankBins = [
   "970436:Vietcombank",
@@ -83,93 +83,97 @@ const bankBins = [
 
 <BaseLayout title={tl("title")} description={tl("description")} clientSections={["emvqr"]}>
   <div class="container mx-auto px-4 py-8 lg:py-12">
-    <div class="max-w-2xl mx-auto">
-      <header class="mb-8">
-        <T key="vietqr.title" tag="h1" class="text-4xl font-bold mb-3" />
+    <div class="max-w-3xl mx-auto">
+      <header class="pb-6 mb-8 border-b border-dashed">
+        <T key="vietqr.title" tag="h1" class="text-4xl font-bold mb-2" />
         <T key="vietqr.description" tag="p" class="text-lg text-muted-foreground" />
       </header>
 
-      <form id="vqr-form" class="space-y-4">
-        <div>
-          <label for="bank" class="block text-sm font-medium"><T key="vietqr.bank" /></label>
-          <input
-            list="bank-list"
-            id="bank"
-            name="bank"
-            required
-            aria-describedby="bank-error"
-            class={controlCls}
-            pattern={`.*(${bankBins.map((b) => b.bin).join("|")}).*`}
-            data-bins={bankBins.map((b) => b.bin).join(",")}
-            autocomplete="off"
-          />
-          <datalist id="bank-list">
-            {bankBins.map((b) => <option value={`${b.name} (${b.bin})`} />)}
-          </datalist>
-          <p id="bank-error" role="alert" class="text-xs text-destructive mt-1 hidden">
-            <T key="vietqr.errors.invalidBin" />
-          </p>
-        </div>
+      <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_20rem] gap-8 items-start">
+        <form id="vqr-form" class="space-y-4 min-w-0">
+          <div class="min-w-0">
+            <label for="bank" class="font-medium"><T key="vietqr.bank" /></label>
+            <input
+              list="bank-list"
+              id="bank"
+              name="bank"
+              required
+              aria-describedby="bank-error"
+              class={controlCls}
+              pattern={`.*(${bankBins.map((b) => b.bin).join("|")}).*`}
+              data-bins={bankBins.map((b) => b.bin).join(",")}
+              autocomplete="off"
+            />
+            <datalist id="bank-list">
+              {bankBins.map((b) => <option value={`${b.name} (${b.bin})`} />)}
+            </datalist>
+            <p id="bank-error" role="alert" class="text-destructive mt-1 hidden">
+              <T key="vietqr.errors.invalidBin" />
+            </p>
+          </div>
 
-        <div>
-          <label for="account" class="block text-sm font-medium"><T key="vietqr.account" /></label>
-          <input type="text" id="account" name="account" required maxlength="38" class={controlCls} placeholder="123456789" />
-        </div>
+          <div class="min-w-0">
+            <label for="account" class="font-medium"><T key="vietqr.account" /></label>
+            <input type="text" id="account" name="account" required maxlength="38" class={controlCls} placeholder="123456789" />
+          </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label for="amount" class="block text-sm font-medium">
-              <T key="vietqr.amount" />
+          <div class="min-w-0">
+            <label for="amount" class="font-medium">
+              <T key="vietqr.amount" />{" "}
               <span class="text-muted-foreground font-normal"><T key="vietqr.optional" /></span>
             </label>
             <input type="number" id="amount" name="amount" min="1" step="1" class={controlCls} placeholder="50000" />
           </div>
-          <div>
-            <label for="note" class="block text-sm font-medium">
-              <T key="vietqr.note" />
+
+          <div class="min-w-0">
+            <label for="note" class="font-medium">
+              <T key="vietqr.note" />{" "}
               <span class="text-muted-foreground font-normal"><T key="vietqr.optional" /></span>
             </label>
             <input type="text" id="note" name="note" maxlength="95" class={controlCls} placeholder="Transfer description" />
           </div>
-        </div>
 
-        <label for="dynamic" class="flex items-center gap-3 cursor-pointer pt-1">
-          <Switch as="input" id="dynamic" name="dynamic" />
-          <T key="vietqr.dynamic" class="text-sm font-medium" />
-        </label>
+          <label for="dynamic" class="flex items-center gap-3 cursor-pointer pt-1">
+            <Switch as="input" id="dynamic" name="dynamic" />
+            <T key="vietqr.dynamic" class="font-medium" />
+          </label>
 
-        <p id="vqr-error" role="alert" class="text-xs text-destructive hidden"></p>
-        <noscript><p>Enable JavaScript to generate the QR code in your browser.</p></noscript>
-        <div class="pt-2">
-          <button disabled type="submit" class={btnCls}><T key="vietqr.generate" /></button>
-        </div>
-      </form>
-
-      <div id="result-container" class="mt-6 bg-card border rounded-xl p-6 hidden opacity-0 transition-opacity duration-300">
-        <div class="flex flex-col items-center mb-6">
-          <div id="qrcode" class="p-3 bg-white rounded-md mb-3 min-w-[250px] min-h-[250px] flex items-center justify-center"></div>
-          <a id="download-qr" download="vietqr.png" class="text-sm text-primary hover:underline" href="#">Download QR</a>
-        </div>
-
-        <div>
-          <label for="output-string" class="block text-sm font-medium mb-1"><T key="vietqr.outputString" /></label>
-          <div class="relative">
-            <textarea id="output-string" readonly rows="4" class={`${controlCls} font-monaspice text-xs break-all resize-none bg-muted`}></textarea>
-            <button
-              id="copy-btn"
-              type="button"
-              data-copied={t(lang, "recase.copied")}
-              class="absolute top-2 right-2 text-xs px-2 py-1 rounded bg-background border text-foreground hover:bg-muted transition-colors"
-            >
-              <T key="vietqr.copy" />
-            </button>
+          <p id="vqr-error" role="alert" class="text-destructive hidden"></p>
+          <noscript><p>Enable JavaScript to generate the QR code in your browser.</p></noscript>
+          <div class="pt-2">
+            <button disabled type="submit" class={btnCls}><T key="vietqr.generate" /></button>
           </div>
-        </div>
+        </form>
+
+        <aside id="result-container" class="md:sticky md:top-24 bg-card border rounded-xl p-5 hidden opacity-0 transition-opacity duration-300">
+          <div class="flex flex-col items-center mb-5">
+            <div id="qrcode" class="p-3 bg-white rounded-lg mb-3 w-full max-w-[240px] flex items-center justify-center [&_canvas]:!w-full [&_canvas]:!h-auto">
+            </div>
+            <a id="download-qr" download="vietqr.png" class="text-primary hover:underline" href="#">
+              <T key="emvqr.download" />
+            </a>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <label for="output-string" class="font-medium"><T key="vietqr.outputString" /></label>
+              <button
+                id="copy-btn"
+                type="button"
+                data-copied={t(lang, "recase.copied")}
+                class="px-2.5 py-1 rounded-md border bg-background text-foreground hover:bg-muted/60 transition-colors shrink-0"
+              >
+                <T key="vietqr.copy" />
+              </button>
+            </div>
+            <output id="output-string" class="block w-full p-3 rounded-xl border bg-muted/40 text-foreground font-monaspice break-all select-all"></output>
+          </div>
+        </aside>
       </div>
 
-      <details class="mt-8 pt-4 border-t text-sm text-muted-foreground">
+      <details class="mt-8 pt-4 border-t border-dashed text-muted-foreground">
         <T key="vietqr.privacy.summary" tag="summary" class="cursor-pointer select-none font-medium text-foreground py-1" />
-        <div class="mt-2 space-y-2 text-xs leading-relaxed">
+        <div class="mt-2 space-y-2 leading-relaxed">
           <T key="vietqr.privacy.body" tag="p" />
           <p><T key="vietqr.privacy.technicalLabel" class="font-medium text-foreground" /> <T key="vietqr.privacy.technical" /></p>
         </div>
@@ -192,7 +196,7 @@ const bankBins = [
   const resultContainer = $("result-container");
   const qrContainer = $("qrcode");
   const downloadQr = $<HTMLAnchorElement>("download-qr");
-  const outputString = $<HTMLTextAreaElement>("output-string");
+  const outputString = $<HTMLOutputElement>("output-string");
   const copyBtn = $<HTMLButtonElement>("copy-btn");
   const bankError = $("bank-error");
   const vqrError = $("vqr-error");
@@ -224,7 +228,7 @@ const bankBins = [
       }
 
       const vqr = buildVietQr(binCode, cleanAccount, fd.has("dynamic"), String(fd.get("amount") || ""), String(fd.get("note") || ""));
-      outputString.value = vqr;
+      outputString.textContent = vqr;
 
       const canvas = document.createElement("canvas");
       canvas.setAttribute("role", "img");
@@ -248,7 +252,7 @@ const bankBins = [
   const origLabel = copyBtn.textContent;
   bindCopyFeedback(
     copyBtn,
-    () => outputString.value,
+    () => outputString.textContent || "",
     () => {
       copyBtn.textContent = copyBtn.dataset.copied || "Copied!";
       return () => {

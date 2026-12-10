@@ -7,8 +7,8 @@ import { localePath } from "@/i18n/routing";
 
 const lang = Astro.locals.lang;
 const tl = (key: string) => t(lang, `emvqr.${key}`);
-const controlCls = "mt-1 w-full px-3 py-2 text-sm rounded-md border bg-background text-foreground";
-const btnCls = "w-full sm:w-auto py-2 px-6 text-sm rounded-md font-medium transition-colors bg-primary text-primary-foreground hover:bg-primary/90";
+const controlCls = "mt-1 h-9 w-full px-3 rounded-[10px] border bg-background text-foreground block";
+const btnCls = "w-full sm:w-auto h-9 px-6 rounded-[10px] font-medium transition-colors bg-primary text-primary-foreground hover:bg-primary/90";
 
 const schemes = [
   { id: "th", label: "Thailand: PromptPay (THB)" },
@@ -42,187 +42,190 @@ const phBics = [
 
 <BaseLayout title={tl("title")} description={tl("description")} clientSections={["emvqr"]}>
   <div class="container mx-auto px-4 py-8 lg:py-12">
-    <div class="max-w-2xl mx-auto">
-      <header class="mb-8">
-        <T key="emvqr.title" tag="h1" class="text-4xl font-bold mb-3" />
+    <div class="max-w-3xl mx-auto">
+      <header class="pb-6 mb-8 border-b border-dashed">
+        <T key="emvqr.title" tag="h1" class="text-4xl font-bold mb-2" />
         <T key="emvqr.description" tag="p" class="text-lg text-muted-foreground" />
       </header>
 
-      <form id="emv-form" class="space-y-4">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_20rem] gap-8 items-start">
+        <form id="emv-form" class="space-y-4 min-w-0">
+          <div class="space-y-4">
+            <div class="min-w-0">
+              <label for="scheme" class="font-medium"><T key="emvqr.scheme" /></label>
+              <select id="scheme" name="scheme" class={controlCls}>
+                {schemes.map((s) => <option value={s.id}>{s.label}</option>)}
+              </select>
+            </div>
+
+            <div id="wrap-proxy-type" class="min-w-0">
+              <label for="proxyType" class="font-medium"><T key="emvqr.proxyType" /></label>
+              <select id="proxyType" name="proxyType" class={controlCls}></select>
+            </div>
+
+            <div id="wrap-currency" hidden class="min-w-0">
+              <label for="currency" class="font-medium"><T key="emvqr.currency" /></label>
+              <select id="currency" name="currency" class={controlCls}></select>
+            </div>
+          </div>
+
+          <p id="vn-hint" hidden class="text-muted-foreground">
+            <T key="emvqr.vietqrHint" />{" "}
+            <a href={localePath(lang, "/tools/vietqr/")} class="text-primary hover:underline">/tools/vietqr/</a>
+          </p>
+
+          <div id="wrap-custom-meta" hidden class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+            <div class="min-w-0">
+              <label for="tag" class="font-medium"><T key="emvqr.templateTag" /></label>
+              <input type="number" id="tag" name="tag" min="26" max="51" value="26" inputmode="numeric" class={controlCls} />
+            </div>
+            <div class="min-w-0">
+              <label for="country" class="font-medium"><T key="emvqr.countryCode" /></label>
+              <input type="text" id="country" name="country" maxlength="2" autocapitalize="characters" placeholder="ID" class={controlCls} />
+            </div>
+            <div class="min-w-0">
+              <label for="customCurrency" class="font-medium"><T key="emvqr.currencyNumeric" /></label>
+              <input type="text" id="customCurrency" name="customCurrency" maxlength="3" inputmode="numeric" placeholder="360" class={controlCls} />
+            </div>
+          </div>
+
+          <div id="wrap-guid" hidden>
+            <label for="guid" class="font-medium"><T key="emvqr.guid" /></label>
+            <input type="text" id="guid" name="guid" maxlength="32" placeholder="ID.CO.QRIS.WWW" class={controlCls} />
+          </div>
+
+          <div class="space-y-4">
+            <div id="wrap-secondary" hidden class="min-w-0">
+              <label for="secondary" class="font-medium">
+                <span id="label-secondary"><T key="emvqr.secondary" /></span>{" "}
+                <span id="opt-secondary" hidden class="text-muted-foreground font-normal"><T key="emvqr.optional" /></span>
+              </label>
+              <input type="text" id="secondary" name="secondary" autocomplete="off" class={controlCls} />
+              <datalist id="ph-bic-list">
+                {phBics.map((b) => <option value={b.bic}>{b.name}</option>)}
+              </datalist>
+            </div>
+
+            <div id="wrap-account" class="min-w-0">
+              <label for="account" class="font-medium" id="label-account"><T key="emvqr.account" /></label>
+              <input type="text" id="account" name="account" required autocomplete="off" class={controlCls} placeholder="0812345678" />
+            </div>
+          </div>
+
+          <div id="wrap-merchant" hidden class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+            <div class="min-w-0">
+              <label for="name" class="font-medium">
+                <T key="emvqr.recipientName" />{" "}
+                <span class="text-muted-foreground font-normal"><T key="emvqr.optional" /></span>
+              </label>
+              <input type="text" id="name" name="name" maxlength="25" class={controlCls} />
+            </div>
+            <div class="min-w-0">
+              <label for="city" class="font-medium">
+                <T key="emvqr.city" />{" "}
+                <span class="text-muted-foreground font-normal"><T key="emvqr.optional" /></span>
+              </label>
+              <input type="text" id="city" name="city" maxlength="15" class={controlCls} />
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="min-w-0">
+              <label for="amount" class="font-medium">
+                <span id="label-amount"><T key="emvqr.amount" /></span>{" "}
+                <span class="text-muted-foreground font-normal"><T key="emvqr.optional" /></span>
+              </label>
+              <input type="number" id="amount" name="amount" min="0.01" step="0.01" class={controlCls} placeholder="100.00" />
+            </div>
+
+            <div id="wrap-reference" hidden class="min-w-0">
+              <label for="reference" class="font-medium">
+                <span id="label-reference"><T key="emvqr.reference" /></span>{" "}
+                <span class="text-muted-foreground font-normal"><T key="emvqr.optional" /></span>
+              </label>
+              <input type="text" id="reference" name="reference" maxlength="25" class={controlCls} />
+            </div>
+          </div>
+
+          <div id="wrap-extra" hidden class="space-y-4">
+            <div id="wrap-pix-desc" hidden class="min-w-0">
+              <label for="extra" class="font-medium">
+                <T key="emvqr.descriptionField" />{" "}
+                <span class="text-muted-foreground font-normal"><T key="emvqr.optional" /></span>
+              </label>
+              <input type="text" id="extra" name="extra" maxlength="40" class={controlCls} placeholder="Coffee" />
+            </div>
+
+            <div id="wrap-expiry" hidden class="min-w-0">
+              <label for="expiry" class="font-medium">
+                <T key="emvqr.expiry" />{" "}
+                <span class="text-muted-foreground font-normal"><T key="emvqr.optional" /></span>
+              </label>
+              <input type="text" id="expiry" name="expiry" maxlength="8" pattern="\d{8}" inputmode="numeric" placeholder="20261231" class={controlCls} />
+            </div>
+
+            <div id="wrap-mcc" hidden class="min-w-0">
+              <label for="mcc" class="font-medium">
+                <T key="emvqr.mcc" />{" "}
+                <span class="text-muted-foreground font-normal"><T key="emvqr.optional" /></span>
+              </label>
+              <input type="text" id="mcc" name="mcc" maxlength="4" pattern="\d{4}" inputmode="numeric" placeholder="0000" class={controlCls} />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-6 pt-1">
+            <label for="dynamic" class="flex items-center gap-3 cursor-pointer">
+              <Switch as="input" id="dynamic" name="dynamic" />
+              <T key="emvqr.dynamic" class="font-medium" />
+            </label>
+
+            <label id="wrap-editable" hidden for="editable" class="flex items-center gap-3 cursor-pointer">
+              <Switch as="input" id="editable" name="editable" checked={true} />
+              <T key="emvqr.editableAmount" class="font-medium" />
+            </label>
+          </div>
+
+          <p id="emv-error" role="alert" hidden class="text-destructive"></p>
+          <noscript><p>Enable JavaScript to generate the QR code in your browser.</p></noscript>
+          <div class="pt-2">
+            <button disabled type="submit" class={btnCls}><T key="emvqr.generate" /></button>
+          </div>
+        </form>
+
+        <aside id="result-container" hidden class="md:sticky md:top-24 bg-card border rounded-xl p-5 opacity-0 transition-opacity duration-300">
+          <div class="flex flex-col items-center mb-5">
+            <div id="qrcode" class="p-3 bg-white rounded-lg mb-3 w-full max-w-[240px] flex items-center justify-center [&_canvas]:!w-full [&_canvas]:!h-auto">
+            </div>
+            <a id="download-qr" download="emvqr.png" class="text-primary hover:underline" href="#">
+              <T key="emvqr.download" />
+            </a>
+          </div>
+
           <div>
-            <label for="scheme" class="block text-sm font-medium"><T key="emvqr.scheme" /></label>
-            <select id="scheme" name="scheme" class={controlCls}>
-              {schemes.map((s) => <option value={s.id}>{s.label}</option>)}
-            </select>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <label for="output-string" class="font-medium"><T key="emvqr.outputString" /></label>
+              <button
+                id="copy-btn"
+                type="button"
+                data-copied={t(lang, "recase.copied")}
+                class="px-2.5 py-1 rounded-md border bg-background text-foreground hover:bg-muted/60 transition-colors shrink-0"
+              >
+                <T key="emvqr.copy" />
+              </button>
+            </div>
+            <output id="output-string" class="block w-full p-3 rounded-xl border bg-muted/40 text-foreground font-monaspice break-all select-all"></output>
           </div>
-
-          <div id="wrap-proxy-type">
-            <label for="proxyType" class="block text-sm font-medium"><T key="emvqr.proxyType" /></label>
-            <select id="proxyType" name="proxyType" class={controlCls}></select>
-          </div>
-
-          <div id="wrap-currency" hidden>
-            <label for="currency" class="block text-sm font-medium"><T key="emvqr.currency" /></label>
-            <select id="currency" name="currency" class={controlCls}></select>
-          </div>
-        </div>
-
-        <p id="vn-hint" hidden class="text-xs text-muted-foreground">
-          <T key="emvqr.vietqrHint" />{" "}
-          <a href={localePath(lang, "/tools/vietqr/")} class="text-primary hover:underline">/tools/vietqr/</a>
-        </p>
-
-        <div id="wrap-custom-meta" hidden class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div>
-            <label for="tag" class="block text-sm font-medium"><T key="emvqr.templateTag" /></label>
-            <input type="number" id="tag" name="tag" min="26" max="51" value="26" inputmode="numeric" class={controlCls} />
-          </div>
-          <div>
-            <label for="country" class="block text-sm font-medium"><T key="emvqr.countryCode" /></label>
-            <input type="text" id="country" name="country" maxlength="2" autocapitalize="characters" placeholder="ID" class={controlCls} />
-          </div>
-          <div>
-            <label for="customCurrency" class="block text-sm font-medium"><T key="emvqr.currencyNumeric" /></label>
-            <input type="text" id="customCurrency" name="customCurrency" maxlength="3" inputmode="numeric" placeholder="360" class={controlCls} />
-          </div>
-        </div>
-
-        <div id="wrap-guid" hidden>
-          <label for="guid" class="block text-sm font-medium"><T key="emvqr.guid" /></label>
-          <input type="text" id="guid" name="guid" maxlength="32" placeholder="ID.CO.QRIS.WWW" class={controlCls} />
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div id="wrap-secondary" hidden>
-            <label for="secondary" class="block text-sm font-medium">
-              <span id="label-secondary"><T key="emvqr.secondary" /></span>
-              <span id="opt-secondary" hidden class="text-muted-foreground font-normal"><T key="emvqr.optional" /></span>
-            </label>
-            <input type="text" id="secondary" name="secondary" autocomplete="off" class={controlCls} />
-            <datalist id="ph-bic-list">
-              {phBics.map((b) => <option value={b.bic}>{b.name}</option>)}
-            </datalist>
-          </div>
-
-          <div id="wrap-account" class="md:col-span-2">
-            <label for="account" class="block text-sm font-medium" id="label-account"><T key="emvqr.account" /></label>
-            <input type="text" id="account" name="account" required autocomplete="off" class={controlCls} placeholder="0812345678" />
-          </div>
-        </div>
-
-        <div id="wrap-merchant" hidden class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label for="name" class="block text-sm font-medium">
-              <T key="emvqr.recipientName" />
-              <span class="text-muted-foreground font-normal"><T key="emvqr.optional" /></span>
-            </label>
-            <input type="text" id="name" name="name" maxlength="25" class={controlCls} />
-          </div>
-          <div>
-            <label for="city" class="block text-sm font-medium">
-              <T key="emvqr.city" />
-              <span class="text-muted-foreground font-normal"><T key="emvqr.optional" /></span>
-            </label>
-            <input type="text" id="city" name="city" maxlength="15" class={controlCls} />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label for="amount" class="block text-sm font-medium">
-              <span id="label-amount"><T key="emvqr.amount" /></span>
-              <span class="text-muted-foreground font-normal"><T key="emvqr.optional" /></span>
-            </label>
-            <input type="number" id="amount" name="amount" min="0.01" step="0.01" class={controlCls} placeholder="100.00" />
-          </div>
-
-          <div id="wrap-reference" hidden>
-            <label for="reference" class="block text-sm font-medium">
-              <span id="label-reference"><T key="emvqr.reference" /></span>
-              <span class="text-muted-foreground font-normal"><T key="emvqr.optional" /></span>
-            </label>
-            <input type="text" id="reference" name="reference" maxlength="25" class={controlCls} />
-          </div>
-        </div>
-
-        <div id="wrap-extra" hidden class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div id="wrap-pix-desc" hidden>
-            <label for="extra" class="block text-sm font-medium">
-              <T key="emvqr.descriptionField" />
-              <span class="text-muted-foreground font-normal"><T key="emvqr.optional" /></span>
-            </label>
-            <input type="text" id="extra" name="extra" maxlength="40" class={controlCls} placeholder="Coffee" />
-          </div>
-
-          <div id="wrap-expiry" hidden>
-            <label for="expiry" class="block text-sm font-medium">
-              <T key="emvqr.expiry" />
-              <span class="text-muted-foreground font-normal"><T key="emvqr.optional" /></span>
-            </label>
-            <input type="text" id="expiry" name="expiry" maxlength="8" pattern="\d{8}" inputmode="numeric" placeholder="20261231" class={controlCls} />
-          </div>
-
-          <div id="wrap-mcc" hidden>
-            <label for="mcc" class="block text-sm font-medium">
-              <T key="emvqr.mcc" />
-              <span class="text-muted-foreground font-normal"><T key="emvqr.optional" /></span>
-            </label>
-            <input type="text" id="mcc" name="mcc" maxlength="4" pattern="\d{4}" inputmode="numeric" placeholder="0000" class={controlCls} />
-          </div>
-        </div>
-
-        <div class="flex flex-wrap gap-6 pt-1">
-          <label for="dynamic" class="flex items-center gap-3 cursor-pointer">
-            <Switch as="input" id="dynamic" name="dynamic" />
-            <T key="emvqr.dynamic" class="text-sm font-medium" />
-          </label>
-
-          <label id="wrap-editable" hidden for="editable" class="flex items-center gap-3 cursor-pointer">
-            <Switch as="input" id="editable" name="editable" checked={true} />
-            <T key="emvqr.editableAmount" class="text-sm font-medium" />
-          </label>
-        </div>
-
-        <p id="emv-error" role="alert" hidden class="text-xs text-destructive"></p>
-        <noscript><p>Enable JavaScript to generate the QR code in your browser.</p></noscript>
-        <div class="pt-2">
-          <button disabled type="submit" class={btnCls}><T key="emvqr.generate" /></button>
-        </div>
-      </form>
-
-      <div id="result-container" hidden class="mt-6 bg-card border rounded-xl p-6 opacity-0 transition-opacity duration-300">
-        <div class="flex flex-col items-center mb-6">
-          <div id="qrcode" class="p-3 bg-white rounded-md mb-3 min-w-[250px] min-h-[250px] flex items-center justify-center"></div>
-          <a id="download-qr" download="emvqr.png" class="text-sm text-primary hover:underline" href="#">
-            <T key="emvqr.download" />
-          </a>
-        </div>
-
-        <div>
-          <label for="output-string" class="block text-sm font-medium mb-1"><T key="emvqr.outputString" /></label>
-          <div class="relative">
-            <textarea id="output-string" readonly rows="4" class={`${controlCls} font-monaspice text-xs break-all resize-none bg-muted`}></textarea>
-            <button
-              id="copy-btn"
-              type="button"
-              data-copied={t(lang, "recase.copied")}
-              class="absolute top-2 right-2 text-xs px-2 py-1 rounded bg-background border text-foreground hover:bg-muted transition-colors"
-            >
-              <T key="emvqr.copy" />
-            </button>
-          </div>
-        </div>
-
-        <details class="mt-4 text-xs text-muted-foreground">
-          <summary class="cursor-pointer select-none font-medium text-foreground py-1"><T key="emvqr.tlvBreakdown" /></summary>
-          <dl id="tlv-list" class="mt-2 space-y-1 font-monaspice break-all"></dl>
-        </details>
+        </aside>
       </div>
 
-      <details class="mt-8 pt-4 border-t text-sm text-muted-foreground">
+      <details id="tlv-details" hidden class="mt-8 pt-4 border-t border-dashed text-muted-foreground">
+        <summary class="cursor-pointer select-none font-medium text-foreground py-1"><T key="emvqr.tlvBreakdown" /></summary>
+        <dl id="tlv-list" class="mt-2 divide-y divide-dashed"></dl>
+      </details>
+
+      <details class="mt-8 pt-4 border-t border-dashed text-muted-foreground">
         <T key="emvqr.privacy.summary" tag="summary" class="cursor-pointer select-none font-medium text-foreground py-1" />
-        <div class="mt-2 space-y-2 text-xs leading-relaxed">
+        <div class="mt-2 space-y-2 leading-relaxed">
           <T key="emvqr.privacy.body" tag="p" />
           <p><T key="emvqr.privacy.technicalLabel" class="font-medium text-foreground" /> <T key="emvqr.privacy.technical" /></p>
         </div>
@@ -371,12 +374,14 @@ const phBics = [
   const resultContainer = $("result-container");
   const qrContainer = $("qrcode");
   const downloadQr = $<HTMLAnchorElement>("download-qr");
-  const outputString = $<HTMLTextAreaElement>("output-string");
+  const outputString = $<HTMLOutputElement>("output-string");
   const copyBtn = $<HTMLButtonElement>("copy-btn");
+  const tlvDetails = $("tlv-details");
   const tlvList = $("tlv-list");
 
   function hideResult() {
     resultContainer.hidden = true;
+    tlvDetails.hidden = true;
     resultContainer.classList.remove("opacity-100");
   }
 
@@ -417,7 +422,6 @@ const phBics = [
 
     const sec = cfg.secondary;
     setSection("wrap-secondary", Boolean(sec));
-    $("wrap-account").classList.toggle("md:col-span-2", !sec);
     secondaryInput.required = Boolean(sec && !sec.optional);
     $("opt-secondary").hidden = !sec?.optional;
     if (sec) {
@@ -464,13 +468,13 @@ const phBics = [
     const frag = document.createDocumentFragment();
     for (const { tag, len, value } of parseTlv(payload)) {
       const row = document.createElement("div");
-      row.className = "flex gap-2";
+      row.className = "py-2 flex flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-4";
       const dt = document.createElement("dt");
-      dt.className = "text-primary shrink-0";
+      dt.className = "text-muted-foreground shrink-0";
       const label = tagLabels[tag] ?? (+tag >= 26 && +tag <= 51 ? "Account" : "Tag");
       dt.textContent = `${tag} ${label} (${String(len).padStart(2, "0")})`;
       const dd = document.createElement("dd");
-      dd.className = "text-foreground";
+      dd.className = "text-foreground font-monaspice break-all sm:text-right";
       dd.textContent = value;
       row.append(dt, dd);
       frag.append(row);
@@ -510,7 +514,7 @@ const phBics = [
         guid: get("guid"),
       });
 
-      outputString.value = payload;
+      outputString.textContent = payload;
       renderTlv(payload);
 
       const canvas = document.createElement("canvas");
@@ -522,6 +526,7 @@ const phBics = [
       downloadQr.href = canvas.toDataURL("image/png");
 
       resultContainer.hidden = false;
+      tlvDetails.hidden = false;
       void resultContainer.offsetWidth;
       resultContainer.classList.add("opacity-100");
     } catch (err) {
@@ -536,7 +541,7 @@ const phBics = [
   const origLabel = copyBtn.textContent;
   bindCopyFeedback(
     copyBtn,
-    () => outputString.value,
+    () => outputString.textContent || "",
     () => {
       copyBtn.textContent = copyBtn.dataset.copied || "Copied!";
       return () => {
