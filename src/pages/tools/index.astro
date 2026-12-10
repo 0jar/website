@@ -1,37 +1,15 @@
 ---
-import BaseLayout from "@/layouts/BaseLayout.astro";
-import T from "@/components/ui/T.astro";
-import { t } from "@/i18n";
-import { localePath } from "@/i18n/routing";
+import DirectoryList from "@/components/ui/DirectoryList.astro";
 
-const lang = Astro.locals.lang;
 const tools = Object.keys(import.meta.glob("./**/index.astro"))
   .map((path) => path.match(/^\.\/(.*?)\/index\.astro$/)?.[1])
   .filter((slug): slug is string => Boolean(slug))
-  .sort();
+  .sort()
+  .map((slug) => ({
+    path: `/tools/${slug}/`,
+    titleKey: `tools.items.${slug}.title`,
+    descKey: `tools.items.${slug}.description`,
+  }));
 ---
 
-<BaseLayout title={t(lang, "tools.title")} description={t(lang, "tools.description")}>
-  <div class="container mx-auto px-4 py-8 lg:py-12">
-    <div class="max-w-3xl mx-auto">
-      <header class="mb-8">
-        <T key="tools.title" tag="h1" class="text-4xl font-bold mb-3" />
-        <T key="tools.description" tag="p" class="text-muted-foreground text-lg" />
-      </header>
-
-      <nav aria-label={t(lang, "tools.title")} class="divide-y divide-dashed border-y">
-        {
-          tools.map((slug) => (
-            <a href={localePath(lang, `/tools/${slug}/`)} class="group flex items-baseline justify-between gap-4 py-4">
-              <div class="flex-1 min-w-0">
-                <T key={`tools.items.${slug}.title`} tag="h2" class="text-lg font-semibold group-hover:text-primary group-hover:translate-x-1 transition-all" />
-                <T key={`tools.items.${slug}.description`} tag="p" class="text-muted-foreground mt-1" />
-              </div>
-              <span class="text-xs font-monaspice text-muted-foreground shrink-0">/tools/{slug}/</span>
-            </a>
-          ))
-        }
-      </nav>
-    </div>
-  </div>
-</BaseLayout>
+<DirectoryList titleKey="tools.title" descKey="tools.description" items={tools} />

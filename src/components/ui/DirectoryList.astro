@@ -1,0 +1,45 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import T from "@/components/ui/T.astro";
+import { t } from "@/i18n";
+import { localePath } from "@/i18n/routing";
+
+export interface DirectoryItem {
+  path: string;
+  titleKey: string;
+  descKey: string;
+}
+
+interface Props {
+  titleKey: string;
+  descKey: string;
+  items: DirectoryItem[];
+}
+
+const { titleKey, descKey, items } = Astro.props;
+const lang = Astro.locals.lang;
+const title = t(lang, titleKey);
+---
+
+<BaseLayout title={title} description={t(lang, descKey)}>
+  <div class="container max-w-3xl mx-auto px-4 py-8 lg:py-12">
+    <header class="mb-8">
+      <T key={titleKey} tag="h1" class="text-4xl font-bold mb-3" />
+      <T key={descKey} tag="p" class="text-lg text-muted-foreground" />
+    </header>
+
+    <nav aria-label={title} class="divide-y divide-dashed border-y">
+      {
+        items.map(({ path, titleKey: itemTitle, descKey: itemDesc }) => (
+          <a href={localePath(lang, path)} class="group flex items-baseline justify-between gap-4 py-4">
+            <div class="flex-1 min-w-0">
+              <T key={itemTitle} tag="h2" class="text-lg font-semibold group-hover:text-primary group-hover:translate-x-1 transition-all" />
+              <T key={itemDesc} tag="p" class="text-muted-foreground mt-1" />
+            </div>
+            <span class="text-xs sm:text-sm font-monaspice text-muted-foreground shrink-0">{path}</span>
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</BaseLayout>

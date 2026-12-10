@@ -1,47 +1,22 @@
 ---
-import BaseLayout from "@/layouts/BaseLayout.astro";
-import T from "@/components/ui/T.astro";
-import { t } from "@/i18n";
+import DirectoryList from "@/components/ui/DirectoryList.astro";
 import { routes } from "@/lib/constants";
-import { localePath } from "@/i18n/routing";
 
-const lang = Astro.locals.lang;
 const slashPages = [
-  { path: routes.about, name: "nav.about", desc: "about.description" },
-  { path: routes.blog, name: "nav.blog", desc: "blog.description" },
-  { path: routes.books, name: "nav.books", desc: "books.description" },
-  { path: routes.contact, name: "nav.contact", desc: "contact.description" },
-  { path: routes.now, name: "nav.now", desc: "now.description" },
-  { path: routes.uses, name: "nav.uses", desc: "uses.description" },
-  { path: routes.colophon, name: "nav.colophon", desc: "colophon.description" },
-  { path: routes.guestbook, name: "nav.guestbook", desc: "guestbook.description" },
-  { path: routes.webring, name: "nav.webring", desc: "webrings.description" },
-  { path: routes.badges, name: "nav.badges", desc: "badges.description" },
-  { path: routes.scrapbook, name: "nav.scrapbook", desc: "scrapbook.description" },
-  { path: routes.brand, name: "nav.brand", desc: "brand.pageDescription" },
-  { path: routes.tools, name: "nav.tools", desc: "tools.description" },
+  { path: routes.about, titleKey: "nav.about", descKey: "about.description" },
+  { path: routes.blog, titleKey: "nav.blog", descKey: "blog.description" },
+  { path: routes.books, titleKey: "nav.books", descKey: "books.description" },
+  { path: routes.contact, titleKey: "nav.contact", descKey: "contact.description" },
+  { path: routes.now, titleKey: "nav.now", descKey: "now.description" },
+  { path: routes.uses, titleKey: "nav.uses", descKey: "uses.description" },
+  { path: routes.colophon, titleKey: "nav.colophon", descKey: "colophon.description" },
+  { path: routes.guestbook, titleKey: "nav.guestbook", descKey: "guestbook.description" },
+  { path: routes.webring, titleKey: "nav.webring", descKey: "webrings.description" },
+  { path: routes.badges, titleKey: "nav.badges", descKey: "badges.description" },
+  { path: routes.scrapbook, titleKey: "nav.scrapbook", descKey: "scrapbook.description" },
+  { path: routes.brand, titleKey: "nav.brand", descKey: "brand.pageDescription" },
+  { path: routes.tools, titleKey: "nav.tools", descKey: "tools.description" },
 ];
 ---
 
-<BaseLayout title={t(lang, "slashes.title")} description={t(lang, "slashes.description")}>
-  <div class="container max-w-3xl mx-auto px-4 py-8 lg:py-12">
-    <header class="mb-8">
-      <T key="slashes.title" tag="h1" class="text-4xl font-bold mb-3" />
-      <T key="slashes.description" tag="p" class="text-lg text-muted-foreground" />
-    </header>
-
-    <nav aria-label={t(lang, "slashes.title")} class="divide-y divide-dashed border-y">
-      {
-        slashPages.map(({ path, name, desc }) => (
-          <a href={localePath(lang, path)} class="group flex items-baseline justify-between gap-4 py-4">
-            <div class="flex-1 min-w-0">
-              <T key={name} tag="span" class="inline-block font-medium group-hover:text-primary group-hover:translate-x-1 transition-all" />
-              <T key={desc} tag="p" class="text-muted-foreground mt-0.5" />
-            </div>
-            <span class="text-muted-foreground font-monaspice text-xs shrink-0">{path}</span>
-          </a>
-        ))
-      }
-    </nav>
-  </div>
-</BaseLayout>
+<DirectoryList titleKey="slashes.title" descKey="slashes.description" items={slashPages} />
