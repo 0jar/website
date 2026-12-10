@@ -233,7 +233,9 @@
       "guides": "Vejledninger"
     },
     "writtenOn": "Skrevet den",
-    "postedOn": "Udgivet den"
+    "postedOn": "Udgivet den",
+    "perPage": "Indlæg per side",
+    "paginationLabel": "Blogpaginering"
   },
   "books": {
     "title": "Bøger",

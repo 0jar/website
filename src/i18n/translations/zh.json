@@ -233,7 +233,9 @@
       "guides": "指南"
     },
     "writtenOn": "写于",
-    "postedOn": "发布于"
+    "postedOn": "发布于",
+    "perPage": "每页文章数",
+    "paginationLabel": "博客分页"
   },
   "books": {
     "title": "书架",

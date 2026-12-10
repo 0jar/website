@@ -233,7 +233,9 @@
       "guides": "Poradniki"
     },
     "writtenOn": "Napisano",
-    "postedOn": "Opublikowano"
+    "postedOn": "Opublikowano",
+    "perPage": "Wpisów na stronę",
+    "paginationLabel": "Stronicowanie bloga"
   },
   "books": {
     "title": "Książki",

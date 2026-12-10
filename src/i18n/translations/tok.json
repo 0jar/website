@@ -233,7 +233,9 @@
       "guides": "pana sona"
     },
     "writtenOn": "sitelen lon",
-    "postedOn": "sitelen sin lon"
+    "postedOn": "sitelen sin lon",
+    "perPage": "lipu lon poki wan",
+    "paginationLabel": "nasin lipu"
   },
   "books": {
     "title": "lipu",

@@ -233,7 +233,9 @@
     },
     "category": "Категория",
     "writtenOn": "Написано",
-    "postedOn": "Опубликовано"
+    "postedOn": "Опубликовано",
+    "perPage": "Постов на странице",
+    "paginationLabel": "Пагинация блога"
   },
   "books": {
     "title": "Книги",

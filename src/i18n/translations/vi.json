@@ -233,7 +233,9 @@
       "guides": "Hướng dẫn"
     },
     "writtenOn": "Viết",
-    "postedOn": "Đăng"
+    "postedOn": "Đăng",
+    "perPage": "Số bài mỗi trang",
+    "paginationLabel": "Phân trang blog"
   },
   "books": {
     "title": "Sách",

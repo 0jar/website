@@ -234,7 +234,9 @@
       "guides": "Guides"
     },
     "writtenOn": "Written on",
-    "postedOn": "Posted on"
+    "postedOn": "Posted on",
+    "perPage": "Posts per page",
+    "paginationLabel": "Blog pagination"
   },
   "books": {
     "title": "Books",

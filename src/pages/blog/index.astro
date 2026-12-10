@@ -112,6 +112,8 @@ const checkboxFilterGroups = [
 ].filter((g) => g.items.length > 0);
 
 const feedLangEntries = Object.entries(languageNames).filter(([code]) => code === "en" || (locales as readonly string[]).includes(code));
+const perPageChoices = [5, 10, 15, 25] as const;
+const defaultPerPage = 10;
 ---
 
 <BaseLayout
@@ -123,7 +125,7 @@ const feedLangEntries = Object.entries(languageNames).filter(([code]) => code ==
   <div class="py-8 lg:py-12">
     <div class="max-w-4xl mx-auto px-4">
       <div class="flex justify-between items-center mb-6">
-        <T key="blog.title" tag="h1" class="text-4xl font-bold" />
+        <T key="blog.title" tag="h1" class="text-3xl sm:text-4xl font-bold" />
         <div class="flex items-center gap-2">
           {
             feedButtons.map(({ id, label, titleKey, descKey, path }) => (
@@ -196,6 +198,17 @@ const feedLangEntries = Object.entries(languageNames).filter(([code]) => code ==
             <option value="alphabetical">{serverT(lang, "blog.sortABC")}</option>
           </select>
 
+          <label for="blog-per-page" class="sr-only"><T key="blog.perPage" /></label>
+          <select id="blog-per-page" class="px-3 py-2 text-sm border rounded-lg bg-background">
+            {
+              perPageChoices.map((n) => (
+                <option value={String(n)} selected={n === defaultPerPage}>
+                  {serverT(lang, "books.perPageOption", { count: n })}
+                </option>
+              ))
+            }
+          </select>
+
           <button
             id="filter-button"
             type="button"
@@ -263,7 +276,7 @@ const feedLangEntries = Object.entries(languageNames).filter(([code]) => code ==
         {serverT(lang, "blog.showingPosts", { current: posts.length, total: posts.length })}
       </p>
 
-      <div id="blog-posts" class="divide-y divide-dashed border-y">
+      <div id="blog-posts" class="border-y">
         {
           posts.map((post) => {
             const postTags = post.data.tags.map((tag) => taxonomyLabel(lang, tag, "tag"));
@@ -353,9 +366,36 @@ const feedLangEntries = Object.entries(languageNames).filter(([code]) => code ==
           <T key="blog.clearFilter" />
         </button>
       </div>
+
+      <nav id="blog-pagination" aria-label={serverT(lang, "blog.paginationLabel")} class="mt-8 flex items-center justify-between gap-4" hidden>
+        <button
+          id="blog-prev"
+          type="button"
+          class="flex items-center gap-1.5 px-3 py-2 text-sm border rounded-lg shadow-[0_2px_0_0_hsl(var(--border))] active:translate-y-[1px] active:shadow-none hover:border-primary/60 hover:bg-accent transition-all disabled:opacity-40 disabled:pointer-events-none"
+        >
+          <Icon name="arrow-left" size={16} />
+          <T key="books.pagination.prev" />
+        </button>
+        <p id="blog-page-info" class="text-sm text-muted-foreground tabular-nums" aria-live="polite" data-template={serverT(lang, "books.pagination.pageOf")}>
+        </p>
+        <button
+          id="blog-next"
+          type="button"
+          class="flex items-center gap-1.5 px-3 py-2 text-sm border rounded-lg shadow-[0_2px_0_0_hsl(var(--border))] active:translate-y-[1px] active:shadow-none hover:border-primary/60 hover:bg-accent transition-all disabled:opacity-40 disabled:pointer-events-none"
+        >
+          <T key="books.pagination.next" />
+          <Icon name="arrow-right" size={16} />
+        </button>
+      </nav>
     </div>
   </div>
 </BaseLayout>
+
+<style>
+  #blog-posts > .blog-post:not([hidden]) ~ .blog-post:not([hidden]) {
+    border-top: 1px dashed hsl(var(--border));
+  }
+</style>
 
 <script>
   import { getPageLocale } from "@/i18n/client";
@@ -365,6 +405,7 @@ const feedLangEntries = Object.entries(languageNames).filter(([code]) => code ==
   const form = document.querySelector<HTMLFormElement>("#blog-filters")!;
   const search = form.querySelector<HTMLInputElement>("#blog-search")!;
   const sort = form.querySelector<HTMLSelectElement>("#sort-select")!;
+  const perPage = form.querySelector<HTMLSelectElement>("#blog-per-page")!;
   const panel = form.querySelector<HTMLElement>("#filter-panel")!;
   const toggle = form.querySelector<HTMLButtonElement>("#filter-button")!;
   const clear = form.querySelector<HTMLButtonElement>("#reset-filters")!;
@@ -373,10 +414,19 @@ const feedLangEntries = Object.entries(languageNames).filter(([code]) => code ==
   const count = document.getElementById("results-count")!;
   const chips = document.getElementById("active-filters")!;
   const badgeCount = document.getElementById("filter-count")!;
+  const noResults = document.getElementById("no-results")!;
+  const noResultsDefault = document.getElementById("no-results-default")!;
+  const noResultsCat = document.getElementById("no-results-cat")!;
+  const paginationNav = document.getElementById("blog-pagination")!;
+  const prevBtn = document.getElementById("blog-prev") as HTMLButtonElement;
+  const nextBtn = document.getElementById("blog-next") as HTMLButtonElement;
+  const pageInfo = document.getElementById("blog-page-info")!;
   const anyCat = form.querySelector<HTMLInputElement>('[name="cat-approved"][value="any"]')!;
   let previousSort = "newest";
+  let currentPage = 1;
 
-  function applyFilters() {
+  function applyFilters(resetPage = true) {
+    if (resetPage) currentPage = 1;
     const query = normalizeSearch(search.value);
     const selected = Array.from(form.querySelectorAll<HTMLInputElement>("input:checked")).filter((i) => i !== anyCat);
     const values = (type: string) => selected.filter((i) => i.dataset.type === type).map((i) => i.value);
@@ -384,18 +434,6 @@ const feedLangEntries = Object.entries(languageNames).filter(([code]) => code ==
     const moods = values("moods");
     const categories = values("cats");
     const approved = form.querySelector<HTMLInputElement>('[name="cat-approved"]:checked')?.value;
-
-    let visible = 0;
-    for (const post of posts) {
-      const d = post.dataset;
-      post.hidden =
-        (query !== "" && !(d.search ?? "").includes(query)) ||
-        (languages.length > 0 && !languages.includes(d.language!)) ||
-        (moods.length > 0 && !moods.includes(d.mood!)) ||
-        (categories.length > 0 && !categories.some((cat) => d.categories?.split(",").includes(cat))) ||
-        (approved !== "any" && d.catApproved !== String(approved === "yes"));
-      if (!post.hidden) visible++;
-    }
 
     if (sort.value !== previousSort) {
       posts.sort((a, b) => {
@@ -408,12 +446,39 @@ const feedLangEntries = Object.entries(languageNames).filter(([code]) => code ==
       previousSort = sort.value;
     }
 
+    const matched: HTMLElement[] = [];
+    for (const post of posts) {
+      const d = post.dataset;
+      const hidden =
+        (query !== "" && !(d.search ?? "").includes(query)) ||
+        (languages.length > 0 && !languages.includes(d.language!)) ||
+        (moods.length > 0 && !moods.includes(d.mood!)) ||
+        (categories.length > 0 && !categories.some((cat) => d.categories?.split(",").includes(cat))) ||
+        (approved !== "any" && d.catApproved !== String(approved === "yes"));
+      if (hidden) post.hidden = true;
+      else matched.push(post);
+    }
+
+    const size = Math.max(1, Number(perPage.value) || 10);
+    const totalPages = Math.max(1, Math.ceil(matched.length / size));
+    currentPage = Math.min(Math.max(1, currentPage), totalPages);
+    const start = (currentPage - 1) * size;
+    const end = start + size;
+    matched.forEach((post, i) => {
+      post.hidden = i < start || i >= end;
+    });
+
+    const visible = matched.length;
     count.textContent = count.dataset.template!.replace("{{current}}", String(visible)).replace("{{total}}", String(posts.length));
     list.classList.toggle("hidden", !visible);
-    document.getElementById("no-results")!.classList.toggle("hidden", visible > 0);
+    noResults.classList.toggle("hidden", visible > 0);
     const catEasterEgg = visible === 0 && approved === "no";
-    document.getElementById("no-results-default")!.classList.toggle("hidden", catEasterEgg);
-    document.getElementById("no-results-cat")!.classList.toggle("hidden", !catEasterEgg);
+    noResultsDefault.classList.toggle("hidden", catEasterEgg);
+    noResultsCat.classList.toggle("hidden", !catEasterEgg);
+    paginationNav.hidden = totalPages <= 1;
+    pageInfo.textContent = pageInfo.dataset.template!.replace("{{page}}", String(currentPage)).replace("{{total}}", String(totalPages));
+    prevBtn.disabled = currentPage <= 1;
+    nextBtn.disabled = currentPage >= totalPages;
     badgeCount.textContent = `(${selected.length})`;
     badgeCount.classList.toggle("hidden", !selected.length);
 
@@ -443,6 +508,14 @@ const feedLangEntries = Object.entries(languageNames).filter(([code]) => code ==
     }
   }
 
+  const goToPage = (delta: number) => {
+    currentPage += delta;
+    applyFilters(false);
+    count.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+  prevBtn.addEventListener("click", () => goToPage(-1));
+  nextBtn.addEventListener("click", () => goToPage(1));
+
   const showPanel = (open: boolean) => {
     panel.classList.toggle("hidden", !open);
     toggle.setAttribute("aria-expanded", String(open));
@@ -468,7 +541,7 @@ const feedLangEntries = Object.entries(languageNames).filter(([code]) => code ==
   });
 
   form.addEventListener("submit", (e) => e.preventDefault());
-  form.addEventListener("input", applyFilters);
+  form.addEventListener("input", () => applyFilters());
   form.addEventListener("reset", () =>
     queueMicrotask(() => {
       applyFilters();

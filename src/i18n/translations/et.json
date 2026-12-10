@@ -233,7 +233,9 @@
       "guides": "Juhendid"
     },
     "writtenOn": "Kirjutatud",
-    "postedOn": "Postitatud"
+    "postedOn": "Postitatud",
+    "perPage": "Postitusi lehel",
+    "paginationLabel": "Blogi lehekülgede jaotus"
   },
   "books": {
     "title": "Raamatud",

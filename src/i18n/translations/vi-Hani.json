@@ -112,7 +112,9 @@
     "webmentionReply": "㐌𢀈𡀰",
     "webmentionMention": "㐌提及排尼",
     "writtenOn": "筆日",
-    "postedOn": "登日"
+    "postedOn": "登日",
+    "perPage": "Số bài mỗi trang",
+    "paginationLabel": "Phân trang blog"
   },
   "books": {
     "title": "Sách",
