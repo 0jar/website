@@ -7,7 +7,7 @@ import { t } from "@/i18n";
 const lang = Astro.locals.lang;
 const tl = (key: string) => t(lang, `tetris.${key}`);
 
-const btnPrimary = "px-6 py-2.5 bg-primary text-primary-foreground rounded-lg text-sm font-bold hover:bg-primary/95 dark:hover:bg-primary/90 transition-colors";
+const btnPrimary = "px-6 py-2.5 bg-primary text-primary-foreground rounded-lg font-bold hover:bg-primary/95 dark:hover:bg-primary/90 transition-colors";
 const keyBadge =
   "inline-flex w-7 h-7 border bg-muted/60 shadow-[0_2px_0_0_hsl(var(--border))] text-xs items-center justify-center rounded-md font-monaspice font-medium";
 const overlayCls = "absolute inset-0 flex flex-col items-center justify-center bg-black/80 rounded-lg animate-fade-in";
@@ -31,7 +31,7 @@ const controls = [
       <noscript>
         <div class="mb-8 border-y py-4 text-center">
           <p class="font-semibold mb-1">JavaScript required</p>
-          <p class="text-sm text-muted-foreground">This game needs JavaScript to run. Please enable JavaScript and reload the page.</p>
+          <p class="text-muted-foreground">This game needs JavaScript to run. Please enable JavaScript and reload the page.</p>
         </div>
       </noscript>
 
@@ -60,8 +60,8 @@ const controls = [
             </div>
 
             <div id="tetris-over-overlay" role="status" class={`hidden ${overlayCls}`}>
-              <T key="tetris.gameOver" tag="p" class="text-2xl font-bold mb-2 text-red-500" />
-              <p class="text-base mb-4"><T key="tetris.score" />: <span id="tetris-over-score">0</span></p>
+              <T key="tetris.gameOver" tag="p" class="text-2xl font-bold mb-2 text-destructive" />
+              <p class="mb-4"><T key="tetris.score" />: <span id="tetris-over-score">0</span></p>
               <button data-tetris-start type="button" class={btnPrimary}>
                 <T key="tetris.playAgain" />
               </button>
@@ -72,7 +72,7 @@ const controls = [
         <aside class="flex flex-col gap-6 w-full max-w-md">
           <div class="bg-card border rounded-lg p-6">
             <T key="tetris.gameInfo" tag="h2" class="text-lg font-bold mb-4" />
-            <dl class="space-y-2 text-sm">
+            <dl class="space-y-2">
               <div class="flex justify-between">
                 <dt class="text-muted-foreground"><T key="tetris.score" /></dt>
                 <dd id="tetris-score" class="text-primary font-bold tabular-nums">0</dd>
@@ -97,7 +97,7 @@ const controls = [
             </dl>
 
             <div class="mt-4 pt-4 border-t">
-              <T key="tetris.next" tag="p" class="text-sm text-muted-foreground mb-2" />
+              <T key="tetris.next" tag="p" class="text-muted-foreground mb-2" />
               <div class="flex justify-center" aria-hidden="true">
                 <div id="tetris-next" class="grid gap-px"></div>
               </div>
@@ -106,7 +106,7 @@ const controls = [
 
           <div class="bg-card border rounded-lg p-6">
             <T key="tetris.controls" tag="h2" class="text-lg font-bold mb-4" />
-            <ul class="space-y-2 text-sm">
+            <ul class="space-y-2">
               {
                 controls.map(({ keys, key }) => (
                   <li class="flex items-center gap-2.5">
@@ -139,7 +139,7 @@ const controls = [
               id="tetris-reset-btn"
               data-tetris-start
               type="button"
-              class="px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/95 dark:hover:bg-primary/90 transition-colors flex items-center gap-2 text-sm"
+              class="px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/95 dark:hover:bg-primary/90 transition-colors flex items-center gap-2"
             >
               <Icon name="refresh-cw" size={16} />
               <span data-label-reset><T key="tetris.reset" /></span>
@@ -149,7 +149,7 @@ const controls = [
               id="tetris-music-btn"
               type="button"
               aria-pressed="false"
-              class="px-4 py-2 rounded-lg transition-colors flex items-center gap-2 border hover:bg-muted text-sm"
+              class="px-4 py-2 rounded-lg transition-colors flex items-center gap-2 border hover:bg-muted"
             >
               <Icon name="music" size={16} />
               <span data-label-on class="hidden"><T key="tetris.musicOn" /></span>
@@ -157,7 +157,7 @@ const controls = [
             </button>
           </div>
 
-          <div id="tetris-track-banner" class="hidden text-sm text-muted-foreground">
+          <div id="tetris-track-banner" class="hidden text-muted-foreground">
             <T key="tetris.nowPlaying" />: <span id="tetris-track-title"></span>
           </div>
         </aside>

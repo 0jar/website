@@ -19,7 +19,7 @@ const messages = rawMessages
   }))
   .sort((a, b) => b.date.getTime() - a.date.getTime());
 
-const inputCls = "w-full px-3 py-2 text-sm border border-input rounded-md bg-background text-foreground placeholder:text-muted-foreground";
+const inputCls = "w-full px-3 py-2 border border-input rounded-md bg-background text-foreground placeholder:text-muted-foreground";
 const mainFields = [
   {
     id: "name",
@@ -71,10 +71,10 @@ const extraFields = [
       {
         mainFields.map((f) => (
           <div>
-            <label for={f.id} class="block text-sm font-medium mb-1.5">
+            <label for={f.id} class="block font-medium mb-1.5">
               {f.label}{" "}
               {f.req ? (
-                <span class="text-red-500" aria-hidden="true">
+                <span class="text-destructive" aria-hidden="true">
                   *
                 </span>
               ) : (
@@ -96,21 +96,21 @@ const extraFields = [
       }
 
       <div>
-        <label for="bot-field" class="block text-sm font-medium mb-1.5">{t(lang, "guestbook.botField")}</label>
+        <label for="bot-field" class="block font-medium mb-1.5">{t(lang, "guestbook.botField")}</label>
         <input type="text" id="bot-field" name="bot-field" autocomplete="off" class={inputCls} />
       </div>
 
       <details class="group border-y py-3">
-        <summary class="cursor-pointer text-sm font-medium hover:text-primary transition-colors select-none flex items-center">
+        <summary class="cursor-pointer font-medium hover:text-primary transition-colors select-none flex items-center">
           <span>{t(lang, "guestbook.additionalInfo")}</span>
-          <span class="ml-auto text-muted-foreground text-xs opacity-70 group-open:hidden">{t(lang, "guestbook.show")}</span>
-          <span class="ml-auto text-muted-foreground text-xs opacity-70 hidden group-open:inline">{t(lang, "guestbook.hide")}</span>
+          <span class="ml-auto text-muted-foreground text-xs sm:text-sm opacity-70 group-open:hidden">{t(lang, "guestbook.show")}</span>
+          <span class="ml-auto text-muted-foreground text-xs sm:text-sm opacity-70 hidden group-open:inline">{t(lang, "guestbook.hide")}</span>
         </summary>
         <div class="space-y-4 pt-4 mt-3 border-t border-border">
           {
             extraFields.map((f) => (
               <div>
-                <label for={f.id} class="block text-sm font-medium mb-1.5">
+                <label for={f.id} class="block font-medium mb-1.5">
                   {f.label} <span class="text-muted-foreground font-normal">{t(lang, "guestbook.optional")}</span>
                 </label>
                 <input type="text" id={f.id} name={f.id} placeholder={f.placeholder} maxlength={f.max} class={inputCls} />
@@ -121,9 +121,9 @@ const extraFields = [
       </details>
 
       <div class="space-y-1.5">
-        <label for="message" class="block text-sm font-medium">
+        <label for="message" class="block font-medium">
           {t(lang, "guestbook.message")}
-          <span class="text-red-500" aria-hidden="true">*</span>
+          <span class="text-destructive" aria-hidden="true">*</span>
         </label>
         <textarea
           id="message"
@@ -136,7 +136,10 @@ const extraFields = [
       </div>
 
       <div class="pt-2">
-        <button type="submit" class="w-full sm:w-auto px-6 py-2.5 bg-primary text-primary-foreground rounded-md hover:opacity-90 transition-opacity text-sm">
+        <button
+          type="submit"
+          class="w-full sm:w-auto px-6 py-2.5 bg-primary text-primary-foreground rounded-md hover:opacity-90 transition-opacity font-medium"
+        >
           {t(lang, "guestbook.submit")}
         </button>
       </div>
@@ -148,13 +151,13 @@ const extraFields = [
       </h2>
       {
         messages.length === 0 ? (
-          <p class="text-sm text-muted-foreground italic">{t(lang, "guestbook.noMessages")}</p>
+          <p class="text-muted-foreground italic">{t(lang, "guestbook.noMessages")}</p>
         ) : (
           <div class="divide-y divide-dashed border-t">
             {messages.map((msg) => (
               <article class="py-6">
                 <header class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between mb-2">
-                  <div class="font-bold text-sm flex items-baseline gap-2 flex-wrap">
+                  <div class="font-bold flex items-baseline gap-2 flex-wrap">
                     {msg.website ? (
                       <a href={msg.website} target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">
                         {msg.name}
@@ -162,31 +165,31 @@ const extraFields = [
                     ) : (
                       <span>{msg.name}</span>
                     )}
-                    {msg.social && <span class="text-xs font-normal text-muted-foreground">{msg.social}</span>}
+                    {msg.social && <span class="text-xs sm:text-sm font-normal text-muted-foreground">{msg.social}</span>}
                   </div>
-                  <time class="text-xs text-muted-foreground mt-0.5 sm:mt-0" datetime={msg.date.toISOString()} data-date={msg.date.toISOString()}>
+                  <time class="text-xs sm:text-sm text-muted-foreground mt-0.5 sm:mt-0" datetime={msg.date.toISOString()} data-date={msg.date.toISOString()}>
                     {formatDate(msg.date, lang, dateTimestamp)}
                   </time>
                 </header>
 
-                <div class="prose prose-sm dark:prose-invert max-w-none text-foreground whitespace-pre-wrap">{msg.message}</div>
+                <div class="prose dark:prose-invert max-w-none text-foreground whitespace-pre-wrap">{msg.message}</div>
 
                 {msg.reply && (
                   <div class="mt-4 p-4 rounded-xl bg-muted/25 border border-dashed border-primary/45">
                     <div class="flex items-baseline gap-2 mb-1">
-                      <div class="text-sm font-semibold text-primary">{author.name}</div>
+                      <div class="font-semibold text-primary">{author.name}</div>
                       {msg.reply_date && (
-                        <time class="text-xs text-muted-foreground" datetime={msg.reply_date} data-date={new Date(msg.reply_date).toISOString()}>
+                        <time class="text-xs sm:text-sm text-muted-foreground" datetime={msg.reply_date} data-date={new Date(msg.reply_date).toISOString()}>
                           {formatDate(msg.reply_date, lang, dateTimestamp)}
                         </time>
                       )}
                     </div>
-                    <div class="prose prose-sm dark:prose-invert max-w-none text-foreground whitespace-pre-wrap">{msg.reply}</div>
+                    <div class="prose dark:prose-invert max-w-none text-foreground whitespace-pre-wrap">{msg.reply}</div>
                   </div>
                 )}
 
                 {(msg.location || msg.camefrom) && (
-                  <footer class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted-foreground">
+                  <footer class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs sm:text-sm text-muted-foreground">
                     {msg.location && <span>From: {msg.location}</span>}
                     {msg.camefrom && <span>Via: {msg.camefrom}</span>}
                   </footer>

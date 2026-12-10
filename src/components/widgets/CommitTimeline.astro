@@ -20,7 +20,7 @@ export interface Props {
 const { commits } = Astro.props;
 ---
 
-<article class="mt-4 bg-card text-card-foreground border rounded-xl overflow-hidden text-sm">
+<article class="mt-4 bg-card text-card-foreground border rounded-xl overflow-hidden">
   <div class="p-2.5 bg-muted/20 border-b flex items-center gap-2">
     <div class="relative w-full sm:max-w-[280px]">
       <label for="commit-search" class="sr-only"><T key="scrapbook.searchCommits" tag="Fragment" /></label>
@@ -28,14 +28,14 @@ const { commits } = Astro.props;
         type="search"
         id="commit-search"
         placeholder="Search commits"
-        class="w-full bg-background border border-input rounded-md px-3 py-1.5 text-sm text-foreground placeholder:text-muted-foreground"
+        class="w-full bg-background border border-input rounded-md px-3 py-1.5 text-foreground placeholder:text-muted-foreground"
       />
     </div>
   </div>
   <div class="overflow-x-auto">
     <table class="w-full text-left border-collapse">
       <caption class="sr-only">Commit history</caption>
-      <thead class="bg-muted/40 text-muted-foreground text-sm border-b">
+      <thead class="bg-muted/40 text-muted-foreground border-b">
         <tr>
           <th scope="col" class="py-2.5 px-3 sm:px-4 font-semibold text-left w-[110px] sm:w-32"><T key="scrapbook.author" tag="Fragment" /></th>
           <th scope="col" class="py-2.5 px-4 font-semibold text-left w-36 hidden sm:table-cell"><T key="scrapbook.sha1" tag="Fragment" /></th>
@@ -50,17 +50,17 @@ const { commits } = Astro.props;
               <td class="py-2.5 px-3 sm:px-4 align-top sm:align-middle">
                 <div class="flex items-center gap-1.5 sm:gap-2">
                   <Image src={author.image} alt="" width={20} height={20} class="rounded-full flex-shrink-0" />
-                  <span class="font-medium text-sm">{commit.author}</span>
+                  <span class="font-medium">{commit.author}</span>
                 </div>
               </td>
               <td class="py-2.5 px-4 hidden sm:table-cell align-middle">
-                <code class="text-xs font-monaspice text-muted-foreground">{commit.hash.substring(0, 10)}</code>
+                <code class="text-xs sm:text-sm font-monaspice text-muted-foreground">{commit.hash.substring(0, 10)}</code>
               </td>
               <td class="py-2.5 px-3 sm:px-4 align-top sm:align-middle">
                 <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
-                  <span class="text-sm text-foreground break-words">{commit.msg}</span>
+                  <span class="text-foreground break-words">{commit.msg}</span>
                   {commit.badges.length > 0 && (
-                    <span class="hidden md:inline text-xs font-monaspice text-muted-foreground flex-shrink-0">
+                    <span class="hidden md:inline text-xs sm:text-sm font-monaspice text-muted-foreground flex-shrink-0">
                       {commit.badges.map((b) => `[${b}]`).join(" ")}
                     </span>
                   )}
@@ -68,7 +68,7 @@ const { commits } = Astro.props;
               </td>
               <td class="py-2.5 px-3 sm:px-4 text-right align-top sm:align-middle">
                 <div class="flex items-center justify-end gap-1.5 sm:gap-2">
-                  <time datetime={commit.isoDate} data-date={commit.isoDate} class="text-xs text-muted-foreground whitespace-nowrap">
+                  <time datetime={commit.isoDate} data-date={commit.isoDate} class="text-xs sm:text-sm text-muted-foreground whitespace-nowrap">
                     {commit.date}
                   </time>
                   <div class="flex gap-0.5">

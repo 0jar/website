@@ -34,12 +34,12 @@ const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badg
             ["displayNameLabel", author.displayName],
           ].map(([key, text], i) => (
             <div>
-              <p class="text-sm text-muted-foreground mb-1">
+              <p class="text-muted-foreground mb-1">
                 <T key={`brand.name.${key}`} />
               </p>
               <p class="text-2xl font-bold">{text}</p>
               {i === 1 && (
-                <p class="text-sm text-muted-foreground mt-1.5">
+                <p class="text-muted-foreground mt-1.5">
                   <T key="brand.name.symbolNote" />
                 </p>
               )}
@@ -55,19 +55,19 @@ const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badg
         {
           logos.map(({ key, src, alt, dimKey }) => (
             <Card as="div" hover={false}>
-              <p class="text-base font-semibold mb-3">
+              <p class="font-semibold mb-3">
                 <T key={`brand.logo.${key}`} />
               </p>
               <div class="bg-background rounded p-8 mb-4 flex items-center justify-center">
                 <Image src={`${src}.png`} alt={alt} width={128} height={128} class="pixelated" />
               </div>
               <div class="flex items-center justify-between gap-3">
-                <p class="text-xs text-muted-foreground">
+                <p class="text-xs sm:text-sm text-muted-foreground">
                   <T key={`brand.logo.${dimKey}`} />
                 </p>
                 <div class="flex gap-3">
                   {(["png", "svg"] as const).map((format) => (
-                    <a href={`${src}.${format}`} target="_blank" rel="noopener noreferrer" class="text-xs text-primary hover:underline">
+                    <a href={`${src}.${format}`} target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm text-primary hover:underline">
                       <T key={`brand.logo.formats.${format}`} />
                     </a>
                   ))}
@@ -84,12 +84,12 @@ const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badg
       <Card as="div" hover={false} class="space-y-4">
         <img src="/badges/badge.png" alt={`${author.name}'s badge`} width="176" height="62" class="pixelated" />
         <div>
-          <p class="text-sm text-muted-foreground mb-1"><T key="brand.badge.urlLabel" /></p>
-          <code class="block bg-muted/60 px-3 py-2 rounded text-sm overflow-x-auto select-all">{siteUrl}/badges/badge.png</code>
+          <p class="text-muted-foreground mb-1"><T key="brand.badge.urlLabel" /></p>
+          <code class="block bg-muted/60 px-3 py-2 rounded overflow-x-auto select-all">{siteUrl}/badges/badge.png</code>
         </div>
         <div>
-          <p class="text-sm text-muted-foreground mb-1"><T key="brand.badge.htmlLabel" /></p>
-          <pre tabindex="0" class="bg-muted/60 px-3 py-2 rounded text-sm overflow-x-auto select-all"><code>{embedSnippet}</code></pre>
+          <p class="text-muted-foreground mb-1"><T key="brand.badge.htmlLabel" /></p>
+          <pre tabindex="0" class="bg-muted/60 px-3 py-2 rounded overflow-x-auto select-all"><code>{embedSnippet}</code></pre>
         </div>
       </Card>
     </section>
@@ -100,8 +100,8 @@ const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badg
         {
           colors.map(({ key, dark, light }) => (
             <Card as="div" padding="sm" hover={false}>
-              <T key={`brand.colors.names.${key}`} tag="h3" class="text-base font-semibold" />
-              <T key={`brand.colors.descriptions.${key}`} tag="p" class="text-xs text-muted-foreground mb-3" />
+              <T key={`brand.colors.names.${key}`} tag="h3" class="font-semibold" />
+              <T key={`brand.colors.descriptions.${key}`} tag="p" class="text-xs sm:text-sm text-muted-foreground mb-3" />
               <div class="space-y-2.5">
                 {[
                   { modeKey: "darkMode", data: dark },
@@ -109,7 +109,7 @@ const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badg
                 ].map(({ modeKey, data }) => (
                   <div class="flex items-center gap-2.5">
                     <div class="w-7 h-7 rounded border border-border shrink-0" style={`background-color: ${data.hex}`} aria-hidden="true" />
-                    <div class="text-xs min-w-0">
+                    <div class="text-xs sm:text-sm min-w-0">
                       <T key={`brand.colors.${modeKey}`} tag="span" class="text-muted-foreground block" />
                       <code class="font-monaspice block">{data.hex}</code>
                       <code class="font-monaspice text-muted-foreground block">hsl({data.value})</code>
@@ -131,21 +131,21 @@ const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badg
             <Card as="div" hover={false}>
               <div class="mb-4 flex items-baseline justify-between gap-4">
                 <div>
-                  <T key={`brand.fonts.names.${key}`} tag="h3" class="text-base font-semibold" />
+                  <T key={`brand.fonts.names.${key}`} tag="h3" class="font-semibold" />
                   <T key={`brand.fonts.usage.${key}`} tag="p" class="text-muted-foreground" />
                   <p class="text-muted-foreground">
                     <T key="brand.fonts.weight" /> {weight}
                   </p>
                 </div>
-                <a href={link} target="_blank" rel="noopener noreferrer" class="text-xs text-primary hover:underline whitespace-nowrap">
+                <a href={link} target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm text-primary hover:underline whitespace-nowrap">
                   <T key="brand.fonts.viewOnGoogleFonts" /> ↗
                 </a>
               </div>
               <div class="brand-font-preview bg-background rounded p-5 grid md:grid-cols-2 gap-4">
                 {samples.map(({ key: langKey, text }, i) => (
                   <div class:list={[i === samples.length - 1 && samples.length % 2 !== 0 && "md:col-span-2"]}>
-                    <T key={`brand.fonts.languages.${langKey}`} tag="p" class="text-xs text-muted-foreground mb-0.5" />
-                    <p class:list={["text-base", fontClass, key === "heading" && "font-bold"]}>{text}</p>
+                    <T key={`brand.fonts.languages.${langKey}`} tag="p" class="text-xs sm:text-sm text-muted-foreground mb-0.5" />
+                    <p class:list={[fontClass, key === "heading" && "font-bold"]}>{text}</p>
                   </div>
                 ))}
               </div>
@@ -161,7 +161,7 @@ const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badg
         {
           usagePoints.map((point) => (
             <div>
-              <dt class="text-base font-semibold mb-1">
+              <dt class="font-semibold mb-1">
                 <T key={`brand.usage.${point}Title`} />
               </dt>
               <dd class="text-muted-foreground">
@@ -171,11 +171,11 @@ const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badg
           ))
         }
       </dl>
-      <p class="text-xs text-muted-foreground mt-6"><T key="brand.usage.footer" /></p>
+      <p class="text-xs sm:text-sm text-muted-foreground mt-6"><T key="brand.usage.footer" /></p>
     </section>
 
     <div class="pt-4 border-t">
-      <a href="#main-content" class="text-sm text-muted-foreground hover:text-primary transition-colors">↑ Back to top</a>
+      <a href="#main-content" class="text-muted-foreground hover:text-primary transition-colors">↑ Back to top</a>
     </div>
   </div>
 </BaseLayout>
