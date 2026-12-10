@@ -154,8 +154,8 @@
     --muted-foreground: 270 10% 75%;
     --accent: 270 30% 25%;
     --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 85.7% 97.3%;
+    --destructive: 0 90% 72%;
+    --destructive-foreground: 0 0% 10%;
     --border: 270 25% 25%;
     --input: 270 25% 25%;
     --ring: 195 100% 65%;
@@ -194,7 +194,7 @@
     --muted-foreground: 270 12% 38%;
     --accent: 270 30% 93%;
     --accent-foreground: 270 20% 15%;
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 78% 42%;
     --destructive-foreground: 0 0% 98%;
     --border: 270 18% 78%;
     --input: 270 18% 76%;
@@ -206,6 +206,7 @@
     --muted-foreground: 270 5% 85%;
     --border: 270 20% 40%;
     --primary: 195 100% 70%;
+    --destructive: 0 100% 78%;
     --card: 270 30% 8%;
     --popover: 270 30% 8%;
   }
@@ -213,6 +214,7 @@
   .high-contrast.light {
     --foreground: 240 10% 2%;
     --muted-foreground: 240 5% 25%;
+    --destructive: 0 85% 35%;
     --border: 240 6% 40%;
     --input: 240 6% 40%;
     --primary: 220 100% 26%;
