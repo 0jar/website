@@ -806,11 +806,15 @@
     "copy": "Copy",
     "copied": "Copied!",
     "mode": "Mode",
+    "operation": "Operation",
     "modes": {
       "casing": "Casing",
       "encode": "Encode",
       "decode": "Decode",
-      "hash": "Hash"
+      "hash": "Hash",
+      "clean": "Clean",
+      "lines": "Lines",
+      "cipher": "Cipher"
     },
     "casing": {
       "reverse": "Reverse",
@@ -821,20 +825,51 @@
       "pascal": "PascalCase",
       "snake": "snake_case",
       "screamingSnake": "SCREAMING_SNAKE_CASE",
-      "kebab": "kebab-case"
+      "kebab": "kebab-case",
+      "sentence": "Sentence case",
+      "invert": "iNVERT cASE",
+      "dot": "dot.case",
+      "path": "path/case"
     },
     "encoding": {
       "b64": "Base64",
       "url": "URL",
       "html": "HTML Entity",
       "hex": "Hexadecimal",
-      "bin": "Binary"
+      "bin": "Binary",
+      "b64url": "Base64URL",
+      "unicode": "Unicode escape"
     },
     "hashing": {
       "md5": "MD5",
       "sha1": "SHA-1",
       "sha256": "SHA-256",
-      "sha512": "SHA-512"
+      "sha512": "SHA-512",
+      "crc32": "CRC-32",
+      "sha384": "SHA-384"
+    },
+    "cleaning": {
+      "trimLines": "Trim lines",
+      "collapseSpaces": "Collapse spaces",
+      "removeBlankLines": "Remove blank lines",
+      "dedupeLines": "Remove duplicate lines",
+      "stripDiacritics": "Strip diacritics",
+      "slug": "URL slug"
+    },
+    "lines": {
+      "sortAsc": "Sort A to Z",
+      "sortDesc": "Sort Z to A",
+      "reverseLines": "Reverse lines",
+      "numberLines": "Number lines",
+      "joinSpace": "Join with spaces",
+      "joinComma": "Join with commas"
+    },
+    "cipher": {
+      "rot13": "ROT13",
+      "rot47": "ROT47",
+      "atbash": "Atbash",
+      "morseEncode": "Text to Morse",
+      "morseDecode": "Morse to text"
     }
   },
   "emvqr": {

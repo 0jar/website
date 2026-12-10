@@ -78,6 +78,50 @@ function md5(str: string): string {
   return hash.map((h) => Array.from({ length: 4 }, (_, i) => ((h >>> (i * 8)) & 0xff).toString(16).padStart(2, "0")).join("")).join("");
 }
 
+const morsePairs =
+  "A:.- B:-... C:-.-. D:-.. E:. F:..-. G:--. H:.... I:.. J:.--- K:-.- L:.-.. M:-- N:-. O:--- P:.--. Q:--.- R:.-. S:... T:- U:..- V:...- W:.-- X:-..- Y:-.-- Z:--.. 0:----- 1:.---- 2:..--- 3:...-- 4:....- 5:..... 6:-.... 7:--... 8:---.. 9:----. .:.-.-.- ,:--..-- ?:..--.. !:-.-.-- -:-....- /:-..-. @:.--.-."
+    .split(" ")
+    .map((p) => [p[0], p.slice(2)] as const);
+const morseMap = new Map(morsePairs);
+const morseReverse = new Map(morsePairs.map(([k, v]) => [v, k]));
+
+const extraFolds: Record<string, string> = {
+  đ: "d",
+  Đ: "D",
+  ð: "d",
+  Ð: "D",
+  ł: "l",
+  Ł: "L",
+  ø: "o",
+  Ø: "O",
+  æ: "ae",
+  Æ: "AE",
+  œ: "oe",
+  Œ: "OE",
+  ß: "ss",
+  ẞ: "SS",
+  þ: "th",
+  Þ: "TH",
+};
+const extraFoldRe = /[đĐðÐłŁøØæÆœŒßẞþÞ]/g;
+const caseSep: Record<string, string> = { snake: "_", kebab: "-", dot: ".", path: "/" };
+
+function crc32(str: string): string {
+  let crc = 0xffffffff;
+  for (const b of encoder.encode(str)) {
+    crc ^= b;
+    for (let i = 0; i < 8; i++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+  }
+  return ((crc ^ 0xffffffff) >>> 0).toString(16).padStart(8, "0");
+}
+
+function encodeBase64(str: string): string {
+  const bytes = encoder.encode(str);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 8192) bin += String.fromCharCode(...bytes.subarray(i, i + 8192));
+  return btoa(bin);
+}
+
 function decodeBase64(raw: string): string {
   const cleaned = raw.replace(/\s+/g, "").replace(/-/g, "+").replace(/_/g, "/");
   if (!cleaned) return "";
@@ -108,6 +152,56 @@ function decodeBin(raw: string): string {
   return decoder.decode(new Uint8Array(chunks.map((b) => parseInt(b, 2))));
 }
 
+function decodeUnicode(raw: string): string {
+  return raw.replace(/\\u\{([0-9a-fA-F]+)\}|\\u([0-9a-fA-F]{4})/g, (_, braced, hex) => {
+    const cp = parseInt(braced || hex, 16);
+    if (cp > 0x10ffff) throw new Error("Invalid Unicode escape");
+    return String.fromCodePoint(cp);
+  });
+}
+
+function foldDiacritics(raw: string): string {
+  return sanitiseText(raw)
+    .replace(extraFoldRe, (c) => extraFolds[c])
+    .normalize("NFD")
+    .replace(/\p{Mn}/gu, "");
+}
+
+function encodeMorse(raw: string): string {
+  return foldDiacritics(raw)
+    .toUpperCase()
+    .trim()
+    .split(/\s+/)
+    .map((word) =>
+      Array.from(word)
+        .map((c) => morseMap.get(c) ?? "")
+        .filter(Boolean)
+        .join(" "),
+    )
+    .filter(Boolean)
+    .join(" / ");
+}
+
+function decodeMorse(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return "";
+  return trimmed
+    .split(/\s*\/\s*/)
+    .map((word) =>
+      word
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .map((code) => {
+          const ch = morseReverse.get(code);
+          if (!ch) throw new Error(`Invalid Morse token: ${code}`);
+          return ch;
+        })
+        .join(""),
+    )
+    .join(" ");
+}
+
 export async function transformText(text: string, mode: string, op: string): Promise<string> {
   if (!text) return "";
 
@@ -119,42 +213,94 @@ export async function transformText(text: string, mode: string, op: string): Pro
     if (op === "upper") return text.toUpperCase();
     if (op === "lower") return text.toLowerCase();
     if (op === "title") return titleCase(text);
+    if (op === "sentence")
+      return sanitiseText(text)
+        .toLowerCase()
+        .replace(/(^\s*|[.!?]\s+|\n+)(\p{L})/gu, (_, p, c) => p + c.toUpperCase());
+    if (op === "invert") return Array.from(eachGrapheme(sanitiseText(text)), (g) => (g === g.toUpperCase() ? g.toLowerCase() : g.toUpperCase())).join("");
     const w = extractWords(text);
     if (op === "camel") return w.length ? w[0].toLowerCase() + w.slice(1).map(capWord).join("") : "";
     if (op === "pascal") return w.map(capWord).join("");
-    if (op === "snake") return w.map((x) => x.toLowerCase()).join("_");
-    if (op === "screaming_snake") return w.map((x) => x.toUpperCase()).join("_");
-    if (op === "kebab") return w.map((x) => x.toLowerCase()).join("-");
+    if (op === "screamingSnake") return w.map((x) => x.toUpperCase()).join("_");
+    if (op in caseSep) return w.map((x) => x.toLowerCase()).join(caseSep[op]);
     return "";
   }
 
   if (mode === "encode") {
     if (op === "url") return encodeURIComponent(text);
     if (op === "html") return escapeXml(text);
-    const bytes = encoder.encode(text);
-    if (op === "b64") {
-      let bin = "";
-      for (let i = 0; i < bytes.length; i += 8192) bin += String.fromCharCode(...bytes.subarray(i, i + 8192));
-      return btoa(bin);
+    if (op === "b64") return encodeBase64(text);
+    if (op === "b64url") return encodeBase64(text).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    if (op === "unicode") {
+      return Array.from(text, (ch) => {
+        const cp = ch.codePointAt(0)!;
+        return cp > 0xffff ? `\\u{${cp.toString(16)}}` : `\\u${cp.toString(16).padStart(4, "0")}`;
+      }).join("");
     }
+    const bytes = encoder.encode(text);
     if (op === "hex") return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
     if (op === "bin") return Array.from(bytes, (b) => b.toString(2).padStart(8, "0")).join(" ");
     return "";
   }
 
   if (mode === "decode") {
-    if (op === "b64") return decodeBase64(text);
+    if (op === "b64" || op === "b64url") return decodeBase64(text);
     if (op === "url") return decodeURIComponent(text);
     if (op === "html") return new DOMParser().parseFromString(text, "text/html").documentElement.textContent || "";
     if (op === "hex") return decodeHex(text);
     if (op === "bin") return decodeBin(text);
+    if (op === "unicode") return decodeUnicode(text);
     return "";
   }
 
   if (mode === "hash") {
-    return op === "md5"
-      ? md5(text)
-      : Array.from(new Uint8Array(await crypto.subtle.digest(op.toUpperCase(), encoder.encode(text))), (b) => b.toString(16).padStart(2, "0")).join("");
+    if (op === "md5") return md5(text);
+    if (op === "crc32") return crc32(text);
+    return Array.from(new Uint8Array(await crypto.subtle.digest(op.toUpperCase(), encoder.encode(text))), (b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  if (mode === "clean") {
+    if (op === "stripDiacritics") return foldDiacritics(text);
+    if (op === "slug")
+      return foldDiacritics(text)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+    const lines = text.split(/\r?\n/);
+    if (op === "trimLines") return lines.map((l) => l.trim()).join("\n");
+    if (op === "collapseSpaces") return lines.map((l) => l.replace(/[\t ]+/g, " ").trim()).join("\n");
+    if (op === "removeBlankLines") return lines.filter((l) => l.trim().length > 0).join("\n");
+    if (op === "dedupeLines") return Array.from(new Set(lines)).join("\n");
+    return "";
+  }
+
+  if (mode === "lines") {
+    const lines = text.split(/\r?\n/);
+    if (op === "sortAsc") return lines.sort((a, b) => a.localeCompare(b)).join("\n");
+    if (op === "sortDesc") return lines.sort((a, b) => b.localeCompare(a)).join("\n");
+    if (op === "reverseLines") return lines.reverse().join("\n");
+    if (op === "numberLines") return lines.map((l, i) => `${i + 1}. ${l}`).join("\n");
+    if (op === "joinSpace")
+      return lines
+        .map((l) => l.trim())
+        .filter(Boolean)
+        .join(" ");
+    if (op === "joinComma")
+      return lines
+        .map((l) => l.trim())
+        .filter(Boolean)
+        .join(", ");
+    return "";
+  }
+
+  if (mode === "cipher") {
+    if (op === "rot13")
+      return text.replace(/[A-Za-z]/g, (c) => String.fromCharCode(((c.charCodeAt(0) - (c <= "Z" ? 65 : 97) + 13) % 26) + (c <= "Z" ? 65 : 97)));
+    if (op === "rot47") return text.replace(/[!-~]/g, (c) => String.fromCharCode(((c.charCodeAt(0) - 33 + 47) % 94) + 33));
+    if (op === "atbash") return text.replace(/[A-Za-z]/g, (c) => String.fromCharCode((c <= "Z" ? 155 : 219) - c.charCodeAt(0)));
+    if (op === "morseEncode") return encodeMorse(text);
+    if (op === "morseDecode") return decodeMorse(text);
+    return "";
   }
 
   return "";

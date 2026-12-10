@@ -776,11 +776,15 @@
     "copy": "Kopiuj",
     "copied": "Skopiowano!",
     "mode": "Tryb",
+    "operation": "Operacja",
     "modes": {
       "casing": "Wielkość liter",
       "encode": "Kodowanie",
       "decode": "Dekodowanie",
-      "hash": "Skrót"
+      "hash": "Skrót",
+      "clean": "Czyszczenie",
+      "lines": "Wiersze",
+      "cipher": "Szyfr"
     },
     "casing": {
       "reverse": "Odwróć",
@@ -791,20 +795,51 @@
       "pascal": "PascalCase",
       "snake": "snake_case",
       "screamingSnake": "SCREAMING_SNAKE_CASE",
-      "kebab": "kebab-case"
+      "kebab": "kebab-case",
+      "sentence": "Jak w zdaniu",
+      "invert": "oDWRÓĆ wIELKOŚĆ",
+      "dot": "dot.case",
+      "path": "path/case"
     },
     "encoding": {
       "b64": "Base64",
       "url": "URL",
       "html": "HTML Entity",
       "hex": "Heksadecymalny",
-      "bin": "Binarny"
+      "bin": "Binarny",
+      "b64url": "Base64URL",
+      "unicode": "Sekwencje Unicode"
     },
     "hashing": {
       "md5": "MD5",
       "sha1": "SHA-1",
       "sha256": "SHA-256",
-      "sha512": "SHA-512"
+      "sha512": "SHA-512",
+      "crc32": "CRC-32",
+      "sha384": "SHA-384"
+    },
+    "cleaning": {
+      "trimLines": "Przytnij wiersze",
+      "collapseSpaces": "Zwiń zbędne spacje",
+      "removeBlankLines": "Usuń puste wiersze",
+      "dedupeLines": "Usuń duplikaty wierszy",
+      "stripDiacritics": "Usuń znaki diakrytyczne",
+      "slug": "Slug URL"
+    },
+    "lines": {
+      "sortAsc": "Sortuj A do Z",
+      "sortDesc": "Sortuj Z do A",
+      "reverseLines": "Odwróć kolejność wierszy",
+      "numberLines": "Ponumeruj wiersze",
+      "joinSpace": "Połącz spacjami",
+      "joinComma": "Połącz przecinkami"
+    },
+    "cipher": {
+      "rot13": "ROT13",
+      "rot47": "ROT47",
+      "atbash": "Atbasz",
+      "morseEncode": "Tekst na kod Morse'a",
+      "morseDecode": "Kod Morse'a na tekst"
     }
   }
 }

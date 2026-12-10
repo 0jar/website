@@ -776,11 +776,15 @@
     "copy": "o lukin sama",
     "copied": "pini!",
     "mode": "nasin",
+    "operation": "pali",
     "modes": {
       "casing": "suli",
       "encode": "len",
       "decode": "lukin",
-      "hash": "nanpa"
+      "hash": "nanpa",
+      "clean": "pona",
+      "lines": "linja",
+      "cipher": "len"
     },
     "casing": {
       "reverse": "monsi",
@@ -791,20 +795,51 @@
       "pascal": "PascalCase",
       "snake": "snake_case",
       "screamingSnake": "SCREAMING_SNAKE_CASE",
-      "kebab": "kebab-case"
+      "kebab": "kebab-case",
+      "sentence": "Suli open",
+      "invert": "aNTE sULI",
+      "dot": "dot.case",
+      "path": "path/case"
     },
     "encoding": {
       "b64": "Base64",
       "url": "URL",
       "html": "HTML",
       "hex": "Hex",
-      "bin": "Bin"
+      "bin": "Bin",
+      "b64url": "Base64URL",
+      "unicode": "Unicode"
     },
     "hashing": {
       "md5": "MD5",
       "sha1": "SHA-1",
       "sha256": "SHA-256",
-      "sha512": "SHA-512"
+      "sha512": "SHA-512",
+      "crc32": "CRC-32",
+      "sha384": "SHA-384"
+    },
+    "cleaning": {
+      "trimLines": "weka e poka",
+      "collapseSpaces": "wan e kon",
+      "removeBlankLines": "weka e linja ala",
+      "dedupeLines": "weka e linja sama",
+      "stripDiacritics": "weka e sitelen lili",
+      "slug": "URL slug"
+    },
+    "lines": {
+      "sortAsc": "nasin A tawa Z",
+      "sortDesc": "nasin Z tawa A",
+      "reverseLines": "monsi e linja",
+      "numberLines": "nanpa e linja",
+      "joinSpace": "wan kepeken kon",
+      "joinComma": "wan kepeken kipisi"
+    },
+    "cipher": {
+      "rot13": "ROT13",
+      "rot47": "ROT47",
+      "atbash": "Atbash",
+      "morseEncode": "nimi tawa Morse",
+      "morseDecode": "Morse tawa nimi"
     }
   }
 }

@@ -10,10 +10,12 @@ const tl = (key: string) => t(lang, `recase.${key}`);
 
 const encodingOps = [
   { id: "b64", name: tl("encoding.b64") },
+  { id: "b64url", name: tl("encoding.b64url") },
   { id: "url", name: tl("encoding.url") },
   { id: "html", name: tl("encoding.html") },
   { id: "hex", name: tl("encoding.hex") },
   { id: "bin", name: tl("encoding.bin") },
+  { id: "unicode", name: tl("encoding.unicode") },
 ];
 
 const options = {
@@ -22,24 +24,55 @@ const options = {
     { id: "upper", name: tl("casing.upper") },
     { id: "lower", name: tl("casing.lower") },
     { id: "title", name: tl("casing.title") },
+    { id: "sentence", name: tl("casing.sentence") },
+    { id: "invert", name: tl("casing.invert") },
     { id: "camel", name: tl("casing.camel") },
     { id: "pascal", name: tl("casing.pascal") },
     { id: "snake", name: tl("casing.snake") },
-    { id: "screaming_snake", name: tl("casing.screamingSnake") },
+    { id: "screamingSnake", name: tl("casing.screamingSnake") },
     { id: "kebab", name: tl("casing.kebab") },
+    { id: "dot", name: tl("casing.dot") },
+    { id: "path", name: tl("casing.path") },
   ],
   encode: encodingOps,
   decode: encodingOps,
   hash: [
+    { id: "crc32", name: tl("hashing.crc32") },
     { id: "md5", name: tl("hashing.md5") },
     { id: "sha-1", name: tl("hashing.sha1") },
     { id: "sha-256", name: tl("hashing.sha256") },
+    { id: "sha-384", name: tl("hashing.sha384") },
     { id: "sha-512", name: tl("hashing.sha512") },
+  ],
+  clean: [
+    { id: "trimLines", name: tl("cleaning.trimLines") },
+    { id: "collapseSpaces", name: tl("cleaning.collapseSpaces") },
+    { id: "removeBlankLines", name: tl("cleaning.removeBlankLines") },
+    { id: "dedupeLines", name: tl("cleaning.dedupeLines") },
+    { id: "stripDiacritics", name: tl("cleaning.stripDiacritics") },
+    { id: "slug", name: tl("cleaning.slug") },
+  ],
+  lines: [
+    { id: "sortAsc", name: tl("lines.sortAsc") },
+    { id: "sortDesc", name: tl("lines.sortDesc") },
+    { id: "reverseLines", name: tl("lines.reverseLines") },
+    { id: "numberLines", name: tl("lines.numberLines") },
+    { id: "joinSpace", name: tl("lines.joinSpace") },
+    { id: "joinComma", name: tl("lines.joinComma") },
+  ],
+  cipher: [
+    { id: "rot13", name: tl("cipher.rot13") },
+    { id: "rot47", name: tl("cipher.rot47") },
+    { id: "atbash", name: tl("cipher.atbash") },
+    { id: "morseEncode", name: tl("cipher.morseEncode") },
+    { id: "morseDecode", name: tl("cipher.morseDecode") },
   ],
   copied: tl("copied"),
 };
 
-const selectCls = "w-full h-10 px-3 py-2 rounded-md border border-input bg-background text-sm";
+const controlCls = "mt-1 h-9 w-full px-3 rounded-[10px] border bg-background text-foreground block";
+const textareaCls =
+  "w-full grow min-h-[220px] md:min-h-[380px] lg:min-h-[480px] p-4 rounded-xl border text-foreground placeholder:text-muted-foreground resize-y font-monaspice leading-relaxed";
 ---
 
 <BaseLayout title={tl("title")} description={tl("description")}>
@@ -48,52 +81,54 @@ const selectCls = "w-full h-10 px-3 py-2 rounded-md border border-input bg-backg
   </Fragment>
 
   <div class="container mx-auto px-4 py-8 lg:py-12">
-    <div class="max-w-3xl mx-auto">
-      <header class="mb-8">
-        <T key="recase.title" tag="h1" class="text-4xl font-bold mb-4" />
-        <T key="recase.description" tag="p" class="text-muted-foreground text-lg" />
+    <div class="max-w-6xl mx-auto">
+      <header class="pb-6 mb-8 border-b border-dashed">
+        <T key="recase.title" tag="h1" class="text-4xl font-bold mb-2" />
+        <T key="recase.description" tag="p" class="text-lg text-muted-foreground" />
       </header>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-        <div class="space-y-2">
-          <label for="mode" class="block text-sm font-medium"><T key="recase.mode" /></label>
-          <select id="mode" class={selectCls}>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+        <div class="min-w-0">
+          <label for="mode" class="font-medium"><T key="recase.mode" /></label>
+          <select id="mode" class={controlCls}>
             <option value="casing">{tl("modes.casing")}</option>
             <option value="encode">{tl("modes.encode")}</option>
             <option value="decode">{tl("modes.decode")}</option>
             <option value="hash">{tl("modes.hash")}</option>
+            <option value="clean">{tl("modes.clean")}</option>
+            <option value="lines">{tl("modes.lines")}</option>
+            <option value="cipher">{tl("modes.cipher")}</option>
           </select>
         </div>
 
-        <div class="space-y-2">
-          <label for="operation" class="block text-sm font-medium">Operation</label>
-          <select id="operation" class={selectCls}></select>
+        <div class="min-w-0">
+          <label for="operation" class="font-medium"><T key="recase.operation" /></label>
+          <select id="operation" class={controlCls}></select>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="space-y-2 flex flex-col">
-          <div class="flex items-center h-8 mb-1">
-            <label for="input-text" class="block text-sm font-medium"><T key="recase.input" /></label>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+        <div class="min-w-0 flex flex-col gap-2">
+          <div class="flex items-center h-8">
+            <label for="input-text" class="font-medium"><T key="recase.input" /></label>
           </div>
-          <textarea id="input-text" rows="12" class="w-full flex-grow p-3 rounded-md border border-input bg-background text-sm resize-y" placeholder="..."
-          ></textarea>
+          <textarea id="input-text" class:list={[textareaCls, "bg-background"]}></textarea>
         </div>
 
-        <div class="space-y-2 flex flex-col">
-          <div class="flex items-center justify-between h-8 mb-1">
-            <label for="output-text" class="block text-sm font-medium"><T key="recase.output" /></label>
+        <div class="min-w-0 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2 h-8">
+            <label for="output-text" class="font-medium"><T key="recase.output" /></label>
             <button
               id="copy-btn"
               type="button"
-              class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground h-8 px-3 py-1 bg-secondary text-secondary-foreground"
+              class="inline-flex items-center gap-1.5 h-8 px-3 rounded-[10px] border bg-background text-foreground hover:bg-muted/60 transition-colors text-xs sm:text-sm font-medium shrink-0"
             >
-              <Icon name="copy" size={16} class="mr-2" />
+              <Icon name="copy" size={14} />
               <span id="copy-text"><T key="recase.copy" /></span>
             </button>
           </div>
-          <textarea id="output-text" rows="12" readonly class="w-full flex-grow p-3 rounded-md border border-input bg-muted text-sm resize-y"></textarea>
-          <p id="error-msg" role="alert" class="text-xs text-destructive mt-1 hidden"></p>
+          <textarea id="output-text" readonly class:list={[textareaCls, "bg-muted/40"]}></textarea>
+          <p id="error-msg" role="alert" class="text-xs sm:text-sm text-destructive hidden"></p>
         </div>
       </div>
     </div>

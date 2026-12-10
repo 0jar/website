@@ -776,11 +776,15 @@
     "copy": "复制",
     "copied": "已复制！",
     "mode": "模式",
+    "operation": "操作",
     "modes": {
       "casing": "大小写",
       "encode": "编码",
       "decode": "解码",
-      "hash": "哈希"
+      "hash": "哈希",
+      "clean": "清理",
+      "lines": "行处理",
+      "cipher": "密码"
     },
     "casing": {
       "reverse": "反转",
@@ -791,20 +795,51 @@
       "pascal": "PascalCase",
       "snake": "snake_case",
       "screamingSnake": "SCREAMING_SNAKE_CASE",
-      "kebab": "kebab-case"
+      "kebab": "kebab-case",
+      "sentence": "句首大写",
+      "invert": "大小写反转",
+      "dot": "dot.case",
+      "path": "path/case"
     },
     "encoding": {
       "b64": "Base64",
       "url": "URL",
       "html": "HTML 实体",
       "hex": "十六进制",
-      "bin": "二进制"
+      "bin": "二进制",
+      "b64url": "Base64URL",
+      "unicode": "Unicode 转义"
     },
     "hashing": {
       "md5": "MD5",
       "sha1": "SHA-1",
       "sha256": "SHA-256",
-      "sha512": "SHA-512"
+      "sha512": "SHA-512",
+      "crc32": "CRC-32",
+      "sha384": "SHA-384"
+    },
+    "cleaning": {
+      "trimLines": "去除行首尾空白",
+      "collapseSpaces": "合并多余空格",
+      "removeBlankLines": "删除空行",
+      "dedupeLines": "删除重复行",
+      "stripDiacritics": "去除变音符号",
+      "slug": "URL 别名"
+    },
+    "lines": {
+      "sortAsc": "按 A 到 Z 排序",
+      "sortDesc": "按 Z 到 A 排序",
+      "reverseLines": "反转行顺序",
+      "numberLines": "添加行号",
+      "joinSpace": "用空格拼接",
+      "joinComma": "用逗号拼接"
+    },
+    "cipher": {
+      "rot13": "ROT13",
+      "rot47": "ROT47",
+      "atbash": "阿特巴希",
+      "morseEncode": "文本转摩斯电码",
+      "morseDecode": "摩斯电码转文本"
     }
   },
   "emvqr": {

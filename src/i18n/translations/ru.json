@@ -776,11 +776,15 @@
     "copy": "Копировать",
     "copied": "Скопировано!",
     "mode": "Режим",
+    "operation": "Операция",
     "modes": {
       "casing": "Регистр",
       "encode": "Кодировать",
       "decode": "Декодировать",
-      "hash": "Хэш"
+      "hash": "Хэш",
+      "clean": "Очистка",
+      "lines": "Строки",
+      "cipher": "Шифр"
     },
     "casing": {
       "reverse": "Реверс",
@@ -791,20 +795,51 @@
       "pascal": "PascalCase",
       "snake": "snake_case",
       "screamingSnake": "SCREAMING_SNAKE_CASE",
-      "kebab": "kebab-case"
+      "kebab": "kebab-case",
+      "sentence": "Как в предложении",
+      "invert": "иНВЕРСИЯ рЕГИСТРА",
+      "dot": "dot.case",
+      "path": "path/case"
     },
     "encoding": {
       "b64": "Base64",
       "url": "URL",
       "html": "HTML-сущность",
       "hex": "Шестнадцатеричный",
-      "bin": "Двоичный"
+      "bin": "Двоичный",
+      "b64url": "Base64URL",
+      "unicode": "Unicode-последовательности"
     },
     "hashing": {
       "md5": "MD5",
       "sha1": "SHA-1",
       "sha256": "SHA-256",
-      "sha512": "SHA-512"
+      "sha512": "SHA-512",
+      "crc32": "CRC-32",
+      "sha384": "SHA-384"
+    },
+    "cleaning": {
+      "trimLines": "Обрезать пробелы по краям",
+      "collapseSpaces": "Схлопнуть лишние пробелы",
+      "removeBlankLines": "Удалить пустые строки",
+      "dedupeLines": "Удалить дубликаты строк",
+      "stripDiacritics": "Убрать диакритику",
+      "slug": "URL-слаг"
+    },
+    "lines": {
+      "sortAsc": "Сортировать по возрастанию",
+      "sortDesc": "Сортировать по убыванию",
+      "reverseLines": "Развернуть строки",
+      "numberLines": "Пронумеровать строки",
+      "joinSpace": "Склеить через пробел",
+      "joinComma": "Склеить через запятую"
+    },
+    "cipher": {
+      "rot13": "ROT13",
+      "rot47": "ROT47",
+      "atbash": "Атбаш",
+      "morseEncode": "Текст в азбуку Морзе",
+      "morseDecode": "Азбука Морзе в текст"
     }
   }
 }

@@ -805,11 +805,15 @@
     "copy": "Sao chép",
     "copied": "Đã sao chép!",
     "mode": "Chế độ",
+    "operation": "Thao tác",
     "modes": {
       "casing": "Kiểu chữ",
       "encode": "Mã hóa",
       "decode": "Giải mã",
-      "hash": "Mã băm"
+      "hash": "Mã băm",
+      "clean": "Làm sạch",
+      "lines": "Dòng",
+      "cipher": "Mật mã"
     },
     "casing": {
       "reverse": "Đảo ngược",
@@ -820,20 +824,51 @@
       "pascal": "PascalCase",
       "snake": "snake_case",
       "screamingSnake": "SCREAMING_SNAKE_CASE",
-      "kebab": "kebab-case"
+      "kebab": "kebab-case",
+      "sentence": "Viết hoa đầu câu",
+      "invert": "đẢO nGƯỢC cHỮ",
+      "dot": "dot.case",
+      "path": "path/case"
     },
     "encoding": {
       "b64": "Base64",
       "url": "URL",
       "html": "HTML Entity",
       "hex": "Hex (Thập lục phân)",
-      "bin": "Binary (Nhị phân)"
+      "bin": "Binary (Nhị phân)",
+      "b64url": "Base64URL",
+      "unicode": "Mã thoát Unicode"
     },
     "hashing": {
       "md5": "MD5",
       "sha1": "SHA-1",
       "sha256": "SHA-256",
-      "sha512": "SHA-512"
+      "sha512": "SHA-512",
+      "crc32": "CRC-32",
+      "sha384": "SHA-384"
+    },
+    "cleaning": {
+      "trimLines": "Cắt khoảng trắng đầu/cuối dòng",
+      "collapseSpaces": "Gộp khoảng trắng thừa",
+      "removeBlankLines": "Xóa dòng trống",
+      "dedupeLines": "Xóa dòng trùng lặp",
+      "stripDiacritics": "Bỏ dấu",
+      "slug": "URL slug"
+    },
+    "lines": {
+      "sortAsc": "Sắp xếp A đến Z",
+      "sortDesc": "Sắp xếp Z đến A",
+      "reverseLines": "Đảo ngược thứ tự dòng",
+      "numberLines": "Đánh số dòng",
+      "joinSpace": "Nối dòng bằng dấu cách",
+      "joinComma": "Nối dòng bằng dấu phẩy"
+    },
+    "cipher": {
+      "rot13": "ROT13",
+      "rot47": "ROT47",
+      "atbash": "Atbash",
+      "morseEncode": "Văn bản sang Morse",
+      "morseDecode": "Morse sang văn bản"
     }
   },
   "emvqr": {
