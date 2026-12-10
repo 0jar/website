@@ -104,74 +104,76 @@ const webmentions = process.env.SKIP_WEBMENTIONS === "1" ? [] : await fetchWebme
         </a>
       </div>
 
-      <h1 class="p-name text-3xl md:text-4xl font-bold mb-3">{title}</h1>
-      {excerpt && <p class="p-summary text-lg text-muted-foreground leading-relaxed mb-5">{excerpt}</p>}
-      <a href={postUrl} class="u-url u-uid hidden" aria-hidden="true">{postUrl}</a>
+      <div class="text-center">
+        <h1 class="p-name text-3xl sm:text-4xl font-bold mb-3">{title}</h1>
+        {excerpt && <p class="p-summary text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-5">{excerpt}</p>}
+        <a href={postUrl} class="u-url u-uid hidden" aria-hidden="true">{postUrl}</a>
 
-      <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-muted-foreground">
-        <span>
-          <T key="blog.postedOn" />{" "}
-          <time class="dt-published" datetime={date.toISOString()} data-date={date.toISOString()}>
-            {formatDate(date, lang, dateFull)}
-          </time>
-        </span>
-        {
-          written && (
-            <>
-              <span aria-hidden="true" class="text-border">
-                |
-              </span>
-              <span>
-                <T key="blog.writtenOn" />{" "}
-                <time datetime={written.toISOString()} data-date={written.toISOString()}>
-                  {formatDate(written, lang, dateFull)}
-                </time>
-              </span>
-            </>
-          )
-        }
-        {
-          hasUpdatedDate && updated && (
-            <>
-              <span aria-hidden="true" class="text-border">
-                |
-              </span>
-              <span>
-                <T key="now.lastUpdated" />{" "}
-                <time class="dt-updated" datetime={updated.toISOString()} data-date={updated.toISOString()}>
-                  {formatDate(updated, lang, dateFull)}
-                </time>
-              </span>
-            </>
-          )
-        }
-        <span aria-hidden="true" class="text-border">|</span>
-        <span>{readingTime || 5} <T key="blog.minRead" /></span>
-        {
-          mood && (
-            <>
-              <span aria-hidden="true" class="text-border">
-                |
-              </span>
-              <span>
-                <T key="blog.mood" />: {mood}
-              </span>
-            </>
-          )
-        }
-        {
-          catApproved && (
-            <>
-              <span aria-hidden="true" class="text-border">
-                |
-              </span>
-              <span class="inline-flex items-center gap-1">
-                <Icon name="cat" size={14} />
-                <T key="blog.cat" />
-              </span>
-            </>
-          )
-        }
+        <div class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-sm text-muted-foreground">
+          <span>
+            <T key="blog.postedOn" />{" "}
+            <time class="dt-published" datetime={date.toISOString()} data-date={date.toISOString()}>
+              {formatDate(date, lang, dateFull)}
+            </time>
+          </span>
+          {
+            written && (
+              <>
+                <span aria-hidden="true" class="text-border">
+                  |
+                </span>
+                <span>
+                  <T key="blog.writtenOn" />{" "}
+                  <time datetime={written.toISOString()} data-date={written.toISOString()}>
+                    {formatDate(written, lang, dateFull)}
+                  </time>
+                </span>
+              </>
+            )
+          }
+          {
+            hasUpdatedDate && updated && (
+              <>
+                <span aria-hidden="true" class="text-border">
+                  |
+                </span>
+                <span>
+                  <T key="now.lastUpdated" />{" "}
+                  <time class="dt-updated" datetime={updated.toISOString()} data-date={updated.toISOString()}>
+                    {formatDate(updated, lang, dateFull)}
+                  </time>
+                </span>
+              </>
+            )
+          }
+          <span aria-hidden="true" class="text-border">|</span>
+          <span>{readingTime || 5} <T key="blog.minRead" /></span>
+          {
+            mood && (
+              <>
+                <span aria-hidden="true" class="text-border">
+                  |
+                </span>
+                <span>
+                  <T key="blog.mood" />: {mood}
+                </span>
+              </>
+            )
+          }
+          {
+            catApproved && (
+              <>
+                <span aria-hidden="true" class="text-border">
+                  |
+                </span>
+                <span class="inline-flex items-center gap-1">
+                  <Icon name="cat" size={14} />
+                  <T key="blog.cat" />
+                </span>
+              </>
+            )
+          }
+        </div>
       </div>
 
       {

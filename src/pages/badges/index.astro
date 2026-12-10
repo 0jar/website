@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
 import Icon from "@/components/ui/Icon.astro";
 import T from "@/components/ui/T.astro";
 import { Image } from "astro:assets";
@@ -18,10 +19,7 @@ const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badg
 <BaseLayout clientSections={["badges"]} title={t(lang, "badges.pageTitle")} description={t(lang, "badges.pageDescription")}>
   <div class="container mx-auto px-4 py-8 lg:py-12">
     <div class="max-w-4xl mx-auto">
-      <header class="mb-8 text-center">
-        <T key="badges.pageTitle" tag="h1" class="text-4xl font-bold mb-4" />
-        <T key="badges.pageDescription" tag="p" class="text-lg text-muted-foreground" />
-      </header>
+      <PageHeader titleKey="badges.pageTitle" descKey="badges.pageDescription" />
 
       <section class="mb-10">
         <details class="border rounded-lg bg-card overflow-hidden">

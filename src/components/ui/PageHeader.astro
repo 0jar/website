@@ -1,0 +1,19 @@
+---
+import T from "@/components/ui/T.astro";
+
+interface Props {
+  titleKey?: string;
+  descKey?: string;
+  title?: string;
+  divider?: boolean;
+  class?: string;
+}
+
+const { titleKey, descKey, title, divider = false, class: className } = Astro.props;
+---
+
+<header class:list={["text-center mb-8", divider && "pb-6 border-b border-dashed", className]}>
+  {titleKey ? <T key={titleKey} tag="h1" class="text-3xl sm:text-4xl font-bold mb-3" /> : <h1 class="text-3xl sm:text-4xl font-bold mb-3">{title}</h1>}
+  {descKey ? <T key={descKey} tag="p" class="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto" /> : <slot name="description" />}
+  <slot />
+</header>

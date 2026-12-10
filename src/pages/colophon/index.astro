@@ -11,8 +11,8 @@ const mixedScript = lang === "vi-Hani";
 ---
 
 <BaseLayout title={title} description={t(lang, "colophon.description")}>
-  <article lang={mixedScript ? "vi-Latn" : undefined} class="prose dark:prose-invert mx-auto w-[calc(100%-2rem)] max-w-2xl break-words py-8 lg:py-12">
-    <h1 lang={mixedScript ? lang : undefined} class="text-center">{title}</h1>
+  <article lang={mixedScript ? "vi-Latn" : undefined} class="container mx-auto px-4 py-8 lg:py-12 max-w-3xl prose dark:prose-invert break-words">
+    <h1 lang={mixedScript ? lang : undefined} class="not-prose text-3xl sm:text-4xl font-bold text-center mb-8">{title}</h1>
     <T key="colophon.intro" tag="p" />
     <p><a href={author.repoUrl}><T key="colophon.source" /></a></p>
 

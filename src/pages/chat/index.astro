@@ -1,6 +1,7 @@
 ---
 // Chat page
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
 import T from "@/components/ui/T.astro";
 import { t } from "@/i18n/index";
 import { services } from "@/lib/constants";
@@ -15,10 +16,7 @@ const lang = Astro.locals?.lang || "en";
 
   <div class="py-8 lg:py-12">
     <div class="max-w-3xl mx-auto px-4">
-      <header class="mb-8 text-center">
-        <T key="chat.title" tag="h1" class="text-4xl font-bold mb-4" />
-        <T key="chat.description" tag="p" class="text-lg text-muted-foreground" />
-      </header>
+      <PageHeader titleKey="chat.title" descKey="chat.description" />
 
       <div class="border rounded-lg overflow-hidden">
         <iframe

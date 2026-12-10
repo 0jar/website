@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Icon from "@/components/ui/Icon.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
 import T from "@/components/ui/T.astro";
 import { Image } from "astro:assets";
 import { t } from "@/i18n";
@@ -59,12 +60,10 @@ const sections: { titleKey: string; items: LinkItem[]; showQr?: boolean }[] = [
 <BaseLayout title={t(lang, "contact.title")} description={t(lang, "contact.description")}>
   <div class="container mx-auto px-4 py-8 lg:py-12">
     <div class="max-w-3xl mx-auto">
-      <header class="mb-10">
-        <T key="contact.title" tag="h1" class="text-4xl font-bold mb-3" />
-        <T key="contact.description" tag="p" class="text-muted-foreground text-lg" />
+      <PageHeader titleKey="contact.title" descKey="contact.description" class="mb-10">
         <T key="contact.message" tag="p" class="mt-4 lowercase" />
-        <T key="contact.disclaimer" tag="p" class="text-xs text-muted-foreground/70 mt-1.5 italic lowercase" />
-      </header>
+        <T key="contact.disclaimer" tag="p" class="text-xs sm:text-sm text-muted-foreground/70 mt-1.5 italic lowercase" />
+      </PageHeader>
 
       {
         sections.map(({ titleKey, items, showQr }) => (

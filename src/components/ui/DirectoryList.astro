@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
 import T from "@/components/ui/T.astro";
 import { t } from "@/i18n";
 import { localePath } from "@/i18n/routing";
@@ -23,10 +24,7 @@ const title = t(lang, titleKey);
 
 <BaseLayout title={title} description={t(lang, descKey)}>
   <div class="container max-w-3xl mx-auto px-4 py-8 lg:py-12">
-    <header class="mb-8">
-      <T key={titleKey} tag="h1" class="text-4xl font-bold mb-3" />
-      <T key={descKey} tag="p" class="text-lg text-muted-foreground" />
-    </header>
+    <PageHeader titleKey={titleKey} descKey={descKey} />
 
     <nav aria-label={title} class="divide-y divide-dashed border-y">
       {

@@ -1,6 +1,7 @@
 ---
 import Clock from "@/components/ui/Clock.astro";
 import Icon from "@/components/ui/Icon.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import CommitTimeline from "@/components/widgets/CommitTimeline.astro";
 import T from "@/components/ui/T.astro";
@@ -47,10 +48,7 @@ const sectionHeading = "text-xl font-bold pb-2 mb-3.5 border-b border-border/60"
 
 <BaseLayout title={t(lang, "about.title")} description={t(lang, "about.description")}>
   <div id="top" class="container mx-auto px-4 py-8 lg:py-12 max-w-5xl">
-    <header class="pb-6 mb-8 border-b border-dashed">
-      <T key="about.title" tag="h1" class="text-4xl font-bold mb-2" />
-      <T key="about.description" tag="p" class="text-muted-foreground text-lg" />
-    </header>
+    <PageHeader titleKey="about.title" descKey="about.description" divider />
 
     <div class="grid grid-cols-1 lg:grid-cols-[22.5rem_minmax(0,1fr)] gap-10 items-start">
       <aside class="h-card lg:sticky lg:top-24 border border-dashed rounded-lg overflow-hidden bg-card">

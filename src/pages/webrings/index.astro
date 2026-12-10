@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
 import T from "@/components/ui/T.astro";
 import { t } from "@/i18n";
 import { getData } from "@/lib/data";
@@ -17,10 +18,7 @@ const navBtnClass =
 
 <BaseLayout title={t(lang, "webrings.title")} description={t(lang, "webrings.description")}>
   <div class="container mx-auto px-4 py-8 lg:py-12 max-w-3xl">
-    <header class="mb-8">
-      <T key="webrings.title" tag="h1" class="text-4xl font-bold mb-3" />
-      <T key="webrings.description" tag="p" class="text-muted-foreground text-lg" />
-    </header>
+    <PageHeader titleKey="webrings.title" descKey="webrings.description" />
 
     <div class="mb-10 p-5 rounded-xl border border-dashed bg-muted/25 space-y-2 text-muted-foreground">
       <T key="webrings.intro1" tag="p" />

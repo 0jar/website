@@ -7,10 +7,12 @@ const lang = Astro.locals?.lang || "en";
 ---
 
 <BaseLayout languagePaths={{}} title={`Success - ${t(lang, "guestbook.title")}`} description="Guestbook submission successful.">
-  <div class="container mx-auto px-4 py-16 lg:py-24 max-w-xl">
-    <Icon name="heart" size={28} class="text-pink-500 mb-4" />
-    <h1 class="text-4xl font-bold mb-4">Thanks!</h1>
-    <p class="text-lg text-muted-foreground mb-8">Your message has been submitted. I'll review it and it should appear in the guestbook soon.</p>
+  <div class="container mx-auto px-4 py-16 lg:py-24 max-w-3xl text-center">
+    <Icon name="heart" size={28} class="text-pink-500 mb-4 mx-auto" />
+    <h1 class="text-3xl sm:text-4xl font-bold mb-3">Thanks!</h1>
+    <p class="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
+      Your message has been submitted. I'll review it and it should appear in the guestbook soon.
+    </p>
     <a href="/guestbook/" class="inline-block px-5 py-2 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity font-medium">
       ← Back to Guestbook
     </a>

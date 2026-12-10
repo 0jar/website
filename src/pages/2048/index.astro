@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
 import Icon from "@/components/ui/Icon.astro";
 import T from "@/components/ui/T.astro";
 import { t } from "@/i18n";
@@ -27,10 +28,7 @@ const controls = [
 <BaseLayout title={tl("title")} description={tl("description")}>
   <div class="container mx-auto px-4 py-8">
     <div class="max-w-4xl mx-auto">
-      <header class="text-center mb-8">
-        <T key="2048.title" tag="h1" class="text-4xl font-bold mb-4" />
-        <T key="2048.description" tag="p" class="text-lg text-muted-foreground max-w-2xl mx-auto" />
-      </header>
+      <PageHeader titleKey="2048.title" descKey="2048.description" />
 
       <noscript>
         <div class="mb-8 border-y py-4 text-center">

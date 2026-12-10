@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
 import T from "@/components/ui/T.astro";
 import NowItems from "@/components/home/NowItems.astro";
 import { t } from "@/i18n";
@@ -13,9 +14,7 @@ const sortedItems = await getNowItems();
 <BaseLayout title={t(lang, "now.title")} description={t(lang, "now.description")}>
   <div class="py-8 lg:py-12" id="now-page">
     <div class="max-w-3xl mx-auto px-4">
-      <header class="text-center mb-10">
-        <T key="now.title" tag="h1" class="text-4xl font-bold mb-4" />
-        <T key="now.description" tag="p" class="text-muted-foreground text-lg mx-auto" />
+      <PageHeader titleKey="now.title" descKey="now.description" class="mb-10">
         {
           sortedItems.length > 0 && (
             <p class="text-sm text-muted-foreground/70 mt-4">
@@ -26,7 +25,7 @@ const sortedItems = await getNowItems();
             </p>
           )
         }
-      </header>
+      </PageHeader>
 
       <div class="mb-8 p-5 rounded-xl border border-dashed bg-muted/25">
         <T key="now.whatIsNow" tag="h2" class="text-xl font-bold mb-1.5" />
