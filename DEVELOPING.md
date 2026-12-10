@@ -19,18 +19,18 @@ The development server listens at `http://localhost:4321`. The site builds to `d
 | `pnpm lint` | Check code formatting with Prettier. |
 | `pnpm format` | Format source files with Prettier. |
 | `pnpm test` | Validate i18n keys, run `pnpm check` and `pnpm build:fast`, then validate local links, feeds, the sitemap, and embedded JSON. |
-| `pnpm build` | Build the site with Webmentions from webmention.io and live Hardcover data. |
+| `pnpm build` | Build the site with Webmentions from webmention.io and Hardcover data. |
 | `pnpm build:fast` | Build the site without fetching Webmentions or Hardcover. |
-| `pnpm build:neo` | Build the Neocities output and upload using the CLI. |
-| `pnpm sync:books` | Fetch public Hardcover bookshelf data and write to `src/content/data/books.yaml`. |
+| `pnpm build:neo` | Build the Neocities output and upload via the Neocities CLI. |
+| `pnpm sync:books` | Fetch Hardcover bookshelf data and write to `src/content/data/books.yaml`. |
 | `pnpm astro preview` | Serve the production build locally. |
 
 ## Architecture
 
 This is a static Astro website using `.astro` components and vanilla TypeScript for interactive features.
 
-- Use `.astro` for static content, layouts, and pages. Tailwind CSS handles styling.
-- Interactive features like 2048, Tetris, and the command palette use plain TypeScript modules under `src/lib/`. The [command bar](src/components/layout/CommandBar.astro) loads its action list on demand when opened.
+- Use `.astro` for static content, layouts, and pages, shared UI components are under `src/components/ui/`. Tailwind CSS handles styling.
+- Interactive features like games, live listening status and the command palette use plain TypeScript modules under `src/lib/`. The [command bar](src/components/layout/CommandBar.astro) loads its action list on demand when opened.
 - The [middleware](src/middleware.ts) reads the locale from the URL and sets `Astro.locals.lang`.
 - The [blog post page](src/pages/blog/%5B...slug%5D.astro) uses a browser script to turn standalone images into figures with captions based on their alt text.
 
@@ -65,7 +65,7 @@ tests/                # i18n and static-output checks
 The site is forkable without having to dig through much of the source code. Most of the personal identity details, site metadata, and configuration flags are separated from the UI components.
 
 - Edit site identity, navigation, and public service credentials in the [site constants](src/lib/constants/index.ts). Set your fork’s canonical URL there and in the [Astro configuration](astro.config.mjs).
-- For the Hardcover data, get an API key at Hardcover (**grant only read perms to your profile and books**) at [the API Access page](https://hardcover.app/account/api). Copy [.env.example](.env.example) to `.env` and set HARDCOVER_API_TOKEN to sync books. During active development server or build:fast, or if no token is configured, the site falls back to [`src/content/data/books.yaml`](src/content/data/books.yaml).
+- For Hardcover data, get an API key at [the API Access page](https://hardcover.app/account/api) (**grant only read perms to your profile and books**), copy [.env.example](.env.example) to `.env` and set HARDCOVER_API_TOKEN. Run `pnpm sync:books` to update [src/content/data/books.yaml](src/content/data/books.yaml) locally. You don't need the token set on Netlify or Vercel unless you want live fetches on every build, the site reads the `books.yaml` file when no token is set.
 - Add posts under [the blog collection](src/content/blog) and edit structured site data under [`src/content/data/`](src/content/data). The [content schemas](src/content.config.ts) define the fields for every collection.
 - Put shared static assets in [public](public). Posts can also keep local images alongside their Markdown files.
 
@@ -75,6 +75,7 @@ The site is forkable without having to dig through much of the source code. Most
 ---
 title: "Post title"           # Required
 date: "2025-01-08"            # Required
+written: "2025-01-06"         # Optional
 updated: "2025-01-10"         # Optional
 excerpt: "Brief description"  # Optional
 language: "en"                # Default: "en"
@@ -121,12 +122,12 @@ Run `NEOCITIES=1 pnpm build:fast` to build the English interface without localis
 
 - [IndieAuth](https://indieauth.com)
 - Webmentions from [webmention.io](https://webmention.io)
-- The homepage loads:
-  + Listening data from [ListenBrainz](https://listenbrainz.org)
+- The homepage and now page load:
+  + Listening data from [ListenBrainz](https://listenbrainz.org), live lyrics can be parsed when criterias match
   + Cover art from the [iTunes Search API](https://itunes.apple.com), rendered via *.mzstatic.com
   + Status updates from [status.cafe](https://status.cafe)
   + Mood indicator from [imood](https://imood.com)
-- The books page fetches my profile's library data from the [Hardcover](https://hardcover.app) [GraphQL API](https://docs.hardcover.app/api/getting-started/) once per production build or on demand via `pnpm sync:books`. Book covers are loaded from assets.hardcover.app.
+- The books page reads from [`src/content/data/books.yaml`](src/content/data/books.yaml) by default, or fetches live from the [Hardcover](https://hardcover.app) [GraphQL API](https://docs.hardcover.app/api/getting-started/) during `pnpm build` when HARDCOVER_API_TOKEN is set. Book covers are loaded from assets.hardcover.app.
 - The about page embeds a [MapTiler](https://www.maptiler.com/) map.
 - The chat page embeds [iframe.chat](https://iframe.chat).
 - Netlify and Vercel proxy the Umami analytics script under `/stats/*`.

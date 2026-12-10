@@ -11,7 +11,7 @@ In scope:
   - All code inside the `src/` and `scripts/` folders
   - The build and deploy pipeline (Netlify adapter, `astro.config.mjs`, `vercel.json`, `netlify.toml`)
   - Content collection handling, middleware, i18n routing logic
-  - Client-side TypeScript modules (command bar, 2048, Tetris, browser tools)
+  - Client-side TypeScript modules (command bar, live status, games, browser tools)
 - All files hosted publicly (the `public/` folder)
 
 Out of scope:
@@ -37,7 +37,7 @@ This is a static personal site with a single rolling release; only the `main` br
 
 ## Reporting a vulnerability
 
-Please don't open a public GitHub issue for anything that could be actively exploited before a fix ships. Send a private email to me at [security@jarema.me](mailto:security@jarema.me) instead. My PGP key can be found at [https://keys.openpgp.org/vks/v1/by-fingerprint/D5A8DEAE823F6478185C39879BB802C53628AE75](https://keys.openpgp.org/vks/v1/by-fingerprint/D5A8DEAE823F6478185C39879BB802C53628AE75).
+Please don't open a public issue for anything that could be actively exploited before a fix ships. Send a private email to me at [security@jarema.me](mailto:security@jarema.me) instead (also listed in [`/.well-known/security.txt`](https://jarema.me/.well-known/security.txt)). My PGP key can be found at [https://keys.openpgp.org/vks/v1/by-fingerprint/D5A8DEAE823F6478185C39879BB802C53628AE75](https://keys.openpgp.org/vks/v1/by-fingerprint/D5A8DEAE823F6478185C39879BB802C53628AE75).
 
 > **PGP key fingerprint:** `D5A8 DEAE 823F 6478 185C 3987 9BB8 02C5 3628 AE75`
 

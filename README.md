@@ -16,7 +16,9 @@ See the site in action:
 
 - Responsive design with light, dark, and system themes
 - Nine interface languages, with RSS, Atom, and JSON feeds
+- A blog, of course
 - IndieWeb support for h-card, IndieAuth, and Webmention
+- Live listening status via ListenBrainz
 - Global command palette and keyboard shortcuts
 - Reading list synced from Hardcover
 - 2048 and Tetris
@@ -24,7 +26,7 @@ See the site in action:
 
 ## Development
 
-This repo is mostly for my personal site, feel free to experiment with it though! See [DEVELOPING.md](DEVELOPING.md) for guidance.
+This repo is mostly for my personal site, feel free to experiment with it though! See [DEVELOPING.md](DEVELOPING.md) for setup and architecture, or [SECURITY.md](SECURITY.md) for vulnerability reporting if any.
 
 ## Licenses and credits
 
