@@ -312,7 +312,9 @@
       "thinking": "Tænker",
       "studying": "Studerer",
       "planning": "Planlægger"
-    }
+    },
+    "instrumental": "Instrumentalt mellemspil",
+    "liveLyrics": "Live-sangtekst"
   },
   "uses": {
     "title": "Bruger",

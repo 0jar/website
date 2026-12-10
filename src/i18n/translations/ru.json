@@ -312,7 +312,9 @@
       "thinking": "Думаю",
       "studying": "Изучаю",
       "planning": "Планирую"
-    }
+    },
+    "instrumental": "Инструментальный проигрыш",
+    "liveLyrics": "Текст песни"
   },
   "uses": {
     "title": "Инструменты",

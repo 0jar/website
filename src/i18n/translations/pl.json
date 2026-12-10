@@ -312,7 +312,9 @@
       "thinking": "Myślę",
       "studying": "Uczę się",
       "planning": "Planuję"
-    }
+    },
+    "instrumental": "Przerwa instrumentalna",
+    "liveLyrics": "Tekst na żywo"
   },
   "uses": {
     "title": "Używam",

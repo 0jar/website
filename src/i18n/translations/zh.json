@@ -312,7 +312,9 @@
       "thinking": "正在想",
       "studying": "正在学",
       "planning": "正在计划"
-    }
+    },
+    "instrumental": "间奏",
+    "liveLyrics": "实时歌词"
   },
   "uses": {
     "title": "工具",

@@ -312,7 +312,9 @@
       "thinking": "Đang nghĩ",
       "studying": "Đang học",
       "planning": "Đang lên kế hoạch"
-    }
+    },
+    "instrumental": "Đoạn nhạc không lời",
+    "liveLyrics": "Lời bài hát trực tiếp"
   },
   "uses": {
     "title": "Công cụ",

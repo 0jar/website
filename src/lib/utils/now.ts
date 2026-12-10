@@ -13,6 +13,17 @@ interface Listen {
 }
 
 const uuidRe = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const cjkDashRe =
+  /(?<=[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}])-|-(?=[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}])/u;
+const artworkCache = new Map<string, Promise<string | undefined>>();
+
+function splitArtistField(artist: string): [string, string] | null {
+  const match = artist.match(/\s+-\s+/) ?? artist.match(cjkDashRe);
+  if (match?.index === undefined) return null;
+  const left = artist.slice(0, match.index).trim();
+  const right = artist.slice(match.index + match[0].length).trim();
+  return left && right ? [left, right] : null;
+}
 
 async function fetchListen(path: string): Promise<Listen | null> {
   const res = await fetch(`${services.listenBrainz.apiUrl}${path}`, { signal: AbortSignal.timeout(5000) });
@@ -20,12 +31,28 @@ async function fetchListen(path: string): Promise<Listen | null> {
   return ((await res.json()) as { payload?: { listens?: Listen[] } }).payload?.listens?.[0] ?? null;
 }
 
-async function fetchArtwork(artist: string, title: string) {
-  const params = new URLSearchParams({ term: `${artist} ${title}`, media: "music", entity: "song", limit: "1" });
+async function searchArtwork(term: string) {
+  const params = new URLSearchParams({ term, media: "music", entity: "song", limit: "1" });
   const res = await fetch(`${services.listenBrainz.artworkSearchUrl}?${params}`, { signal: AbortSignal.timeout(5000) });
   if (!res.ok) return undefined;
   const json = (await res.json()) as { results?: Array<{ artworkUrl100?: string }> };
   return httpUrl(json.results?.[0]?.artworkUrl100);
+}
+
+function fetchArtwork(artist: string, title: string, artistParts: [string, string] | null, liveLyrics: boolean) {
+  const key = liveLyrics ? artist : `${artist}\0${title}`;
+  const cached = artworkCache.get(key);
+  if (cached) return cached;
+
+  const request = (async () => {
+    const direct = await searchArtwork(`${artist} ${title}`).catch(() => undefined);
+    if (direct || !artistParts) return direct;
+    return searchArtwork(`${artistParts[0]} ${artistParts[1]}`).catch(() => undefined);
+  })();
+
+  if (artworkCache.size > 30) artworkCache.clear();
+  artworkCache.set(key, request);
+  return request;
 }
 
 export async function recentTrack() {
@@ -42,11 +69,13 @@ export async function recentTrack() {
   const date = live ? new Date() : new Date(Number(listen.listened_at) * 1000);
   if (!live && !Number.isFinite(date.getTime())) return;
 
+  const artistParts = splitArtistField(artist);
+  const liveLyrics = live && Boolean(artistParts);
   const recordingMbid = meta?.mbid_mapping?.recording_mbid;
-  const artwork = fetchArtwork(artist, title).catch(() => undefined);
+  const artwork = fetchArtwork(artist, title, artistParts, liveLyrics);
   const url =
     httpUrl(meta?.additional_info?.origin_url) ??
     (recordingMbid && uuidRe.test(recordingMbid) ? `https://musicbrainz.org/recording/${recordingMbid}` : `${services.listenBrainz.profileUrl}/${user}/`);
 
-  return { title, artist, live, date, url, artwork };
+  return { title, artist, artistParts, live, liveLyrics, date, url, artwork };
 }

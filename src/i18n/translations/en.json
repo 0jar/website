@@ -313,7 +313,9 @@
       "thinking": "Thinking",
       "studying": "Studying",
       "planning": "Planning"
-    }
+    },
+    "instrumental": "Instrumental break",
+    "liveLyrics": "Live lyrics"
   },
   "uses": {
     "title": "Uses",

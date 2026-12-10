@@ -312,7 +312,9 @@
       "thinking": "Mõtlemine",
       "studying": "Õppimine",
       "planning": "Planeerimine"
-    }
+    },
+    "instrumental": "Instrumentaalpaus",
+    "liveLyrics": "Laulusõnad otse"
   },
   "uses": {
     "title": "Kasutused",

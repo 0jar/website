@@ -11,10 +11,11 @@ interface Props {
 const { items, compact = false } = Astro.props;
 const lang = Astro.locals.lang;
 const Heading = compact ? "h3" : "h2";
-const coverClass = "w-11 h-11 rounded-md flex-shrink-0 object-cover";
+const coverSize = compact ? 44 : 56;
+const coverBox = `${compact ? "w-11 h-11" : "w-14 h-14"} rounded-md flex-shrink-0`;
 ---
 
-<div id="now-items-container" class="divide-y divide-dashed border-y" data-limit={compact ? 3 : undefined}>
+<div id="now-items-container" class="divide-y divide-dashed border-y" data-limit={compact ? 3 : undefined} data-instrumental={t(lang, "now.instrumental")}>
   {
     items.map((item) => (
       <article class={compact ? "py-3.5" : "py-5"} data-category={item.category}>
@@ -25,7 +26,9 @@ const coverClass = "w-11 h-11 rounded-md flex-shrink-0 object-cover";
           </time>
         </div>
         <div class="flex items-center gap-3">
-          {item.image && <img src={item.image} alt="" class={coverClass} loading="lazy" decoding="async" />}
+          {item.image && (
+            <img src={item.image} alt="" class={`${coverBox} object-cover`} width={coverSize} height={coverSize} loading="lazy" decoding="async" />
+          )}
           <div class="min-w-0 break-words">
             <p class:list={[item.contentSecondary && "font-medium"]}>{pickLocalized(item.content, lang)}</p>
             {item.contentSecondary && <p class="text-muted-foreground">{pickLocalized(item.contentSecondary, lang)}</p>}
@@ -46,11 +49,28 @@ const coverClass = "w-11 h-11 rounded-md flex-shrink-0 object-cover";
       <time class="text-xs sm:text-sm text-muted-foreground shrink-0"></time>
     </div>
     <div class="flex items-center gap-3">
-      <img alt="" class={coverClass} decoding="async" referrerpolicy="no-referrer" />
+      <div data-cover class={`${coverBox} bg-muted/30 overflow-hidden`}>
+        <img
+          alt=""
+          class="w-full h-full object-cover opacity-0 transition-opacity duration-200"
+          width={coverSize}
+          height={coverSize}
+          decoding="async"
+          referrerpolicy="no-referrer"
+          hidden
+        />
+      </div>
       <div class="min-w-0 break-words">
         <a target="_blank" rel="noopener noreferrer" class="font-medium hover:text-primary hover:underline"></a>
         <p data-artist class="text-muted-foreground"></p>
       </div>
+    </div>
+    <div data-lyric-box class="mt-3 px-4 py-3 rounded-lg border border-dashed bg-muted/25" hidden>
+      <p class="text-xs sm:text-sm text-muted-foreground mb-1 flex items-center gap-1.5">
+        <span class="text-primary select-none" aria-hidden="true">♪</span>
+        <span>{t(lang, "now.liveLyrics")}</span>
+      </p>
+      <p data-lyric class="font-medium text-foreground break-words" aria-live="polite"></p>
     </div>
   </article>
 </template>
@@ -61,49 +81,132 @@ const coverClass = "w-11 h-11 rounded-md flex-shrink-0 object-cover";
 
   const list = document.getElementById("now-items-container")!;
   const lang = document.documentElement.lang || "en";
+  const limit = Number(list.dataset.limit);
+  const instrumentalLabel = list.dataset.instrumental || "Instrumental break";
+  const instrumentalRe = /^(?:[\u{1D100}-\u{1D1FF}][\u{1D100}-\u{1D1FF}\s]*|♪(?:\s*♪){0,2})$/u;
+  const formatLyric = (raw: string) => {
+    const instrumental = instrumentalRe.test(raw.trim());
+    return { text: instrumental ? instrumentalLabel : raw, instrumental };
+  };
+  const setLyric = (el: HTMLElement, raw: string) => {
+    const { text, instrumental } = formatLyric(raw);
+    el.textContent = text;
+    el.classList.toggle("italic", instrumental);
+    el.classList.toggle("text-muted-foreground", instrumental);
+    el.classList.toggle("text-foreground", !instrumental);
+    el.classList.remove("animate-fade-in");
+    void el.offsetWidth;
+    el.classList.add("animate-fade-in");
+  };
+  let lastKey = "";
+  let lastTitle = "";
+  let liveLyrics = false;
+  let inFlight = false;
+  let pollTimer: number | undefined;
   bindTimezoneUpdates(list, lang, dateFull);
 
-  async function showRecentTrack() {
-    const track = await recentTrack();
-    if (!track) return;
-    const tpl = document.querySelector<HTMLTemplateElement>("#listening-card")!;
-    const card = tpl.content.firstElementChild!.cloneNode(true) as HTMLElement;
-    const link = card.querySelector("a")!;
-    if (track.url) {
-      link.textContent = track.title;
-      link.href = track.url;
-    } else {
-      const title = document.createElement("p");
-      title.className = "font-medium";
-      title.textContent = track.title;
-      link.replaceWith(title);
+  function schedulePoll() {
+    clearTimeout(pollTimer);
+    if (!limit && liveLyrics && !document.hidden) {
+      pollTimer = window.setTimeout(() => showRecentTrack(), 6_000);
     }
-
-    card.querySelector("[data-artist]")!.textContent = track.artist;
-    const image = card.querySelector("img")!;
-    image.hidden = true;
-    track.artwork.then((src) => {
-      if (!src) return image.remove();
-      image.addEventListener("error", () => image.remove(), { once: true });
-      image.src = src;
-      image.hidden = false;
-    });
-
-    const time = card.querySelector("time")!;
-    if (track.live) time.remove();
-    else {
-      card.querySelector("[data-live]")!.remove();
-      time.dataset.date = time.dateTime = track.date.toISOString();
-    }
-
-    list.querySelectorAll('[data-category="listening"]').forEach((el) => el.remove());
-    const limit = Number(list.dataset.limit);
-    const next = limit && Array.from(list.children).find((el) => Date.parse(el.querySelector("time")!.dateTime) <= track.date.getTime());
-    if (limit) list.insertBefore(card, next || null);
-    else list.prepend(card);
-    if (limit && list.children.length > limit) list.lastElementChild!.remove();
-    updateDateElements(list, lang, dateFull);
   }
 
-  showRecentTrack().catch(() => {});
+  async function showRecentTrack() {
+    if (inFlight) return;
+    inFlight = true;
+    try {
+      const track = await recentTrack();
+      if (!track) {
+        liveLyrics = false;
+        clearTimeout(pollTimer);
+        return;
+      }
+
+      liveLyrics = track.liveLyrics;
+      const key = `${track.live}|${track.liveLyrics}|${track.artist}`;
+      if (key === lastKey) {
+        if (track.title !== lastTitle) {
+          lastTitle = track.title;
+          const lyricEl = list.querySelector<HTMLElement>('[data-category="listening"] [data-lyric]');
+          if (lyricEl) setLyric(lyricEl, track.title);
+        }
+        return;
+      }
+      lastKey = key;
+      lastTitle = track.title;
+
+      const tpl = document.querySelector<HTMLTemplateElement>("#listening-card")!;
+      const card = tpl.content.firstElementChild!.cloneNode(true) as HTMLElement;
+      const [splitPrimary, splitSecondary] = track.liveLyrics && !limit && track.artistParts ? track.artistParts : ["", ""];
+      const primaryText = track.liveLyrics ? splitPrimary || track.artist : track.title;
+      const link = card.querySelector("a")!;
+      if (track.url) {
+        link.textContent = primaryText;
+        link.href = track.url;
+      } else {
+        const title = document.createElement("p");
+        title.className = "font-medium";
+        title.textContent = primaryText;
+        link.replaceWith(title);
+      }
+
+      const secondary = card.querySelector<HTMLElement>("[data-artist]")!;
+      const lyricBox = card.querySelector<HTMLElement>("[data-lyric-box]")!;
+      const lyricEl = card.querySelector<HTMLElement>("[data-lyric]")!;
+      if (track.liveLyrics) {
+        if (limit) {
+          secondary.textContent = `♪ ${formatLyric(track.title).text}`;
+          secondary.classList.add("italic");
+          lyricBox.remove();
+        } else {
+          if (splitSecondary) secondary.textContent = splitSecondary;
+          else secondary.remove();
+          setLyric(lyricEl, track.title);
+          lyricBox.hidden = false;
+        }
+      } else {
+        secondary.textContent = track.artist;
+        lyricBox.remove();
+      }
+
+      const cover = card.querySelector<HTMLElement>("[data-cover]")!;
+      const image = cover.querySelector("img")!;
+      track.artwork.then((src) => {
+        if (!src) return cover.remove();
+        image.addEventListener("load", () => image.classList.remove("opacity-0"), { once: true });
+        image.addEventListener("error", () => cover.remove(), { once: true });
+        image.src = src;
+        image.hidden = false;
+        if (image.complete && image.naturalWidth > 0) image.classList.remove("opacity-0");
+      });
+
+      const time = card.querySelector("time")!;
+      if (track.live) time.remove();
+      else {
+        card.querySelector("[data-live]")!.remove();
+        time.dataset.date = time.dateTime = track.date.toISOString();
+      }
+
+      list.querySelectorAll('[data-category="listening"]').forEach((el) => el.remove());
+      const next = limit && Array.from(list.children).find((el) => Date.parse(el.querySelector("time")!.dateTime) <= track.date.getTime());
+      if (limit) list.insertBefore(card, next || null);
+      else list.prepend(card);
+      if (limit && list.children.length > limit) list.lastElementChild!.remove();
+      updateDateElements(list, lang, dateFull);
+    } catch {
+    } finally {
+      inFlight = false;
+      schedulePoll();
+    }
+  }
+
+  if (!limit) {
+    document.addEventListener("visibilitychange", () => {
+      clearTimeout(pollTimer);
+      if (!document.hidden && liveLyrics) showRecentTrack();
+    });
+  }
+
+  showRecentTrack();
 </script>
