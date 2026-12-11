@@ -46,6 +46,15 @@ const mainFields = [
     autocomplete: "url",
     max: 500,
   },
+  {
+    id: "company",
+    label: t(lang, "guestbook.botField"),
+    optText: t(lang, "guestbook.botFieldNote"),
+    type: "text" as const,
+    placeholder: t(lang, "guestbook.botFieldPlaceholder"),
+    autocomplete: "off",
+    max: 200,
+  },
 ];
 const extraFields = [
   { id: "social", label: t(lang, "guestbook.socialMedia"), placeholder: "@username", max: 200 },
@@ -64,7 +73,7 @@ const extraFields = [
   <div class="container mx-auto px-4 py-8 lg:py-12 max-w-3xl">
     <PageHeader titleKey="guestbook.title" descKey="guestbook.description" divider />
 
-    <form name="guestbook" action="/guestbook/success" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="space-y-4 mb-14">
+    <form name="guestbook" action="/guestbook/success" method="POST" data-netlify="true" netlify-honeypot="company" autocomplete="off" class="space-y-4 mb-14">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
         {
           mainFields.map((f) => (
@@ -92,11 +101,6 @@ const extraFields = [
             </div>
           ))
         }
-
-        <div class="min-w-0">
-          <label for="bot-field" class="font-medium">{t(lang, "guestbook.botField")}</label>
-          <input type="text" id="bot-field" name="bot-field" autocomplete="off" class={inputCls} />
-        </div>
       </div>
 
       <details class="group border-y border-dashed py-3">

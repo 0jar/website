@@ -99,7 +99,9 @@
     "submit": "o pana",
     "messages": "toki pi jan ante",
     "noMessages": "toki ala li lon. sina ken nanpa wan :D",
-    "botField": "jan ala o sitelen ala e ni:"
+    "botField": "kulupu esun",
+    "botFieldNote": "(tawa esun taso)",
+    "botFieldPlaceholder": "sina toki taso la o weka!"
   },
   "about": {
     "title": "sona mi",

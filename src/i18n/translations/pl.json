@@ -90,7 +90,7 @@
     "email": "E-mail",
     "website": "Strona internetowa",
     "optional": "(opcjonalnie)",
-    "optionalEmail": "(opcjonalnie, nie zostanie opublikowany)",
+    "optionalEmail": "(opcjonalnie, niepubliczny)",
     "additionalInfo": "Dodatkowe opcjonalne pola",
     "show": "Pokaż",
     "hide": "Ukryj",
@@ -99,7 +99,9 @@
     "submit": "Wyślij",
     "messages": "Wiadomości",
     "noMessages": "Nic tu jeszcze nie ma. Możesz być pierwszy :D",
-    "botField": "Nie wypełniaj tego pola, jeśli jesteś człowiekiem:"
+    "botField": "Firma",
+    "botFieldNote": "(tylko biznes lub PR)",
+    "botFieldPlaceholder": "Proszę pominąć, jeśli tylko się witasz!"
   },
   "about": {
     "title": "O mnie",

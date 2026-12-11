@@ -90,7 +90,7 @@
     "email": "Email",
     "website": "Trang web",
     "optional": "(không bắt buộc)",
-    "optionalEmail": "(không bắt buộc, sẽ không hiện công khai)",
+    "optionalEmail": "(không bắt buộc, không hiện công khai)",
     "additionalInfo": "Thông tin thêm (mạng xã hội, địa điểm của bạn,...)",
     "show": "Hiện",
     "hide": "Ẩn",
@@ -99,7 +99,9 @@
     "submit": "Gửi",
     "messages": "Lời nhắn",
     "noMessages": "Chưa có ai ký hết. Bạn mở hàng luôn đi :D",
-    "botField": "Đừng điền vào đây nếu bạn là con người:"
+    "botField": "Công ty",
+    "botFieldNote": "(chỉ công việc hoặc PR)",
+    "botFieldPlaceholder": "Vui lòng bỏ qua nếu chỉ ghé chơi nhé!"
   },
   "about": {
     "title": "Về mình",

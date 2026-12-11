@@ -99,7 +99,9 @@
     "submit": "Send",
     "messages": "Beskeder",
     "noMessages": "Der er ikke noget her endnu. Du kan blive den første :D",
-    "botField": "Udfyld ikke dette felt, hvis du er et menneske:"
+    "botField": "Virksomhed",
+    "botFieldNote": "(kun erhverv eller PR)",
+    "botFieldPlaceholder": "Spring venligst over, hvis du bare siger hej!"
   },
   "about": {
     "title": "Om mig",

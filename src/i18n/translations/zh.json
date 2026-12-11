@@ -99,7 +99,9 @@
     "submit": "提交",
     "messages": "留言",
     "noMessages": "这里还空着呢，来抢个沙发吧 :D",
-    "botField": "如果你是人类，请不要填写此字段："
+    "botField": "公司 / 机构",
+    "botFieldNote": "(仅限商务或公关)",
+    "botFieldPlaceholder": "只是打招呼的话请跳过哦！"
   },
   "about": {
     "title": "关于我",

@@ -99,7 +99,9 @@
     "submit": "Saada",
     "messages": "Sõnumid",
     "noMessages": "Siin pole veel midagi. Sa võid olla esimene :D",
-    "botField": "Ära täida seda välja, kui oled inimene:"
+    "botField": "Ettevõte",
+    "botFieldNote": "(ainult äri või PR)",
+    "botFieldPlaceholder": "Palun jäta vahele, kui ütled lihtsalt tere!"
   },
   "about": {
     "title": "Minust",

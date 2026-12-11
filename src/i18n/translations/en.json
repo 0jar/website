@@ -100,7 +100,9 @@
     "submit": "Submit",
     "messages": "Messages",
     "noMessages": "Nothing here yet. You could be the first :D",
-    "botField": "Don't fill this out if you're human:"
+    "botField": "Company",
+    "botFieldNote": "(business or PR only)",
+    "botFieldPlaceholder": "Please skip if just saying hi!"
   },
   "about": {
     "title": "About me",
