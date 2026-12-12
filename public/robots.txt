@@ -22,13 +22,15 @@ Disallow: /
 # LLM user-triggered bots
 # User-agent: ChatGPT-User
 # User-agent: OAI-SearchBot
-# User-agent: ChatGPT Atlas
-# User-agent: ChatGPT-Atlas
+# User-agent: ChatGPT Operator
 # User-agent: Kimibot
 # User-agent: Claude-SearchBot
 # User-agent: Claude-User
 # User-agent: DuckAssistBot
 # User-agent: MistralAI-User
+# User-agent: meta-externalfetcher
+# User-agent: GoogleAgent-Mariner
+# User-agent: Manus-User
 # Disallow: /
 
 # LLM training bots
@@ -50,7 +52,6 @@ User-agent: Brightbot
 User-agent: Bytespider
 User-agent: CCBot
 User-agent: ChatGLM-Spider
-User-agent: ChatGPT Operator
 User-agent: cohere-ai
 User-agent: cohere-training-data-crawler
 User-agent: Cotoyogi
@@ -62,13 +63,14 @@ User-agent: Datenbank Crawler
 User-agent: DeepseekBot
 User-agent: Diffbot
 User-agent: DigitalOceanGenAICrawler
+User-agent: DoubaoBot
+User-agent: ERNIEBot
 User-agent: FacebookBot
 User-agent: FirecrawlAgent
 User-agent: FriendlyCrawler
 User-agent: GenAI
 User-agent: Google-CloudVertexBot
 User-agent: Google-Extended
-User-agent: GoogleAgent-Mariner
 User-agent: GoogleOther
 User-agent: GPTBot
 User-agent: Grok
@@ -76,6 +78,7 @@ User-agent: GrokBot
 User-agent: Groq-Bot
 User-agent: heritrix
 User-agent: HuggingFace-Bot
+User-agent: Hunyuan
 User-agent: iAskBot
 User-agent: iaskspider
 User-agent: iaskspider/2.0
@@ -93,11 +96,10 @@ User-agent: LinerBot
 User-agent: LINER Bot
 User-agent: MachineLearningForPeaceBot
 User-agent: Manus Bot
-User-agent: Manus-User
 User-agent: Meltwater
 User-agent: meta-webindexer
 User-agent: meta-externalagent
-User-agent: meta-externalfetcher
+User-agent: MistralAI-Training
 User-agent: Moonshot-AI
 User-agent: MoonshotBot
 User-agent: MyCentralAIScraperBot
@@ -113,6 +115,7 @@ User-agent: PiplBot
 User-agent: Poseidon Research Crawler
 User-agent: ProRataInc
 User-agent: QualifiedBot
+User-agent: QwenBot
 User-agent: Replicate-Bot
 User-agent: RunPod-Bot
 User-agent: RuxitSynthetic
@@ -125,6 +128,7 @@ User-agent: Spider
 User-agent: TaraGroup Intelligent Bot
 User-agent: TikTokSpider
 User-agent: Timpibot
+User-agent: TongyiBot
 User-agent: Together-Bot
 User-agent: TwinAgent
 User-agent: VelenPublicWebCrawler
@@ -132,11 +136,12 @@ User-agent: Webzio
 User-agent: Webzio-Extended
 User-agent: WRTNBot
 User-agent: xAI-Bot
+User-agent: YiBot
+User-agent: YiyanBot
 User-agent: YouBot
 Disallow: /
 
 # SEO crawlers
-User-agent: aa
 User-agent: AhrefsBot
 User-agent: Ahrefs Site Audit
 User-agent: Attracta
@@ -252,7 +257,6 @@ User-agent: Dataprovider
 User-agent: Dataprovider.com
 User-agent: Download Ninja
 User-agent: dcrawl
-User-agent: Fetch
 User-agent: HelloworkJobPostingBot
 User-agent: HTTrack
 User-agent: HTTrack 3.0
