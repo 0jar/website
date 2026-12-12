@@ -1,4 +1,25 @@
 messages:
+  - name: Korpikuusi
+    location: Finland
+    camefrom: Google, while looking for how to set up Fedora
+    created_at: "2026-12-12T08:49:47.523Z"
+    message: |-
+      Hallo Jarema!
+
+      Found this little corner of yours. Your page feels lovely, I like how it's everything all at once, you have pretty much an intro, a diary, some experiments, kinda niche interests here and there too. The internet should be more like this istggggg
+
+      Go write some blog posts, I want to read more! I wiped my laptop accidentally (qwq) and your Fedora post helped me a lot. To be honest I wasn't expecting a 20 minute long blog post on Google haha
+
+      Also the guestbook's company field is pretty funny. I read the instructions and I am definitely skipping it.
+
+      That's all, hope you have a nice day or night :D
+    reply: |-
+      Hi Korpikuusi, thanks for stopping by, this made my day! Sorry about the laptop, hope you had a backup of your data somewhere, I felt your pain through the screen :( Glad my post helped though, I know that was long but I get carried away a bit when I write :p
+
+      More posts are coming I promise. I should probably write more instead of tinkering endlessly with the website...
+
+      You've passed the human inspection :3 You too have a lovely day!
+    reply_date: "2026-12-12T10:57:24.000Z"
   - name: Hezekiah
     website: https://autpunk.space
     camefrom: SSGRing
@@ -16,7 +37,7 @@ messages:
     created_at: "2026-10-04T03:51:26.129Z"
     message: meow meow meow meow meow meow meow meow meow meow meow
     reply: meow :3
-    reply_date: "2026-10-05T06:46:25.000Z"
+    reply_date: "2026-10-05T18:34:16.000Z"
   - name: Linh
     location: TPHCM
     created_at: "2026-09-28T13:35:18.454Z"
