@@ -1,0 +1,44 @@
+---
+import RetroLayout from "@/layouts/RetroLayout.astro";
+import { author } from "@/lib/constants";
+import { getData } from "@/lib/data";
+import { pickLocalized, t } from "@/i18n";
+
+const lang = "en";
+const entries = (await getData("scrapbook")).sort((a, b) => b.date.getTime() - a.date.getTime());
+---
+
+<RetroLayout title={`Scrapbook - ${author.name}'s retro site`}>
+  <center>
+    <font size="5"><b>Scrapbook</b></font>
+    <hr style="width: 50%" />
+    <font size="2"><i>{t(lang, "scrapbook.description")}</i></font>
+  </center>
+
+  <hr />
+
+  <table width="100%" border="1" cellpadding="5" cellspacing="0">
+    <tr style="background-color: #1A0F2E;">
+      <th scope="col" align="left" style="width: 70px;"><font size="2">Hash</font></th>
+      <th scope="col" align="left" style="width: 105px;"><font size="2">Date</font></th>
+      <th scope="col" align="left"><font size="2">Note</font></th>
+    </tr>
+    {
+      entries.map((entry) => (
+        <tr>
+          <td valign="top">
+            <font size="2">
+              <code>{entry.hash.slice(0, 7)}</code>
+            </font>
+          </td>
+          <td valign="top">
+            <font size="2">{entry.date.toLocaleDateString("en-GB", { year: "numeric", month: "short", day: "numeric" })}</font>
+          </td>
+          <td>
+            <font size="2">{pickLocalized(entry.content)}</font>
+          </td>
+        </tr>
+      ))
+    }
+  </table>
+</RetroLayout>

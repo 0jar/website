@@ -1,0 +1,86 @@
+---
+import RetroLayout from "@/layouts/RetroLayout.astro";
+import { author } from "@/lib/constants";
+import { getBookshelf, statusOrder, type BookStatus } from "@/lib/hardcover";
+import { t } from "@/i18n";
+
+const lang = "en";
+const shelf = await getBookshelf();
+const profileUrl = `https://hardcover.app/@${encodeURIComponent(shelf.username)}`;
+const statusLabels: Record<BookStatus, string> = {
+  reading: t(lang, "books.statuses.reading"),
+  read: t(lang, "books.statuses.read"),
+  want: t(lang, "books.statuses.want"),
+  paused: t(lang, "books.statuses.paused"),
+  dnf: t(lang, "books.statuses.dnf"),
+};
+const grouped = statusOrder
+  .map((status) => ({ status, label: statusLabels[status], books: shelf.books.filter((b) => b.status === status) }))
+  .filter((g) => g.books.length > 0);
+---
+
+<RetroLayout title={`Books - ${author.name}'s retro site`}>
+  <center>
+    <font size="5"><b>Books</b></font>
+    <hr style="width: 50%" />
+    <font size="2">
+      <i>{t(lang, "books.description")} (<a href={profileUrl}>Hardcover profile</a>)</i>
+    </font>
+  </center>
+
+  <hr />
+
+  {
+    grouped.length === 0 ? (
+      <center>
+        <font size="3">
+          <i>No books synced yet.</i>
+        </font>
+      </center>
+    ) : (
+      grouped.map(({ label, books }) => (
+        <>
+          <font size="4">
+            <b>
+              {label} ({books.length})
+            </b>
+          </font>
+          <table width="100%" border="1" cellpadding="5" cellspacing="0" style="margin: 8px 0 15px 0;">
+            <tr style="background-color: #1A0F2E;">
+              <th scope="col" align="left">
+                <font size="2">Title</font>
+              </th>
+              <th scope="col" align="left">
+                <font size="2">Author</font>
+              </th>
+              <th scope="col" align="left" style="width: 60px;">
+                <font size="2">Rating</font>
+              </th>
+            </tr>
+            {books.map((book) => (
+              <tr>
+                <td>
+                  <font size="2">
+                    {book.slug ? (
+                      <a href={`https://hardcover.app/books/${encodeURIComponent(book.slug)}`}>
+                        <b>{book.title}</b>
+                      </a>
+                    ) : (
+                      <b>{book.title}</b>
+                    )}
+                  </font>
+                </td>
+                <td>
+                  <font size="2">{book.authors.join(", ") || "-"}</font>
+                </td>
+                <td>
+                  <font size="2">{book.rating != null ? `${book.rating}/5` : "-"}</font>
+                </td>
+              </tr>
+            ))}
+          </table>
+        </>
+      ))
+    )
+  }
+</RetroLayout>

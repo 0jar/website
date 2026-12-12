@@ -1,0 +1,52 @@
+---
+import RetroLayout from "@/layouts/RetroLayout.astro";
+import { author } from "@/lib/constants";
+import { t } from "@/i18n";
+
+const lang = "en";
+const pages = [
+  { href: "/retro/about/", title: "nav.about", desc: "about.description" },
+  { href: "/retro/blog/", title: "nav.blog", desc: "blog.description" },
+  { href: "/retro/books/", title: "nav.books", desc: "books.description" },
+  { href: "/retro/now/", title: "nav.now", desc: "now.description" },
+  { href: "/retro/uses/", title: "nav.uses", desc: "uses.description" },
+  { href: "/retro/guestbook/", title: "nav.guestbook", desc: "guestbook.description" },
+  { href: "/retro/webrings/", title: "nav.webring", desc: "webrings.description" },
+  { href: "/retro/badges/", title: "nav.badges", desc: "badges.description" },
+  { href: "/retro/scrapbook/", title: "nav.scrapbook", desc: "scrapbook.description" },
+  { href: "/retro/colophon/", title: "nav.colophon", desc: "colophon.description" },
+  { href: "/retro/contact/", title: "nav.contact", desc: "contact.description" },
+];
+---
+
+<RetroLayout title={`Slashes - ${author.name}'s retro site`}>
+  <center>
+    <font size="5"><b>{t(lang, "slashes.title")}</b></font>
+    <hr style="width: 50%" />
+    <font size="2"><i>{t(lang, "slashes.description")}</i></font>
+  </center>
+
+  <hr />
+
+  <dl>
+    {
+      pages.map(({ href, title, desc }) => (
+        <>
+          <dt>
+            <font size="3">
+              <b>
+                <a href={href}>{t(lang, title)}</a>
+              </b>
+            </font>{" "}
+            <font size="1">
+              <code>{href}</code>
+            </font>
+          </dt>
+          <dd>
+            <font size="2">{t(lang, desc)}</font>
+          </dd>
+        </>
+      ))
+    }
+  </dl>
+</RetroLayout>
