@@ -154,19 +154,23 @@ const defaultPerPage = 10;
                     </div>
                     <div class="border-t pt-3">
                       <T key="blog.languageFeeds" tag="p" class="text-sm font-medium mb-2" />
-                      <div class="grid grid-cols-2 gap-1.5">
+                      <ul class="grid grid-cols-2 gap-1.5 list-none m-0 p-0">
                         {feedLangEntries.map(([code, name]) => (
-                          <a
-                            href={`${path}/${code}.xml`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="text-xs px-2 py-1 rounded flex items-center justify-between hover:bg-muted transition-colors"
-                          >
-                            <span>{name}</span>
-                            <Icon name={id} size={14} class="text-muted-foreground" />
-                          </a>
+                          <>
+                            <li class="inline">
+                              <a
+                                href={`${path}/${code}.xml`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="text-xs px-2 py-1 rounded flex items-center justify-between hover:bg-muted transition-colors"
+                              >
+                                <span>{name}</span>
+                                <Icon name={id} size={14} class="text-muted-foreground" />
+                              </a>
+                            </li>{" "}
+                          </>
                         ))}
-                      </div>
+                      </ul>
                     </div>
                     <T key={descKey} tag="p" class="text-xs text-muted-foreground mt-2" />
                   </div>

@@ -1,5 +1,6 @@
 ---
 import Icon from "@/components/ui/Icon.astro";
+import JsOnly from "@/components/ui/JsOnly.astro";
 import T from "@/components/ui/T.astro";
 import { cats } from "@/lib/constants/cats";
 import { routes } from "@/lib/constants";
@@ -46,14 +47,16 @@ const initial = cats[Math.floor(Math.random() * cats.length)];
     </figure>
 
     <div class="mt-3 flex flex-wrap justify-center gap-3 flex-shrink-0">
-      <button
-        type="button"
-        class="inline-flex items-center gap-2 px-3.5 py-1.5 text-sm font-medium border rounded-lg shadow-[0_2px_0_0_hsl(var(--border))] active:translate-y-[1px] active:shadow-none hover:border-primary/60 hover:bg-accent hover:text-accent-foreground transition-all group"
-        data-refresh
-      >
-        <Icon name="refresh" size={16} class="group-hover:rotate-180 transition-transform duration-500" />
-        <T key="moodCat.refresh" />
-      </button>
+      <JsOnly mount>
+        <button
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-1.5 text-sm font-medium border rounded-lg shadow-[0_2px_0_0_hsl(var(--border))] active:translate-y-[1px] active:shadow-none hover:border-primary/60 hover:bg-accent hover:text-accent-foreground transition-all group"
+          data-refresh
+        >
+          <Icon name="refresh" size={16} class="group-hover:rotate-180 transition-transform duration-500" />
+          <T key="moodCat.refresh" />
+        </button>
+      </JsOnly>
       <a
         href="https://www.reddit.com/r/Catswithjobs/"
         target="_blank"

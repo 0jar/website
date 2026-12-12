@@ -44,20 +44,24 @@ const navBase = "text-sm transition-colors hover:text-primary whitespace-nowrap 
       </a>
 
       <nav class="hidden lg:flex items-center ml-6 min-w-0" aria-label="Main navigation">
-        <div class="flex items-center gap-4 lg:gap-6">
+        <ul class="flex items-center gap-4 lg:gap-6 list-none m-0 p-0">
           {
             navState.map(({ href, key, active }) => (
-              <a
-                href={href}
-                class:list={[navBase, active ? "text-foreground font-medium" : "text-muted-foreground"]}
-                aria-current={active ? "page" : undefined}
-              >
-                <T key={`nav.${key}`} />
-                {active && <span class="block h-1 rounded-full bg-primary mt-0.5" aria-hidden="true" />}
-              </a>
+              <>
+                <li class="inline">
+                  <a
+                    href={href}
+                    class:list={[navBase, active ? "text-foreground font-medium" : "text-muted-foreground"]}
+                    aria-current={active ? "page" : undefined}
+                  >
+                    <T key={`nav.${key}`} />
+                    {active && <span class="block h-1 rounded-full bg-primary mt-0.5" aria-hidden="true" />}
+                  </a>
+                </li>{" "}
+              </>
             ))
           }
-        </div>
+        </ul>
       </nav>
     </div>
 
@@ -77,20 +81,24 @@ const navBase = "text-sm transition-colors hover:text-primary whitespace-nowrap 
           class="absolute right-0 top-full mt-2 w-48 rounded-xl border bg-background/95 backdrop-blur-sm shadow-[0_4px_0_0_hsl(var(--border)/0.55),0_12px_24px_-8px_rgba(0,0,0,0.3)] py-2 z-50"
           aria-label="Mobile navigation"
         >
-          {
-            navState.map(({ href, key, active }) => (
-              <a
-                href={href}
-                class:list={[
-                  "block px-4 py-2 text-sm transition-colors hover:bg-muted",
-                  active ? "text-foreground font-medium bg-muted/50" : "text-muted-foreground",
-                ]}
-                aria-current={active ? "page" : undefined}
-              >
-                <T key={`nav.${key}`} />
-              </a>
-            ))
-          }
+          <ul class="list-none m-0 p-0">
+            {
+              navState.map(({ href, key, active }) => (
+                <li>
+                  <a
+                    href={href}
+                    class:list={[
+                      "block px-4 py-2 text-sm transition-colors hover:bg-muted",
+                      active ? "text-foreground font-medium bg-muted/50" : "text-muted-foreground",
+                    ]}
+                    aria-current={active ? "page" : undefined}
+                  >
+                    <T key={`nav.${key}`} />
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
         </nav>
       </details>
     </div>

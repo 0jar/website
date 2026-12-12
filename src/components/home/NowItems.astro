@@ -1,5 +1,6 @@
 ---
 import type { NowItem } from "@/content.config";
+import JsOnly from "@/components/ui/JsOnly.astro";
 import { pickLocalized, t } from "@/i18n";
 import { dateFull, formatDate } from "@/lib/utils/timezone";
 
@@ -39,7 +40,7 @@ const coverBox = `${compact ? "w-11 h-11" : "w-14 h-14"} rounded-md flex-shrink-
   }
 </div>
 
-<template id="listening-card">
+<JsOnly id="listening-card">
   <article class={compact ? "py-3.5" : "py-5"} data-category="listening">
     <div class="flex items-baseline justify-between gap-3 mb-1.5">
       <Heading class="text-sm sm:text-base font-semibold text-muted-foreground">
@@ -73,7 +74,7 @@ const coverBox = `${compact ? "w-11 h-11" : "w-14 h-14"} rounded-md flex-shrink-
       <p data-lyric class="font-medium text-foreground break-words" aria-live="polite"></p>
     </div>
   </article>
-</template>
+</JsOnly>
 
 <script>
   import { recentTrack } from "@/lib/utils/now";
@@ -136,8 +137,10 @@ const coverBox = `${compact ? "w-11 h-11" : "w-14 h-14"} rounded-md flex-shrink-
       lastKey = key;
       lastTitle = track.title;
 
-      const tpl = document.querySelector<HTMLTemplateElement>("#listening-card")!;
-      const card = tpl.content.firstElementChild!.cloneNode(true) as HTMLElement;
+      const tpl = document.getElementById("listening-card")!;
+      const box = document.createElement("template");
+      box.innerHTML = tpl.textContent || "";
+      const card = box.content.firstElementChild as HTMLElement;
       const [splitPrimary, splitSecondary] = track.liveLyrics && !limit && track.artistParts ? track.artistParts : ["", ""];
       const primaryText = track.liveLyrics ? splitPrimary || track.artist : track.title;
       const link = card.querySelector("a")!;

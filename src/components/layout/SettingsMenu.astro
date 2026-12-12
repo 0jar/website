@@ -1,5 +1,6 @@
 ---
 import Icon from "@/components/ui/Icon.astro";
+import JsOnly from "@/components/ui/JsOnly.astro";
 import Switch from "@/components/ui/Switch.astro";
 import T from "@/components/ui/T.astro";
 import type { IconName } from "@/lib/constants/icons";
@@ -47,104 +48,113 @@ const fonts = [
 ];
 ---
 
-<details id="settings-menu" data-dropdown class="group relative">
-  <summary class="p-2 rounded-lg hover:bg-muted transition-colors cursor-pointer list-none [&::-webkit-details-marker]:hidden" aria-label="Settings">
-    <Icon name="settings" size={20} class="transition-transform duration-300 group-hover:rotate-45 group-open:rotate-90" />
-  </summary>
-  <div
-    class="absolute right-0 top-full mt-2 w-72 rounded-xl border bg-background/95 backdrop-blur-sm shadow-[0_4px_0_0_hsl(var(--border)/0.55),0_12px_24px_-8px_rgba(0,0,0,0.3)] py-3.5 px-4 z-50 space-y-4"
-    role="group"
-    aria-label="Settings"
-  >
-    <T key="settings.title" tag="p" class="text-base font-semibold text-foreground" />
-    <hr class="border-dashed border-border" />
+<JsOnly mount>
+  <details id="settings-menu" data-dropdown class="group relative">
+    <summary class="p-2 rounded-lg hover:bg-muted transition-colors cursor-pointer list-none [&::-webkit-details-marker]:hidden" aria-label="Settings">
+      <Icon name="settings" size={20} class="transition-transform duration-300 group-hover:rotate-45 group-open:rotate-90" />
+    </summary>
+    <div
+      class="absolute right-0 top-full mt-2 w-72 rounded-xl border bg-background/95 backdrop-blur-sm shadow-[0_4px_0_0_hsl(var(--border)/0.55),0_12px_24px_-8px_rgba(0,0,0,0.3)] py-3.5 px-4 z-50 space-y-4"
+      role="group"
+      aria-label="Settings"
+    >
+      <T key="settings.title" tag="p" class="text-base font-semibold text-foreground" />
+      <hr class="border-dashed border-border" />
 
-    <div class="flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <Icon name="palette" size={18} class="text-muted-foreground" />
-        <T key="settings.theme" class="text-sm font-medium" />
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <Icon name="palette" size={18} class="text-muted-foreground" />
+          <T key="settings.theme" class="text-sm font-medium" />
+        </div>
+        <div class="ui-segmented" role="radiogroup" aria-label="Theme selection">
+          <button
+            type="button"
+            data-set-theme="system"
+            class={`settings-theme-btn px-2.5 ${segBtnCls}`}
+            role="radio"
+            aria-checked="false"
+            aria-label="Auto (system theme)"
+          >
+            <T key="settings.themeAuto" />
+          </button>
+          <button
+            type="button"
+            data-set-theme="light"
+            class={`settings-theme-btn px-2 ${segBtnCls}`}
+            role="radio"
+            aria-checked="false"
+            aria-label="Light theme"
+          >
+            <Icon name="sun" size={14} />
+          </button>
+          <button type="button" data-set-theme="dark" class={`settings-theme-btn px-2 ${segBtnCls}`} role="radio" aria-checked="false" aria-label="Dark theme">
+            <Icon name="moon" size={14} />
+          </button>
+        </div>
       </div>
-      <div class="ui-segmented" role="radiogroup" aria-label="Theme selection">
-        <button
-          type="button"
-          data-set-theme="system"
-          class={`settings-theme-btn px-2.5 ${segBtnCls}`}
-          role="radio"
-          aria-checked="false"
-          aria-label="Auto (system theme)"
-        >
-          <T key="settings.themeAuto" />
-        </button>
-        <button type="button" data-set-theme="light" class={`settings-theme-btn px-2 ${segBtnCls}`} role="radio" aria-checked="false" aria-label="Light theme">
-          <Icon name="sun" size={14} />
-        </button>
-        <button type="button" data-set-theme="dark" class={`settings-theme-btn px-2 ${segBtnCls}`} role="radio" aria-checked="false" aria-label="Dark theme">
-          <Icon name="moon" size={14} />
-        </button>
-      </div>
-    </div>
 
-    {
-      toggles.map(({ id, i18n, defaultOn, icon }) => (
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2.5">
-            <Icon name={icon} size={18} class="text-muted-foreground" />
-            <T key={i18n} class="text-sm font-medium" id={`${id}-label`} />
+      {
+        toggles.map(({ id, i18n, defaultOn, icon }) => (
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <Icon name={icon} size={18} class="text-muted-foreground" />
+              <T key={i18n} class="text-sm font-medium" id={`${id}-label`} />
+            </div>
+            <Switch id={id} checked={defaultOn} aria-labelledby={`${id}-label`} class="settings-toggle" />
           </div>
-          <Switch id={id} checked={defaultOn} aria-labelledby={`${id}-label`} class="settings-toggle" />
+        ))
+      }
+
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+          <Icon name="font" size={18} class="text-muted-foreground" />
+          <T key="settings.fontFamily" class="text-sm font-medium" id="font-family-label" />
         </div>
-      ))
-    }
-
-    <div class="flex items-center justify-between gap-4">
-      <div class="flex items-center gap-2.5">
-        <Icon name="font" size={18} class="text-muted-foreground" />
-        <T key="settings.fontFamily" class="text-sm font-medium" id="font-family-label" />
+        <select
+          id="settings-font-select"
+          aria-labelledby="font-family-label"
+          class="font-preview-select px-3 py-1.5 text-sm font-medium bg-muted text-foreground border border-border rounded-[10px] transition-all hover:bg-muted/80 hover:border-primary/50"
+        >
+          {
+            fonts.map((f) => (
+              <option value={f.val} style={`font-family: ${f.style}`}>
+                {f.key ? <T key={f.key} /> : f.label}
+              </option>
+            ))
+          }
+        </select>
       </div>
-      <select
-        id="settings-font-select"
-        aria-labelledby="font-family-label"
-        class="font-preview-select px-3 py-1.5 text-sm font-medium bg-muted text-foreground border border-border rounded-[10px] transition-all hover:bg-muted/80 hover:border-primary/50"
-      >
-        {
-          fonts.map((f) => (
-            <option value={f.val} style={`font-family: ${f.style}`}>
-              {f.key ? <T key={f.key} /> : f.label}
-            </option>
-          ))
-        }
-      </select>
-    </div>
 
-    <hr class="border-dashed border-border" />
+      <hr class="border-dashed border-border" />
 
-    <div class="flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <Icon name="clock" size={18} class="text-muted-foreground" />
-        <T key="settings.timezone" class="text-sm font-medium" />
-      </div>
-      <div class="ui-segmented" role="radiogroup" aria-label="Timezone selection">
-        <button type="button" data-set-tz="local" class={`settings-tz-btn px-2.5 ${segBtnCls}`} role="radio" aria-checked="true">
-          <T key="settings.tzYours" />
-        </button>
-        <button type="button" data-set-tz="author" class={`settings-tz-btn px-2.5 ${segBtnCls}`} role="radio" aria-checked="false">
-          <T key="settings.tzAuthor" />
-        </button>
-      </div>
-    </div>
-
-    <div class="flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <Icon name="music-off" size={18} class="text-muted-foreground" />
-        <div>
-          <T key="settings.music" class="text-sm font-medium" />
-          <T key="settings.musicUnavailable" tag="p" class="text-xs text-muted-foreground" />
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <Icon name="clock" size={18} class="text-muted-foreground" />
+          <T key="settings.timezone" class="text-sm font-medium" />
+        </div>
+        <div class="ui-segmented" role="radiogroup" aria-label="Timezone selection">
+          <button type="button" data-set-tz="local" class={`settings-tz-btn px-2.5 ${segBtnCls}`} role="radio" aria-checked="true">
+            <T key="settings.tzYours" />
+          </button>
+          <button type="button" data-set-tz="author" class={`settings-tz-btn px-2.5 ${segBtnCls}`} role="radio" aria-checked="false">
+            <T key="settings.tzAuthor" />
+          </button>
         </div>
       </div>
-      <Switch disabled aria-label="Music currently unavailable" class="settings-toggle" />
+
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <Icon name="music-off" size={18} class="text-muted-foreground" />
+          <div>
+            <T key="settings.music" class="text-sm font-medium" />
+            <T key="settings.musicUnavailable" tag="p" class="text-xs text-muted-foreground" />
+          </div>
+        </div>
+        <Switch disabled aria-label="Music currently unavailable" class="settings-toggle" />
+      </div>
     </div>
-  </div>
-</details>
+  </details>
+</JsOnly>
 
 <script>
   import { applyTheme, initThemeSync } from "@/lib/utils/theme";

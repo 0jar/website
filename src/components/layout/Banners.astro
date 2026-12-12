@@ -1,5 +1,6 @@
 ---
 import Icon from "@/components/ui/Icon.astro";
+import JsOnly from "@/components/ui/JsOnly.astro";
 import T from "@/components/ui/T.astro";
 import { supportedLanguages, completedLanguages } from "@/lib/constants";
 import { t } from "@/i18n";
@@ -27,32 +28,34 @@ const isComplete = completedLanguages.includes(lang);
   )
 }
 
-<div
-  id="easter-egg"
-  role="status"
-  data-lang-codes={JSON.stringify(supportedLanguages.map((l) => l.code))}
-  class="fixed top-16 inset-x-0 z-50 flex justify-center p-4 hidden pointer-events-none"
->
+<JsOnly mount>
   <div
-    class="pointer-events-auto bg-purple-100 dark:bg-purple-900 border border-purple-200 dark:border-purple-800 text-purple-800 dark:text-purple-100 px-4 py-3 rounded-lg shadow-md flex items-center max-w-xl"
+    id="easter-egg"
+    role="status"
+    data-lang-codes={JSON.stringify(supportedLanguages.map((l) => l.code))}
+    class="fixed top-16 inset-x-0 z-50 flex justify-center p-4 hidden pointer-events-none"
   >
-    <Icon name="wand" size={20} class="mr-3 flex-shrink-0" />
-    <div class="flex flex-col">
-      <p class="text-sm font-medium">Achievement Unlocked: Polyglot!</p>
-      <p class="text-xs opacity-80">
-        You&apos;ve visited all {supportedLanguages.length} language versions of this site. Impressive!
-      </p>
-    </div>
-    <button
-      type="button"
-      data-dismiss="easter-egg"
-      class="ml-4 p-1 rounded-full hover:bg-purple-200 dark:hover:bg-purple-800 transition-colors"
-      aria-label="Dismiss"
+    <div
+      class="pointer-events-auto bg-purple-100 dark:bg-purple-900 border border-purple-200 dark:border-purple-800 text-purple-800 dark:text-purple-100 px-4 py-3 rounded-lg shadow-md flex items-center max-w-xl"
     >
-      <Icon name="close" size={16} />
-    </button>
+      <Icon name="wand" size={20} class="mr-3 flex-shrink-0" />
+      <div class="flex flex-col">
+        <p class="text-sm font-medium">Achievement Unlocked: Polyglot!</p>
+        <p class="text-xs opacity-80">
+          You&apos;ve visited all {supportedLanguages.length} language versions of this site. Impressive!
+        </p>
+      </div>
+      <button
+        type="button"
+        data-dismiss="easter-egg"
+        class="ml-4 p-1 rounded-full hover:bg-purple-200 dark:hover:bg-purple-800 transition-colors"
+        aria-label="Dismiss"
+      >
+        <Icon name="close" size={16} />
+      </button>
+    </div>
   </div>
-</div>
+</JsOnly>
 
 <script>
   import { readStorage, writeStorage } from "@/lib/utils/storage";

@@ -1,5 +1,6 @@
 ---
 import Icon from "@/components/ui/Icon.astro";
+import JsOnly from "@/components/ui/JsOnly.astro";
 import T from "@/components/ui/T.astro";
 import { Image } from "astro:assets";
 import { flagColors, footerLinks, routes } from "@/lib/constants";
@@ -51,18 +52,20 @@ const footerBadges = (await getData("badges")).filter((badge) => badge.footer);
       </div>
     </div>
 
-    <div class="hidden xl:block xl:absolute xl:right-4">
-      <button
-        id="footer-command-bar-trigger"
-        type="button"
-        class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors h-8 w-8 text-muted-foreground hover:text-foreground hover:bg-accent"
-        aria-label="Open command bar"
-        aria-haspopup="dialog"
-        aria-controls="command-dialog"
-      >
-        <Icon name="keyboard" size={16} />
-      </button>
-    </div>
+    <JsOnly mount>
+      <div class="hidden xl:block xl:absolute xl:right-4">
+        <button
+          id="footer-command-bar-trigger"
+          type="button"
+          class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors h-8 w-8 text-muted-foreground hover:text-foreground hover:bg-accent"
+          aria-label="Open command bar"
+          aria-haspopup="dialog"
+          aria-controls="command-dialog"
+        >
+          <Icon name="keyboard" size={16} />
+        </button>
+      </div>
+    </JsOnly>
   </div>
 
   <nav class="pt-1 flex justify-center flex-wrap gap-2 mx-auto max-w-[670px]" aria-label="Web badges and external links">
@@ -79,16 +82,18 @@ const footerBadges = (await getData("badges")).filter((badge) => badge.footer);
           />
         );
         return url ? (
-          <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="rounded transition-transform duration-200 hover:-translate-y-1 odd:hover:-rotate-2 even:hover:rotate-2"
-          >
-            {img}
-          </a>
+          <>
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded transition-transform duration-200 hover:-translate-y-1 odd:hover:-rotate-2 even:hover:rotate-2"
+            >
+              {img}
+            </a>{" "}
+          </>
         ) : (
-          img
+          <>{img} </>
         );
       })
     }

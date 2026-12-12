@@ -33,13 +33,13 @@ const btnOutline =
             class:list={[btn, "bg-primary text-primary-foreground shadow-[0_3px_0_0_hsl(var(--primary)/0.45)] active:shadow-none hover:bg-primary/90"]}
           >
             <T key="home.contactButton" />
-          </a>
+          </a>{" "}
           <a href={localePath(lang, routes.about)} class:list={[btn, btnOutline]}>
             <T key="home.aboutButton" />
-          </a>
+          </a>{" "}
           <a href={localePath(lang, routes.blog)} class:list={[btn, btnOutline]}>
             <T key="home.blogButton" />
-          </a>
+          </a>{" "}
           <a href={localePath(lang, routes.guestbook)} class:list={[btn, btnOutline]}>
             <T key="home.guestbookButton" />
           </a>
@@ -123,7 +123,7 @@ const btnOutline =
                     aria-label={`Previous site in ${ring.name}`}
                   >
                     ←
-                  </a>
+                  </a>{" "}
                   <a
                     href={ring.url}
                     class="text-foreground hover:text-primary hover:underline font-medium truncate flex-1 text-center"
@@ -131,16 +131,18 @@ const btnOutline =
                     rel="noopener noreferrer"
                   >
                     {ring.name}
-                  </a>
+                  </a>{" "}
                   {ring.random ? (
-                    <a
-                      href={ring.random}
-                      class="w-5 text-center text-muted-foreground hover:text-primary font-monaspice shrink-0"
-                      title="Random site"
-                      aria-label={`Random site in ${ring.name}`}
-                    >
-                      ?
-                    </a>
+                    <>
+                      <a
+                        href={ring.random}
+                        class="w-5 text-center text-muted-foreground hover:text-primary font-monaspice shrink-0"
+                        title="Random site"
+                        aria-label={`Random site in ${ring.name}`}
+                      >
+                        ?
+                      </a>{" "}
+                    </>
                   ) : (
                     <span class="w-5 shrink-0" aria-hidden="true" />
                   )}
@@ -180,16 +182,18 @@ const btnOutline =
                   />
                 );
                 return url ? (
-                  <a
-                    href={url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="transition-transform duration-200 hover:-translate-y-1 odd:hover:-rotate-2 even:hover:rotate-2"
-                  >
-                    {img}
-                  </a>
+                  <>
+                    <a
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="transition-transform duration-200 hover:-translate-y-1 odd:hover:-rotate-2 even:hover:rotate-2"
+                    >
+                      {img}
+                    </a>{" "}
+                  </>
                 ) : (
-                  img
+                  <>{img} </>
                 );
               })}
             </div>
