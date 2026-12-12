@@ -27,11 +27,11 @@ const initial = cats[Math.floor(Math.random() * cats.length)];
     </h2>
 
     <figure class:list={["relative rounded-xl overflow-hidden bg-muted border-2 border-border/80 flex-1 m-0", isHomepage && "min-h-0"]}>
-      <div class:list={["w-full relative h-[320px]", isHomepage && "lg:absolute lg:inset-0 lg:h-full"]}>
+      <div class:list={["mood-cat-frame w-full relative", isHomepage && "lg:absolute lg:inset-0 lg:h-full"]}>
         <img
           src={initial.image}
           alt={`Mood cat: ${initial.caption}`}
-          class="w-full h-full object-cover transition-opacity duration-150 ease-in-out"
+          class="mood-cat-img max-w-full h-auto transition-opacity duration-150 ease-in-out"
           loading="eager"
           width="550"
           height="360"

@@ -285,6 +285,20 @@ const analyticsScriptUrl = services.analytics.scriptUrl;
     <CommandBar />
     <Banners />
 
+    <script is:inline>
+      document.querySelectorAll('script[type="text/html"][data-mount]').forEach((el) => {
+        const tpl = document.createElement("template");
+        tpl.innerHTML = (el.textContent || "").replace(/<\\\/script/gi, "<" + "/script");
+        tpl.content.querySelectorAll("script").forEach((old) => {
+          const fresh = document.createElement("script");
+          for (const attr of old.attributes) fresh.setAttribute(attr.name, attr.value);
+          fresh.textContent = old.textContent;
+          old.replaceWith(fresh);
+        });
+        el.replaceWith(tpl.content);
+      });
+    </script>
+
     <div hidden style="display: none">
       <div class="h-card vcard">
         <a class="p-name u-url u-uid fn url uid" href={siteUrl}>{author.name}</a>{" "}

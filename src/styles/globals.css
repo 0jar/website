@@ -740,6 +740,39 @@ footer a:hover {
   image-rendering: pixelated;
 }
 
+.text-center {
+  text-align: left;
+}
+
+.mood-cat-img {
+  max-width: 420px;
+  max-height: 320px;
+  width: auto;
+  height: auto;
+}
+
+@supports (display: flex) {
+  .text-center {
+    text-align: center;
+  }
+  .no-flex-sep {
+    display: none;
+  }
+}
+
+@supports (object-fit: cover) {
+  .mood-cat-frame {
+    height: 320px;
+  }
+  .mood-cat-img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+  }
+}
+
 /* Brand page font previews remain fixed regardless of user font preference */
 .brand-font-preview .font-heading {
   font-family: var(--font-personal-heading) !important;

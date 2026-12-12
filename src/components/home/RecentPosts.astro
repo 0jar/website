@@ -20,7 +20,7 @@ const posts = (await getPublishedPosts()).slice(0, 3);
       href={localePath(lang, routes.blog)}
       class="group inline-flex items-center gap-1 text-sm sm:text-base text-muted-foreground hover:text-primary transition-colors"
     >
-      <T key="nav.blog" />
+      <T key="nav.blog" />{" "}
       <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
     </a>
   </div>
@@ -37,10 +37,10 @@ const posts = (await getPublishedPosts()).slice(0, 3);
               <div class="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground shrink-0">
                 <time datetime={post.data.date.toISOString()} data-date={post.data.date.toISOString()}>
                   {formatDate(post.data.date, lang, dateLong)}
-                </time>
+                </time>{" "}
                 <span aria-hidden="true" class="text-border">
                   |
-                </span>
+                </span>{" "}
                 <span>
                   {post.data.readingTime ?? 5} <T key="blog.minRead" />
                 </span>
