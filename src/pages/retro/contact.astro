@@ -1,6 +1,10 @@
 ---
 import RetroLayout from "@/layouts/RetroLayout.astro";
-import { author, socialLinks } from "@/lib/constants";
+import { author } from "@/lib/constants";
+import { getSingle } from "@/lib/data";
+
+const { contactLinks } = await getSingle("contact");
+const signal = contactLinks.find((c) => c.id === "signal");
 ---
 
 <RetroLayout title={`Contact - ${author.name}'s Retro Site`}>
@@ -38,20 +42,22 @@ import { author, socialLinks } from "@/lib/constants";
           <a href={`mailto:${author.email}`}>
             <b>{author.email}</b>
           </a>
+          <br />
+          <a href={author.keyUrl}>PGP public key</a>
         </font>
       </td>
 
-      <!-- Fediverse -->
+      <!-- Signal -->
       <td style="width: 50%; vertical-align: top; border: 2px groove #4A3F6F;">
         <font size="4">
-          <b>Fediverse</b>
+          <b>Signal</b>
         </font>
         <br />
         <font size="3">
-          Find me on social media!
+          Private messaging!
           <br /><br />
-          <a href={`https://${socialLinks.fediverse[0].split("@")[2]}/@${socialLinks.fediverse[0].split("@")[1]}`}>
-            <b>{socialLinks.fediverse[0]}</b>
+          <a href={signal?.url ?? "https://jar.tf/sn"}>
+            <b>{signal?.handle ?? signal?.url ?? "https://jar.tf/sn"}</b>
           </a>
         </font>
       </td>
@@ -83,7 +89,7 @@ import { author, socialLinks } from "@/lib/constants";
           <font size="2">
             Leave a message!
             <br /><br />
-            <a href="/guestbook/">
+            <a href="/retro/guestbook/">
               <b>Go to Guestbook</b>
             </a>
           </font>

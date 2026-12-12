@@ -1,9 +1,9 @@
 ---
 import RetroLayout from "@/layouts/RetroLayout.astro";
 import { pickLocalized } from "@/i18n";
-import { getData } from "@/lib/data";
+import { getNowItems } from "@/lib/data";
 
-const nowItems = await getData("now");
+const nowItems = await getNowItems();
 const lastUpdated = nowItems.reduce((latest, item) => {
   const d = new Date(item.date);
   return d > latest ? d : latest;
@@ -42,6 +42,14 @@ import { author } from "@/lib/constants";
             </font>
             <br />
             <font size="2">{pickLocalized(item.content)}</font>
+            {item.contentSecondary && (
+              <>
+                <br />
+                <font size="2" color="#D8D8E0">
+                  {pickLocalized(item.contentSecondary)}
+                </font>
+              </>
+            )}
             <br />
             <font size="1" color="#F4F4F5">
               <i>Updated: {new Date(item.date).toLocaleDateString("en-GB")}</i>

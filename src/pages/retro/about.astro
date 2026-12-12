@@ -1,45 +1,38 @@
 ---
 import RetroLayout from "@/layouts/RetroLayout.astro";
-import { author } from "@/lib/constants";
+import { author, authorTimezoneLabel } from "@/lib/constants";
+import { pickLocalized, t } from "@/i18n";
+import { getSingle } from "@/lib/data";
+
+const lang = "en";
+const aboutData = await getSingle("about");
+const dabblingList = aboutData.dabblingLanguages.map((code) => t(lang, `language.${code}`)).join(", ");
+const whoamiLines = [1, 2, 3, 4, 5, 6] as const;
+const commits = [...aboutData.commits].sort((a, b) => b.date.getTime() - a.date.getTime());
 ---
 
 <RetroLayout title={`About me - ${author.name}'s retro site`}>
-  <!-- Page title -->
   <center>
-    <font size="5">
-      <b>About me</b>
-    </font>
+    <font size="5"><b>{t(lang, "about.title")}</b></font>
     <hr style="width: 50%" />
   </center>
 
-  <!-- Profile section -->
-  <table width="100%" border="0" cellpadding="10" cellspacing="0">
+  <table role="presentation" width="100%" border="0" cellpadding="8" cellspacing="0">
     <tr>
-      <td style="width: 20%; vertical-align: top; text-align: center;">
-        <!-- Profile image placeholder -->
-        <table border="0" cellpadding="5" cellspacing="0" bgcolor="#F4F4F5" style="border: 3px ridge #4A3F6F;">
-          <tr>
-            <td align="center">
-              <font size="5" color="#000000"><code>:-)</code></font>
-              <br />
-              <font size="2"><i>That's me!</i></font>
-            </td>
-          </tr>
-        </table>
+      <td style="width: 96px; vertical-align: top; text-align: center;">
+        <img src={author.image} alt={author.name} width="80" height="80" style="border: 2px solid #4A3F6F;" />
       </td>
-      <td style="width: 80%; vertical-align: top;">
+      <td style="vertical-align: top;">
         <font size="3">
-          <p>
-            <b>Hello!</b> I'm <font color="#54D4FF"><b>{author.name}</b></font>, a student from somewhere on Earth.
-          </p>
-          <p>I enjoy tinkering with my stuff, and sometimes you'll find me maintaining this little corner of the internet that I call home.</p>
-          <p>When I'm not coding, you might find me:</p>
-          <ul>
-            <li>Reading about technology</li>
-            <li>Watching something on YouTube</li>
-            <li>Listening to music</li>
-            <li>Drinking too much tea and coffee</li>
-          </ul>
+          <b>{author.name}</b> ({authorTimezoneLabel})<br />
+          <i>{author.note}</i><br />
+          <font size="2">
+            <a href={`mailto:${author.email}`}>{author.email}</a>
+            {" · "}
+            <a href="/keys/pgp">PGP key</a>
+            {" · "}
+            <a href="/retro/contact/">Contact</a>
+          </font>
         </font>
       </td>
     </tr>
@@ -47,68 +40,149 @@ import { author } from "@/lib/constants";
 
   <hr />
 
-  <!-- Skills section -->
-  <font size="4">
-    <b>Technical</b>
+  <font size="4"><b>{t(lang, "about.bio.title")}</b></font>
+  <font size="3">
+    <p>{t(lang, "about.bio.p1")}</p>
+    <p>
+      {t(lang, "about.bio.p2Before")}<a href="/retro/books/">{t(lang, "about.bio.p2Link")}</a>{t(lang, "about.bio.p2After")}
+    </p>
   </font>
-
-  <table width="100%" border="1" cellpadding="5" cellspacing="0">
-    <tr style="background-color: #2A1F45;">
-      <th scope="col" align="left"><font size="2">Category</font></th>
-      <th scope="col" align="left"><font size="2">Technologies</font></th>
-    </tr>
-    <tr>
-      <td><font size="2"><b>Languages</b></font></td>
-      <td><font size="2">JavaScript, TypeScript, Python, HTML, CSS</font></td>
-    </tr>
-    <tr>
-      <td><font size="2"><b>Frontend</b></font></td>
-      <td><font size="2">React, Next.js, Astro, Tailwind CSS</font></td>
-    </tr>
-    <tr>
-      <td><font size="2"><b>Backend</b></font></td>
-      <td><font size="2">Node.js, Express, PostgreSQL, MongoDB</font></td>
-    </tr>
-    <tr>
-      <td><font size="2"><b>Tools</b></font></td>
-      <td><font size="2">Git, VS Code, Docker, Linux</font></td>
-    </tr>
-  </table>
 
   <hr />
 
-  <!-- Philosophy section -->
-  <font size="4">
-    <b>Philosophy</b>
-  </font>
-
-  <blockquote style="border-left: 4px solid #4A3F6F; padding-left: 15px; margin-left: 10px;">
-    <font size="3">
-      <i> "The web should be accessible to everyone, regardless of their browser or device. That's why this site works even on browsers from 1993!" </i>
-    </font>
-  </blockquote>
-
-  <p>
-    <font size="3"> I believe in: </font>
-  </p>
+  <font size="4"><b>$ whoami</b></font>
   <ul>
-    <li><font size="3">Progressive enhancement</font></li>
-    <li><font size="3">Semantic HTML</font></li>
-    <li><font size="3">Accessibility for all</font></li>
-    <li><font size="3">The indie web and personal websites</font></li>
-    <li><font size="3">Open source software</font></li>
+    {
+      whoamiLines.map((n) => (
+        <li>
+          <font size="2">{t(lang, `about.terminal.whoami.line${n}`)}</font>
+        </li>
+      ))
+    }
   </ul>
 
   <hr />
 
-  <!-- Contact CTA -->
-  <center>
-    <font size="3">
-      Want to get in touch?
-      <br />
-      <a href="/retro/contact/">
-        <b>Contact me!</b>
-      </a>
-    </font>
-  </center>
+  <font size="4"><b>{t(lang, "about.interests.languagesTitle")}</b></font>
+  <table width="100%" border="1" cellpadding="5" cellspacing="0" style="margin-top: 8px;">
+    <tr style="background-color: #2A1F45;">
+      <th scope="col" align="left"><font size="2">Language</font></th>
+      <th scope="col" align="left"><font size="2">Level</font></th>
+    </tr>
+    {
+      aboutData.languages.map(({ langKey, level }) => (
+        <tr>
+          <td>
+            <font size="2">
+              <b>{t(lang, `language.${langKey}`)}</b>
+            </font>
+          </td>
+          <td>
+            <font size="2">{t(lang, `about.interests.levels.${level}`)}</font>
+          </td>
+        </tr>
+      ))
+    }
+  </table>
+  <p><font size="2">{t(lang, "about.interests.dabbling", { languages: dabblingList })}</font></p>
+
+  <hr />
+
+  <font size="4"><b>{t(lang, "about.interests.title")}</b></font>
+  <ul>
+    {
+      aboutData.interests.map((interest) => (
+        <li>
+          <font size="2">{pickLocalized(interest.content)}</font>
+        </li>
+      ))
+    }
+  </ul>
+
+  <hr />
+
+  <font size="4"><b>{t(lang, "about.vibes.likesTitle")}</b></font>
+  <ul>
+    {
+      [1, 2, 3, 4, 5].map((n) => (
+        <li>
+          <font size="2">{t(lang, `about.vibes.likes${n}`)}</font>
+        </li>
+      ))
+    }
+  </ul>
+
+  <font size="4"><b>{t(lang, "about.vibes.hillsTitle")}</b></font>
+  <ul>
+    {
+      [1, 2, 3, 4, 5].map((n) => (
+        <li>
+          <font size="2">{t(lang, `about.vibes.hills${n}`)}</font>
+        </li>
+      ))
+    }
+  </ul>
+
+  <hr />
+
+  <font size="4"><b>$ fastfetch</b></font>
+  {" "}
+  <font size="2">(<a href="/retro/uses/">full setup</a>)</font>
+  <table width="100%" border="1" cellpadding="5" cellspacing="0" style="margin-top: 8px;">
+    {
+      aboutData.fastfetch.map(({ title, rows }) => (
+        <>
+          <tr style="background-color: #1A0F2E;">
+            <th scope="colgroup" colspan="2" align="left">
+              <font size="2" color="#54D4FF">
+                {title}
+              </font>
+            </th>
+          </tr>
+          {rows.map((row) => (
+            <tr>
+              <td style="width: 30%;">
+                <font size="2">
+                  <b>{row.label}</b>
+                </font>
+              </td>
+              <td>
+                <font size="2">{row.i18nKey ? t(lang, row.i18nKey) : row.value}</font>
+              </td>
+            </tr>
+          ))}
+        </>
+      ))
+    }
+  </table>
+
+  <hr />
+
+  <font size="4"><b>$ git log --oneline</b></font>
+  <table width="100%" border="1" cellpadding="5" cellspacing="0" style="margin-top: 8px;">
+    {
+      commits.map((c) => {
+        const d = c.date;
+        const dateStr =
+          d.getMonth() === 0 && d.getDate() === 1
+            ? String(d.getFullYear())
+            : d.toLocaleDateString("en-GB", { year: "numeric", month: "short", day: "numeric" });
+        return (
+          <tr>
+            <td style="width: 70px; vertical-align: top;">
+              <font size="2">
+                <code>{c.hash.slice(0, 7)}</code>
+              </font>
+            </td>
+            <td style="width: 100px; vertical-align: top;">
+              <font size="2">{dateStr}</font>
+            </td>
+            <td>
+              <font size="2">{pickLocalized(c.content)}</font>
+            </td>
+          </tr>
+        );
+      })
+    }
+  </table>
 </RetroLayout>

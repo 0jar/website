@@ -56,13 +56,20 @@ pre {
   padding: 10px;
   border: 1px solid #4A3F6F;
   overflow: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
 }
 
 img { border-width: 0; }
+.retro-post img { max-width: 100%; height: auto; }
 
+.retro-wrap {
+  max-width: 800px;
+  margin: 0 auto;
+}
 .retro-badges {
   max-width: 800px;
-  margin: auto;
+  margin: 0 auto;
   padding: 20px;
   text-align: center;
 }

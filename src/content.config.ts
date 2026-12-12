@@ -144,7 +144,7 @@ export const collections = {
   contact: defineCollection({
     loader: single("contact"),
     schema: z.object({
-      contactLinks: z.array(contactLink.extend({ url: z.string() })),
+      contactLinks: z.array(contactLink.extend({ url: z.string(), handle: z.string().optional() })),
       socialLinksData: z.array(contactLink.extend({ url: z.string() })),
       pronounsUrls: z.object({ ru: z.string(), vi: z.string(), zh: z.string(), default: z.string() }),
       otherLinks: z.array(contactLink.extend({ url: z.string().optional(), usePronounsUrls: z.boolean().optional() })),

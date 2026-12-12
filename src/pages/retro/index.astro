@@ -1,97 +1,136 @@
 ---
 import RetroLayout from "@/layouts/RetroLayout.astro";
+import { author, services } from "@/lib/constants";
+import { cats } from "@/lib/constants/cats";
+import { getPublishedPosts } from "@/lib/blog";
+import { getData, getNowItems } from "@/lib/data";
+import { pickLocalized } from "@/i18n";
 
+const recentPosts = (await getPublishedPosts()).slice(0, 3);
+const nowItems = (await getNowItems()).slice(0, 3);
+const friendSites = (await getData("badges")).filter((badge) => badge.category === "friend");
+const cat = cats[Math.floor(Math.random() * cats.length)];
 const lastUpdated = new Date().toLocaleDateString("en-GB", {
   weekday: "long",
   year: "numeric",
   month: "long",
   day: "numeric",
 });
-import { author } from "@/lib/constants";
 ---
 
 <RetroLayout title={`${author.name} - Retro version`}>
-  <!-- Welcome banner -->
   <center>
-    <font size="6">
-      <b>Welcome to my corner!</b>
+    <font size="6"><b>Welcome to my corner!</b></font>
+    <br />
+    <font size="3">
+      <b>Hello wanderer!</b> I'm <font color="#54D4FF"><b>{author.name}</b></font>. {author.note}
+    </font>
+    <br /><br />
+    <font size="2">
+      Current mood:{" "}
+      <a href={services.iMood.profileUrl}>
+        <img src={services.iMood.widgetUrl} alt="Current mood" style="vertical-align: middle; image-rendering: pixelated;" />
+      </a>
+      {" · "}
+      Status:{" "}
+      <a href={services.statusCafe.profileUrl}>@{author.statusCafeUsername}</a>
     </font>
   </center>
 
   <hr style="background-color: #4A3F6F; border: none; height: 2px;" />
 
-  <!-- Introduction -->
-  <p>
-    <font size="3">
-      <b>Hello wanderer!</b> My name is <font color="#54D4FF"><b>{author.name}</b></font> and this is my corner on the internet!
-    </font>
-  </p>
-
-  <p>
-    <font size="3">
-      I am a student and developer who enjoys tinkering and building things. This website is the place I share my{" "}
-      <a href="/retro/blog/" style="color: #54D4FF;">thoughts</a> and{" "}
-      <a href="/retro/about/" style="color: #54D4FF;">a bit about myself</a>.
-    </font>
-  </p>
-
-  <hr style="background-color: #4A3F6F; border: none; height: 2px;" />
-
-  <!-- What's here section -->
-  <table width="100%" cellpadding="5" cellspacing="0">
-    <tbody>
-      <tr>
-        <td>
-          <font size="4">
-            <b>What's on here?</b>
+  <font size="4"><b>What I'm up to now</b></font>
+  {" "}
+  <font size="2">(<a href="/retro/now/">all updates</a>)</font>
+  <ul>
+    {
+      nowItems.map((item) => (
+        <li>
+          <font size="2">
+            <b>{item.category.charAt(0).toUpperCase() + item.category.slice(1)}:</b> {pickLocalized(item.content)}
+            {item.contentSecondary && <> - {pickLocalized(item.contentSecondary)}</>}
           </font>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-
-  <blockquote>
-    <dl>
-      <dt><b><a href="/retro/about/" style="color: #54D4FF;">About me</a></b></dt>
-      <dd>Learn more about who I am and what I do.</dd>
-
-      <dt><b><a href="/retro/blog/" style="color: #54D4FF;">Blog</a></b></dt>
-      <dd>Read my latest thoughts, tutorials, and ramblings.</dd>
-
-      <dt><b><a href="/retro/now/" style="color: #54D4FF;">Now</a></b></dt>
-      <dd>What I'm currently focused on.</dd>
-
-      <dt><b><a href="/retro/uses/" style="color: #54D4FF;">Uses</a></b></dt>
-      <dd>The tools and tech I use daily.</dd>
-
-      <dt><b><a href="/retro/contact/" style="color: #54D4FF;">Contact</a></b></dt>
-      <dd>Ways to get in touch with me.</dd>
-    </dl>
-  </blockquote>
+        </li>
+      ))
+    }
+  </ul>
 
   <hr style="background-color: #4A3F6F; border: none; height: 2px;" />
 
-  <!-- Webrings -->
+  <font size="4"><b>Recent blog posts</b></font>
+  {" "}
+  <font size="2">(<a href="/retro/blog/">all posts</a>)</font>
+  <ul>
+    {
+      recentPosts.map((post) => (
+        <li>
+          <font size="2">
+            <a href={`/retro/blog/${post.id}/`}>
+              <b>{post.data.title}</b>
+            </a>{" "}
+            ({new Date(post.data.date).toLocaleDateString("en-GB", { year: "numeric", month: "short", day: "numeric" })})
+            {post.data.excerpt && (
+              <>
+                <br />
+                <font color="#D8D8E0">{post.data.excerpt}</font>
+              </>
+            )}
+          </font>
+        </li>
+      ))
+    }
+  </ul>
+
+  <hr style="background-color: #4A3F6F; border: none; height: 2px;" />
+
   <center>
-    <font size="3">
-      <b>Webrings</b>
-    </font>
+    <font size="4"><b>Cat of the day</b></font>
+    <br /><br />
+    <img src={cat.image} alt={`Mood cat: ${cat.caption}`} width="320" style="max-width: 100%; height: auto; border: 2px solid #4A3F6F;" />
     <br />
     <font size="2">
-      This site is part of several webrings. Check them out, they're cool!
-      <br />
-      <a href="/retro/webrings/" style="color: #54D4FF;">View all webrings</a>
+      <i>{cat.caption}</i>
+      {
+        cat.url && (
+          <>
+            {" "}
+            (<a href={cat.url}>source</a>)
+          </>
+        )
+      }
     </font>
   </center>
 
+  {
+    friendSites.length > 0 && (
+      <>
+        <hr style="background-color: #4A3F6F; border: none; height: 2px;" />
+        <center>
+          <font size="4">
+            <b>Check these sites out!</b>
+          </font>
+          <br />
+          <br />
+          {friendSites.map(({ src, alt, url }) => {
+            const img = <img src={src} alt={alt} width="88" height="31" style="margin: 3px; image-rendering: pixelated;" loading="lazy" />;
+            return url ? <a href={url}>{img}</a> : img;
+          })}
+        </center>
+      </>
+    )
+  }
+
   <hr style="background-color: #4A3F6F; border: none; height: 2px;" />
 
-  <!-- Last updated -->
   <center>
-    <font size="2" color="#F4F4F5">
-      <i>
-        Last updated: {lastUpdated}
-      </i>
+    <font size="2">
+      This site is part of several webrings: <a href="/retro/webrings/">view all webrings</a>
+      {" · "}
+      <a href="/retro/guestbook/">sign my guestbook</a>
+      {" · "}
+      <a href="/retro/slashes/">all pages</a>
+      <br />
+      <i>Last updated: {lastUpdated}</i>
     </font>
   </center>
 </RetroLayout>

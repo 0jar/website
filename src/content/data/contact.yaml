@@ -1,6 +1,7 @@
 contactLinks:
   - id: signal
     name: Signal
+    handle: "@jarema.26"
     url: https://jar.tf/sn
     icon: phone
   - id: matrix
