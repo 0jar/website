@@ -20,7 +20,7 @@ import {
 } from "@/lib/constants";
 import { locales, localePath, stripLocale } from "@/i18n/routing";
 import { scriptJson } from "@/lib/utils/escape";
-import { translations } from "@/i18n";
+import { getClientMessages } from "@/i18n";
 
 interface BreadcrumbItem {
   name: string;
@@ -68,10 +68,7 @@ const {
   showFooter = true,
 } = Astro.props;
 
-const dictionary = translations[lang] ?? translations.en;
-const clientMessages = Object.fromEntries(
-  ["nav", "keyboardShortcuts", "actionSearch", ...clientSections].map((key) => [key, dictionary[key] ?? translations.en[key]]),
-);
+const clientMessages = getClientMessages(lang, ["nav", "keyboardShortcuts", "actionSearch", ...clientSections]);
 
 const feedLanguages = hrefLangLanguages.filter((l) => l.code === "en" || (locales as readonly string[]).includes(l.code));
 const siteName = getSiteName(lang);

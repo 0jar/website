@@ -13,7 +13,13 @@ const localizedSiteNames: Record<string, string> = {
   tok: "ma kasi pi jan Jalema",
 };
 
-export const getSiteName = (lang?: string) => (lang && localizedSiteNames[lang]) || siteName;
+export const getSiteName = (lang?: string) => {
+  if (!lang) return siteName;
+  for (const code of getLanguageChain(lang)) {
+    if (localizedSiteNames[code]) return localizedSiteNames[code];
+  }
+  return siteName;
+};
 
 export const siteDescription =
   "This site is the personal playground and digital garden for Jarema. I write some blog posts, sometimes content about economics, coding, and occasionally I post some cats too.";
@@ -121,6 +127,12 @@ export const supportedLanguages = [
 ] as const;
 
 export type SupportedLanguage = (typeof supportedLanguages)[number]["code"];
+
+export const languageFallbacks: Partial<Record<string, readonly SupportedLanguage[]>> = {
+  "vi-Hani": ["vi"],
+};
+
+export const getLanguageChain = (lang: string): string[] => [...new Set([lang, ...(languageFallbacks[lang] ?? []), "en"])];
 
 export const hrefLangLanguages = supportedLanguages.filter((l) => l.code !== "tok" && l.code !== "vi-Hani");
 
