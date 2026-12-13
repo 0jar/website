@@ -150,7 +150,7 @@ const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badg
 </BaseLayout>
 
 <style>
-  #badges-container.badge-only {
+  #badges-container.badge-only:not([hidden]) {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
@@ -164,7 +164,7 @@ const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badg
     display: none;
   }
 
-  #badges-container.verbose {
+  #badges-container.verbose:not([hidden]) {
     display: grid;
     grid-template-columns: 1fr;
     gap: 1.5rem 2rem;
@@ -172,17 +172,17 @@ const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badg
     border-top: 1px solid hsl(var(--border));
   }
   @media (min-width: 640px) {
-    #badges-container.verbose {
+    #badges-container.verbose:not([hidden]) {
       grid-template-columns: repeat(2, 1fr);
     }
   }
   @media (min-width: 768px) {
-    #badges-container.verbose {
+    #badges-container.verbose:not([hidden]) {
       grid-template-columns: repeat(3, 1fr);
     }
   }
 
-  #badges-container.verbose .badge-item {
+  #badges-container.verbose .badge-item:not([hidden]) {
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -207,7 +207,8 @@ const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badg
   const noResults = document.getElementById("no-results")!;
 
   const toggleView = (isVerbose: boolean) => {
-    container.className = isVerbose ? "verbose" : "badge-only";
+    container.classList.toggle("verbose", isVerbose);
+    container.classList.toggle("badge-only", !isVerbose);
     document.querySelectorAll<HTMLButtonElement>(".view-btn").forEach((btn) => {
       btn.setAttribute("aria-pressed", String((btn.id === "view-verbose") === isVerbose));
     });
@@ -227,7 +228,7 @@ const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badg
     }
     const text = t("badges.showingFiltered", { filtered: visible, total: items.length });
     badgeCount.textContent = text !== "badges.showingFiltered" ? text : `Showing ${visible} of ${items.length} badges`;
-    container.classList.toggle("hidden", !visible);
+    container.hidden = !visible;
     noResults.classList.toggle("hidden", visible > 0);
   };
 
