@@ -54,6 +54,20 @@
   category: friend
   url: https://discord.gg/qePupaKk
   description: Come hang out at the Web Weavers Discord server!
+- id: agplv3
+  name: AGPLv3
+  src: /badges/agplv3-88x31.gif
+  alt: A purple and white banner showing the AGPLv3 Free Software logo.
+  category: worldview
+  url: https://www.gnu.org/licenses/agpl-3.0.en.html
+  description: This website's source code is licensed under AGPL-3.0-or-later.
+- id: anti-nft
+  name: Anti-NFT site
+  src: /badges/antinft.gif
+  alt: A grey banner with a burning computer inside a red no sign, next to the text This is an Anti-NFT Site.
+  category: worldview
+  url: null
+  description: No NFTs here ever.
 - id: archive
   name: Internet Archive
   src: /badges/archive.png
@@ -68,6 +82,13 @@
   category: worldview
   url: https://creativecommons.org/licenses/by-nc-sa/4.0/
   description: My content is CC BY-NC-SA 4.0
+- id: delete-twitter
+  name: Delete Twitter, make a Neocities
+  src: /badges/delete-twitter.gif
+  alt: An animated teal banner with a pink and white bottom border reading DELETE TWITTER in dark blue block letters.
+  category: worldview
+  url: null
+  description: Life is genuinely better without Twitter.
 - id: email-common
   name: Make email common again!
   src: /badges/emailcommon.png
@@ -75,6 +96,34 @@
   category: worldview
   url: mailto:hello@jarema.me
   description: My email inbox is always open, feel free to email me!
+- id: fckgoogle
+  name: Fuck Google
+  src: /badges/fckgoogle.gif
+  alt: A banner reading FUCK GOOGLE in Google's multicoloured letters with a red no sign over the G.
+  category: worldview
+  url: https://davidweliver.com/how-to-degoogle/
+  description: De-Google your life wherever you can.
+- id: fediverse
+  name: Join the Fediverse
+  src: /badges/fediverse.gif
+  alt: A white banner with the colourful Fediverse pentagram logo next to the text Join the Fediverse in black.
+  category: worldview
+  url: https://jointhefediverse.net
+  description: Come to the side of the decentralised social web!
+- id: free-speech
+  name: Free Speech Forever!
+  src: /badges/fspeech.gif
+  alt: An animated grey banner with the Blue Ribbon icon next to the text Free Speech Forever!
+  category: worldview
+  url: https://www.eff.org/
+  description: Keep the internet open.
+- id: gplv3
+  name: GPLv3
+  src: /badges/gplv3.gif
+  alt: A red and white banner showing the GPLv3 Free Software logo.
+  category: worldview
+  url: https://www.gnu.org/licenses/gpl-3.0.en.html
+  description: Strong copyleft for free software.
 - id: internet-privacy
   name: Internet privacy Now!
   src: /badges/internetprivacy.gif
@@ -98,6 +147,20 @@
   url: https://yesterweb.org/no-to-web3/
   description: We can make a better, free, decentralised internet without crypto, NFT or Web3 crap.
   footer: true
+- id: nocookie
+  name: 100% cookie free
+  src: /badges/nocookie.gif
+  alt: A white banner with a chocolate chip cookie crossed out by a red no sign, next to the text This site is certified 100% cookie free!
+  category: worldview
+  url: null
+  description: There will never be any tracking cookies on this site.
+- id: peace-now
+  name: Peace Now!
+  src: /badges/peace.gif
+  alt: A silver banner with a rainbow peace symbol next to the blue text Peace Now!
+  category: worldview
+  url: null
+  description: Make love.
 - id: people-pledge
   name: People Pledge
   src: /badges/people_pledge_badge_party_cream_pink_88x31.png
@@ -106,6 +169,34 @@
   url: https://people.pledge.party/
   description: I pledge to the People Pledge. See https://people.pledge.party
   footer: true
+- id: pgp-now
+  name: Privacy Now! with PGP
+  src: /badges/pgp-now.gif
+  alt: A silver banner with a padlock icon, the text Privacy Now! in black and red, and a teal corner ribbon reading PGP.
+  category: worldview
+  url: https://www.openpgp.org/
+  description: Encrypt your emails and protect your privacy.
+- id: public-domain
+  name: Public Domain
+  src: /badges/publicdomain.gif
+  alt: A black and white banner showing the crossed-out copyright symbol next to the words PUBLIC DOMAIN.
+  category: worldview
+  url: https://creativecommons.org/public-domain/
+  description: Culture and knowledge belong in the public domain.
+- id: right-to-repair
+  name: Right to Repair
+  src: /badges/right2repair.gif
+  alt: A white and blue banner showing a fist holding a wrench next to the text I SUPPORT RIGHT TO REPAIR.
+  category: worldview
+  url: https://repair.eu/
+  description: If you bought it, you should be able to fix it.
+- id: seed-your-torrents
+  name: Seed your torrents
+  src: /badges/seedyourtorrents.gif
+  alt: An animated grey banner reading Sharing is caring... next to a retro desktop computer with a heart on the screen.
+  category: worldview
+  url: null
+  description: Sharing is caring.
 - id: amogus
   name: Among Us
   src: /badges/amogus.gif
@@ -120,6 +211,20 @@
   category: fun
   url: null
   description: I love Blahajs, they're the best
+- id: cassette
+  name: Sounds Better On Cassette
+  src: /badges/cassette.gif
+  alt: An animated teal banner showing the top of a cassette tape with the white text Sounds Better On Cassette.
+  category: fun
+  url: null
+  description: Analogue hits different.
+- id: catscape
+  name: Catscape Meow! 3.0
+  src: /badges/catscape3.gif
+  alt: A Netscape parody banner with a C logo over stars and the text CATSCAPE Meow! 3.0 with paw prints.
+  category: fun
+  url: /retro
+  description: Netscape but cats, truly peak.
 - id: clouds
   name: Clouds are nice
   src: /badges/clouds.gif
@@ -143,6 +248,27 @@
   category: fun
   url: null
   description: fof fof fof fof fof fof
+- id: goodnight
+  name: Goodnight
+  src: /badges/goodnight.gif
+  alt: An animated lavender pixel art banner with twinkling yellow stars, a smiling crescent moon on a cloud, and the text GOODNIGHT.
+  category: fun
+  url: null
+  description: It's time for bed.
+- id: half-life-3
+  name: Half-Life 3
+  src: /badges/halflifethree.png
+  alt: An orange and black banner with the Lambda symbol and the text H.L... 3!
+  category: fun
+  url: null
+  description: Any day now, surely...
+- id: hatsune-miku
+  name: Miku Approved
+  src: /badges/miku.gif
+  alt: An animated teal banner showing Hatsune Miku smiling next to the text this site is MIKU APPROVED.
+  category: fun
+  url: null
+  description: Officially Miku approved!
 - id: imagine
   name: Powered by imagination
   src: /badges/imagine.gif
@@ -186,6 +312,13 @@
   category: fun
   url: https://minecraft.net/
   description: Minecraft is fun
+- id: mp3
+  name: MP3
+  src: /badges/mp3.gif
+  alt: A dark metallic banner showing a compact disc and the bold silver letters MP3.
+  category: fun
+  url: null
+  description: Own your music files.
 - id: naptimebutton
   name: zzz
   src: /badges/naptimebutton.png
@@ -207,6 +340,13 @@
   category: fun
   url: /tetris
   description: Tetris, anyone?
+- id: pikachu
+  name: Pikachu
+  src: /badges/pikachu.gif
+  alt: A blue pixel art banner showing Pikachu on the left and the yellow text PIKA on the right.
+  category: fun
+  url: null
+  description: Pika pika!
 - id: porygon2
   name: Porygon2
   src: /badges/porygon2.gif
@@ -222,6 +362,13 @@
   url: null
   description: This is a cute realm :D
   footer: true
+- id: space-invaders
+  name: Space Invaders
+  src: /badges/spaceinvaders.gif
+  alt: An animated black banner with a neon green border, the word SPACE, and a green Space Invader alien.
+  category: fun
+  url: null
+  description: Has anyone not played this game?
 - id: sweet
   name: Sweet homepage
   src: /badges/sweet.png
@@ -251,6 +398,13 @@
   category: fun
   url: https://www.youtube.com/c/TomScottGo
   description: He's the best, really
+- id: train
+  name: Train
+  src: /badges/train.gif
+  alt: An animated pixel art banner of a red and silver subway train moving across the frame.
+  category: fun
+  url: null
+  description: Trains are simply the best way to get around.
 - id: tumblr-apocolypse
   name: Tumblr apocolypse survivor
   src: /badges/tumblrapocolypse.png
@@ -258,6 +412,13 @@
   category: fun
   url: null
   description: Yeah... don't remind me about it
+- id: vocaloid-now
+  name: Vocaloid Now!
+  src: /badges/vocaloid.gif
+  alt: A Netscape parody banner with Hatsune Miku on the left and the text VOCALOID Now! 1.0.
+  category: fun
+  url: null
+  description: Vocaloid Now! 1.0, retro browser style.
 - id: win-xp
   name: I miss Windows XP
   src: /badges/i-miss-xp.gif
@@ -265,6 +426,13 @@
   category: fun
   url: null
   description: Man, can we go back to Windows XP days?
+- id: win98
+  name: Windows 98
+  src: /badges/win98_89.gif
+  alt: A bright green banner showing the Microsoft Windows 98 logo and wordmark.
+  category: fun
+  url: null
+  description: Peak 90s desktop aesthetics.
 - id: any-browser
   name: Any browser
   src: /badges/any_browser.gif
@@ -272,6 +440,20 @@
   category: web
   url: /retro
   description: This site is best viewed with any browser. I have a retro mode!
+- id: best-1024
+  name: Best viewed at 1024x768
+  src: /badges/best1024.gif
+  alt: A retro banner with a vertical red BEST label, the text 1024x768, and a white star gleam on a black square.
+  category: web
+  url: null
+  description: 2000s monitor anyone?
+- id: best-800x600
+  name: Best viewed at 800x600
+  src: /badges/800x600.gif
+  alt: A grey banner with RGB colour bars next to the text Best Viewed 800 x 600.
+  category: web
+  url: /retro
+  description: Even works on a 90s CRT.
 - id: best-viewed
   name: Best viewed with Eyes
   src: /badges/best_viewed_with_eyes.gif
@@ -280,6 +462,20 @@
   url: null
   description: This site is, of course, best viewed with eyes!
   footer: true
+- id: best-viewed-monitor
+  name: Best viewed with a monitor
+  src: /badges/best_viewed_with_monitor.gif
+  alt: A silver banner reading Site Best Viewed With A Computer Monitor in black pixel text.
+  category: web
+  url: null
+  description: Preferably turned on.
+- id: bookmark-this-page
+  name: Bookmark this page!
+  src: /badges/bookmark_this_page.gif
+  alt: A silver banner reading Bookmark this Page! next to a sparkling purple book icon.
+  category: web
+  url: null
+  description: Hit Ctrl+D if you like it here.
 - id: button-2019
   name: Still using buttons in 2019!
   src: /badges/button2019.gif
@@ -315,6 +511,20 @@
   category: web
   url: null
   description: I use cute fonts, hehe
+- id: geocities
+  name: GeoCities
+  src: /badges/geocities.gif
+  alt: An animated grey banner showing the GeoCities wordmark with a blue ringed globe in the middle.
+  category: web
+  url: https://gifcities.org/
+  description: A little tribute to the old GeoCities.
+- id: get-html-now
+  name: Enhanced HTML
+  src: /badges/gethtmlnow.gif
+  alt: An animated blue and silver banner showing an HTML icon next to the text Enhanced HTML.
+  category: web
+  url: null
+  description: Good old semantic HTML.
 - id: got-html
   name: Got HTML?
   src: /badges/got_html.gif
@@ -337,6 +547,13 @@
   category: web
   url: /humans.txt
   description: Information about me! Hi, I'm the human behind this website.
+- id: implement-rss
+  name: Implement RSS Now!
+  src: /badges/implement_rss_now.png
+  alt: An orange banner showing the RSS feed icon and the white text Implement RSS Now!
+  category: web
+  url: /rss.xml
+  description: Every site deserves an RSS feed.
 - id: is-it-slow
   name: Is it slow?
   src: /badges/is_it_slow_say_so.png
@@ -359,6 +576,20 @@
   url: null
   description: Careful, the floor has JS!
   footer: true
+- id: neocities
+  name: Neocities
+  src: /badges/neocitiesorg.gif
+  alt: A blue and teal banner showing the Neocities cat mascot and the text neocities.org.
+  category: web
+  url: https://neocities.org/
+  description: Bringing back the personal web.
+- id: retro-site
+  name: Retro Site
+  src: /badges/retrosite.gif
+  alt: An animated grey banner reading RETRO SITE in white pixel text next to a spinning blue globe.
+  category: web
+  url: /retro
+  description: Check out the retro version of this site!
 - id: sign-guestbook
   name: Sign my guestbook
   src: /badges/sign_guestbook1.gif
@@ -373,6 +604,20 @@
   category: web
   url: /atom.xml
   description: Valid Atom feed
+- id: valid-bad
+  name: W3C Bad HTML Markup
+  src: /badges/valid-bad.gif
+  alt: A parody W3C banner reading BAD HTML MARKUP in scrawled text with a red X.
+  category: web
+  url: null
+  description: Look, sometimes it just works, okay?
+- id: valid-css
+  name: Valid CSS
+  src: /badges/vcss-blue.gif
+  alt: A blue and white W3C banner reading CSS with a blue checkmark.
+  category: web
+  url: https://jigsaw.w3.org/css-validator/
+  description: Valid CSS (mostly).
 - id: valid-rss
   name: Valid RSS
   src: /badges/valid-rss-rogers.png
@@ -387,6 +632,13 @@
   category: web
   url: null
   description: I miss the old web days...
+- id: yesterweb
+  name: Yesterweb
+  src: /badges/yesterweb.gif
+  alt: An animated pink and cyan retro banner showing the text YESTERWEB next to a black silhouette.
+  category: web
+  url: https://yesterweb.org/
+  description: Reclaim the independent internet.
 - id: amd
   name: AMD
   src: /badges/amd.gif
@@ -415,6 +667,13 @@
   category: software
   url: https://bitwarden.com/
   description: Bitwarden the password manager is peak
+- id: brave
+  name: Brave
+  src: /badges/brave.gif
+  alt: A purple banner showing the orange Brave lion logo next to the text Get brave.
+  category: software
+  url: https://brave.com/
+  description: Another browser in my rotation.
 - id: browser-monopolies
   name: Hate browser monopolies
   src: /badges/browsermonopolies.png
@@ -436,6 +695,13 @@
   category: other-sites
   url: https://notbyai.fyi/
   description: This site was developed by a human. (not 88x31, but close!)
+- id: duckduckgo
+  name: DuckDuckGo
+  src: /badges/ddg.gif
+  alt: An animated retro browser window banner with the DuckDuckGo duck mascot and duckduckgo.com in the title bar.
+  category: software
+  url: https://duckduckgo.com/
+  description: Solid search engine.
 - id: elixire
   name: Elixi.re
   src: /badges/elixire.gif
@@ -465,6 +731,41 @@
   category: software
   url: https://www.mozilla.org/en-US/firefox/new/
   description: This website is primarily tested on the Firefox browser
+- id: gimp
+  name: GIMP
+  src: /badges/gimp.gif
+  alt: A grey banner showing the text Graphics by Gimp next to Wilber the GIMP mascot.
+  category: software
+  url: https://www.gimp.org/
+  description: Free and open-source image editing.
+- id: gitea
+  name: Gitea
+  src: /badges/gitea.gif
+  alt: A cream banner showing the green Gitea teacup logo next to the word Gitea.
+  category: software
+  url: https://about.gitea.com/
+  description: Lightweight self-hosted Git, this is the origin of Forgejo.
+- id: gnu-linux
+  name: Made on GNU/Linux
+  src: /badges/gnu-linux.gif
+  alt: A grey banner showing Tux the penguin next to the text Made on GNU/Linux.
+  category: software
+  url: https://www.gnu.org/
+  description: Built and maintained on GNU/Linux.
+- id: gnu-nano
+  name: GNU nano
+  src: /badges/gnunano.gif
+  alt: A purple banner with white text reading MADE USING GNU NANO EDITOR.
+  category: software
+  url: https://www.nano-editor.org/
+  description: Simple and fast. My beloved terminal editor year round.
+- id: gutenberg
+  name: Project Gutenberg
+  src: /badges/gutenberg.gif
+  alt: A grey and red banner reading Gutenberg Project in black pixel text.
+  category: other-sites
+  url: https://www.gutenberg.org/
+  description: They have tons of e-books in the public domain.
 - id: homebrew
   name: Homebrew
   src: /badges/homebrew.png
@@ -472,6 +773,13 @@
   category: software
   url: https://brew.sh/
   description: The missing package manager
+- id: ie-exploder
+  name: Internet Exploder
+  src: /badges/ieexplode.gif
+  alt: An animated banner with a vertical red DANGER label, the text Microsoft Internet Exploder, and the Internet Explorer logo.
+  category: software
+  url: null
+  description: IE deserves all the slander.
 - id: kagi-smallweb-white
   name: Kagi Small Web
   src: /badges/kagi-smallweb.gif
@@ -515,6 +823,13 @@
   category: software
   url: https://matrix.org/
   description: I use Matrix for chat
+- id: mozilla-now
+  name: Mozilla Now!
+  src: /badges/getmozilla2.gif
+  alt: A grey banner showing the green Mozilla dinosaur next to the text MOZILLA Now!
+  category: software
+  url: https://www.mozilla.org/
+  description: Mozilla dinosaur.
 - id: mullvad
   name: Mullvad
   src: /badges/mullvad.png
@@ -522,6 +837,13 @@
   category: software
   url: https://mullvad.net/
   description: I use Mullvad VPN
+- id: mysql
+  name: MySQL
+  src: /badges/mysql-88x31.gif
+  alt: A white banner showing the text Includes MySQL next to the blue MySQL dolphin logo.
+  category: software
+  url: https://www.mysql.com/
+  description: THE relational database.
 - id: ncsa
   name: NCSA
   src: /badges/ncsa.gif
@@ -529,6 +851,13 @@
   category: software
   url: https://www.ncsa.illinois.edu/research/project-highlights/ncsa-mosaic/
   description: The NCSA made Mosaic, the first popular web browser!
+- id: netscape-now
+  name: Netscape Now!
+  src: /badges/netscape_now.gif
+  alt: A blue banner showing the Netscape N icon next to the white text Netscape NOW!
+  category: software
+  url: /retro
+  description: Retro mode is literally built with Netscape in mind.
 - id: notesnook
   name: Notesnook
   src: /badges/notesnook.png
@@ -586,6 +915,13 @@
   category: software
   url: https://www.thunderbird.net/
   description: I use Thunderbird
+- id: tor
+  name: Tor
+  src: /badges/tor.gif
+  alt: A white banner showing the purple Tor wordmark with an onion in place of the letter o.
+  category: software
+  url: https://www.torproject.org/
+  description: Browse privately and bypass censorship.
 - id: ubo
   name: uBlock Origin
   src: /badges/ubo.png
@@ -600,6 +936,27 @@
   category: software
   url: https://vivaldi.com/
   description: I use the Vivaldi browser too!
+- id: wiby
+  name: Wiby
+  src: /badges/wiby.gif
+  alt: A pixel art banner with a purple and blue sky, a lighthouse, and the text wiby.me search.
+  category: other-sites
+  url: https://wiby.me/
+  description: Search engine for the small web.
+- id: wikipedia
+  name: Wikipedia
+  src: /badges/wikipedia.gif
+  alt: A blue banner showing a puzzle piece globe icon next to the white text SUPPORT WIKIPEDIA.
+  category: other-sites
+  url: https://www.wikipedia.org/
+  description: Free knowledge for everyone. Fellow Wikipedian here btw :D
+- id: winamp
+  name: Winamp
+  src: /badges/winamp.gif
+  alt: An animated dark banner with glowing orange and yellow text reading nullsoft WINAMP.
+  category: software
+  url: https://winamp.com/
+  description: It really whips the llama's ass.
 - id: windscribe
   name: Windscribe
   src: /badges/windscribe.png
