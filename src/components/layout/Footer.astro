@@ -113,11 +113,43 @@ const footerBadges = (await getData("badges")).filter((badge) => badge.footer);
     />
   </a>
 
-  <svg height="15" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="block w-full" preserveAspectRatio="none">
-    <rect fill={flagColors.pink} height="5" width="100%" x="0" y="0"></rect>
-    <rect fill={flagColors.purple} height="5" width="100%" x="0" y="5"></rect>
-    <rect fill={flagColors.blue} height="5" width="100%" x="0" y="10"></rect>
-  </svg>
+  <div class="train-track relative w-full overflow-x-clip pt-3">
+    <svg height="15" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="block w-full" preserveAspectRatio="none">
+      <rect fill={flagColors.pink} height="5" width="100%" x="0" y="0"></rect>
+      <rect fill={flagColors.purple} height="5" width="100%" x="0" y="5"></rect>
+      <rect fill={flagColors.blue} height="5" width="100%" x="0" y="10"></rect>
+    </svg>
+    <img src="/badges/train.gif" alt="" width="88" height="31" aria-hidden="true" loading="lazy" class="train pixelated pointer-events-none select-none" />
+  </div>
 
   <div aria-hidden="true" class="h-3"></div>
 </footer>
+
+<style>
+  .train-track {
+    container-type: inline-size;
+  }
+
+  .train {
+    position: absolute;
+    bottom: 3px;
+    left: 0;
+    transform: translateX(1rem);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .train {
+      will-change: transform;
+      animation: train-ride 36s linear infinite;
+    }
+  }
+
+  @keyframes train-ride {
+    from {
+      transform: translateX(-88px);
+    }
+    to {
+      transform: translateX(100cqw);
+    }
+  }
+</style>
