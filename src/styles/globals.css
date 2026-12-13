@@ -678,7 +678,7 @@
   }
 }
 
-/* Blog styles */
+/* Prose styles */
 @media (max-width: 639px) {
   .prose {
     font-size: 0.875rem;
@@ -692,55 +692,53 @@ footer a:hover {
   text-decoration-style: wavy;
   text-underline-offset: 4px;
 }
-.blog-content img {
+.prose img {
   @apply rounded-lg mx-auto;
 }
-.blog-content ul > li::marker {
+.prose ul > li::marker {
   content: "★ ";
   color: hsl(var(--primary) / 0.85);
 }
-.blog-content hr {
+.prose hr {
   @apply border-dashed overflow-visible text-center;
 }
-.blog-content hr::after {
+.prose hr::after {
   content: "^._.^";
   @apply relative -top-3 inline-block px-3 text-xs font-monaspice text-muted-foreground bg-background;
 }
-.blog-content blockquote {
+.prose blockquote {
   @apply rounded-xl border border-dashed border-primary/50 bg-background px-5 py-4;
   --text-bg: transparent;
 }
-.blog-content blockquote::before {
+.prose blockquote::before {
   content: "^·-·^";
   @apply absolute -top-2 left-4 px-2 text-base font-monaspice text-primary bg-background leading-none;
 }
-.blog-content blockquote > :first-child {
+.prose blockquote > :first-child {
   margin-top: 0;
 }
-.blog-content blockquote > :is(:last-child, :has(+ .copy-button)) {
+.prose blockquote > :is(:last-child, :has(+ .copy-button)) {
   margin-bottom: 0;
 }
-.blog-content figure {
+.prose figure {
   @apply my-8;
 }
-.blog-content figcaption {
+.prose figcaption {
   @apply text-center text-sm text-muted-foreground mt-2 italic;
 }
-.blog-content pre,
-.blog-content blockquote {
+.prose :is(pre, blockquote) {
   overflow-wrap: break-word;
   word-break: break-word;
   @apply relative;
 }
-.blog-content pre,
-.blog-content code {
+.prose :is(pre, code) {
   white-space: pre-wrap;
 }
 
 .copy-button {
   @apply absolute top-2 right-2 p-2 rounded-md bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-all opacity-0 focus:opacity-100 focus-visible:ring-2 focus-visible:ring-ring;
 }
-.blog-content :is(pre, blockquote):is(:hover, :focus-within) .copy-button {
+.prose :is(pre, blockquote):is(:hover, :focus-within) .copy-button {
   @apply opacity-100;
 }
 .copy-button.copied {

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
 import T from "@/components/ui/T.astro";
 import { t } from "@/i18n";
 import { localePath } from "@/i18n/routing";
@@ -12,7 +13,7 @@ const mixedScript = lang === "vi-Hani";
 
 <BaseLayout title={title} description={t(lang, "colophon.description")}>
   <article lang={mixedScript ? "vi-Latn" : undefined} class="container mx-auto px-4 py-8 lg:py-12 max-w-3xl prose dark:prose-invert break-words">
-    <h1 lang={mixedScript ? lang : undefined} class="not-prose text-3xl sm:text-4xl font-bold text-center mb-8">{title}</h1>
+    <PageHeader title={title} titleLang={mixedScript ? lang : undefined} divider />
     <T key="colophon.intro" tag="p" />
     <p><a href={author.repoUrl}><T key="colophon.source" /></a></p>
 

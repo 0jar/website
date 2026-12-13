@@ -5,15 +5,27 @@ interface Props {
   titleKey?: string;
   descKey?: string;
   title?: string;
+  titleLang?: string;
+  titleClass?: string;
   divider?: boolean;
   class?: string;
 }
 
-const { titleKey, descKey, title, divider = false, class: className } = Astro.props;
+const { titleKey, descKey, title, titleLang, titleClass, divider = false, class: className } = Astro.props;
+const headingClass = ["text-3xl sm:text-4xl font-bold mb-3", titleClass].filter(Boolean).join(" ");
 ---
 
-<header class:list={["text-center mb-8", divider && "pb-6 border-b border-dashed", className]}>
-  {titleKey ? <T key={titleKey} tag="h1" class="text-3xl sm:text-4xl font-bold mb-3" /> : <h1 class="text-3xl sm:text-4xl font-bold mb-3">{title}</h1>}
-  {descKey ? <T key={descKey} tag="p" class="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto" /> : <slot name="description" />}
+<header class:list={["not-prose mb-8", divider && "pb-6 border-b border-dashed", className]}>
+  <slot name="before" />
+  {
+    titleKey ? (
+      <T key={titleKey} tag="h1" lang={titleLang} class={headingClass} />
+    ) : (
+      <h1 lang={titleLang} class={headingClass}>
+        {title}
+      </h1>
+    )
+  }
+  {descKey ? <T key={descKey} tag="p" class="text-base sm:text-lg text-muted-foreground max-w-2xl" /> : <slot name="description" />}
   <slot />
 </header>
