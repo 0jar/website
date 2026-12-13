@@ -102,7 +102,7 @@
     "noMessages": "Nothing here yet. You could be the first :D",
     "botField": "Company",
     "botFieldNote": "(business or PR only)",
-    "botFieldPlaceholder": "Please skip if just saying hi!"
+    "botFieldPlaceholder": "Please skip if you're a human!"
   },
   "about": {
     "title": "About me",

@@ -101,7 +101,7 @@
     "noMessages": "这里还空着呢，来抢个沙发吧 :D",
     "botField": "公司 / 机构",
     "botFieldNote": "(仅限商务或公关)",
-    "botFieldPlaceholder": "只是打招呼的话请跳过哦！"
+    "botFieldPlaceholder": "如果你是人类的话请跳过哦！"
   },
   "about": {
     "title": "关于我",

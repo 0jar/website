@@ -101,7 +101,7 @@
     "noMessages": "Siin pole veel midagi. Sa võid olla esimene :D",
     "botField": "Ettevõte",
     "botFieldNote": "(ainult äri või PR)",
-    "botFieldPlaceholder": "Palun jäta vahele, kui ütled lihtsalt tere!"
+    "botFieldPlaceholder": "Palun jäta vahele, kui oled inimene!"
   },
   "about": {
     "title": "Minust",
