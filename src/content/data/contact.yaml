@@ -6,39 +6,48 @@ contactLinks:
     icon: phone
   - id: matrix
     name: Matrix
+    handle: "@jar1:tchncs.de"
     url: https://jar.tf/mx
     icon: mail
   - id: email
     name: Email
+    handle: hi@jarema.me
     url: mailto:hi@jarema.me
     icon: mail
   - id: calendar
     name: Cal.com
+    handle: jaremaa
     url: https://jar.tf/mt
     icon: calendar
 socialLinksData:
   - id: akkoma
     name: Akkoma
-    url: https://jar.tf/tt
+    handle: "@jar@blob.cat"
+    url: https://jar.tf/bc
     icon: message-square
   - id: mastodon
     name: Mastodon
+    handle: "@jarema@mas.to"
     url: https://jar.tf/ms
     icon: message-square
   - id: bluesky
     name: Bluesky
+    handle: "@jarema.me"
     url: https://jar.tf/bl
     icon: cloud
   - id: discord
     name: Discord
+    handle: 0jar1
     url: https://jar.tf/ds
     icon: message-square
   - id: telegram
     name: Telegram
+    handle: "@jaremame"
     url: https://jar.tf/tg
     icon: send
   - id: twitter
     name: Twitter/X
+    handle: "@jarema_me"
     url: https://jar.tf/tw
     icon: twitter
 pronounsUrls:
@@ -47,26 +56,31 @@ pronounsUrls:
   zh: https://zh.pronouns.page/@jerryv
   default: https://en.pronouns.page/@jerryv
 otherLinks:
-  - id: pronouns
-    name: Pronouns.page
-    usePronounsUrls: true
-    icon: user
   - id: codeberg
     name: Codeberg
+    handle: "@0jar"
     url: https://jar.tf/cd
     icon: code
   - id: github
     name: GitHub
+    handle: "@0jar"
     url: https://jar.tf/gh
     icon: github
   - id: gitlab
     name: GitLab
+    handle: "@0jar"
     url: https://jar.tf/gl
     icon: code
   - id: indieweb
     name: IndieWeb
+    handle: "User:Jarema.me"
     url: https://jar.tf/iw
     icon: globe
+  - id: pronouns
+    name: Pronouns.page
+    handle: "@jerryv"
+    usePronounsUrls: true
+    icon: user
 qrConfigs:
   - id: zalo
     name: Zalo

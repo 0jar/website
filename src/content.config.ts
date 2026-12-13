@@ -28,6 +28,7 @@ const contactLink = z.object({
   id: z.string(),
   name: z.string(),
   icon: z.string(),
+  handle: z.string().optional(),
 });
 
 const colorSwatch = z.object({ hex: z.string(), value: z.string() });
@@ -144,7 +145,7 @@ export const collections = {
   contact: defineCollection({
     loader: single("contact"),
     schema: z.object({
-      contactLinks: z.array(contactLink.extend({ url: z.string(), handle: z.string().optional() })),
+      contactLinks: z.array(contactLink.extend({ url: z.string() })),
       socialLinksData: z.array(contactLink.extend({ url: z.string() })),
       pronounsUrls: z.object({ ru: z.string(), vi: z.string(), zh: z.string(), default: z.string() }),
       otherLinks: z.array(contactLink.extend({ url: z.string().optional(), usePronounsUrls: z.boolean().optional() })),

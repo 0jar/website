@@ -24,6 +24,7 @@ interface LinkItem {
   url: string;
   icon: IconName;
   name: string;
+  handle?: string;
   rel?: string;
   note?: string;
 }
@@ -32,18 +33,24 @@ const sections: { titleKey: string; items: LinkItem[]; showQr?: boolean }[] = [
   {
     titleKey: "contact.sectionTitles.contactMe",
     showQr: true,
-    items: contactLinks.map(({ url, icon, name }) => ({ url, icon: iconName(icon, "mail"), name })),
+    items: contactLinks.map(({ url, icon, name, handle }) => ({ url, icon: iconName(icon, "mail"), name, handle })),
   },
   {
     titleKey: "contact.sectionTitles.keys",
     items: [
-      { url: "/keys/pgp", icon: "shield", name: t(lang, "contact.links.pgpKey") },
-      { url: "/keys/ssh", icon: "key", name: t(lang, "contact.links.sshKey") },
+      { url: "/keys/pgp", icon: "shield", name: t(lang, "contact.links.pgpKey"), handle: "81B2 C838 … DD14 3AFF" },
+      { url: "/keys/ssh", icon: "key", name: t(lang, "contact.links.sshKey"), handle: "SHA256:8Dhj3S6…bOPWAU" },
     ],
   },
   {
     titleKey: "contact.sectionTitles.socialMedia",
-    items: socialLinksData.map(({ url, icon, name }) => ({ url, icon: iconName(icon, "message-square"), name, rel: "noopener noreferrer me" })),
+    items: socialLinksData.map(({ url, icon, name, handle }) => ({
+      url,
+      icon: iconName(icon, "message-square"),
+      name,
+      handle,
+      rel: "noopener noreferrer me",
+    })),
   },
   {
     titleKey: "contact.sectionTitles.otherPlatforms",
@@ -51,6 +58,7 @@ const sections: { titleKey: string; items: LinkItem[]; showQr?: boolean }[] = [
       url: link.usePronounsUrls ? pronounsHref : (link.url ?? "#"),
       icon: iconName(link.icon, "globe"),
       name: link.usePronounsUrls && isRu ? "Pronouns.page (18+)" : link.name,
+      handle: link.handle,
       note: link.usePronounsUrls && isRu ? ruNote : undefined,
     })),
   },
@@ -68,9 +76,9 @@ const sections: { titleKey: string; items: LinkItem[]; showQr?: boolean }[] = [
       {
         sections.map(({ titleKey, items, showQr }) => (
           <section class="mb-10">
-            <T key={titleKey} tag="h2" class="text-2xl font-bold pb-2 border-b" />
+            <T key={titleKey} tag="h2" class="text-xl sm:text-2xl font-bold pb-2 border-b border-border/60" />
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8">
-              {items.map(({ url, icon, name, rel, note }) => {
+              {items.map(({ url, icon, name, handle, rel, note }) => {
                 const isMail = url.startsWith("mailto:");
                 return (
                   <a
@@ -80,12 +88,15 @@ const sections: { titleKey: string; items: LinkItem[]; showQr?: boolean }[] = [
                     class="group py-3 border-b border-dashed hover:text-primary transition-colors block"
                   >
                     <div class="flex items-center justify-between gap-3">
-                      <span class="flex items-center gap-3 transition-transform group-hover:translate-x-1">
-                        <Icon name={icon} size={18} class="text-muted-foreground group-hover:text-primary transition-colors" />
-                        <span class="font-medium">{name}</span>
+                      <span class="flex items-center gap-3 min-w-0 transition-transform group-hover:translate-x-1">
+                        <Icon name={icon} size={18} class="shrink-0 text-muted-foreground group-hover:text-primary transition-colors" />
+                        <span class="min-w-0">
+                          <span class="font-medium block">{name}</span>
+                          {handle && <span class="text-xs sm:text-sm text-muted-foreground block truncate">{handle}</span>}
+                        </span>
                       </span>
                       {!isMail && (
-                        <span class="flex items-center gap-1.5 text-muted-foreground">
+                        <span class="flex items-center gap-1.5 shrink-0 text-muted-foreground">
                           {note && (
                             <span title={note}>
                               <Icon name="info" size={14} />
@@ -95,7 +106,7 @@ const sections: { titleKey: string; items: LinkItem[]; showQr?: boolean }[] = [
                         </span>
                       )}
                     </div>
-                    {note && <p class="text-xs mt-1.5 text-muted-foreground">{note}</p>}
+                    {note && <p class="text-xs sm:text-sm mt-1.5 text-muted-foreground">{note}</p>}
                   </a>
                 );
               })}
