@@ -288,6 +288,8 @@
 
   :where(
     dialog,
+    pre,
+    code,
     mood-cat figure,
     .ui-switch,
     .ui-segmented,
@@ -694,7 +696,7 @@ footer a:hover {
   @apply rounded-lg mx-auto;
 }
 .blog-content ul > li::marker {
-  content: "✦  ";
+  content: "★ ";
   color: hsl(var(--primary) / 0.85);
 }
 .blog-content hr {
@@ -705,9 +707,18 @@ footer a:hover {
   @apply relative -top-3 inline-block px-3 text-xs font-monaspice text-muted-foreground bg-background;
 }
 .blog-content blockquote {
-  @apply rounded-r-xl border-l-4 border-primary/70 py-2 pr-4;
-  background-color: color-mix(in srgb, hsl(var(--muted)) 25%, hsl(var(--background)));
+  @apply rounded-xl border border-dashed border-primary/50 bg-background px-5 py-4;
   --text-bg: transparent;
+}
+.blog-content blockquote::before {
+  content: "^·-·^";
+  @apply absolute -top-2 left-4 px-2 text-base font-monaspice text-primary bg-background leading-none;
+}
+.blog-content blockquote > :first-child {
+  margin-top: 0;
+}
+.blog-content blockquote > :is(:last-child, :has(+ .copy-button)) {
+  margin-bottom: 0;
 }
 .blog-content figure {
   @apply my-8;
