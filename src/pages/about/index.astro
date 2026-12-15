@@ -51,12 +51,12 @@ const sectionHeading = "text-xl font-bold pb-2 mb-3.5 border-b border-border/60"
     <PageHeader titleKey="about.title" descKey="about.description" divider />
 
     <div class="grid grid-cols-1 lg:grid-cols-[22.5rem_minmax(0,1fr)] gap-10 items-start">
-      <aside class="h-card lg:sticky lg:top-24 border border-dashed rounded-lg overflow-hidden bg-card">
+      <aside class="h-card border border-dashed rounded-lg overflow-hidden bg-card">
         <div class="p-5 border-b border-dashed">
           <div class="flex items-center gap-4">
             <Image src={author.image} alt={author.name} width={80} height={80} class="u-photo w-20 h-20 rounded-md object-cover border shrink-0" />
             <div class="min-w-0">
-              <p class="p-name text-2xl font-bold leading-tight">{author.name}</p>
+              <p class="p-name text-2xl font-bold leading-tight text-foreground">{author.name}</p>
               <div class="mt-1.5 space-y-0.5">
                 <a href={localePath(lang, "/")} class="u-url u-uid block text-primary hover:underline truncate">{hostname}</a>
                 <a class="u-email block text-muted-foreground hover:text-primary hover:underline truncate" href={`mailto:${author.email}`}>{author.email}</a>
@@ -73,8 +73,25 @@ const sectionHeading = "text-xl font-bold pb-2 mb-3.5 border-b border-border/60"
         </div>
 
         <div class="divide-y divide-dashed px-5">
+          <div class="py-4">
+            <div class="flex items-baseline justify-between gap-2 mb-2">
+              <p class="font-semibold text-foreground"><T key="about.geekCode.title" /></p>
+              <a
+                href={aboutData.geekCode.decodeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary transition-colors"
+              >
+                <T key="about.geekCode.decode" />
+                <span class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <pre
+              class="font-monaspice text-xs leading-relaxed text-muted-foreground whitespace-pre-wrap select-all"><code>{aboutData.geekCode.code}</code></pre>
+          </div>
+
           <dl class="py-4 flex items-baseline justify-between gap-3">
-            <dt class="text-muted-foreground">
+            <dt class="font-semibold text-foreground">
               <T key="home.myTime" /> ({authorTimezoneLabel})
             </dt>
             <dd class="shrink-0">
@@ -82,24 +99,9 @@ const sectionHeading = "text-xl font-bold pb-2 mb-3.5 border-b border-border/60"
             </dd>
           </dl>
 
-          <div class="py-4">
-            <p class="font-semibold text-muted-foreground mb-2.5">{t(lang, "about.interests.languagesTitle")}</p>
-            <dl class="space-y-2">
-              {
-                aboutData.languages.map(({ langKey, level }) => (
-                  <div class="flex justify-between items-baseline gap-2">
-                    <dt class="font-medium">{t(lang, `language.${langKey}`)}</dt>
-                    <dd class="text-muted-foreground">{t(lang, `about.interests.levels.${level}`)}</dd>
-                  </div>
-                ))
-              }
-            </dl>
-            <p class="mt-3 text-muted-foreground">{t(lang, "about.interests.dabbling", { languages: dabblingList })}</p>
-          </div>
-
           <details class="py-4 group">
             <summary
-              class="flex items-center justify-between gap-2 font-semibold text-muted-foreground hover:text-foreground cursor-pointer list-none [&::-webkit-details-marker]:hidden"
+              class="flex items-center justify-between gap-2 font-semibold text-foreground hover:text-primary cursor-pointer list-none [&::-webkit-details-marker]:hidden"
             >
               <span>{t(lang, "about.card.map")} ({authorTimezoneLabel})</span>
               <Icon name="chevron-down" size={16} class="transition-transform duration-200 group-open:rotate-180" />
@@ -123,7 +125,7 @@ const sectionHeading = "text-xl font-bold pb-2 mb-3.5 border-b border-border/60"
       <div class="min-w-0 space-y-8">
         <section id="bio" class="scroll-mt-24">
           <h2 class={sectionHeading}>{t(lang, "about.bio.title")}</h2>
-          <div class="space-y-3 leading-relaxed text-muted-foreground">
+          <div class="space-y-3 leading-relaxed">
             <p>{t(lang, "about.bio.p1")}</p>
             <p>
               {t(lang, "about.bio.p2Before")}<a href={localePath(lang, routes.books)} class="text-primary hover:underline">{t(lang, "about.bio.p2Link")}</a>{
@@ -134,74 +136,93 @@ const sectionHeading = "text-xl font-bold pb-2 mb-3.5 border-b border-border/60"
         </section>
 
         <section id="whoami" class="scroll-mt-24">
-          <h2 class={`${sectionHeading} font-monaspice text-muted-foreground`}><span class="text-primary">$</span> whoami</h2>
+          <h2 class={`${sectionHeading} font-monaspice`}><span class="text-primary">$</span> whoami</h2>
           <ul class="tree-list leading-relaxed">
             {whoamiLines.map((n) => <li>{t(lang, `about.terminal.whoami.line${n}`)}</li>)}
           </ul>
         </section>
-
-        <section id="interests" class="scroll-mt-24">
-          <h2 class={sectionHeading}>{t(lang, "about.interests.title")}</h2>
-          <ul class="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-2 text-muted-foreground">
-            {aboutData.interests.map((interest) => <li>{pickLocalized(interest.content, lang)}</li>)}
-          </ul>
-        </section>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
-          {
-            vibeLists.map(({ id, titleKey, prefix, count }) => (
-              <section id={id} class="scroll-mt-24">
-                <h2 class={sectionHeading}>{t(lang, titleKey)}</h2>
-                <ul class="tree-list leading-relaxed text-muted-foreground">
-                  {Array.from({ length: count }, (_, i) => (
-                    <li>{t(lang, `about.vibes.${prefix}${i + 1}`)}</li>
-                  ))}
-                </ul>
-              </section>
-            ))
-          }
-        </div>
-
-        <section id="fastfetch" class="scroll-mt-24">
-          <div class="flex items-baseline justify-between gap-4 pb-2 mb-3.5 border-b border-border/60">
-            <h2 class="text-base font-semibold font-monaspice text-muted-foreground"><span class="text-primary">$</span> fastfetch</h2>
-            <a
-              href={localePath(lang, routes.uses)}
-              class="group inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary transition-colors"
-            >
-              <T key="about.terminal.fastfetch.fullSetup" />
-              <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
-            </a>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 font-monaspice">
-            {
-              aboutData.fastfetch.map(({ id, title, rows }) => {
-                const color = fastfetchColors[id] ?? "text-primary";
-                return (
-                  <div class={color}>
-                    <p class="font-semibold mb-1">{title}</p>
-                    <dl class="tree-list" style="--tree-py: 0.125rem; --tree-color: color-mix(in srgb, currentColor 55%, transparent);">
-                      {rows.map((row) => (
-                        <div class="flex items-baseline gap-2">
-                          <dt class="shrink-0">{row.label}:</dt>
-                          <dd class="text-muted-foreground break-words">{row.i18nKey ? t(lang, row.i18nKey) : row.value}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-                );
-              })
-            }
-          </div>
-          <div class="mt-4 flex items-center gap-0.5" aria-hidden="true">
-            {aboutData.terminalSwatches.map((hex) => <span class="h-3 w-4 first:rounded-l-sm last:rounded-r-sm" style={`background-color: ${hex}`} />)}
-          </div>
-        </section>
       </div>
     </div>
 
+    <div class="mt-10 space-y-10">
+      <div class="grid grid-cols-1 lg:grid-cols-[22.5rem_minmax(0,1fr)] gap-10 items-start">
+        <section id="languages" class="scroll-mt-24">
+          <h2 class={sectionHeading}>{t(lang, "about.interests.languagesTitle")}</h2>
+          <dl class="space-y-2">
+            {
+              aboutData.languages.map(({ langKey, level }) => (
+                <div class="flex justify-between items-baseline gap-2">
+                  <dt class="font-medium">{t(lang, `language.${langKey}`)}</dt>
+                  <dd class="text-muted-foreground">{t(lang, `about.interests.levels.${level}`)}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="mt-3 text-muted-foreground">{t(lang, "about.interests.dabbling", { languages: dabblingList })}</p>
+        </section>
+
+        <section id="interests" class="scroll-mt-24">
+          <h2 class={sectionHeading}>{t(lang, "about.interests.title")}</h2>
+          <ul class="grid grid-cols-2 sm:grid-cols-[repeat(3,auto)] sm:justify-between gap-x-6 gap-y-2">
+            {aboutData.interests.map((interest) => <li>{pickLocalized(interest.content, lang)}</li>)}
+          </ul>
+        </section>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+        {
+          vibeLists.map(({ id, titleKey, prefix, count }) => (
+            <section id={id} class="scroll-mt-24">
+              <h2 class={sectionHeading}>{t(lang, titleKey)}</h2>
+              <ul class="tree-list leading-relaxed">
+                {Array.from({ length: count }, (_, i) => (
+                  <li>{t(lang, `about.vibes.${prefix}${i + 1}`)}</li>
+                ))}
+              </ul>
+            </section>
+          ))
+        }
+      </div>
+
+      <section id="fastfetch" class="scroll-mt-24">
+        <div class="flex items-baseline justify-between gap-4 pb-2 mb-3.5 border-b border-border/60">
+          <h2 class="text-base font-semibold font-monaspice"><span class="text-primary">$</span> fastfetch</h2>
+          <a
+            href={localePath(lang, routes.uses)}
+            class="group inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary transition-colors"
+          >
+            <T key="about.terminal.fastfetch.fullSetup" />
+            <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 font-monaspice">
+          {
+            aboutData.fastfetch.map(({ id, title, rows }) => {
+              const color = fastfetchColors[id] ?? "text-primary";
+              return (
+                <div class={color}>
+                  <p class="font-semibold mb-1">{title}</p>
+                  <dl class="tree-list" style="--tree-py: 0.125rem; --tree-color: color-mix(in srgb, currentColor 55%, transparent);">
+                    {rows.map((row) => (
+                      <div class="flex items-baseline gap-2">
+                        <dt class="shrink-0">{row.label}:</dt>
+                        <dd class="text-body break-words">{row.i18nKey ? t(lang, row.i18nKey) : row.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              );
+            })
+          }
+        </div>
+        <div class="mt-4 flex items-center gap-0.5" aria-hidden="true">
+          {aboutData.terminalSwatches.map((hex) => <span class="h-3 w-4 first:rounded-l-sm last:rounded-r-sm" style={`background-color: ${hex}`} />)}
+        </div>
+      </section>
+    </div>
+
     <section id="history" class="mt-12 pt-8 border-t border-dashed scroll-mt-24">
-      <h2 class="font-monaspice text-base font-semibold text-muted-foreground mb-4"><span class="text-primary">$</span> git log --oneline</h2>
+      <h2 class="font-monaspice text-base font-semibold mb-4"><span class="text-primary">$</span> git log --oneline</h2>
       <CommitTimeline commits={commits} />
     </section>
 

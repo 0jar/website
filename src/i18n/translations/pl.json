@@ -154,6 +154,10 @@
       "hills4": "Szczerość wprost jest milsza niż uprzejme lanie wody",
       "hills5": "Motyw rozgwieżdżonego nocnego nieba to szczyt web designu :3"
     },
+    "geekCode": {
+      "title": "Geek Code",
+      "decode": "Dekoduj dla mnie"
+    },
     "timeline": {
       "copyHash": "Kopiuj hash"
     },

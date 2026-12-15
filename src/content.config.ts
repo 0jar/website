@@ -61,6 +61,10 @@ export const collections = {
       languages: z.array(z.object({ langKey: z.string(), level: z.string() })),
       dabblingLanguages: z.array(z.string()),
       mrz: z.array(z.string()),
+      geekCode: z.object({
+        code: z.string(),
+        decodeUrl: z.url({ protocol: /^https?$/ }),
+      }),
       fastfetch: z.array(
         z.object({
           id: z.string(),

@@ -154,6 +154,10 @@
       "hills4": "直来直去的坦诚比客套话更善良",
       "hills5": "星空夜色主题就是网页设计的巅峰 :3"
     },
+    "geekCode": {
+      "title": "Geek Code",
+      "decode": "帮我解码"
+    },
     "timeline": {
       "copyHash": "复制哈希"
     },

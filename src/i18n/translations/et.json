@@ -154,6 +154,10 @@
       "hills4": "Otsekohene ausus on lahkem kui viisakas udu",
       "hills5": "Tähistaevaga öörežiim on veebidisaini tipp :3"
     },
+    "geekCode": {
+      "title": "Geek Code",
+      "decode": "Dekodeeri minu eest"
+    },
     "timeline": {
       "copyHash": "Kopeeri räsi"
     },

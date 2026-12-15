@@ -154,6 +154,10 @@
       "hills4": "Direkte ærlighed er venligere end høfligt fyld",
       "hills5": "Nattehimmel med stjerner er toppen af webdesign :3"
     },
+    "geekCode": {
+      "title": "Geek Code",
+      "decode": "Afkod for mig"
+    },
     "timeline": {
       "copyHash": "Kopiér hash"
     },

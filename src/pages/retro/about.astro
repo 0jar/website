@@ -158,6 +158,19 @@ const commits = [...aboutData.commits].sort((a, b) => b.date.getTime() - a.date.
 
   <hr />
 
+  <font size="4"><b>{t(lang, "about.geekCode.title")}</b></font>
+  {" "}
+  <font size="2">
+    (<a href={aboutData.geekCode.decodeUrl} target="_blank" rel="noopener noreferrer">{t(lang, "about.geekCode.decode").toLowerCase()}</a>)
+  </font>
+  <p>
+    <font size="2">
+      <code>{aboutData.geekCode.code}</code>
+    </font>
+  </p>
+
+  <hr />
+
   <font size="4"><b>$ git log --oneline</b></font>
   <table width="100%" border="1" cellpadding="5" cellspacing="0" style="margin-top: 8px;">
     {

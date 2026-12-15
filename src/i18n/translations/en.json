@@ -155,6 +155,10 @@
       "hills4": "Direct honesty is kinder than polite fluff",
       "hills5": "Night starry skies theme is peak web design"
     },
+    "geekCode": {
+      "title": "Geek Code",
+      "decode": "Decode for me"
+    },
     "timeline": {
       "copyHash": "Copy hash"
     },
