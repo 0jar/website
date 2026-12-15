@@ -11,7 +11,7 @@ const { as: Tag = "article", class: className, hover = true, padding = "md", ...
 
 <Tag
   class:list={[
-    "border rounded-xl bg-card text-card-foreground shadow-[0_3px_0_0_hsl(var(--border)/0.65)] overflow-hidden",
+    "border rounded-xl bg-card shadow-[0_3px_0_0_hsl(var(--border)/0.65)] overflow-hidden",
     hover && "hover:border-primary/50 transition-colors",
     { none: "", sm: "p-4", base: "p-5", md: "p-6", lg: "p-7" }[padding],
     className,

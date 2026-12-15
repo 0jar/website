@@ -49,7 +49,7 @@ const authorName = (wm: Webmention) => wm.author?.name || "Anonymous";
           ({ items, key }) =>
             items.length > 0 && (
               <div>
-                <h3 class="text-sm font-semibold text-muted-foreground mb-3">
+                <h3 class="text-sm font-semibold mb-3">
                   {items.length} <T key={`blog.webmention${key}`} />
                 </h3>
                 <ul class="flex flex-wrap gap-1.5 list-none p-0 m-0" role="list" aria-label={t(lang, `blog.webmention${key}`)}>
@@ -79,7 +79,7 @@ const authorName = (wm: Webmention) => wm.author?.name || "Anonymous";
 
         {replyThreads.length > 0 && (
           <div>
-            <h3 class="text-sm font-semibold text-muted-foreground mb-3">
+            <h3 class="text-sm font-semibold mb-3">
               {replies.length} <T key="blog.webmentionReply" />
             </h3>
             <ol class="divide-y divide-dashed border-t list-none p-0 m-0" aria-label={t(lang, "blog.webmentionReply")}>
@@ -142,7 +142,7 @@ const authorName = (wm: Webmention) => wm.author?.name || "Anonymous";
 
         {mentions.length > 0 && (
           <div>
-            <h3 class="text-sm font-semibold text-muted-foreground mb-3">
+            <h3 class="text-sm font-semibold mb-3">
               {mentions.length} <T key="blog.webmentionMention" />
             </h3>
             <ul class="space-y-2 list-none p-0 m-0" role="list" aria-label={t(lang, "blog.webmentionMention")}>

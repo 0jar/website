@@ -141,11 +141,12 @@
   :root {
     color-scheme: light dark;
     --background: 270 30% 10%;
-    --foreground: 0 0% 95%;
+    --foreground: 0 0% 98%;
+    --body-opacity: 0.9;
     --card: 270 25% 15%;
-    --card-foreground: 0 0% 95%;
+    --card-foreground: 0 0% 98%;
     --popover: 270 25% 12%;
-    --popover-foreground: 0 0% 95%;
+    --popover-foreground: 0 0% 98%;
     --primary: 195 100% 65%;
     --primary-foreground: 210 20% 10%;
     --secondary: 270 30% 20%;
@@ -203,6 +204,7 @@
 
   .high-contrast {
     --foreground: 0 0% 100%;
+    --body-opacity: 1;
     --muted-foreground: 270 5% 85%;
     --border: 270 20% 40%;
     --primary: 195 100% 70%;
@@ -236,7 +238,7 @@
   }
 
   body {
-    @apply bg-background text-foreground text-sm sm:text-base leading-relaxed;
+    @apply bg-background text-body text-sm sm:text-base leading-relaxed;
     font-feature-settings:
       "rlig" 1,
       "calt" 1;
@@ -248,7 +250,7 @@
   h4,
   h5,
   h6 {
-    @apply font-heading;
+    @apply font-heading text-foreground;
   }
 
   p,

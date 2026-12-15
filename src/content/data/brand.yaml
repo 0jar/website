@@ -22,8 +22,8 @@ colors:
       hex: '#FFFFFF'
   - key: foreground
     dark:
-      value: 0 0% 95%
-      hex: '#F2F2F2'
+      value: 0 0% 98%
+      hex: '#FAFAFA'
     light:
       value: 240 10% 3.9%
       hex: '#0A0A0F'

@@ -1,7 +1,7 @@
 import typography from "@tailwindcss/typography";
 
 const proseColors = {
-  body: "hsl(var(--foreground) / 0.9)",
+  body: "hsl(var(--foreground) / var(--body-opacity))",
   headings: "hsl(var(--foreground))",
   lead: "hsl(var(--muted-foreground))",
   links: "hsl(var(--primary))",
@@ -9,7 +9,7 @@ const proseColors = {
   counters: "hsl(var(--muted-foreground))",
   bullets: "hsl(var(--primary) / 0.85)",
   hr: "hsl(var(--border))",
-  quotes: "hsl(var(--foreground) / 0.9)",
+  quotes: "hsl(var(--foreground) / var(--body-opacity))",
   "quote-borders": "hsl(var(--primary) / 0.7)",
   captions: "hsl(var(--muted-foreground))",
   code: "hsl(var(--foreground))",
@@ -36,6 +36,7 @@ export default {
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
+        body: "hsl(var(--foreground) / var(--body-opacity))",
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",

@@ -21,7 +21,7 @@ const coverBox = `${compact ? "w-11 h-11" : "w-14 h-14"} rounded-md flex-shrink-
     items.map((item) => (
       <article class={compact ? "py-3.5" : "py-5"} data-category={item.category}>
         <div class="flex items-baseline justify-between gap-3 mb-1.5">
-          <Heading class="text-sm sm:text-base font-semibold text-muted-foreground">{t(lang, `now.categories.${item.category}`)}</Heading>
+          <Heading class="text-sm sm:text-base font-semibold">{t(lang, `now.categories.${item.category}`)}</Heading>
           <time datetime={item.date} data-date={item.date} class="text-xs sm:text-sm text-muted-foreground shrink-0">
             {formatDate(item.date, lang, dateFull)}
           </time>
@@ -43,7 +43,7 @@ const coverBox = `${compact ? "w-11 h-11" : "w-14 h-14"} rounded-md flex-shrink-
 <JsOnly id="listening-card">
   <article class={compact ? "py-3.5" : "py-5"} data-category="listening">
     <div class="flex items-baseline justify-between gap-3 mb-1.5">
-      <Heading class="text-sm sm:text-base font-semibold text-muted-foreground">
+      <Heading class="text-sm sm:text-base font-semibold">
         {t(lang, "now.categories.listening")}
         <span data-live class="ml-1.5 text-xs sm:text-sm font-normal text-primary">(live)</span>
       </Heading>
