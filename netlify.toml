@@ -117,6 +117,31 @@
   [headers.values]
     Content-Security-Policy = "default-src 'none'; connect-src 'self' jarema.me gateway.umami.is cloud.umami.is; font-src 'self'; img-src 'self' assets.hardcover.app; manifest-src 'self'; media-src 'self'; script-src 'self' 'unsafe-inline' vercel.live; style-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'none'; frame-ancestors 'self' https: geekring.net kagi.com; upgrade-insecure-requests"
 
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/moodcat/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/badges/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/cursor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000, stale-while-revalidate=86400"
+
 [[redirects]]
   from = "/tools/counter/*"
   to = "/tools/text-counter/:splat"

@@ -6,7 +6,7 @@ import netlify from "@astrojs/netlify";
 export default defineConfig({
   site: "https://jarema.me",
   output: "static",
-  prefetch: true,
+  prefetch: { defaultStrategy: "tap" },
   ...(process.env.NETLIFY ? { adapter: netlify() } : {}),
 
   redirects: {
