@@ -448,7 +448,9 @@
     "pending": {
       "title": "Afventer godkendelse",
       "description": "Ringe jeg har ansøgt om at komme med i og stadig venter på svar fra."
-    }
+    },
+    "previous": "Forrige",
+    "next": "Næste"
   },
   "badges": {
     "description": "88x31-badges og knapper jeg har samlet sammen.",

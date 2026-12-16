@@ -13,7 +13,7 @@ const groups = [
 ].filter((g) => g.items.length > 0);
 
 const navBtnClass =
-  "px-2.5 py-1 rounded-lg border shadow-[0_2px_0_0_hsl(var(--border))] active:translate-y-[1px] active:shadow-none hover:border-primary hover:text-primary transition-all text-sm font-monaspice";
+  "px-2.5 py-1 rounded-lg border shadow-[0_2px_0_0_hsl(var(--border))] active:translate-y-[1px] active:shadow-none hover:border-primary hover:text-primary transition-all text-sm";
 ---
 
 <BaseLayout title={t(lang, "webrings.title")} description={t(lang, "webrings.description")}>
@@ -41,23 +41,29 @@ const navBtnClass =
                   <a href={ring.url} target="_blank" rel="noopener noreferrer" class="text-primary hover:underline font-semibold">
                     {ring.name}
                   </a>
-                  {ring.description && <p class="text-muted-foreground mt-0.5 line-clamp-2">{ring.description}</p>}
+                  {ring.description && <p class="text-muted-foreground mt-0.5">{ring.description}</p>}
                 </div>
                 <nav class="flex items-center gap-1.5 shrink-0" aria-label={`Navigate ${ring.name}${pending ? " (pending)" : ""}`}>
                   <a href={ring.previous} class={navBtnClass} title="Previous site" aria-label={`Previous site in ${ring.name}`}>
-                    ←
+                    <span aria-hidden="true">←</span>
+                    <span class="hidden sm:inline ml-1.5">
+                      <T key="webrings.previous" />
+                    </span>
                   </a>
                   {ring.random ? (
                     <a href={ring.random} class={navBtnClass} title="Random site" aria-label={`Random site in ${ring.name}`}>
                       ?
                     </a>
                   ) : (
-                    <span class="px-2.5 py-1 text-sm font-monaspice invisible" aria-hidden="true">
+                    <span class="px-2.5 py-1 text-sm invisible" aria-hidden="true">
                       ?
                     </span>
                   )}
                   <a href={ring.next} class={navBtnClass} title="Next site" aria-label={`Next site in ${ring.name}`}>
-                    →
+                    <span class="hidden sm:inline mr-1.5">
+                      <T key="webrings.next" />
+                    </span>
+                    <span aria-hidden="true">→</span>
                   </a>
                 </nav>
               </li>

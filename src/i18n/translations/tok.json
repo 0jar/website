@@ -448,7 +448,9 @@
     "pending": {
       "title": "awen lukin",
       "description": "sike lipu ni la mi wile kama lon, taso mi awen e toki ona."
-    }
+    },
+    "previous": "pini",
+    "next": "kama"
   },
   "badges": {
     "description": "sitelen lili 88x31 pi mi jo.",

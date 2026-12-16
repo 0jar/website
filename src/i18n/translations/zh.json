@@ -448,7 +448,9 @@
     "pending": {
       "title": "等待批准",
       "description": "我申请加入、还在等回复的网站环。"
-    }
+    },
+    "previous": "上一个",
+    "next": "下一个"
   },
   "badges": {
     "description": "我收集的 88x31 网站徽章和按钮。",

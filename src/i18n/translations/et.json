@@ -448,7 +448,9 @@
     "pending": {
       "title": "Ootel kinnitust",
       "description": "Ringid, kuhu olen kandideerinud ja kust veel vastust ootan."
-    }
+    },
+    "previous": "Eelmine",
+    "next": "Järgmine"
   },
   "badges": {
     "description": "88x31 veebimärgid ja nupud, mis ma kokku olen kogunud.",

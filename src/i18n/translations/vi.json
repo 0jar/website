@@ -451,7 +451,9 @@
     "pending": {
       "title": "Đang chờ duyệt",
       "description": "Mấy webring mình đã đăng ký và vẫn đang chờ họ trả lời."
-    }
+    },
+    "previous": "Trước",
+    "next": "Sau"
   },
   "badges": {
     "description": "Mấy cái huy hiệu và nút web 88x31 mình gom về.",

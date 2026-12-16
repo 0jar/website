@@ -456,7 +456,9 @@
     "pending": {
       "title": "Pending approval",
       "description": "Rings I've applied to and am still waiting to hear back from."
-    }
+    },
+    "previous": "Previous",
+    "next": "Next"
   },
   "badges": {
     "description": "88x31 web badges and buttons I've collected.",
