@@ -55,7 +55,7 @@ export const socialLinks = {
 
 export const footerLinks = {
   uptime: "https://stats.uptimerobot.com/r43KzDQuuC",
-  icpUrl: "https://icp.gov.moe/?keyword=20266195",
+  icpUrl: "https://icp.gov.moe/20266195.html",
   icpLabel: "萌ICP备20266195号",
 } as const;
 
