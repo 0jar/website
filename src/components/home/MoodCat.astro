@@ -33,6 +33,8 @@ const initial = cats[Math.floor(Math.random() * cats.length)];
           alt={`Mood cat: ${initial.caption}`}
           class="mood-cat-img max-w-full h-auto transition-opacity duration-150 ease-in-out"
           loading="eager"
+          decoding="async"
+          fetchpriority={isHomepage ? "high" : undefined}
           width="550"
           height="360"
           data-image

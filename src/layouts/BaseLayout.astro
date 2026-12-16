@@ -304,7 +304,7 @@ const analyticsScriptUrl = services.analytics.scriptUrl;
     <div hidden style="display: none">
       <div class="h-card vcard">
         <a class="p-name u-url u-uid fn url uid" href={siteUrl}>{author.name}</a>{" "}
-        <img class="u-photo u-logo photo logo" src={author.image} alt="" />{" "}
+        <img class="u-photo u-logo photo logo" src={author.image} alt="" loading="lazy" decoding="async" />{" "}
         <span class="p-note note">{author.note}</span>{" "}
         <a class="u-email email" href={`mailto:${author.email}`}>{author.email}</a>{" "}
         <a class="u-key key" href={author.keyUrl}>{author.keyUrl}</a>{" "}
