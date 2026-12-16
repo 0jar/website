@@ -5,5 +5,4 @@ Web: https://noiire.carrd.co	X: @noiireism
 Designed by NOiiRE © 2025 𝐍𝐎𝐢𝐢𝐑𝐄.
 
 Modifications made to NOiiRE's design:
-- Converted from ANI to GIF format
-- Set speed per frame to 15ms.
+- Converted from ANI to PNG, because browsers only display the first frame

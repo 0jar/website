@@ -426,71 +426,73 @@
 }
 
 /* Custom cursor overrides (designed by NOiiRE) */
-*,
-*::before,
-*::after {
-  cursor: url("/cursor/normal.gif"), auto;
-}
-:is(
-  a,
-  button,
-  [role="button"],
-  [role="link"],
-  [role="switch"],
-  label[for],
-  summary,
-  select,
-  [type="submit"],
-  [type="reset"],
-  [type="button"],
-  [onclick],
-  [tabindex="0"]
-) {
-  cursor: url("/cursor/link.gif"), pointer !important;
-}
-:is(
-  p,
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6,
-  li,
-  blockquote,
-  figcaption,
-  dt,
-  dd,
-  td,
-  th,
-  caption,
-  legend,
-  input[type="text"],
-  input[type="email"],
-  input[type="password"],
-  input[type="search"],
-  input[type="url"],
-  input[type="tel"],
-  input[type="number"],
-  input[type="date"],
-  input[type="time"],
-  textarea,
-  [contenteditable="true"],
-  [role="textbox"]
-) {
-  cursor: url("/cursor/text.gif"), text !important;
-}
-:is([title], abbr[title], [role="tooltip"], [data-tooltip], [aria-describedby]) {
-  cursor: url("/cursor/help.gif"), help !important;
-}
-:is([disabled], [aria-disabled="true"], button:disabled, input:disabled, select:disabled, textarea:disabled) {
-  cursor: url("/cursor/unavailable.gif"), not-allowed !important;
-}
-[aria-busy="true"] {
-  cursor: url("/cursor/busy.gif"), wait !important;
-}
-[draggable="true"] {
-  cursor: url("/cursor/move.gif"), move !important;
+@media (pointer: fine) {
+  *,
+  *::before,
+  *::after {
+    cursor: url("/cursor/normal.png"), auto;
+  }
+  :is(
+    a,
+    button,
+    [role="button"],
+    [role="link"],
+    [role="switch"],
+    label[for],
+    summary,
+    select,
+    [type="submit"],
+    [type="reset"],
+    [type="button"],
+    [onclick],
+    [tabindex="0"]
+  ) {
+    cursor: url("/cursor/link.png"), pointer !important;
+  }
+  :is(
+    p,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    li,
+    blockquote,
+    figcaption,
+    dt,
+    dd,
+    td,
+    th,
+    caption,
+    legend,
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="search"],
+    input[type="url"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="date"],
+    input[type="time"],
+    textarea,
+    [contenteditable="true"],
+    [role="textbox"]
+  ) {
+    cursor: url("/cursor/text.png"), text !important;
+  }
+  :is([title], abbr[title], [role="tooltip"], [data-tooltip], [aria-describedby]) {
+    cursor: url("/cursor/help.png"), help !important;
+  }
+  :is([disabled], [aria-disabled="true"], button:disabled, input:disabled, select:disabled, textarea:disabled) {
+    cursor: url("/cursor/unavailable.png"), not-allowed !important;
+  }
+  [aria-busy="true"] {
+    cursor: url("/cursor/busy.png"), wait !important;
+  }
+  [draggable="true"] {
+    cursor: url("/cursor/move.png"), move !important;
+  }
 }
 
 /* Reduced motion */
