@@ -42,11 +42,11 @@ const footerBadges = (await getData("badges")).filter((badge) => badge.footer);
       </p>
       <span class="hidden xl:inline" aria-hidden="true">•</span>
       <div class="flex flex-wrap justify-center items-center gap-1.5">
-        <a href={footerLinks.uptime} target="_blank" rel="noopener noreferrer" class="hover:text-foreground transition-colors">
+        <a href={footerLinks.uptime} target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">
           <T key="footer.uptime" />
         </a>{" "}
         <span aria-hidden="true">•</span>{" "}
-        <a href={footerLinks.icpUrl} target="_blank" rel="noopener noreferrer" lang="zh" class="hover:text-foreground transition-colors">
+        <a href={footerLinks.icpUrl} target="_blank" rel="noopener noreferrer" lang="zh" class="hover:text-primary transition-colors">
           {footerLinks.icpLabel}
         </a>
       </div>
