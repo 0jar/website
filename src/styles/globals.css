@@ -26,7 +26,7 @@
 }
 @font-face {
   font-family: "Noto Sans SC";
-  src: url("/fonts/NotoSansSC-VariableFont_wght.ttf") format("truetype");
+  src: url("/fonts/NotoSansSC-VariableFont_wght.woff2") format("woff2");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
@@ -34,7 +34,7 @@
 }
 @font-face {
   font-family: "Noto Sans TC";
-  src: url("/fonts/NotoSansTC-VariableFont_wght.ttf") format("truetype");
+  src: url("/fonts/NotoSansTC-VariableFont_wght.woff2") format("woff2");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
@@ -42,7 +42,7 @@
 }
 @font-face {
   font-family: "Han Nom Gothic";
-  src: url("/fonts/Han-Nom-Gothic.otf") format("opentype");
+  src: url("/fonts/Han-Nom-Gothic.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -51,7 +51,7 @@
 }
 @font-face {
   font-family: "MonaspiceNe Nerd Font";
-  src: url("/fonts/MonaspiceNeNerdFont-Regular.otf") format("opentype");
+  src: url("/fonts/MonaspiceNeNerdFont-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -124,14 +124,14 @@
 }
 @font-face {
   font-family: "Recursive";
-  src: url("/fonts/Recursive-VariableFont_CASL,CRSV,MONO,slnt,wght.ttf") format("truetype");
+  src: url("/fonts/Recursive-VariableFont_CASL,CRSV,MONO,slnt,wght.woff2") format("woff2");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Tiresias Infofont";
-  src: url("/fonts/Tiresias_Infofont.woff") format("woff");
+  src: url("/fonts/Tiresias_Infofont.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -579,7 +579,7 @@
 :is([data-locale="zh"], [data-locale="zh"] *) {
   font-family: "Noto Sans SC", var(--font-system) !important;
 }
-:is(html[data-locale="vi-Hani"], [data-locale="vi-Hani"], [data-locale="vi-Hani"] *, :lang(vi-Hani), :lang(vi-Hani) *) {
+:is(html[data-locale="vi-Hani"], [data-locale="vi-Hani"], [data-locale="vi-Hani"] *) {
   font-family: var(--font-vi-hani) !important;
 }
 
