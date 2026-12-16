@@ -595,7 +595,6 @@
 :is(.stars-1a, .stars-2a, .stars-3a) {
   opacity: 0;
   visibility: hidden;
-  will-change: opacity;
 }
 .dark :is(.stars-1a, .stars-2a, .stars-3a) {
   visibility: visible;
@@ -610,6 +609,8 @@
     radial-gradient(1px 1px at 5% 25%, #fff 70%, transparent), radial-gradient(1px 1px at 10% 10%, #fff 70%, transparent),
     radial-gradient(1.5px 1.5px at 20% 40%, #fff 70%, transparent);
   background-size: 247px 183px;
+}
+.dark .stars-1a {
   animation: stars-twinkle-1 4s ease-in-out infinite;
 }
 .stars-2a {
@@ -617,6 +618,8 @@
     radial-gradient(1px 1px at 20% 0%, #fff 80%, transparent), radial-gradient(1px 1px at 40% 20%, #fff 80%, transparent),
     radial-gradient(1.5px 1.5px at 60% 70%, #fff 80%, transparent);
   background-size: 331px 277px;
+}
+.dark .stars-2a {
   animation: stars-twinkle-2 6s ease-in-out 1s infinite;
 }
 .stars-3a {
@@ -624,6 +627,8 @@
     radial-gradient(1px 1px at 5% 5%, #fff 90%, transparent), radial-gradient(1px 1px at 80% 30%, #fff 90%, transparent),
     radial-gradient(1px 1px at 90% 80%, #fff 90%, transparent);
   background-size: 229px 193px;
+}
+.dark .stars-3a {
   animation: stars-twinkle-3 9s ease-in-out 2.5s infinite;
 }
 
@@ -664,14 +669,16 @@
 .particles-1 {
   opacity: 1;
   visibility: visible;
-  will-change: transform;
   background-image: radial-gradient(4px 4px at 20px 30px, rgb(0 0 0 / 0.4), transparent), radial-gradient(2px 2px at 40px 70px, rgb(0 0 0 / 0.4), transparent);
   background-size: 200px 200px;
+}
+.light .particles-1 {
   animation: particles-animation 60s linear infinite;
 }
 .dark .particles-1 {
   opacity: 0;
   visibility: hidden;
+  animation: none;
 }
 @keyframes particles-animation {
   from {
