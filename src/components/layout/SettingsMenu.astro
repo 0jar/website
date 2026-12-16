@@ -25,26 +25,18 @@ const toggles: readonly { id: string; i18n: string; defaultOn: boolean; icon: Ic
 ];
 
 const fonts = [
-  {
-    val: "personal",
-    style: "'Lexend', ui-sans-serif, system-ui, sans-serif",
-    key: "settings.fontPersonal",
-  },
-  { val: "system", style: "system-ui, sans-serif", key: "settings.fontSystem" },
-  { val: "atkinson", style: "'Atkinson Hyperlegible', sans-serif", label: "Atkinson Hyperlegible" },
-  { val: "be-vietnam-pro", style: "'Be Vietnam Pro', sans-serif", label: "Be Vietnam Pro" },
-  { val: "dyslexia", style: "'OpenDyslexic', sans-serif", label: "OpenDyslexic" },
-  { val: "geist", style: "'Geist', sans-serif", label: "Geist" },
-  { val: "grandstander", style: "'Grandstander', sans-serif", label: "Grandstander" },
-  { val: "lexend", style: "'Lexend', ui-sans-serif, system-ui, sans-serif", label: "Lexend" },
-  { val: "outfit", style: "'Outfit', sans-serif", label: "Outfit" },
-  { val: "recursive", style: "'Recursive', sans-serif", label: "Recursive" },
-  {
-    val: "space-grotesk",
-    style: "'Space Grotesk', ui-sans-serif, system-ui, sans-serif",
-    label: "Space Grotesk",
-  },
-  { val: "tiresias", style: "'Tiresias Infofont', sans-serif", label: "Tiresias Infofont" },
+  { val: "personal", key: "settings.fontPersonal" },
+  { val: "system", key: "settings.fontSystem" },
+  { val: "atkinson", label: "Atkinson Hyperlegible" },
+  { val: "be-vietnam-pro", label: "Be Vietnam Pro" },
+  { val: "dyslexia", label: "OpenDyslexic" },
+  { val: "geist", label: "Geist" },
+  { val: "grandstander", label: "Grandstander" },
+  { val: "lexend", label: "Lexend" },
+  { val: "outfit", label: "Outfit" },
+  { val: "recursive", label: "Recursive" },
+  { val: "space-grotesk", label: "Space Grotesk" },
+  { val: "tiresias", label: "Tiresias Infofont" },
 ];
 ---
 
@@ -115,13 +107,7 @@ const fonts = [
           aria-labelledby="font-family-label"
           class="font-preview-select px-3 py-1.5 text-sm font-medium bg-muted text-foreground border border-border rounded-[10px] transition-all hover:bg-muted/80 hover:border-primary/50"
         >
-          {
-            fonts.map((f) => (
-              <option value={f.val} style={`font-family: ${f.style}`}>
-                {f.key ? <T key={f.key} /> : f.label}
-              </option>
-            ))
-          }
+          {fonts.map((f) => <option value={f.val}>{f.key ? <T key={f.key} /> : f.label}</option>)}
         </select>
       </div>
 
