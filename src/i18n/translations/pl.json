@@ -116,6 +116,18 @@
       "p2Link": "stronę z książkami",
       "p2After": "!) oraz dłubaniu małych narzędzi webowych albo w Pythonie, kiedy najdzie mnie ochota. Ta strona jest przede wszystkim dla mnie, wrzucam tu wszystko, co akurat chcę zrobić, napisać, zbudować albo zebrać. Fajnie, że wpadasz!"
     },
+    "name": {
+      "title": "Skąd imię Jarema",
+      "p1": "Jarema (zapisywane też jako Yarema) to słowiańskie imię, historycznie forma Jeremiasza. Cofając się do hebrajskiego \"Jirmejahu\", znaczy coś w stylu \"niech Jahwe wywyższy\" albo \"Bóg rzuca, Bóg ustanawia\". W Polsce możesz kojarzyć je od XVII-wiecznego magnata Rzeczypospolitej Jeremiego (Jaremy) Wiśniowieckiego, a na Ukrainie jako głównego bohatera poematu Hajdamacy Tarasa Szewczenki.",
+      "p2": "Przez swoje brzmienie bywa też łączone w etymologii ludowej z prasłowiańskim rdzeniem jarъ, oznaczającym wiosnę, młodzieńczą siłę albo ognisty temperament. Ten sam rdzeń siedzi w imionach takich jak Jarosław, Jaromir czy u słowiańskiego bóstwa wiosny Jaryły.",
+      "p3": "Aha, przez Jeremiasza imię to zrodziło też angielskie słowo jeremiad (po polsku jeremiada), oznaczające długie, żałobne narzekanie albo lament. Pochodzi z Księgi Lamentacji, przypisywanej Jeremiaszowi. Więc tak, to imię ma swojego potomka w angielskim słowniku. Ktoś ze znajomych może go nawet używać.",
+      "p4": "A jeśli jesteś przygnębionym Estończykiem jak ktoś tutaj, miałbym na imię Jääääremaa. To znaczy \"kraina na skraju lodu\" i pewnie leży poza zasięgiem jakiegokolwiek światła słonecznego i ludzkiego ciepła. Drogie zamarznięte peryferie mojej duszy, jää lihtsalt jääks (niech lód po prostu zostanie).",
+      "imageAlt": "Księżyc nad pasmem Royal Society Range w pobliżu Wyspy Rossa. Na pierwszym planie widać pojazdy przygotowujące coroczny pas startowy na lodzie morskim.",
+      "captionBefore": "Jää lihtsalt jääks. (Oryginał: Księżyc nad Royal Society Range, w pobliżu Wyspy Rossa. Fot. Angela Garner/United States Antarctic Program",
+      "captionAfter": ", 8 września 2006.)",
+      "noteLabel": "Notatka o galerii zdjęć United States Antarctic Program",
+      "noteText": "tęsknię za galerią zdjęć USAP..."
+    },
     "terminal": {
       "fastfetch": {
         "cpu": "1 ludzka komórka mózgowa + koci mózg",

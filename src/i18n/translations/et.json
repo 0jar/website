@@ -116,6 +116,18 @@
       "p2Link": "raamatute lehte",
       "p2After": "!), ning aeg-ajalt väikeste veebi- või Pythoni tööriistade ehitamisele. See sait on eelkõige mulle endale, kõik see, mida ma parajasti teha, kirjutada, ehitada või koguda tahan. Tore, et läbi astusid!"
     },
+    "name": {
+      "title": "Nimi Jarema",
+      "p1": "Jarema (hääldus ja-RE-ma, kirjutatakse ka Yarema) on slaavi nimi, ajalooliselt kuju nimest Jeremija. Heebrea \"Yirmeyahu\" juurde tagasi minnes tähendab see umbes \"ülendagu Jehoova\" või \"Jumal rajab, Jumal loob\". Võid seda nime teada Poolast 17. sajandi Poola-Leedu magnaadi Jeremi (Jarema) Wiśniowiecki järgi või Ukrainast Tarass Ševtšenko poeemi \"Haidamakid\" peategelasena.",
+      "p2": "Kõla tõttu seostatakse seda rahvaetümoloogias tihti ka algslaavi tüvega jarъ, mis tähendab kevadet, nooruslikku jõudu või tulist loomust. Sama tüvi on nimede nagu Jaroslav, Jaromir või slaavi kevadejumala Jarilo taga.",
+      "p3": "Aa, ja Jeremija kaudu sündis sellest nimest ka ingliskeelne sõna jeremiad (eesti keeles jeremiaad), mis tähendab pikka kaeblikku nutulaulu. See pärineb Nutulaulude raamatust, mida omistatakse Jeremijale. Nii et jah, sel nimel on inglise sõnavaras täitsa oma järeltulija. Mõni su tuttav võib seda isegi kasutada.",
+      "p4": "Ja kui sa oled masendunud eestlane nagu keegi siin, oleks mu nimi Jääääremaa. See tähendab \"maad jää äärel\" ja on ilmselt väljaspool igasugust päikesevalgust ning inimsoojust. Kallis mu hinge jäätunud ääremaa, jää lihtsalt jääks.",
+      "imageAlt": "Kuu Royal Society mäestiku kohal Rossi saare lähedal. Esiplaanil on sõidukid iga-aastast merejää lennurada ette valmistamas.",
+      "captionBefore": "Jää lihtsalt jääks. (Originaal: Kuu Royal Society mäestiku kohal Rossi saare lähedal. Foto: Angela Garner/United States Antarctic Program",
+      "captionAfter": ", 8. september 2006.)",
+      "noteLabel": "Märkus USA Antarktika programmi fotogalerii kohta",
+      "noteText": "igatsen USAP-i fotogaleriid..."
+    },
     "terminal": {
       "fastfetch": {
         "cpu": "1 inimajurakk + kassiaju",

@@ -116,6 +116,18 @@
       "p2Link": "bogside",
       "p2After": " ud!), og bygge små web- eller Python-værktøjer, når lysten melder sig. Den her side er først og fremmest til mig selv, med alt det jeg har lyst til at lave, skrive, bygge eller samle på. Dejligt at du kiggede forbi!"
     },
+    "name": {
+      "title": "Navnet Jarema",
+      "p1": "Jarema (udtales ja-REH-ma, også stavet Yarema) er et slavisk navn, historisk set en form af Jeremias. Følger man det tilbage til det hebraiske \"Yirmeyahu\", betyder det noget i retning af \"måtte Jehova ophøje\" eller \"Gud støber, Gud grundlægger\". Du har måske hørt navnet i Polen fra den polsk-litauiske magnat Jeremi (Jarema) Wiśniowiecki i 1600-tallet, eller i Ukraine som hovedpersonen i Taras Sjevtjenkos digt Haidamaky.",
+      "p2": "På grund af lyden kobler folk det også ofte ved folkeetymologi til den urslaviske rod jarъ, som betyder forår, ungdommelig kraft eller fyrig. Det er den samme rod bag navne som Jaroslav, Jaromir eller den slaviske forårsgud Jarilo.",
+      "p3": "Nå ja, gennem Jeremias affødte navnet også det engelske ord jeremiad (på dansk jeremiade), som betyder en lang, sørgmodig klagesang. Det stammer fra Klagesangene, som tilskrives Jeremias. Så ja, navnet har en efterkommer i det engelske ordforråd. Måske kender du endda nogen, der bruger det.",
+      "p4": "Og hvis du er en deprimeret ester ligesom en vis person her, ville mit navn være Jääääremaa. Det betyder \"landet ved isens kant\", og det ligger nok uden for rækkevidde af både sollys og menneskelig varme. Kære min sjæls frosne bagland, jää lihtsalt jääks (lad bare isen blive).",
+      "imageAlt": "Månen over Royal Society Range, nær Ross Island. Køretøjer, der gør den årlige havis-landingsbane klar, ses i forgrunden.",
+      "captionBefore": "Jää lihtsalt jääks. (Original: Månen over Royal Society Range, nær Ross Island. Foto af Angela Garner/United States Antarctic Program",
+      "captionAfter": ", 8. september 2006.)",
+      "noteLabel": "Note om United States Antarctic Programs fotogalleri",
+      "noteText": "jeg savner USAP-fotogalleriet..."
+    },
     "terminal": {
       "fastfetch": {
         "cpu": "1 menneskelig hjernecelle + kattehjerne",

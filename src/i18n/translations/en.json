@@ -117,6 +117,18 @@
       "p2Link": "books page",
       "p2After": " too!), and building small web or Python tools whenever. This site is for myself first and foremost, it's whatever I feel like doing, writing, building or collecting. Happy to have you come by!"
     },
+    "name": {
+      "title": "The name Jarema",
+      "p1": "Jarema (pronounced yah-REH-mah, also spelled Yarema) is a Slavic name, historically a form of Jeremiah. Tracing back to the Hebrew \"Yirmeyahu\", it means something like \"may Jehovah raise up\" or \"God casts, God founds\". You might've heard of the name in Poland from 17th-century Polish-Lithuanian magnate Jeremi (Jarema) Wiśniowiecki, or in Ukraine as the main character of Taras Shevchenko's poem Haidamaky.",
+      "p2": "Because of how it sounds, people also link it by folk etymology to the Proto-Slavic root jarъ, meaning spring, youthful vigour or fiery. That's the same root behind names like Jaroslav, Jaromir or the Slavic spring deity Jarilo.",
+      "p3": "Oh, through Jeremiah, the name also spawned the English word jeremiad, meaning a long, mournful complaint or lamentation. It comes from the Book of Lamentations, attributed to Jeremiah. So yeah, the name has a descendant in English vocabulary. Someone you know could be using it.",
+      "p4": "And if you're a depressed Estonian like someone here, my name would be Jääääremaa. It means \"the land at the edge of the ice\", and it's probably beyond the reach of any sunlight and human warmth. Dear the frozen hinterland of my soul, jää lihtsalt jääks (just let the ice remain).",
+      "imageAlt": "The moon over the Royal Society Range, near Ross Island. Vehicles preparing the Annual Sea Ice Runway can be seen in the foreground.",
+      "captionBefore": "Jää lihtsalt jääks. (Original: The moon over the Royal Society Range, near Ross Island. Photo by Angela Garner/United States Antarctic Program",
+      "captionAfter": ", 8 September 2006.)",
+      "noteLabel": "Note about the United States Antarctic Program photo gallery",
+      "noteText": "i miss the USAP photo gallery..."
+    },
     "terminal": {
       "fastfetch": {
         "cpu": "1 human brain cell + cat brain",

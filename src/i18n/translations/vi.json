@@ -116,6 +116,18 @@
       "p2Link": "trang sách",
       "p2After": " của mình nha!), rồi làm mấy công cụ web hoặc Python nhỏ nhỏ lúc rảnh. Trang web này trước hết là cho bản thân mình, mình thích làm gì, viết gì, xây gì hay sưu tầm gì thì bỏ lên đây thôi. Rất vui vì bạn đã ghé chơi!"
     },
+    "name": {
+      "title": "Tên Jarema có nghĩa là gì?",
+      "p1": "Jarema (đọc là ya-RE-ma, còn viết là Yarema) là một cái tên gốc Slav, vốn là dạng của tên Jeremiah. Truy ngược về gốc Do Thái \"Yirmeyahu\", nó mang nghĩa đại khái là \"cầu cho Đức Giê-hô-va nâng đỡ\" hoặc \"Chúa tạo dựng, Chúa đặt nền\". Ở Ba Lan bạn có thể từng nghe tên này qua nhà quý tộc Ba Lan-Litva thế kỷ 17 Jeremi (Jarema) Wiśniowiecki, hoặc ở Ukraina với nhân vật chính trong trường ca Haidamaky của Taras Shevchenko.",
+      "p2": "Vì cách phát âm khá giống nhau nên nhiều người cũng hay gắn nó theo kiểu từ nguyên dân gian với gốc Slav cổ jarъ, mang nghĩa mùa xuân, sức trẻ hoặc mãnh liệt. Đó cũng là gốc của mấy cái tên như Jaroslav, Jaromir hay vị thần mùa xuân Jarilo của người Slav.",
+      "p3": "À, qua Jeremiah thì cái tên này cũng đẻ ra từ jeremiad trong tiếng Anh, nghĩa là một bài than vãn hay lời ai oán dài lê thê. Từ đó bắt nguồn từ sách Ca Thương (Book of Lamentations), được gán cho Jeremiah. Nên là ừ, cái tên này có hẳn một hậu duệ trong kho từ vựng tiếng Anh. Biết đâu ai đó quanh bạn cũng đang dùng đấy.",
+      "p4": "Còn nếu bạn là một người Estonia bị trầm cảm giống ai đó ở đây thì tên mình sẽ là Jääääremaa. Nó có nghĩa là \"vùng đất ở rìa băng\", và chắc là nằm ngoài tầm với của bất kỳ ánh nắng hay hơi ấm con người nào. Gửi vùng biên địa đóng băng trong tâm hồn mình, jää lihtsalt jääks (cứ để băng ở lại vậy thôi).",
+      "imageAlt": "Mặt trăng trên dãy núi Royal Society Range, gần đảo Ross. Phía trước là các xe đang dọn đường băng trên băng biển hằng năm.",
+      "captionBefore": "Jää lihtsalt jääks. (Ảnh gốc: Mặt trăng trên dãy Royal Society Range, gần đảo Ross. Ảnh của Angela Garner/Chương trình Nam Cực Hoa Kỳ",
+      "captionAfter": ", ngày 8 tháng 9 năm 2006.)",
+      "noteLabel": "Ghi chú về thư viện ảnh Chương trình Nam Cực Hoa Kỳ",
+      "noteText": "nhớ thư viện ảnh USAP quá..."
+    },
     "terminal": {
       "fastfetch": {
         "cpu": "1 mẩu não người + não mèo",
