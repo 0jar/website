@@ -236,7 +236,7 @@ commits:
     parent: 3f8063fca565dd8559d2c56b92ddc8335bdc6d45
     content:
       en: came back to Astro and pretended Next.js never happened
-      vi: quay lại với Astro và coi như Next.js chưa từng tồn tại
+      vi: quay lại Astro, coi như Next.js chưa từng tồn tại
     badges:
       - HEAD
       - main
@@ -246,26 +246,17 @@ commits:
     tree: 74821dee3f456909642340e936cc3c9976039279
     parent: 1db591f0f2012b211fd97e447fff3a626154d016
     content:
-      en: got distracted by Next.js for a sec
-      vi: bị Next.js làm xao nhãng một tẹo
+      en: got distracted by Next.js for a bit
+      vi: nhảy sang nghịch Next.js một dạo
     badges:
       - site
   - hash: 1db591f0f2012b211fd97e447fff3a626154d016
     date: "2024-06-25T00:00:00.000Z"
     tree: 74821dee3f456909642340e936cc3c9976039279
-    parent: 75d7059f319542b680e338a5e3dcbf222c411524
-    content:
-      en: Astro site, oh boy it actually flies
-      vi: web sang nền Astro, ôi nó lên nhanh vãi chưởng
-    badges:
-      - site
-  - hash: 75d7059f319542b680e338a5e3dcbf222c411524
-    date: "2024-01-10T00:00:00.000Z"
-    tree: 74821dee3f456909642340e936cc3c9976039279
     parent: 86ecbe40835d22715da47c200a254654db9bd267
     content:
-      en: moved to Carrd, it was fast
-      vi: chuyển sang Carrd, cũng nhanh phết đó chứ
+      en: moved the site to Astro and it actually feels fast now :3
+      vi: chuyển web sang Astro và nó chạy nhanh hẳn :3
     badges:
       - site
   - hash: 86ecbe40835d22715da47c200a254654db9bd267
@@ -273,8 +264,8 @@ commits:
     tree: 74821dee3f456909642340e936cc3c9976039279
     parent: 30a3efac2b2f162616c5e6ca59978396babd6049
     content:
-      en: economics at a diplomacy uni, idk how baby
-      vi: học kinh tế trường ngoại giao, chả hiểu sao luôn
+      en: ended up studying economics at a diplomacy uni lol
+      vi: vào học kinh tế ở trường ngoại giao, chả hiểu sao luôn :))
     badges:
       - self
   - hash: 30a3efac2b2f162616c5e6ca59978396babd6049
@@ -282,8 +273,8 @@ commits:
     tree: 74821dee3f456909642340e936cc3c9976039279
     parent: c1a1deb40f178fe3b7db812dc1d6736c8355a8c9
     content:
-      en: first site on WordPress, it was quite bad
-      vi: trang web đầu tiên bằng WordPress, thôi đừng nhắc đến nó nữa
+      en: built my first site on WordPress, we don't talk about it
+      vi: làm web đầu tiên bằng WordPress, thôi đừng nhắc nữa
     badges:
       - site
   - hash: c1a1deb40f178fe3b7db812dc1d6736c8355a8c9
@@ -291,8 +282,8 @@ commits:
     tree: 74821dee3f456909642340e936cc3c9976039279
     parent: d9b1f5292b83ad40f89f2415657f20b4e9d35846
     content:
-      en: fell in love with Linux, broke everything, kept going
-      vi: lỡ phải lòng Linux, lỡ nghịch ngu phá máy nhưng vẫn dùng tiếp
+      en: got into Linux, broke my system a few times and stayed anyway
+      vi: bắt đầu dùng Linux, lỡ phá máy mấy lần nhưng vẫn dùng tiếp
     badges:
       - self
   - hash: d9b1f5292b83ad40f89f2415657f20b4e9d35846
@@ -300,8 +291,8 @@ commits:
     tree: 74821dee3f456909642340e936cc3c9976039279
     parent: fe4c07a5b05f50e43a8941f97aa7ed53a9074d40
     content:
-      en: another rabbit hole, another community, this one I never left
-      vi: lại vào một cộng đồng khác, lần này thì ở lại luôn
+      en: fell into a weird corner of the internet and never left :3
+      vi: lạc vào một góc mạng khá lạ rồi ở lại luôn tới giờ :3
     badges:
       - self
   - hash: fe4c07a5b05f50e43a8941f97aa7ed53a9074d40
@@ -309,8 +300,8 @@ commits:
     tree: 74821dee3f456909642340e936cc3c9976039279
     parent: a3f2c91b847d6e0f5c2a1d4b9e7f3082c6d5a1e8
     content:
-      en: chemistry class genuinely changed how I see the world
-      vi: môn Hóa học thực sự đã thay đổi đời tôi
+      en: chemistry major changed my life forever
+      vi: chuyên Hóa đã thay đổi hẳn đời tôi
     badges:
       - self
   - hash: a3f2c91b847d6e0f5c2a1d4b9e7f3082c6d5a1e8
@@ -318,53 +309,35 @@ commits:
     tree: 74821dee3f456909642340e936cc3c9976039279
     parent: 8f6d28ab534fdef8a1309f61c4ce241e6013dd64
     content:
-      en: found Polandball, learned more geopolitics than school ever taught me
-      vi: tìm ra Polandball và tôi học được nhiều địa chính trị hơn hẳn ở trường
+      en: found Polandball, learned more geopolitics than in school
+      vi: biết đến Polandball, tôi học được nhiều địa chính trị hơn ở trường
     badges:
       - self
   - hash: 8f6d28ab534fdef8a1309f61c4ce241e6013dd64
     date: "2015-01-01T00:00:00.000Z"
     tree: 74821dee3f456909642340e936cc3c9976039279
-    parent: 4bd52ba8a87b6b9d6eddb5751127eafa29053b50
-    content:
-      en: moved places and no one told me life would be a play
-      vi: chuyển chỗ ở và chẳng ai bảo tôi rằng đời sẽ thành vở kịch
-    badges:
-      - self
-  - hash: 4bd52ba8a87b6b9d6eddb5751127eafa29053b50
-    date: "2013-01-01T00:00:00.000Z"
-    tree: 74821dee3f456909642340e936cc3c9976039279
     parent: 4321c9ca36011060da3eac01332f3306cd0cfc0d
     content:
-      en: went quiet, English became the comfort language
-      vi: tôi bắt đầu trầm tính và tiếng Anh thành ngôn ngữ trú ngụ
+      en: moved to a new place and life got weirdly theatrical
+      vi: chuyển chỗ ở mới, đời tôi tự dưng thành một vở kịch
     badges:
       - self
   - hash: 4321c9ca36011060da3eac01332f3306cd0cfc0d
     date: "2011-01-01T00:00:00.000Z"
     tree: 74821dee3f456909642340e936cc3c9976039279
-    parent: e1a053f47845cef67fea19d866a2293bb7d5967d
-    content:
-      en: computers were more interesting than people
-      vi: nghịch máy tính thích hơn đối mặt với con người
-    badges:
-      - self
-  - hash: e1a053f47845cef67fea19d866a2293bb7d5967d
-    date: "2009-01-01T00:00:00.000Z"
-    tree: 74821dee3f456909642340e936cc3c9976039279
     parent: 682f8b5eb19fff888bff1119c8e6867270e69190
     content:
-      en: learned to read, enjoyed news feeds
-      vi: bắt đầu biết đọc và thích xem tin tức luôn
+      en: realised computers were way more interesting than people
+      vi: thấy nghịch máy tính vui hơn nói chuyện với người
     badges:
       - self
   - hash: 682f8b5eb19fff888bff1119c8e6867270e69190
-    date: "2005-06-25T23:00:00.000Z"
+    date: "2005-06-01T00:00:00.000Z"
     tree: 74821dee3f456909642340e936cc3c9976039279
     parent: 22655d641ea59ef0a359a108cd54055975d02226
     content:
-      en: born in Hanoi, i was the quiet kid
-      vi: sinh ra ở Hà Nội, tôi từng là một đứa trẻ ít nói
+      en: born in Hanoi, mostly just the quiet kid
+      vi: sinh ra ở Hà Nội, hồi nhỏ khá ít nói
     badges:
       - root
       - self
