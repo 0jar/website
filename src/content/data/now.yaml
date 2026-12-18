@@ -6,7 +6,7 @@
     en: Wanderstop Part 1
   contentSecondary:
     en: C418 (Daniel Rosenfeld)
-  date: "2026-12-17T22:28:22+02:00"
+  date: "2026-12-18T17:57:06+02:00"
 - id: 3
   category: planning
   icon: Lightbulb
@@ -15,7 +15,7 @@
     et: Aastalõpu eneseanalüüs, et tagasi vaadata, mis läks hästi ja mis mitte
     vi: Tổng kết cuối năm cho chính mình để nhìn lại xem năm nay được gì và chưa được gì
     ru: Свой итоговый разбор года, чтобы оглянуться на то, что получилось, а что нет
-  date: "2026-12-17T13:18:42+02:00"
+  date: "2026-12-18T16:38:51+02:00"
 - id: 4
   category: reading
   icon: BookOpen
@@ -25,7 +25,7 @@
     ru: '"Преступле́ние и наказа́ние" Фёдора Достоевского'
     et: '"Kuritöö ja karistus" Fjodor Dostojevski'
     zh: '《罪与罚》费奥多尔·陀思妥耶夫斯基'
-  date: "2026-12-17T14:26:45+02:00"
+  date: "2026-12-18T07:14:38+02:00"
 - id: 5
   category: coding
   icon: Code
@@ -34,21 +34,19 @@
     et: Selle veebisaidi uuesti optimeerimine, sest ma ei suuda seda lihtsalt rahule jätta
     vi: Lại tối ưu lại cái trang web này tại không để yên nó được ấy =))
     ru: Опять переделываю и оптимизирую этот сайт, просто не могу оставить его в покое
-  date: "2026-12-17T22:21:14+02:00"
+  date: "2026-12-18T17:54:18+02:00"
 - id: 6
   category: drinking
   icon: Coffee
   content:
-    en: Some refreshing water
-    vi: Một chút nước mát lạnh
-    ru: Немного освежающей воды
-    et: Veidi värskendavat vett
-    da: Lidt forfriskende vand
-    zh: 一些清爽的水
-    pl: Trochę orzeźwiającej wody
-    tok: telo lete pona
-    vi-Hani: 𠬠𡭧渃𠖾冷
-  date: "2026-12-17T21:43:18+02:00"
+    en: Cola with the homies at our buffet get-together
+    vi: Coca cùng mấy đứa bạn ở bữa buffet tụ họp
+    ru: Кола с ребятами на нашем походе в буфет
+    et: Koola semudega meie ühisel buffeel
+    da: Cola med vennerne til vores buffet
+    zh: 和朋友们聚餐吃自助时喝的可乐
+    pl: Cola ze znajomymi na naszym wspólnym bufecie
+  date: "2026-12-18T14:37:18+02:00"
 - id: 7
   category: thinking
   icon: Brain
@@ -57,7 +55,7 @@
     et: Oma armastusest :3
     vi: Về người mình thương :3
     ru: О своей любви :3
-  date: "2026-12-17T19:32:09+02:00"
+  date: "2026-12-18T17:12:04+02:00"
 - id: 8
   category: studying
   icon: GraduationCap
