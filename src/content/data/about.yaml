@@ -15,8 +15,8 @@ mrz:
   - P<JARJAREMA<<JAR<<<<<<<<<<<<<<<<<<<<<<<<<<<<
   - KS50505696EST0506018M991231550506010569<<<96
 geekCode:
-  code: 'GB/CS d+(-)@ s:- a-- C++++()$> UL+++(---)>$ P++ L+++>++++$ E- W+++ !w-- !M-(--) PS++() PE+(--)>$ Y++ PGP++(+) R tv b++ D+ G+ e++>++++ h-->--- r++(-)>+++ y'
-  decodeUrl: 'https://mj.ucw.cz/geek/?code=GB%2fCS+d%2b(-)%40+s%3a-+a--+C%2b%2b%2b%2b()$%3e+UL%2b%2b%2b(---)%3e$+P%2b%2b+L%2b%2b%2b%3e%2b%2b%2b%2b$+E-+W%2b%2b%2b+!w--+!M-(--)+PS%2b%2b()+PE%2b(--)%3e$+Y%2b%2b+PGP%2b%2b(%2b)+R+tv+b%2b%2b+D%2b+G%2b+e%2b%2b%3e%2b%2b%2b%2b+h--%3e---+r%2b%2b(-)%3e%2b%2b%2b+y'
+  code: 'GB/CS d+(-)@ s:- a-- C++++()$ UL+++(---) P++ L+++>++++$ E- W+++ w-- O- M-(--) PS++() PE+(--)>$ Y++ PGP++ t R tv b++(+++) D G+ e++>++++ h-->--- r++(-)>+++ y?'
+  decodeUrl: 'https://mj.ucw.cz/geek/?code=GB%2fCS+d%2b(-)%40+s%3a-+a--+C%2b%2b%2b%2b()$+UL%2b%2b%2b(---)+P%2b%2b+L%2b%2b%2b%3e%2b%2b%2b%2b$+E-+W%2b%2b%2b+w--+O-+M-(--)+PS%2b%2b()+PE%2b(--)%3e$+Y%2b%2b+PGP%2b%2b+t+R+tv+b%2b%2b(%2b%2b%2b)+D+G%2b+e%2b%2b%3e%2b%2b%2b%2b+h--%3e---+r%2b%2b(-)%3e%2b%2b%2b+y%3f'
 fastfetch:
   - id: system
     title: System
