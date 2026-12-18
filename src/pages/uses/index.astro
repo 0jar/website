@@ -64,7 +64,7 @@ const resolveText = (value?: string | Record<string, string>) => (typeof value =
               <T key={`uses.categories.${category.title}`} tag="h2" class="text-xl sm:text-2xl font-bold pb-2 mb-4 border-b border-border/60" />
 
               {category.items.length > 0 && (
-                <ul class="divide-y divide-border/40">
+                <ul class="divide-y divide-dashed">
                   {category.items.map((item) => {
                     const name = resolveText(item.name);
                     const desc = resolveText(item.description);
