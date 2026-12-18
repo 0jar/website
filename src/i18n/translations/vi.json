@@ -341,17 +341,13 @@
     "description": "Mấy thứ mình dùng hàng ngày.",
     "categories": {
       "hardware": "Thiết bị",
-      "mobile": "Đồ di động",
-      "os": "Hệ điều hành & Trình duyệt",
+      "system": "Hệ điều hành & Trình duyệt",
+      "productivity": "Hiệu suất & Mail",
       "development": "Lập trình",
-      "email": "Ứng dụng hiệu suất",
-      "privacy": "Bảo mật & Riêng tư",
-      "mobile_tools": "Táy máy tò mò với điện thoại",
-      "mapping": "Bản đồ",
-      "gaming": "Trò chơi",
-      "design": "Thiết kế & Vẽ",
-      "video": "Video & Âm thanh",
-      "media": "Các dịch vụ phương tiện"
+      "privacy": "Bảo mật & Mạng",
+      "creative": "Sáng tạo",
+      "media": "Giải trí & Game",
+      "mapping": "Bản đồ"
     },
     "hidden": {
       "clickToReveal": "Nhấn 5 lần để hiện",

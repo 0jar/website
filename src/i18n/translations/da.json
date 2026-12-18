@@ -341,17 +341,13 @@
     "description": "Ting jeg faktisk bruger i hverdagen.",
     "categories": {
       "hardware": "Hardware",
-      "mobile": "Mobil",
-      "os": "Styresystem & browsere",
+      "system": "System & browsing",
+      "productivity": "Produktivitet & mail",
       "development": "Udvikling",
-      "email": "E-mail & produktivitet",
-      "privacy": "Privatliv & sikkerhed",
-      "mobile_tools": "Værktøjer til mobile enheder",
-      "mapping": "Kortlægning",
-      "gaming": "Gaming",
-      "design": "Design & Illustration",
-      "video": "Video & Lyd",
-      "media": "Medietjenester"
+      "privacy": "Privatliv & netværk",
+      "creative": "Kreativt",
+      "media": "Medier & gaming",
+      "mapping": "Kortlægning"
     },
     "hidden": {
       "clickToReveal": "Klik 5 gange for at afsløre",

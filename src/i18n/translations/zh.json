@@ -341,17 +341,13 @@
     "description": "我平时真的在用的东西。",
     "categories": {
       "hardware": "硬件设备",
-      "mobile": "移动设备",
-      "os": "操作系统 & 浏览器",
-      "development": "编程",
-      "email": "效率应用",
-      "privacy": "安全 & 隐私",
-      "mobile_tools": "手机折腾工具",
-      "mapping": "地图",
-      "gaming": "游戏",
-      "design": "设计 & 绘画",
-      "video": "视频 & 音频",
-      "media": "媒体服务"
+      "system": "系统与浏览",
+      "productivity": "效率与邮件",
+      "development": "编程开发",
+      "privacy": "隐私与网络",
+      "creative": "创作工具",
+      "media": "影音与游戏",
+      "mapping": "地图"
     },
     "hidden": {
       "clickToReveal": "点击 5 次显示",

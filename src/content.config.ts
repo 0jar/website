@@ -193,9 +193,18 @@ export const collections = {
           title: z.string(),
           items: z.array(
             z.object({
-              name: z.string(),
+              name: z.union([z.string(), i18nContent]),
               description: z.union([z.string(), i18nContent]).optional(),
               link: z.url({ protocol: /^https?$/ }).optional(),
+              apps: z
+                .array(
+                  z.object({
+                    name: z.string(),
+                    link: z.url({ protocol: /^https?$/ }).optional(),
+                    note: z.union([z.string(), i18nContent]).optional(),
+                  }),
+                )
+                .optional(),
               hidden: z.boolean().optional(),
             }),
           ),

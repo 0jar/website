@@ -341,17 +341,13 @@
     "description": "Asjad, mida ma igapäevaselt kasutan.",
     "categories": {
       "hardware": "Riistvara",
-      "mobile": "Mobiil",
-      "os": "Operatsioonisüsteem ja brauserid",
-      "development": "Arendustööriistad",
-      "email": "E-post ja produktiivsus",
-      "privacy": "Privaatsus ja turvalisus",
-      "mobile_tools": "Mobiilseadmete tarkvaratööriistad",
-      "mapping": "Kaardistamine",
-      "gaming": "Mängimine",
-      "design": "Disain ja illustratsioon",
-      "video": "Video ja heli",
-      "media": "Voogedastusteenused"
+      "system": "Süsteem ja sirvimine",
+      "productivity": "Produktiivsus ja e-post",
+      "development": "Arendus",
+      "privacy": "Privaatsus ja võrk",
+      "creative": "Looming",
+      "media": "Meedia ja mängud",
+      "mapping": "Kaardistamine"
     },
     "hidden": {
       "clickToReveal": "Vajutage 5 korda, et kuvada",

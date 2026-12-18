@@ -341,17 +341,13 @@
     "description": "ijo mi kepeken lon tenpo suno ale.",
     "categories": {
       "hardware": "ilo suli",
-      "mobile": "ilo tawa",
-      "os": "ilo lawa & ilo lukin",
+      "system": "ilo lawa & ilo lukin",
+      "productivity": "lipu & pali",
       "development": "pali ilo",
-      "email": "lipu & pali",
       "privacy": "len & awen",
-      "mobile_tools": "ilo tawa pali",
-      "mapping": "sitelen ma",
-      "gaming": "musi",
-      "design": "sitelen & linja",
-      "video": "sitelen tawa & kalama",
-      "media": "ilo tawa sitelen"
+      "creative": "sitelen & kalama",
+      "media": "musi & sitelen",
+      "mapping": "sitelen ma"
     },
     "hidden": {
       "clickToReveal": "o luka 5 tawa lukin",

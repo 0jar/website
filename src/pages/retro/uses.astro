@@ -5,6 +5,7 @@ import { getSingle } from "@/lib/data";
 import { author } from "@/lib/constants";
 
 const { categories: usesCategories } = await getSingle("uses");
+const resolveText = (value?: string | Record<string, string>) => (typeof value === "string" ? value : value ? pickLocalized(value) : "");
 ---
 
 <RetroLayout title={`Uses - ${author.name}'s Retro Site`}>
@@ -43,28 +44,44 @@ const { categories: usesCategories } = await getSingle("uses");
           </tr>
           {category.items
             .filter((item) => !item.hidden)
-            .map((item) => (
-              <tr>
-                <td valign="top">
-                  <font size="2">
-                    <b>{item.name}</b>
-                  </font>
-                </td>
-                <td>
-                  <font size="2">
-                    {typeof item.description === "string" ? item.description : item.description ? pickLocalized(item.description) : ""}
-                    {item.link && (
-                      <>
-                        {" "}
-                        <a href={item.link} aria-label={`Link to ${item.name}`}>
-                          [Link]
-                        </a>
-                      </>
-                    )}
-                  </font>
-                </td>
-              </tr>
-            ))}
+            .map((item) => {
+              const name = resolveText(item.name);
+              const desc = resolveText(item.description);
+              return (
+                <tr>
+                  <td valign="top">
+                    <font size="2">
+                      <b>{name}</b>
+                    </font>
+                  </td>
+                  <td>
+                    <font size="2">
+                      {item.apps &&
+                        item.apps.length > 0 &&
+                        item.apps.map((app, i) => {
+                          const note = resolveText(app.note);
+                          return (
+                            <>
+                              {i > 0 && ", "}
+                              {app.link ? <a href={app.link}>{app.name}</a> : app.name}
+                              {note && ` (${note})`}
+                            </>
+                          );
+                        })}
+                      {desc}
+                      {item.link && (
+                        <>
+                          {" "}
+                          <a href={item.link} aria-label={`Link to ${name}`}>
+                            [Link]
+                          </a>
+                        </>
+                      )}
+                    </font>
+                  </td>
+                </tr>
+              );
+            })}
         </table>
       </>
     ))

@@ -342,17 +342,13 @@
     "description": "Stuff I use day to day.",
     "categories": {
       "hardware": "Hardware",
-      "mobile": "Mobile",
-      "os": "Operating system & browsers",
+      "system": "System & browsing",
+      "productivity": "Productivity & mail",
       "development": "Development",
-      "email": "Email & productivity",
-      "privacy": "Privacy & security",
-      "mobile_tools": "Mobile device tools",
-      "mapping": "Mapping",
-      "gaming": "Gaming",
-      "design": "Design & illustration",
-      "video": "Video & audio",
-      "media": "Streaming services"
+      "privacy": "Privacy & networking",
+      "creative": "Creative",
+      "media": "Media & gaming",
+      "mapping": "Mapping"
     },
     "hidden": {
       "clickToReveal": "Click 5 times to reveal",

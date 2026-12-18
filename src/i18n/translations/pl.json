@@ -341,17 +341,13 @@
     "description": "Rzeczy, których używam na co dzień.",
     "categories": {
       "hardware": "Sprzęt",
-      "mobile": "Mobilne",
-      "os": "System & Przeglądarki",
+      "system": "System i przeglądanie",
+      "productivity": "Produktywność i poczta",
       "development": "Programowanie",
-      "email": "E-mail & Produktywność",
-      "privacy": "Prywatność & Bezpieczeństwo",
-      "mobile_tools": "Narzędzia mobilne",
-      "mapping": "Mapy",
-      "gaming": "Gry",
-      "design": "Projektowanie & Ilustracja",
-      "video": "Wideo & Audio",
-      "media": "Serwisy streamingowe"
+      "privacy": "Prywatność i sieć",
+      "creative": "Twórczość",
+      "media": "Media i gry",
+      "mapping": "Mapy"
     },
     "hidden": {
       "clickToReveal": "Kliknij 5 razy, by pokazać",

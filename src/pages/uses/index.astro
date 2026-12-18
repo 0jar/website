@@ -10,11 +10,13 @@ import { normalizeSearch } from "@/lib/utils/text";
 const lang = Astro.locals.lang;
 const { categories: usesCategories } = await getSingle("uses");
 let hiddenIndex = 0;
+
+const resolveText = (value?: string | Record<string, string>) => (typeof value === "string" ? value : value ? pickLocalized(value, lang) : "");
 ---
 
 <BaseLayout title={t(lang, "uses.title")} description={t(lang, "uses.description")}>
   <div class="container mx-auto px-4 py-8 lg:py-12">
-    <div class="max-w-4xl mx-auto">
+    <div class="max-w-3xl mx-auto">
       <PageHeader titleKey="uses.title" divider>
         <p slot="description" class="text-base sm:text-lg text-muted-foreground max-w-2xl">
           <T key="uses.description" />{" "}
@@ -55,21 +57,23 @@ let hiddenIndex = 0;
         </nav>
       </div>
 
-      <div id="uses-grid" class="lg:columns-2 lg:gap-12">
+      <div id="uses-grid" class="space-y-12">
         {
           usesCategories.map((category) => (
-            <section id={category.title} class="uses-category scroll-mt-24 break-inside-avoid mb-10">
+            <section id={category.title} class="uses-category scroll-mt-24">
               <T key={`uses.categories.${category.title}`} tag="h2" class="text-xl sm:text-2xl font-bold pb-2 mb-4 border-b border-border/60" />
 
               {category.items.length > 0 && (
-                <ul class="space-y-4">
+                <ul class="divide-y divide-border/40">
                   {category.items.map((item) => {
-                    const desc = typeof item.description === "string" ? item.description : item.description ? pickLocalized(item.description, lang) : "";
-                    const itemSearch = normalizeSearch(`${item.name} ${desc}`);
+                    const name = resolveText(item.name);
+                    const desc = resolveText(item.description);
+                    const appsSearch = (item.apps ?? []).map((app) => `${app.name} ${resolveText(app.note)}`).join(" ");
+                    const itemSearch = normalizeSearch(`${name} ${desc} ${appsSearch}`);
                     const placeholder = item.hidden ? `${t(lang, "uses.hidden.platformPrefix")} ${(hiddenIndex += 1)}` : null;
                     return (
                       <li
-                        class:list={["uses-item", item.hidden && "hidden-platform"]}
+                        class:list={["uses-item py-3 first:pt-0 last:pb-0", item.hidden && "hidden-platform"]}
                         data-search={placeholder ? normalizeSearch(placeholder) : itemSearch}
                         data-revealed-search={placeholder ? itemSearch : undefined}
                       >
@@ -77,38 +81,71 @@ let hiddenIndex = 0;
                           <>
                             <button
                               type="button"
-                              class="text-left group"
+                              class="w-full text-left group grid grid-cols-1 sm:grid-cols-[13rem_minmax(0,1fr)] gap-x-8 gap-y-0.5 items-baseline [&[hidden]]:hidden"
                               data-counter={t(lang, "uses.hidden.clicksLeft")}
                               data-counter-one={t(lang, "uses.hidden.clickLeft")}
                             >
-                              <span class="font-medium group-hover:text-primary transition-colors">{placeholder}</span>
-                              <span class="clicks-label text-sm text-muted-foreground ml-1.5">
-                                <T key="uses.hidden.clicksLeft" params={{ clicks: 5 }} />
+                              <span class="font-medium text-muted-foreground group-hover:text-primary transition-colors">{placeholder}</span>
+                              <span>
+                                <T key="uses.hidden.clickToReveal" class="text-muted-foreground" />
+                                <span class="clicks-label text-muted-foreground/80 ml-1.5">
+                                  <T key="uses.hidden.clicksLeft" params={{ clicks: 5 }} />
+                                </span>
                               </span>
-                              <T key="uses.hidden.clickToReveal" class="block text-muted-foreground mt-0.5" />
                             </button>
                             <span class="sr-only" aria-live="polite" />
                           </>
                         )}
                         <div hidden={item.hidden || undefined}>
-                          <div class="font-medium">
-                            {item.link ? (
-                              <a
-                                href={item.link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="hover:text-primary hover:underline inline-flex items-baseline gap-1"
-                              >
-                                {item.name}
-                                <span class="text-xs opacity-60" aria-hidden="true">
-                                  ↗
-                                </span>
-                              </a>
-                            ) : (
-                              item.name
-                            )}
+                          <div class="grid grid-cols-1 sm:grid-cols-[13rem_minmax(0,1fr)] gap-x-8 gap-y-1 items-baseline">
+                            <div class:list={["font-medium", item.link ? "text-foreground" : "text-muted-foreground"]}>
+                              {item.link ? (
+                                <a
+                                  href={item.link}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  class="hover:text-primary hover:underline inline-flex items-baseline gap-1"
+                                >
+                                  {name}
+                                  <span class="text-xs opacity-60" aria-hidden="true">
+                                    ↗
+                                  </span>
+                                </a>
+                              ) : (
+                                name
+                              )}
+                            </div>
+                            <div>
+                              {item.apps && item.apps.length > 0 && (
+                                <ul class="space-y-1">
+                                  {item.apps.map((app) => {
+                                    const note = resolveText(app.note);
+                                    return (
+                                      <li class="flex flex-wrap items-baseline gap-x-1.5">
+                                        {app.link ? (
+                                          <a
+                                            href={app.link}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="text-foreground hover:text-primary hover:underline inline-flex items-baseline gap-0.5 whitespace-nowrap"
+                                          >
+                                            {app.name}
+                                            <span class="text-xs opacity-60" aria-hidden="true">
+                                              ↗
+                                            </span>
+                                          </a>
+                                        ) : (
+                                          <span class="text-foreground whitespace-nowrap">{app.name}</span>
+                                        )}
+                                        {note && <span class="text-muted-foreground">({note})</span>}
+                                      </li>
+                                    );
+                                  })}
+                                </ul>
+                              )}
+                              {desc && <p class="text-muted-foreground">{desc}</p>}
+                            </div>
                           </div>
-                          {desc && <p class="text-muted-foreground mt-0.5">{desc}</p>}
                         </div>
                       </li>
                     );

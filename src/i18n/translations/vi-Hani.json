@@ -200,17 +200,13 @@
     "description": "Mấy thứ mình dùng hàng ngày.",
     "categories": {
       "hardware": "設備",
-      "mobile": "移動",
-      "os": "系調行吧程閱",
+      "system": "系調行吧程閱",
+      "productivity": "應用效率",
       "development": "立程",
-      "email": "應用效率",
       "privacy": "保密吧𥢆私",
-      "mobile_tools": "Táy máy tò mò với điện thoại",
-      "mapping": "版圖",
-      "gaming": "𠻀𨔈",
-      "design": "設計吧𦘧",
-      "video": "韋堤烏吧音聲",
-      "media": "各役務方便"
+      "creative": "設計吧𦘧",
+      "media": "解智吧𠻀𨔈",
+      "mapping": "版圖"
     },
     "listedBefore": "Cũng có mặt trên ",
     "listedAfter": ", nơi mọi người khoe đồ nghề của họ.",
