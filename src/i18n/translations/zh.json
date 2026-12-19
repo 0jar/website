@@ -1,11 +1,12 @@
 {
   "404": {
-    "title": "你好像迷路了 :))",
+    "title": "你好像走出地图外了 :))",
     "description": "连猫咪都不知道这个地方在哪。",
     "button": "返回首页",
     "sitemap": "查看网站地图"
   },
   "2048": {
+    "title": "2048",
     "description": "把相同的方块合并，凑出 2048。",
     "score": "分数",
     "best": "最佳",
@@ -20,15 +21,14 @@
     "instructions1": "用方向键或 WASD 移动方块。两个相同数字撞到一起就会合成一个。",
     "instructions2": "每走一步，棋盘上会冒出一个新的 2 或 4。",
     "instructions3": "合出 2048 就赢了。",
+    "instructions4": "凑到 2048 之后也能继续玩，刷更高的分。",
     "controls": "控制",
     "moveLeft": "向左移动",
     "moveRight": "向右移动",
     "moveUp": "向上移动",
     "moveDown": "向下移动",
     "touchInstructions": "手机上直接按棋盘下面的按钮就行。",
-    "undo": "撤销",
-    "title": "2048",
-    "instructions4": "凑到 2048 之后也能继续玩，刷更高的分。"
+    "undo": "撤销"
   },
   "nav": {
     "home": "首页",
@@ -39,12 +39,13 @@
     "uses": "工具",
     "contact": "联系",
     "guestbook": "留言簿",
-    "colophon": "版权信息",
-    "webring": "Webring",
+    "colophon": "网站信息",
+    "webring": "网站环",
+    "badges": "徽章",
     "scrapbook": "随笔",
     "slashes": "网站地图",
     "brand": "品牌素材包",
-    "badges": "徽章",
+    "chat": "聊天",
     "tools": "工具"
   },
   "languageNotice": {
@@ -57,8 +58,8 @@
     "search": "搜索语言...",
     "en": "英语",
     "vi": "越南语",
-    "et": "爱沙尼亚语",
     "ru": "俄语",
+    "et": "爱沙尼亚语",
     "da": "丹麦语",
     "tr": "土耳其语",
     "zh": "中文"
@@ -181,8 +182,8 @@
     "title": "博客",
     "description": "一些想法，一些心情，偶尔还有一些抱怨。随时写，什么情绪都有。",
     "language": "语言",
-    "sort": "排序文章",
     "category": "类别",
+    "sort": "排序文章",
     "noPosts": "还没发文章呢，给我点时间。",
     "search": "搜索文章...",
     "sortNew": "最新优先",
@@ -190,16 +191,16 @@
     "sortReadTime": "阅读时间",
     "sortABC": "按字母排序",
     "filter": "筛选",
-    "activeFilter": "活动过滤器：",
+    "activeFilter": "当前筛选：",
     "filterNoMatch": "没有文章符合这些筛选条件，试着去掉几个吧。",
-    "clearFilter": "清除所有过滤器",
+    "clearFilter": "清除所有筛选",
     "mood": "心情",
     "cat": "喵星人认证",
     "catAlwaysApproves": "喵星人总是会认证的，因为我就是那只猫 :3",
     "prev": "上一篇文章",
     "next": "下一篇文章",
     "back": "返回博客列表",
-    "showingPosts": "正在显示 {{total}} 篇中的第 {{current}} 篇",
+    "showingPosts": "显示 {{current}} 篇，共 {{total}} 篇",
     "minRead": "分钟阅读",
     "rss": "RSS 订阅源",
     "subscribeRSS": "通过 RSS 订阅",
@@ -211,7 +212,7 @@
     "atomDescription": "比起 RSS 更习惯 Atom 的话，直接把这些丢进阅读器就行。",
     "availableIn": "也有这些语言",
     "webmentions": "网络提及",
-    "webmentionsNone": "暂时还没有 webmention，这篇目前还没人提到过。",
+    "webmentionsNone": "暂无网络提及，这篇目前还没人提到过。",
     "webmentionLike": "赞了此文",
     "webmentionRepost": "转发了此文",
     "webmentionReply": "回复了",
@@ -241,7 +242,7 @@
     },
     "categoryLabels": {
       "personal": "个人",
-      "meta": "元",
+      "meta": "Meta",
       "identity": "身份认同",
       "technical": "技术",
       "privacy": "隐私",
@@ -378,7 +379,7 @@
     }
   },
   "moodCat": {
-    "title": "今日精选猫咪图",
+    "title": "今日猫咪",
     "refresh": "换张猫咪图看看",
     "seeMore": "查看更多猫咪"
   },
@@ -442,11 +443,18 @@
     "stars": "闪烁星星",
     "reduceMotion": "减少动画",
     "highContrast": "高对比度",
+    "fontFamily": "字体",
+    "fontSystem": "系统",
+    "fontPersonal": "默认",
     "timezone": "时区",
     "tzYours": "你的",
     "tzAuthor": "承靖的",
     "music": "音乐",
     "musicUnavailable": "暂时不可用"
+  },
+  "slashes": {
+    "title": "斜杠",
+    "description": "这个网站的所有主页面。"
   },
   "webrings": {
     "title": "网站环",
@@ -469,8 +477,8 @@
     "hotlinkUrl": "直接外链没问题！地址在这：",
     "htmlCodeTitle": "HTML 代码",
     "embeddingSuggestionsTitle": "嵌入小提示",
-    "suggestion1": "在 CSS 中使用",
-    "suggestion1b": "放进你的 CSS 里，像素画才不会糊掉。",
+    "suggestion1": "在 CSS 里加上",
+    "suggestion1b": "，像素画才不会糊掉。",
     "suggestion2": "把这个按钮链接到我的主页",
     "suggestion3": "按钮原图是 88x31，在 HTML 里放大两倍到",
     "suggestion3b": "在高分屏上会更清晰好读。",
@@ -494,7 +502,7 @@
   },
   "brand": {
     "pageTitle": "品牌",
-    "pageDescription": "我的 Logo、配色、字体和按钮。链接或提到本站时随便拿去用。",
+    "pageDescription": "我的 Logo、配色、字体和徽章。链接或提到本站时随便拿去用。",
     "name": {
       "title": "名称",
       "nameLabel": "名字",
@@ -502,7 +510,7 @@
       "symbolNote": "“所以”符号 (∴) 始终是我显示名称的一部分。它代表结果、逻辑结论、连接以及思维过程的终点；它直接且形状稳定。"
     },
     "logo": {
-      "title": "标志",
+      "title": "Logo",
       "faceOnly": "仅头像",
       "faceAndBody": "半身像",
       "dimensions1": "384x384px (或其倍数)",
@@ -617,7 +625,7 @@
     },
     "privacy": {
       "title": "你来访问时会发生什么？",
-      "body": "我用 Umami 统计主站和 Vercel 备用站的访问量。主题、字体之类的偏好由浏览器存在你的设备上。如果你在访客簿留言，表单会通过 Netlify Forms 提交。"
+      "body": "我用 Umami 统计主站和 Vercel 备用站的访问量。主题、字体之类的偏好由浏览器存在你的设备上。如果你在留言簿留言，表单会通过 Netlify Forms 提交。"
     },
     "licenses": {
       "title": "许可与署名",
@@ -634,14 +642,14 @@
   "footer": {
     "copyright": "2026，∴ 承靖 (Jarema)，知识共享-署名 4.0 国际 (CC BY-4.0)",
     "madeWith": "用所有的爱制作",
-    "andChaos": "和几天瞎搞代码的时光",
+    "andChaos": "和几周瞎折腾代码的时光",
     "uptime": "运行状态"
   },
   "keyboardShortcuts": {
     "title": "键盘快捷键",
     "navigation": "导航",
     "close": "关闭",
-    "refreshCat": "刷新猫咪心情"
+    "refreshCat": "换一只心情猫"
   },
   "actionSearch": {
     "2048": "玩 2048",
@@ -666,16 +674,16 @@
       "back": "返回博客列表"
     },
     "about": {
-      "category": "浏览关于页面部分"
+      "category": "浏览「关于」页面部分"
     },
     "uses": {
-      "category": "浏览使用工具部分"
+      "category": "浏览「工具」页面部分"
     },
     "now": {
-      "category": "浏览 Now 页面部分"
+      "category": "浏览「现在」页面部分"
     },
     "colophon": {
-      "category": "浏览尾注部分"
+      "category": "浏览网站信息部分"
     }
   },
   "textCounter": {
@@ -748,10 +756,6 @@
         "description": "为 PromptPay、PayNow、FPS、Pix、KHQR、DuitNow、QR Ph、VietQR 及自定义方案生成 EMVCo 支付二维码。"
       }
     }
-  },
-  "slashes": {
-    "title": "斜杠",
-    "description": "这个网站的所有主页面。"
   },
   "mrz": {
     "title": "MRZ 生成器",
