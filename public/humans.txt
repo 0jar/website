@@ -1,14 +1,14 @@
 /* TEAM */
 Developer: ∴ Jarema
-Contact email: hello@jarema.me. See https://jarema.me/contact for more contact methods.
+Contact email: hello@jarema.me. See https://jarema.me/contact/ for more contact methods.
 Website: https://jarema.me
 Location: Vietnam
 Languages: Vietnamese, English, Estonian, Russian, some Danish and Turkish. Emotions: work in progress.
 
 /* SITE */
-Last update: 2026-03-03
-Components: Astro, React, Tailwind CSS, HTML5, CSS3, JavaScript
-Software: VS Code, Zed, Git, Vercel. See https://jarema.me/colophon for more info.
+Last update: 2026-12-21
+Components: Astro, Tailwind CSS, HTML5, CSS3, TypeScript
+Software: VS Code, Zed, Git, Netlify, Vercel, Neocities. See https://jarema.me/colophon/ for more info.
 
 /* THANKS */
 To the strangers who saw through the silence. To the ones who stayed, even when they were tired themselves. To those who showed up when they didn’t have to.

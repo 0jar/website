@@ -1,4 +1,6 @@
 {
+  "id": "/",
+  "start_url": "/",
   "name": "Jarema's digital garden",
   "short_name": "Jarema",
   "icons": [
@@ -60,7 +62,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#2c2e84",
-  "background_color": "#1a1221",
+  "theme_color": "#1A0F2E",
+  "background_color": "#1A0F2E",
   "display": "standalone"
 }
