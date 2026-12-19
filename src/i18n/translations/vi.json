@@ -41,10 +41,11 @@
     "guestbook": "Sổ lưu bút",
     "colophon": "Thông tin",
     "webring": "Webring",
+    "badges": "Huy hiệu",
     "scrapbook": "Ghi chép",
     "slashes": "Sơ đồ trang web",
     "brand": "Bộ nhận diện",
-    "badges": "Huy hiệu",
+    "chat": "Trò chuyện",
     "tools": "Công cụ"
   },
   "languageNotice": {
@@ -57,8 +58,8 @@
     "search": "Tìm ngôn ngữ...",
     "en": "Tiếng Anh",
     "vi": "Tiếng Việt",
-    "et": "Tiếng Estonia",
     "ru": "Tiếng Nga",
+    "et": "Tiếng Estonia",
     "da": "Tiếng Đan Mạch",
     "tr": "Tiếng Thổ Nhĩ Kỳ",
     "zh": "Tiếng Trung"
@@ -181,8 +182,8 @@
     "title": "Blog",
     "description": "Vài dòng suy nghĩ, vài lời tâm trạng và thỉnh thoảng là vài lời kêu ca. Giờ nào cũng viết, cảm xúc nào cũng có.",
     "language": "Ngôn ngữ",
-    "sort": "Sắp xếp bài",
     "category": "Thể loại",
+    "sort": "Sắp xếp bài",
     "noPosts": "Chưa đăng bài nào cả. Đợi mình chút nhé.",
     "search": "Tìm bài viết...",
     "sortNew": "Mới nhất trước",
@@ -450,6 +451,10 @@
     "tzAuthor": "Của Jarema",
     "music": "Nhạc",
     "musicUnavailable": "Hiện không khả dụng"
+  },
+  "slashes": {
+    "title": "Slashes",
+    "description": "Mọi trang chính trên web này, gom vào một chỗ."
   },
   "webrings": {
     "title": "Webring",
@@ -810,10 +815,6 @@
     "errors": {
       "exceeds": "Giá trị dài hơn mức ô này cho phép"
     }
-  },
-  "slashes": {
-    "title": "Slashes",
-    "description": "Mọi trang chính trên web này, gom vào một chỗ."
   },
   "recase": {
     "title": "Chuyển đổi văn bản",
