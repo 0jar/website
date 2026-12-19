@@ -123,7 +123,7 @@ const defaultPerPage = 10;
   structuredData={blogIndexStructuredData}
 >
   <div class="py-8 lg:py-12">
-    <div class="max-w-4xl mx-auto px-4">
+    <div class="max-w-3xl mx-auto px-4">
       <div class="flex justify-between items-center mb-6">
         <T key="blog.title" tag="h1" class="text-3xl sm:text-4xl font-bold" />
         <div class="flex items-center gap-2">
@@ -345,7 +345,7 @@ const defaultPerPage = 10;
                       </>
                     )}
                   </div>
-                  {post.data.excerpt && <p class="text-muted-foreground line-clamp-2">{post.data.excerpt}</p>}
+                  {post.data.excerpt && <p class="text-muted-foreground">{post.data.excerpt}</p>}
                 </a>
               </article>
             );
