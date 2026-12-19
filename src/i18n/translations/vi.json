@@ -507,6 +507,12 @@
       "title": "Tên",
       "nameLabel": "Tên",
       "displayNameLabel": "Tên hiển thị",
+      "meanings": {
+        "hebrew": "Gốc Do Thái \"Yirmeyahu\": \"cầu cho Đức Giê-hô-va nâng đỡ\" hoặc \"Chúa tạo dựng, Chúa đặt nền\".",
+        "slavic": "Theo từ nguyên dân gian, gắn với gốc Slav cổ jarъ: mùa xuân, sức trẻ hoặc mãnh liệt.",
+        "jeremiad": "Qua Jeremiah, cái tên này đẻ ra từ \"jeremiad\": một bài than vãn hay lời ai oán dài lê thê.",
+        "estonian": "Theo kiểu người Estonia trầm cảm thì là Jääääremaa: \"vùng đất ở rìa băng\"."
+      },
       "symbolNote": "Ký hiệu 'vì vậy' (∴) luôn là một phần trong tên hiển thị của mình. Nó đại diện cho kết quả, kết luận, điểm kết của luồng suy nghĩ."
     },
     "logo": {

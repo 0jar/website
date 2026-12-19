@@ -507,6 +507,12 @@
       "title": "Nimi",
       "nameLabel": "Nimi",
       "displayNameLabel": "Kuvatav nimi",
+      "meanings": {
+        "hebrew": "Heebrea nimest \"Yirmeyahu\": \"ülendagu Jehoova\" või \"Jumal rajab, Jumal loob\".",
+        "slavic": "Rahvaetümoloogias seotud algslaavi tüvega jarъ: kevad, nooruslik jõud või tuline loomus.",
+        "jeremiad": "Jeremija kaudu sündis sellest sõna \"jeremiaad\": pikk kaeblik nutulaul.",
+        "estonian": "Masendunud eestlase versioonis Jääääremaa: \"maa jää äärel\"."
+      },
       "symbolNote": "Sümbol 'järelikult' (∴) on alati osa minu kuvatavast nimest. See tähistab tulemusi, loogilisi järeldusi, seoseid, mõttekäigu lõppu; see on otsene ja stabiilne kujund."
     },
     "logo": {

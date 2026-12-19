@@ -17,6 +17,12 @@ const fonts = rawFonts.map((f) => ({
   samples: ("customSamples" in f ? f.customSamples : fontSamples) ?? fontSamples,
 }));
 const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badge.png" alt="${resolvedSiteName}" width="88" height="31" style="image-rendering: pixelated;">\n</a>`;
+const nameMeanings = [
+  t(lang, "brand.name.meanings.hebrew"),
+  t(lang, "brand.name.meanings.slavic"),
+  t(lang, "brand.name.meanings.jeremiad"),
+  t(lang, "brand.name.meanings.estonian"),
+];
 ---
 
 <BaseLayout title={t(lang, "brand.pageTitle")} description={t(lang, "brand.pageDescription")}>
@@ -28,23 +34,33 @@ const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badg
       <div class="grid sm:grid-cols-2 gap-6">
         {
           [
-            ["nameLabel", author.name],
-            ["displayNameLabel", author.displayName],
-          ].map(([key, text], i) => (
+            ["nameLabel", author.name, nameMeanings[0]],
+            ["displayNameLabel", author.displayName, t(lang, "brand.name.symbolNote")],
+          ].map(([key, text, note], i) => (
             <div>
               <p class="text-muted-foreground mb-1">
                 <T key={`brand.name.${key}`} />
               </p>
               <p class="text-2xl font-bold">{text}</p>
-              {i === 1 && (
-                <p class="text-muted-foreground mt-1.5">
-                  <T key="brand.name.symbolNote" />
-                </p>
-              )}
+              <p id={i === 0 ? "name-meaning" : undefined} class="text-muted-foreground mt-1.5">
+                {note}
+              </p>
             </div>
           ))
         }
       </div>
+      <script is:inline define:vars={{ nameMeanings }}>
+        const el = document.getElementById("name-meaning");
+        if (el) {
+          const n = nameMeanings.length;
+          let i = Math.floor(Math.random() * n);
+          try {
+            if (sessionStorage.getItem("name-meaning") === String(i)) i = (i + 1 + Math.floor(Math.random() * (n - 1))) % n;
+            sessionStorage.setItem("name-meaning", String(i));
+          } catch {}
+          el.textContent = nameMeanings[i];
+        }
+      </script>
     </section>
 
     <section class="mb-12">

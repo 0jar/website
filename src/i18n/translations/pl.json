@@ -507,6 +507,12 @@
       "title": "Nazwa",
       "nameLabel": "Imię",
       "displayNameLabel": "Nazwa wyświetlana",
+      "meanings": {
+        "hebrew": "Z hebrajskiego \"Jirmejahu\": \"niech Jahwe wywyższy\" albo \"Bóg rzuca, Bóg ustanawia\".",
+        "slavic": "W etymologii ludowej łączone z prasłowiańskim rdzeniem jarъ: wiosna, młodzieńcza siła albo ognisty temperament.",
+        "jeremiad": "Przez Jeremiasza zrodziło słowo \"jeremiada\": długie, żałobne narzekanie albo lament.",
+        "estonian": "W wersji przygnębionego Estończyka Jääääremaa: \"kraina na skraju lodu\"."
+      },
       "symbolNote": "Symbol 'dlatego' (∴) jest zawsze częścią mojej nazwy wyświetlanej. Reprezentuje wyniki, logiczne wnioski, połączenia, koniec procesu myślowego; jest bezpośredni i ma stabilny kształt."
     },
     "logo": {

@@ -507,6 +507,12 @@
       "title": "名称",
       "nameLabel": "名字",
       "displayNameLabel": "显示名称",
+      "meanings": {
+        "hebrew": "源自希伯来语“Yirmeyahu”：“愿耶和华高举”或“上帝铸造、上帝奠基”。",
+        "slavic": "按民间词源学，与原始斯拉夫语词根 jarъ 相关：春天、朝气或炽烈。",
+        "jeremiad": "经由 Jeremiah 衍生出英语单词“jeremiad”：冗长悲切的抱怨或哀叹。",
+        "estonian": "按抑郁爱沙尼亚人的说法是 Jääääremaa：“冰之边缘的土地”。"
+      },
       "symbolNote": "“所以”符号 (∴) 始终是我显示名称的一部分。它代表结果、逻辑结论、连接以及思维过程的终点；它直接且形状稳定。"
     },
     "logo": {

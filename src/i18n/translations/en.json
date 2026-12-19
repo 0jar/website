@@ -507,6 +507,12 @@
       "title": "Name",
       "nameLabel": "Name",
       "displayNameLabel": "Display name",
+      "meanings": {
+        "hebrew": "From Hebrew \"Yirmeyahu\": \"may Jehovah raise up\" or \"God casts, God founds\".",
+        "slavic": "By folk etymology, linked to the Proto-Slavic root jarъ: spring, youthful vigour or fiery.",
+        "jeremiad": "Through Jeremiah, it spawned \"jeremiad\": a long, mournful complaint or lamentation.",
+        "estonian": "In depressed Estonian, Jääääremaa: \"the land at the edge of the ice\"."
+      },
       "symbolNote": "The therefore symbol (∴) is always part of my display name. It represents the results, logical conclusions, connections, the end of a thought process, it's direct and it's a stable shape."
     },
     "logo": {

@@ -507,6 +507,12 @@
       "title": "nimi",
       "nameLabel": "nimi",
       "displayNameLabel": "nimi lukin",
+      "meanings": {
+        "hebrew": "tan nimi \"Yirmeyahu\" pi toki Iwisi: \"sewi li suli e jan\" anu \"sewi li pali e ma\".",
+        "slavic": "tan kalama la, ona li sama nimi jarъ pi kulupu toki Sawijan: tenpo seli sin, wawa, seli.",
+        "jeremiad": "tan nimi Jeremiah la, ona li pali e nimi \"jeremiad\": toki ike suli pi pilin ike.",
+        "estonian": "lon toki pi jan Esi pi pilin ike la, Jääääremaa: \"ma lon poka pi kiwen lete\"."
+      },
       "symbolNote": "sitelen ∴ li lon nimi lukin mi lon tenpo ale. ona li sitelen e pini pi nasin pilin, e wan pi ijo mute. ona li wawa, li kiwen."
     },
     "logo": {

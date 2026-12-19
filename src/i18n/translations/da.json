@@ -507,6 +507,12 @@
       "title": "Navn",
       "nameLabel": "Navn",
       "displayNameLabel": "Visningsnavn",
+      "meanings": {
+        "hebrew": "Fra hebraisk \"Yirmeyahu\": \"måtte Jehova ophøje\" eller \"Gud støber, Gud grundlægger\".",
+        "slavic": "Ved folkeetymologi koblet til den urslaviske rod jarъ: forår, ungdommelig kraft eller fyrig.",
+        "jeremiad": "Gennem Jeremias affødte det ordet \"jeremiade\": en lang, sørgmodig klagesang.",
+        "estonian": "På deprimeret estisk, Jääääremaa: \"landet ved isens kant\"."
+      },
       "symbolNote": "Symbolet for 'derfor' (∴) er altid en del af mit visningsnavn. Det repræsenterer resultater, logiske konklusioner, forbindelser, slutningen på en tankeproces; det er direkte og en stabil form."
     },
     "logo": {
