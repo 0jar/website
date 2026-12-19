@@ -6,42 +6,22 @@
     "sitemap": "䀡疏圖張䇼"
   },
   "2048": {
-    "description": "Gộp mấy ô giống nhau cho tới khi ra 2048.",
     "score": "點",
-    "best": "最高",
-    "gameOver": "Hết nước đi rồi",
-    "finalScore": "Điểm cuối",
-    "tryAgain": "Chơi lại",
-    "youWin": "Thắng rồi!",
-    "currentScore": "Điểm hiện tại",
-    "keepPlaying": "Chơi tiếp",
-    "newGame": "Ván mới",
-    "howToPlay": "Cách chơi",
-    "instructions1": "Dùng phím mũi tên hoặc WASD để đẩy các ô. Hai ô cùng số chạm nhau sẽ gộp thành một.",
-    "instructions2": "Mỗi nước đi sẽ hiện thêm một ô 2 hoặc 4 mới.",
-    "instructions3": "Ghép được ô 2048 là thắng.",
-    "controls": "Điều khiển",
-    "moveLeft": "Sang trái",
-    "moveRight": "Sang phải",
-    "moveUp": "Lên trên",
-    "moveDown": "Xuống dưới",
-    "touchInstructions": "Trên điện thoại thì dùng mấy nút bên dưới bảng nhé.",
-    "undo": "Hoàn tác"
+    "best": "最高"
   },
   "nav": {
     "home": "張主",
     "about": "介紹",
-    "blog": "Blog",
     "books": "冊",
     "now": "現在",
-    "uses": "工具",
+    "uses": "當用",
     "contact": "聯繫",
     "guestbook": "數留筆",
     "colophon": "通信",
-    "webring": "Webring",
     "scrapbook": "𥱬劄",
     "slashes": "疏圖張䇼",
-    "brand": "部認面"
+    "brand": "部認面",
+    "tools": "工具"
   },
   "languageNotice": {
     "message": "翻版㗂越平𡨸漢喃吻當得𡏦𥩯。𠬠數內容固体𣗓完整或被少、煩伴通感。（Phiên bản Tiếng Việt bằng chữ Hán Nôm vẫn đang được xây dựng. Một số nội dung có thể chưa hoàn chỉnh hoặc bị thiếu, phiền bạn thông cảm.）",
@@ -54,10 +34,7 @@
     "en": "㗂英",
     "vi": "㗂越",
     "et": "㗂𠲖綀蘇尼阿",
-    "ru": "㗂俄",
-    "da": "Tiếng Đan Mạch",
-    "tr": "Tiếng Thổ Nhĩ Kỳ",
-    "zh": "Tiếng Trung"
+    "ru": "㗂俄"
   },
   "home": {
     "heading": "嘲伴、𨉟𱺵 Jarema",
@@ -74,114 +51,36 @@
     "checkOutSites": "覽此諸站！"
   },
   "guestbook": {
-    "title": "數留筆",
-    "description": "Ghé qua thì ký sổ lưu bút, chào một câu hay nhắn gì đó cũng được nha."
+    "title": "數留筆"
   },
   "about": {
     "title": "介紹"
   },
   "blog": {
-    "title": "Blog",
-    "description": "Vài dòng suy nghĩ, vài lời tâm trạng và thỉnh thoảng là vài lời kêu ca. Giờ nào cũng viết, cảm xúc nào cũng có.",
     "language": "言語",
     "sort": "𢯛攝排",
     "category": "體類",
-    "noPosts": "Chưa đăng bài nào cả. Đợi mình chút nhé.",
-    "search": "Tìm bài viết...",
     "sortNew": "㵋一𠓀",
     "sortOld": "𫇰一𠓀",
     "sortReadTime": "蹺時間讀",
     "sortABC": "蹺次序𡨸𡣨",
     "filter": "漉",
     "activeFilter": "當漉蹺：",
-    "filterNoMatch": "Không có bài nào khớp mấy bộ lọc đó. Thử bỏ bớt vài cái xem.",
-    "clearFilter": "Xóa hết bộ lọc",
     "mood": "心狀",
-    "cat": "Được mèo duyệt",
     "catAlwaysApproves": "貓𣇞𱜢拱批閱、爲𨉟𱺵貓𦓡 :3",
     "prev": "排曰𠓀",
     "next": "排曰𢖖󠄁",
     "back": "𢮿吏名冊 blog",
-    "showingPosts": "Đang hiện {{current}} trên {{total}} bài",
     "minRead": "丿讀",
-    "availableIn": "Trang này còn có bản",
-    "webmentions": "Webmention",
-    "webmentionsNone": "Chưa có webmention nào. Chưa thấy ai nhắc tới bài này cả.",
     "webmentionLike": "㐌適排尼",
     "webmentionRepost": "㐌𢯢𠚢𡀰排尼",
     "webmentionReply": "㐌𢀈𡀰",
     "webmentionMention": "㐌提及排尼",
     "writtenOn": "筆日",
-    "postedOn": "登日",
-    "perPage": "Số bài mỗi trang",
-    "paginationLabel": "Phân trang blog"
-  },
-  "books": {
-    "title": "Sách",
-    "description": "Những cuốn sách mình đã đọc và đang muốn đọc.",
-    "profileLink": "Trang Hardcover (@{{username}})",
-    "syncedAt": "Đã đồng bộ lúc",
-    "empty": "Chưa tải được cuốn nào.",
-    "noResults": "Không có cuốn nào khớp bộ lọc đó.",
-    "filterLabel": "Lọc theo trạng thái đọc",
-    "searchPlaceholder": "Tìm theo tên sách hoặc tác giả...",
-    "sortLabel": "Sắp xếp sách",
-    "viewLabel": "Chế độ hiển thị",
-    "views": {
-      "list": "Danh sách",
-      "grid": "Lưới"
-    },
-    "showingCount": "Đang hiện {{count}} cuốn",
-    "showingFiltered": "Đang hiện {{filtered}} trên {{total}} cuốn",
-    "pagesShort": "trang",
-    "addedOn": "Đã thêm vào",
-    "finishedOn": "Đọc xong vào",
-    "ratingOutOf": "{{rating}} trên 5",
-    "progressLabel": "Tiến độ đọc: {{progress}}%",
-    "review": "Đọc cảm nhận",
-    "reviewSpoilers": "Đọc cảm nhận (có tiết lộ nội dung)",
-    "stats": {
-      "pagesRead": "trang đã đọc"
-    },
-    "formats": {
-      "paperback": "Bìa mềm",
-      "hardcover": "Bìa cứng",
-      "physical": "Sách giấy",
-      "ebook": "Sách điện tử",
-      "audiobook": "Sách nói",
-      "physicalAudio": "Sách giấy và sách nói"
-    },
-    "statuses": {
-      "all": "Tất cả",
-      "reading": "Đang đọc",
-      "read": "Đã đọc",
-      "want": "Muốn đọc",
-      "paused": "Tạm dừng",
-      "dnf": "Bỏ dở"
-    },
-    "sort": {
-      "recent": "Cập nhật gần nhất",
-      "status": "Trạng thái đọc",
-      "title": "Tên sách (A-Z)",
-      "author": "Tác giả (A-Z)",
-      "rating": "Đánh giá cao nhất",
-      "yearNewest": "Năm xuất bản (mới nhất)",
-      "yearOldest": "Năm xuất bản (cũ nhất)",
-      "pages": "Số trang"
-    },
-    "perPageLabel": "Số cuốn mỗi trang",
-    "perPageAuto": "Tự động",
-    "perPageOption": "{{count}} mỗi trang",
-    "pagination": {
-      "label": "Phân trang sách",
-      "prev": "Trước",
-      "next": "Sau",
-      "pageOf": "Trang {{page}} trên {{total}}"
-    }
+    "postedOn": "登日"
   },
   "now": {
     "title": "現在",
-    "description": "Những thứ mình đang làm, đang nghĩ và đang ngâm dạo này.",
     "lastUpdated": "及日㵋一𠓨",
     "categories": {
       "reading": "當讀",
@@ -191,13 +90,10 @@
       "thinking": "當擬",
       "studying": "當學",
       "planning": "當𬨠計劃"
-    },
-    "instrumental": "Đoạn nhạc không lời",
-    "liveLyrics": "Lời bài hát trực tiếp"
+    }
   },
   "uses": {
     "title": "工具",
-    "description": "Mấy thứ mình dùng hàng ngày.",
     "categories": {
       "hardware": "設備",
       "system": "系調行吧程閱",
@@ -207,22 +103,10 @@
       "creative": "設計吧𦘧",
       "media": "解智吧𠻀𨔈",
       "mapping": "版圖"
-    },
-    "listedBefore": "Cũng có mặt trên ",
-    "listedAfter": ", nơi mọi người khoe đồ nghề của họ.",
-    "searchPlaceholder": "Tìm công cụ, thiết bị hoặc ứng dụng...",
-    "noResults": "Không có mục nào khớp với tìm kiếm đó.",
-    "jumpLabel": "Chuyển nhanh tới mục",
-    "hidden": {
-      "clickToReveal": "Nhấn 5 lần để hiện",
-      "clicksLeft": "(còn {{clicks}} lần nhấn nữa để hiện)",
-      "clickLeft": "(còn 1 lần nhấn nữa để hiện)",
-      "platformPrefix": "Nền tảng ẩn"
     }
   },
   "contact": {
     "title": "聯繫",
-    "description": "Chỗ để tìm mình và cách liên lạc với mình.",
     "message": "揨礙𨉟、唉𠓨嘲自然唲。或拱固体撻曆𭉑𥢆裊伴㦖專業子 =))",
     "disclaimer": "𨉟固㨋𠳒伊𩄲唲。𫫡、固𨤰丕。 除欺𨉟被貓咍之妬𫜵分心催 :v",
     "sectionTitles": {
@@ -242,8 +126,6 @@
     "seeMore": "䀡添貓恪"
   },
   "tetris": {
-    "title": "Tetris",
-    "description": "Xếp gạch, ăn hàng, vẫn là Tetris như mọi khi thôi.",
     "gameInfo": "通信幔𨔈",
     "score": "點數",
     "level": "級度",
@@ -274,14 +156,12 @@
     "issues": "問題",
     "pullRequests": "Pull requests",
     "activity": "活動",
-    "commits": "commit",
     "branch": "枝",
     "tags": "卡",
     "main": "正",
     "commitGraph": "表圖 commit",
-    "searchCommits": "尋 kiếm commit...",
+    "searchCommits": "尋 commit...",
     "author": "作者",
-    "sha1": "SHA1",
     "message": "通牒",
     "date": "日",
     "viewCommit": "𥄎 commit"
@@ -295,41 +175,25 @@
     "highContrast": "相反高",
     "timezone": "脢𣇞",
     "tzYours": "𧵑伴",
-    "tzAuthor": "𧵑 Jarema",
-    "music": "樂",
-    "musicUnavailable": "現空可用"
+    "tzAuthor": "𧵑 {{author}}"
   },
   "webrings": {
-    "title": "Webring",
-    "description": "Mấy webring trang này đang tham gia, kèm theo nhiều trang cá nhân khác đáng ghé thử.",
-    "intro1": "Webring (tạm dịch: vòng các trang web) là tập hợp các trang web của những người cùng sở thích hay chí hướng, thường xoay quanh một chủ đề hoặc gu thẩm mỹ hay ý tưởng chung.",
-    "intro2": "Trang này nằm trong mấy vòng web dưới đây. Bấm qua xem nhà hàng xóm của mình, hoặc xem ngẫu nhiên một trang nếu vòng đó có hỗ trợ.",
     "pending": {
-      "title": "當䟻閱",
-      "description": "Mấy webring mình đã đăng ký và vẫn đang chờ họ trả lời."
+      "title": "當䟻閱"
     }
   },
   "badges": {
-    "description": "Mấy cái huy hiệu và nút web 88x31 mình gom về.",
     "pageTitle": "部搜集徽號䇼古典",
     "pageDescription": "𨉟㐌搜集仍徽號 88x31 尼抵體現仍之𨉟吧張䇼尼寔事關心。衆得造𢧚自時期 Geocities、咴妬印絲涅𣗓被汲𣼼𤳸仍內容 AI slop。裊伴固𠬠徽號㦖𨉟添𠓨低、據噫𨉟唲。",
     "myBadgeTitle": "徽號𧵑𨉟（𢶸抵𢲫㢅）",
     "myBadgeIntro": "用徽號尼抵引 link 𧗱 website 𧵑𨉟：",
-    "hotlinkUrl": "Bạn có thể link trực tiếp cũng không sao cả đâu! URL Hotlink đây:",
     "htmlCodeTitle": "Code HTML",
-    "embeddingSuggestionsTitle": "Mẹo khi nhúng",
-    "suggestion1": "Thêm",
-    "suggestion1b": "vào CSS để giữ nét pixel art cho sắc.",
-    "suggestion2": "Hãy trỏ nút này về trang chủ của mình tại",
-    "suggestion3": "Huy hiệu gốc cỡ 88x31, nên nhân đôi trong HTML lên",
-    "suggestion3b": "cho dễ nhìn trên màn hình độ phân giải cao nhé.",
     "collectionHeading": "部搜集徽號䇼",
     "search": "尋徽號…",
     "verboseView": "枝節",
     "badgeOnlyView": "只現徽號",
     "showingCount": "當顯示 {{count}} 徽號",
     "showingFiltered": "當顯示 {{filtered}} 𨑗總數 {{total}} 徽號",
-    "noResults": "Không có huy hiệu nào khớp với từ khóa đó.",
     "categories": {
       "all": "悉哿",
       "personal": "個人",
@@ -343,23 +207,11 @@
   },
   "brand": {
     "pageTitle": "部認面",
-    "pageDescription": "Logo, màu sắc, phông chữ và huy hiệu của trang này. Cứ lấy cái nào bạn cần nếu muốn nhắc tới hay dẫn link về đây.",
     "name": {
       "title": "𠸜",
       "nameLabel": "𠸜",
       "displayNameLabel": "𠸜顯示",
       "symbolNote": "記號『爲丕』（∴）㫻𱺵𠬠份𥪝𠸜顯示𧵑𨉟。伮代面朱結果、結論、點結𧵑嚨推擬。"
-    },
-    "logo": {
-      "title": "Logo",
-      "faceOnly": "Chỉ mặt",
-      "faceAndBody": "Mặt và thân trên",
-      "dimensions1": "384x384px (hoặc bội số to hoặc nhỏ hơn của nó đều được)",
-      "dimensions2": "512x512px (hoặc bội số to hoặc nhỏ hơn của nó đều được)",
-      "formats": {
-        "png": "PNG",
-        "svg": "SVG"
-      }
     },
     "badge": {
       "title": "徽號",
@@ -370,29 +222,11 @@
       "title": "𦭷色",
       "names": {
         "primary": "主導",
-        "background": "Nền",
-        "card": "Thẻ",
-        "foreground": "Tiền cảnh",
-        "muted": "Mờ",
-        "border": "Viền"
-      },
-      "descriptions": {
-        "primary": "Màu nhấn chính",
-        "background": "Nền trang",
-        "card": "Nền thẻ",
-        "foreground": "Màu chữ chính",
-        "muted": "Các phần tử phụ",
-        "border": "Viền và dải phân cách"
-      },
-      "darkMode": "Chế độ tối",
-      "lightMode": "Chế độ sáng"
+        "foreground": "Tiền cảnh"
+      }
     },
     "fonts": {
-      "title": "Phông chữ",
       "names": {
-        "heading": "Lexend",
-        "body": "Lexend",
-        "notoSansSC": "Noto Sans SC",
         "hanNomGothic": "漢喃 Gothic"
       },
       "usage": {
@@ -401,8 +235,6 @@
         "notoSansSC": "㗂中",
         "hanNomGothic": "𡨸喃"
       },
-      "weight": "Độ dày:",
-      "viewOnGoogleFonts": "Xem trên kho phông chữ",
       "languages": {
         "english": "㗂英",
         "vietnamese": "㗂越",
@@ -419,110 +251,18 @@
     },
     "usage": {
       "title": "留意𡮈",
-      "point1Title": "Cứ thoải mái dùng",
-      "point1Text": "Không cần xin phép để dùng huy hiệu, logo hay dẫn link tới web này đâu. Cứ lấy, hotlink, hay vứt lên web của bạn. Mình không quan tâm. Thực ra là mình còn thấy vui ấy chứ.",
       "point2Title": "𡨺元 style pixel 𧵑徽號",
-      "point2Text": "Nếu dùng huy hiệu (badge), làm ơn thêm 'image-rendering: pixelated' (hoặc 'crisp-edges' trên Firefox) vào CSS. Không có nó, trình duyệt sẽ làm mờ pixel nhìn như rác ấy. Nó là pixel art, làm ơn hãy đối xử với nó như pixel art.",
-      "point3Title": "Ghi nguồn thì tốt, không thì cũng không sao",
-      "point3Text": "Nếu bạn viết bài về trang web này hay dùng tư liệu trong blog, dẫn link lại thì mình sẽ vui lắm. Nhưng nếu chỉ gắn cái badge vào trang liên kết thì không cần làm gì thêm đâu, cái mã HTML của badge mình đưa đã có link sẵn về đây rồi.",
-      "point4Title": "揨𫜵𠻀",
-      "point4Text": "Đừng dùng mấy cái này để giả danh mình, nhét chữ vào mình, hay làm như kiểu mình dính dáng tới cái gì mờ ám. Mình tin là bạn biết sự khác biệt giữa việc dẫn link tới trang bạn thích và việc giả mạo người khác. Nếu thấy lấn cấn không biết việc bạn định làm có kỳ cục không, thì khả năng cao là có đấy.",
-      "footer": "Thế thôi, cứ dùng đàng hoàng là được."
+      "point4Title": "揨𫜵𠻀"
     }
   },
   "colophon": {
     "title": "通信張䇼",
-    "description": "Mình làm trang này thế nào và viết bài bằng gì.",
-    "intro": "Mình đăng ký tên miền vào cuối năm 2023, rồi chẳng hiểu sao từ một trang cá nhân đơn giản lại thành chỗ để viết về kinh tế và đăng mèo. Cứ thấy chỗ nào có thể làm cho ngon hơn một chút là mình lại nghịch sửa. Mà chuyện đó xảy ra suốt.",
-    "source": "Xem mã nguồn trên Codeberg",
-    "technology": {
-      "title": "Mình dựng trang thế nào",
-      "build": "Astro dựng các trang thành HTML tĩnh. Tailwind lo phần lớn giao diện, còn TypeScript thuần lo phần trò chơi và công cụ. Tắt JavaScript vẫn đọc blog bình thường, chứ chơi Tetris thì chắc hơi khó.",
-      "history": "Bản đầu tiên là WordPress trên một cái hosting miễn phí hơi ba chấm. Rồi tới Carrd, Astro, xong có một thời dùng Next.js, dạo đó mình nhét nhiều thứ vào trang đến mức nó chẳng biết dùng vào đâu. Mình quay lại Astro với bản thứ 5 hồi tháng 4 năm 2026. Hoá ra cuối cùng mình cũng chỉ chủ yếu muốn viết vài dòng rồi đăng lên mạng cho vui thôi.",
-      "hosting": "Trang chính chạy trên Netlify, bản dự phòng ở z.is-a.dev chạy trên Vercel và còn có một bản sao đơn giản hơn trên Neocities. Cloudflare lo DNS và làm proxy cho tên miền chính. Bê nguyên cái trang đi chỗ khác được là một trong những lý do chính mình thích làm theo cách này.",
-      "migration": "Mình quay lại Astro như thế nào"
-    },
     "writing": {
-      "title": "Viết và sửa bài",
-      "body": "Bài viết là các tệp Markdown trong repo, có một ít frontmatter ở đầu tệp để ghi metadata. Có một ô ghi xem mèo đã duyệt bài chưa (mà mèo thì bài nào chả duyệt). File ảnh có thể nằm ngay cạnh file bài viết. Trang /now với nhật ký phát triển dùng JSON, còn bản dịch giao diện nằm trong các tệp riêng. Đăng bài về cơ bản chỉ là commit một tệp rồi đợi bản build được đưa lên thôi.",
-      "images": "Mình có một mẹo nhỏ cho ảnh chụp màn hình. Cứ để ảnh Markdown có alt text đứng riêng một đoạn là có đoạn script nhỏ lấy luôn phần chữ đó làm chú thích. Thế là mỗi lần muốn khoe ảnh chụp màn hình lại đỡ phải gõ thêm một chút markup."
-    },
-    "typography": {
-      "title": "Phông chữ",
-      "body": "Mình dùng Lexend mặc định cho cả tiêu đề lẫn nội dung. Phông được lưu ngay trên trang, còn tiếng Trung và chữ Hán Nôm có phông riêng. Nếu thích đọc bằng Atkinson Hyperlegible, OpenDyslexic hay cứ dùng phông hệ thống thì đều có trong cài đặt cả. À, trong đó còn tắt sao lấp lánh hoặc tăng độ tương phản được nữa đó."
-    },
-    "components": {
-      "title": "Mấy thứ mình vẫn hay nghịch",
-      "body": "Trang chủ hiện một con mèo tâm trạng ngẫu nhiên, bấm phím R trên bàn phím là có con khác. Mình cũng làm bảng lệnh bàn phím, bản retro cho trình duyệt cũ và một trang công cụ cho mấy việc mình chán làm thủ công. Rồi đâu đó lại thêm cả 2048 với Tetris. Ban đầu tính làm trang cá nhân thôi. Ừ thì trên lý thuyết vẫn là trang cá nhân mà :3",
-      "tools": "Thử mấy công cụ"
-    },
-    "follow": {
-      "title": "Theo dõi bài mới",
-      "body": "Blog có feed RSS, Atom và JSON. Nếu dùng bàn phím thấy vướng hoặc trang bị lỗi trên máy bạn, cứ nhắn mình.",
-      "rss": "Đăng ký qua RSS",
-      "contact": "Báo lỗi cho mình"
-    },
-    "privacy": {
-      "title": "Khi bạn ghé trang thì có gì xảy ra?",
-      "body": "Mình dùng Umami để đếm lượt ghé trang chính và bản dự phòng trên Vercel. Mấy tuỳ chọn như giao diện sáng tối hay phông chữ được trình duyệt lưu ngay trên máy bạn. Nếu bạn ký sổ lưu bút thì biểu mẫu được gửi qua Netlify Forms."
-    },
-    "licenses": {
-      "title": "Giấy phép và ghi công",
-      "body": "Mã nguồn dùng AGPL phiên bản 3 trở lên. Bài viết và nội dung khác do mình làm dùng CC BY 4.0. Nếu dùng lại thì ghi tên mình và dẫn link về bản gốc nhé. Phông chữ, con trỏ, badge và hình ảnh của người khác vẫn theo điều khoản riêng của họ.",
-      "fonts": "Giấy phép phông chữ",
-      "cursors": "Tác giả bộ con trỏ",
-      "badges": "Badge 88x31 và nguồn"
-    },
-    "inspiration": {
-      "title": "Mình mượn ý tưởng từ đâu",
-      "body": "Mình thích cách Maggie Appleton kể về trang của cô ấy. Nhờ đó mình cũng tìm đến trang colophon của Gwern."
+      "body": "Bài viết là các tệp Markdown trong repo, có một ít frontmatter ở đầu tệp để ghi metadata. Có một ô ghi xem mèo đã duyệt bài chưa (mà mèo thì bài nào chả duyệt). File ảnh có thể nằm ngay cạnh file bài viết. Trang /now với nhật ký phát triển dùng YAML, còn bản dịch giao diện nằm trong các tệp riêng. Đăng bài về cơ bản chỉ là commit một tệp rồi đợi bản build được đưa lên thôi."
     }
   },
   "footer": {
-    "copyright": "2026，∴ Jarema，Creative Commons 記功 (CC BY) 4.0",
-    "madeWith": "làm với mọi yêu thương",
-    "andChaos": "và vài tuần nghịch code",
-    "uptime": " uptime"
-  },
-  "keyboardShortcuts": {
-    "title": "Phím tắt",
-    "navigation": "Điều hướng",
-    "close": "Đóng",
-    "refreshCat": "Thay đổi ảnh mèo"
-  },
-  "actionSearch": {
-    "2048": "Chơi 2048",
-    "title": "Tìm kiếm hành động",
-    "placeholder": "Gõ để tìm hành động...",
-    "noResults": "Không tìm thấy hành động nào",
-    "switchDarkMode": "Chuyển sang chế độ tối",
-    "switchLightMode": "Chuyển sang chế độ sáng",
-    "appearance": "Giao diện",
-    "cycleLanguage": "Chuyển đổi ngôn ngữ",
-    "pressToOpen": "Nhấn . để mở thanh tìm kiếm",
-    "escToClose": "Nhấn ESC để thoát",
-    "fun": "Chơi vui",
-    "games": "Trò chơi",
-    "tetris": "Chơi Tetris",
-    "blog": {
-      "category": "Điều hướng qua các bài viết",
-      "next": "Đến bài viết tiếp theo",
-      "prev": "Đến bài viết trước",
-      "search": "Tìm kiếm bài viết",
-      "filterTag": "Lọc bài viết",
-      "back": "Quay lại danh sách bài viết"
-    },
-    "about": {
-      "category": "Điều hướng qua các phần giới thiệu"
-    },
-    "uses": {
-      "category": "Điều hướng qua các phần công cụ"
-    },
-    "now": {
-      "category": "Điều hướng qua các phần"
-    },
-    "colophon": {
-      "category": "Điều hướng qua các phần thông tin"
-    }
+    "copyright": "{{year}}，{{author}}，CC BY-NC-SA 4.0",
+    "uptime": "時間活動"
   }
 }
