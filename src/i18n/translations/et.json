@@ -6,13 +6,14 @@
     "sitemap": "Vaata saidikaarti"
   },
   "2048": {
+    "title": "2048",
     "description": "Liida samad ruudud kokku, kuni saad kätte 2048.",
     "score": "Skoor",
     "best": "Parim",
     "gameOver": "Mäng läbi",
     "finalScore": "Lõppskoor",
     "tryAgain": "Proovi uuesti",
-    "youWin": "Sa võidad!",
+    "youWin": "Sa võitsid!",
     "currentScore": "Praegune tulemus",
     "keepPlaying": "Jätka mängimist",
     "newGame": "Uus mäng",
@@ -20,15 +21,14 @@
     "instructions1": "Liiguta ruute nooleklahvide või WASD-ga. Kaks sama numbriga ruutu sulavad üheks.",
     "instructions2": "Iga käik viskab lauale uue 2 või 4.",
     "instructions3": "Võitmiseks saa kokku 2048 ruut.",
+    "instructions4": "Kui 2048 on käes, saad ikka edasi mängida ja suuremat skoori püüda.",
     "controls": "Juhtimiselemendid",
     "moveLeft": "Liiguta vasakule",
     "moveRight": "Liiguta paremale",
     "moveUp": "Liiguta üles",
     "moveDown": "Liiguta alla",
     "touchInstructions": "Telefonis kasuta lihtsalt laua all olevaid nuppe.",
-    "undo": "Võta tagasi",
-    "title": "2048",
-    "instructions4": "Kui 2048 on käes, saad ikka edasi mängida ja suuremat skoori püüda."
+    "undo": "Võta tagasi"
   },
   "nav": {
     "home": "Avaleht",
@@ -40,12 +40,13 @@
     "contact": "Kontakt",
     "guestbook": "Külalisteraamat",
     "colophon": "Kolofon",
-    "webring": "Veebiring",
+    "webring": "Veebiringid",
+    "badges": "Märgid",
     "scrapbook": "Arenduspäevik",
     "slashes": "Sisukaart",
     "brand": "Brändikomplekt",
-    "badges": "Märgid",
-    "tools": "Tööriistad "
+    "chat": "Vestlus",
+    "tools": "Tööriistad"
   },
   "languageNotice": {
     "message": "Eestikeelne tõlge on veel pooleli, nii et mõni koht võib puududa või inglise keeles olla.",
@@ -57,8 +58,8 @@
     "search": "Otsi keeli...",
     "en": "Inglise",
     "vi": "Vietnami",
-    "et": "Eesti",
     "ru": "Vene",
+    "et": "Eesti",
     "da": "Taani",
     "tr": "Türgi",
     "zh": "Hiina"
@@ -77,15 +78,15 @@
     "time": "Praegune aeg",
     "yourTime": "Sinu aeg",
     "myTime": "Minu aeg",
-    "viewAllWebrings": "Vaata kõiki veebiringid",
+    "viewAllWebrings": "Vaata kõiki veebiringe",
     "checkOutSites": "Vaata neid saite!"
   },
   "guestbook": {
-    "title": "Külalisraamat",
+    "title": "Külalisteraamat",
     "description": "Kirjuta külalisteraamatusse, ütle tere või jäta siia mis iganes pähe tuleb.",
     "socialMedia": "Sotsiaalmeedia kasutajanimi",
     "whereAreYouFrom": "Kust sa pärit oled?",
-    "howDidYouGetHere": "Kust sa selle lehe leidsid?",
+    "howDidYouGetHere": "Kuidas sa siia sattusid?",
     "name": "Nimi",
     "email": "E-post",
     "website": "Veebisait",
@@ -181,8 +182,8 @@
     "title": "Blogi",
     "description": "Mõtteid, mõtisklusi ja aeg-ajalt ka pahameelehooge. Sündinud eri hetkedel ja meeleoludes.",
     "language": "Keel",
-    "sort": "Sorteeri postitusi",
     "category": "Kategooria",
+    "sort": "Sorteeri postitusi",
     "noPosts": "Pole veel midagi postitanud. Anna natuke aega.",
     "search": "Otsi postitusi...",
     "sortNew": "Kuupäeva järgi (uuemad ees)",
@@ -211,7 +212,7 @@
     "atomDescription": "Viska need oma lemmiklugejasse, kui eelistad RSS-ile Atomit.",
     "availableIn": "Saadaval ka keeles",
     "webmentions": "Veebiviited",
-    "webmentionsNone": "Webmentioneid pole veel. Keegi pole sellele veel linkinud.",
+    "webmentionsNone": "Veebiviiteid pole veel. Keegi pole sellele veel linkinud.",
     "webmentionLike": "meeldis see",
     "webmentionRepost": "jagas seda",
     "webmentionReply": "vastas",
@@ -235,7 +236,7 @@
       "military": "sõjavägi",
       "fedora": "Fedora",
       "linux": "Linux",
-      "hardening": "tugevdamine",
+      "hardening": "turvalisuse tugevdamine",
       "values": "väärtused",
       "personal-philosophy": "isiklik filosoofia"
     },
@@ -326,7 +327,7 @@
     "whatIsNowDescription": "/now-leht on kiire ülevaade sellest, millega keegi viimasel ajal tegelikult tegeleb. Rohkem ideest aadressil",
     "categories": {
       "reading": "Lugemine",
-      "coding": "Kodeerimine",
+      "coding": "Koodimine",
       "drinking": "Joomine",
       "listening": "Kuulamine",
       "thinking": "Mõtlemine",
@@ -350,10 +351,10 @@
       "mapping": "Kaardistamine"
     },
     "hidden": {
-      "clickToReveal": "Vajutage 5 korda, et kuvada",
-      "clicksLeft": "({{clicks}} klõpsu veel, et paljastada)",
+      "clickToReveal": "Klõpsa 5 korda, et näha",
+      "clicksLeft": "({{clicks}} klõpsu veel, et näha)",
       "platformPrefix": "Peidetud platvorm",
-      "clickLeft": "(1 klõps veel, et paljastada)"
+      "clickLeft": "(1 klõps veel, et näha)"
     },
     "listedBefore": "Üleval ka lehel ",
     "listedAfter": ", kus inimesed oma tööriistu jagavad.",
@@ -367,7 +368,7 @@
     "message": "ära ole häbelik. ütle tere või broneeri 1:1, kui tuju professionaalne on :d",
     "disclaimer": "vastan meilidele küll, ilmselt. kui just mõni kass mind ära ei sega vms idk",
     "sectionTitles": {
-      "contactMe": "Võtke minuga ühendust",
+      "contactMe": "Võta minuga ühendust",
       "socialMedia": "Mina sotsiaalmeedias",
       "otherPlatforms": "Mina teistel platvormidel",
       "keys": "Avalikud võtmed"
@@ -380,7 +381,7 @@
   "moodCat": {
     "title": "Päeva kass",
     "refresh": "Uus kass, kes see?",
-    "seeMore": "Vaata rohkem liiva"
+    "seeMore": "Vaata rohkem kasse"
   },
   "tetris": {
     "title": "Tetris",
@@ -404,10 +405,10 @@
     "moveRight": "Liiguta paremale",
     "moveDown": "Liiguta alla",
     "rotate": "Pööra klotsi",
-    "hardDrop": "Kõva langemine",
+    "hardDrop": "Kukuta alla",
     "pauseGame": "Mängu peatamine",
     "musicOn": "Muusika sees",
-    "musicOff": "Muusika välja lülitatud",
+    "musicOff": "Muusika väljas",
     "nowPlaying": "Praegu mängib",
     "spacebar": "Tühik"
   },
@@ -442,11 +443,18 @@
     "stars": "Vilkuvad tähed",
     "reduceMotion": "Vähenda liikumist",
     "highContrast": "Kõrge kontrastsus",
+    "fontFamily": "Kirjatüüp",
+    "fontSystem": "Süsteemi",
+    "fontPersonal": "Vaikimisi",
     "timezone": "Ajavöönd",
     "tzYours": "Sinu",
     "tzAuthor": "Jarema",
     "music": "Muusika",
     "musicUnavailable": "Hetkel pole saadaval"
+  },
+  "slashes": {
+    "title": "Kaldkriipsud",
+    "description": "Kõik selle saidi pealehed."
   },
   "webrings": {
     "title": "Veebiringid",
@@ -454,7 +462,7 @@
     "intro1": "Veebiring on sarnaselt mõtlevate inimeste lehtede kamp, tavaliselt mõne ühise teema, esteetika või huvi ümber.",
     "intro2": "See sait on allolevates ringides. Klõpsa läbi, et mu naabreid vaadata, või vajuta juhuslikku, kui ringil see olemas on.",
     "pending": {
-      "title": "Ootel kinnitust",
+      "title": "Kinnituse ootel",
       "description": "Ringid, kuhu olen kandideerinud ja kust veel vastust ootan."
     },
     "previous": "Eelmine",
@@ -634,8 +642,8 @@
   "footer": {
     "copyright": "2026, ∴ Jarema, CC BY 4.0",
     "madeWith": "armastusega tehtud",
-    "andChaos": "ja paar nädalat mängimist",
-    "uptime": "Ülekoormus"
+    "andChaos": "ja paar nädalat jamamist",
+    "uptime": "Kättesaadavus"
   },
   "keyboardShortcuts": {
     "title": "Kiirklahvid",
@@ -645,14 +653,14 @@
   },
   "actionSearch": {
     "2048": "Mängi 2048",
-    "title": "Otsingutoimingud",
-    "placeholder": "Otsingutoimingud...",
+    "title": "Otsi toiminguid",
+    "placeholder": "Otsi toiminguid...",
     "noResults": "Toiminguid ei leitud",
     "switchDarkMode": "Lülitu tumedale režiimile",
     "switchLightMode": "Lülitu heledale režiimile",
     "appearance": "Välimus",
     "cycleLanguage": "Keelte vahel liikumine",
-    "pressToOpen": "Käskude paleti avamiseks vajutage klahvi .",
+    "pressToOpen": "Vajuta ., et avada käsupalett",
     "escToClose": "ESC sulgemiseks",
     "fun": "Lõbu",
     "games": "Mängud",
@@ -666,7 +674,7 @@
       "back": "Tagasi bloginimekirja"
     },
     "about": {
-      "category": "Navigeeri sektsioonides"
+      "category": "Navigeeri lehe Minust osades"
     },
     "uses": {
       "category": "Navigeeri tööriistade seas"
@@ -675,7 +683,7 @@
       "category": "Navigeeri praegustes tegevustes"
     },
     "colophon": {
-      "category": "Navigeeri kolofooni sektsioonides"
+      "category": "Navigeeri kolofoni sektsioonides"
     }
   },
   "textCounter": {
@@ -735,6 +743,10 @@
         "title": "Tekstiloendur",
         "description": "Loenda tähemärke, sõnu, lauseid ja lõike ning hinda lugemis- ja kõneaega."
       },
+      "vietqr": {
+        "title": "VietQR-generaator",
+        "description": "Loo pangaülekannete QR-koode VietQR standardi järgi."
+      },
       "mrz": {
         "title": "MRZ generaator",
         "description": "Loo masinloetavaid tsoone (MRZ) passidele ja ID-kaartidele."
@@ -749,9 +761,27 @@
       }
     }
   },
-  "slashes": {
-    "title": "Kaldkriipsud",
-    "description": "Kõik selle saidi pealehed."
+  "vietqr": {
+    "title": "VietQR-generaator",
+    "description": "Loo pangaülekannete QR-koode VietQR standardi järgi.",
+    "bank": "Pank või BIN",
+    "account": "Kontonumber või alias",
+    "amount": "Summa (VND)",
+    "note": "Ülekande selgitus",
+    "dynamic": "Dünaamiline QR-kood",
+    "optional": "(valikuline)",
+    "generate": "Loo QR",
+    "outputString": "QR-sõne",
+    "copy": "Kopeeri",
+    "privacy": {
+      "summary": "Privaatsus",
+      "body": "Töötab täielikult sinu brauseris. Sinu pangaandmed ei lahku kunagi sinu seadmest.",
+      "technicalLabel": "Kuidas kontrollida:",
+      "technical": "Ava DevTools (F12) → Network, loo QR ja näed, et välja ei lähe ühtegi päringut."
+    },
+    "errors": {
+      "invalidBin": "Vigane pangakood või BIN"
+    }
   },
   "mrz": {
     "title": "MRZ generaator",
@@ -774,7 +804,7 @@
     "opt2": "Valikulised andmed 2",
     "opt": "Valikulised andmed",
     "generate": "Genereeri MRZ",
-    "outputString": "MRZ string",
+    "outputString": "MRZ-sõne",
     "copy": "Kopeeri",
     "privacy": {
       "summary": "Privaatsus",
@@ -858,6 +888,74 @@
       "atbash": "Atbash",
       "morseEncode": "Tekst morsekoodiks",
       "morseDecode": "Morsekood tekstiks"
+    }
+  },
+  "emvqr": {
+    "title": "EMV QR-generaator",
+    "description": "Loo EMVCo makse-QR-koode toetatud riikide jaoks.",
+    "scheme": "Riik või skeem",
+    "proxyType": "Tunnuse tüüp",
+    "currency": "Valuuta",
+    "vietqrHint": "Vietnamis on lihtsalt liiga palju panku, nii et tegin selle jaoks eraldi lehe. Kui sul on täit nimekirja vaja, kasuta parem VietQR lehte:",
+    "templateTag": "Mallimärgend (26-51)",
+    "countryCode": "Riik (alpha-2)",
+    "currencyNumeric": "Valuuta (ISO 4217)",
+    "guid": "GUID või AID (alammärgend 00)",
+    "secondary": "Asutuse või panga kood",
+    "account": "Konto või proxy ID",
+    "recipientName": "Saaja nimi",
+    "city": "Linn",
+    "amount": "Summa",
+    "reference": "Viitenumber",
+    "descriptionField": "Selgitus",
+    "expiry": "Aegumiskuupäev (YYYYMMDD)",
+    "mcc": "MCC (4 numbrit)",
+    "dynamic": "Dünaamiline QR-kood",
+    "editableAmount": "Luba maksjal summat muuta",
+    "optional": "(valikuline)",
+    "generate": "Loo QR",
+    "download": "Laadi QR alla",
+    "outputString": "QR-sõne",
+    "copy": "Kopeeri",
+    "tlvBreakdown": "TLV-struktuur",
+    "errors": {
+      "invalidTag": "Vigane EMVCo märgend: {{tag}}",
+      "fieldTooLong": "Väli {{tag}} ületab 99-baidise piiri",
+      "amountDecimal": "Summa peab olema positiivne kümnendarv",
+      "amountWhole": "Summa peab olema täisarv",
+      "amountPositive": "Summa peab olema suurem kui null",
+      "amountDecimals": "Summal võib olla kuni 2 komakohta",
+      "amountLength": "Summa ei tohi olla pikem kui 13 märki",
+      "invalidMcc": "MCC peab koosnema 4 numbrist",
+      "invalidBin": "Panga BIN peab koosnema 6 numbrist",
+      "invalidAccount": "Vigane kontonumber",
+      "thTax": "Tai isiku- või maksukood peab koosnema 13 numbrist",
+      "thEwallet": "PromptPay e-rahakoti ID peab koosnema 15 numbrist",
+      "thMobile": "Tai mobiilinumber peab olema 10 numbrit (08x...) või algama numbriga 0066",
+      "sgUen": "Vigane Singapuri UEN",
+      "sgMobile": "Vigane PayNow mobiilinumber",
+      "sgExpiry": "PayNow aegumiskuupäev peab olema kehtiv YYYYMMDD kuupäev",
+      "hkBank": "Hongkongi pangakood peab koosnema 3 numbrist",
+      "hkMobile": "FPS mobiilinumber peab olema 8 numbrit või kujul +852-XXXXXXXX",
+      "hkEmail": "Vigane e-posti aadress",
+      "hkFpsId": "FPS ID peab koosnema 7 kuni 9 numbrist",
+      "brPixKey": "Vigane Pix-võti",
+      "khBakongId": "Vigane Bakong ID (nt user@bank)",
+      "myAcquirer": "DuitNow vastuvõtja ID peab koosnema 1 kuni 6 numbrist",
+      "myAccount": "Vigane DuitNow kaupmehe või konto ID",
+      "phBic": "QR Ph BIC peab olema 8 kuni 11 tähte ja numbrit",
+      "phAccount": "Vigane QR Ph konto- või rahakotinumber",
+      "customTag": "Mallimärgend peab jääma vahemikku 26 kuni 51",
+      "customGuid": "GUID või AID on kohustuslik",
+      "customAccount": "Konto või kaupmehe ID on kohustuslik",
+      "customCountry": "Riigikood peab koosnema 2 tähest (ISO 3166-1 alpha-2)",
+      "customCurrency": "Valuutakood peab koosnema 3 numbrist (ISO 4217 numbriline)"
+    },
+    "privacy": {
+      "summary": "Privaatsus",
+      "body": "Töötab täielikult sinu brauseris. Sinu makseandmed ei lahku kunagi sinu seadmest.",
+      "technicalLabel": "Kuidas kontrollida:",
+      "technical": "Ava DevTools (F12) → Network, loo QR ja näed, et välja ei lähe ühtegi päringut."
     }
   }
 }
