@@ -1,7 +1,23 @@
 messages:
+  - name: y2kmaster
+    website: https://yy22kk.com
+    location: us usa
+    created_at: "2026-12-18T02:27:52.564Z"
+    message: love the site :) the guestbook with your thoughtful replies to everyone is really cozy.
+    reply: someone's had a stay on my site i see :D thanks for stopping by!
+    reply_date: "2026-12-19T09:34:52.000Z"
+  - name: y2kmaster
+    website: https://yy22kk.com
+    location: us usa
+    created_at: "2026-12-18T02:10:51.749Z"
+    message: love the site :) your digital garden is lovely and cozy!
+    reply: i love your site too! my god i missed Windows 7, that aero UI man.
+    reply_date: "2026-12-19T09:31:26.000Z"
   - name: Lourdes Montes
     created_at: "2026-12-15T08:29:07.706Z"
     message: Hi Jarema! Nice little digital garden — signed the guestbook on my way through. Have a good one :)
+    reply: Thanks for stopping by! You too have a good one :D
+    reply_date: "2026-12-19T09:28:34.000Z"
   - name: Korpikuusi
     location: Finland
     camefrom: Google, while looking for how to set up Fedora
