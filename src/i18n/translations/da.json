@@ -1,11 +1,12 @@
 {
   "404": {
-    "title": "Du er faret vild",
+    "title": "Du er kommet uden for kortet",
     "description": "Katten kender ikke engang dette sted.",
-    "button": "Gå tilbage til hjemmet",
+    "button": "Gå tilbage til forsiden",
     "sitemap": "Se sitemap"
   },
   "2048": {
+    "title": "2048",
     "description": "Slå ens brikker sammen, indtil du rammer 2048.",
     "score": "Score",
     "best": "Bedste",
@@ -20,15 +21,14 @@
     "instructions1": "Flyt brikkerne med piletasterne eller WASD. To ens brikker smelter sammen til én.",
     "instructions2": "Hvert træk smider en ny 2'er eller 4'er ind på brættet.",
     "instructions3": "Ram 2048-brikken for at vinde.",
+    "instructions4": "Når du rammer 2048, kan du stadig spille videre efter en højere score.",
     "controls": "Kontroller",
     "moveLeft": "Flyt til venstre",
     "moveRight": "Flyt til højre",
     "moveUp": "Flyt op",
     "moveDown": "Flyt ned",
     "touchInstructions": "På mobilen bruger du bare knapperne under brættet.",
-    "undo": "Fortryd",
-    "title": "2048",
-    "instructions4": "Når du rammer 2048, kan du stadig spille videre efter en højere score."
+    "undo": "Fortryd"
   },
   "nav": {
     "home": "Hjem",
@@ -40,16 +40,17 @@
     "contact": "Kontakt",
     "guestbook": "Gæstebog",
     "colophon": "Kolofon",
-    "webring": "Webring",
+    "webring": "Webringe",
+    "badges": "Badges",
     "scrapbook": "Scrapbog",
     "slashes": "Sideoversigt",
     "brand": "Brand-kit",
-    "badges": "Badges",
+    "chat": "Chat",
     "tools": "Værktøjer"
   },
   "languageNotice": {
     "message": "Oversættelsen til dansk er stadig undervejs, så nogle bidder mangler måske eller står på engelsk endnu.",
-    "dismiss": "Afvis"
+    "dismiss": "Luk"
   },
   "language": {
     "main": "Hovedsprog",
@@ -64,7 +65,7 @@
     "zh": "Kinesisk"
   },
   "home": {
-    "heading": "hej der, jeg er Jarema",
+    "heading": "hej, jeg er Jarema",
     "subheading": "Økonomistuderende, roder lidt med kode, mest kattenes fortrolige.",
     "contactButton": "Kontakt mig",
     "aboutButton": "Om mig",
@@ -179,12 +180,12 @@
   },
   "blog": {
     "title": "Blog",
-    "description": "Tanker, refleksioner og lejlighedsvise skænderier. Skrevet på forskellige tidspunkter og sindstilstande.",
+    "description": "Tanker, refleksioner og lidt brok i ny og næ. Skrevet på skæve tidspunkter og i skiftende humør.",
     "language": "Sprog",
-    "sort": "Sortér indlæg",
     "category": "Kategori",
+    "sort": "Sortér indlæg",
     "noPosts": "Ingen indlæg endnu. Giv mig lige lidt tid.",
-    "search": "Søg i opslag...",
+    "search": "Søg i indlæg...",
     "sortNew": "Nyeste først",
     "sortOld": "Ældste først",
     "sortReadTime": "Læsetid",
@@ -196,18 +197,18 @@
     "mood": "Humør",
     "cat": "Godkendt af katten selv",
     "catAlwaysApproves": "Katten godkender altid, for jeg er jo katten :3",
-    "prev": "Forrige opslag",
-    "next": "Næste opslag",
+    "prev": "Forrige indlæg",
+    "next": "Næste indlæg",
     "back": "Tilbage til bloglisten",
-    "showingPosts": "Viser {{current}} ud af {{total}} opslag",
+    "showingPosts": "Viser {{current}} ud af {{total}} indlæg",
     "minRead": "minutters læsning",
     "rss": "RSS-feed",
-    "subscribeRSS": "Abonner via RSS",
+    "subscribeRSS": "Abonnér via RSS",
     "allPosts": "Feed med alle indlæg",
     "languageFeeds": "Sprogspecifikke feeds",
     "rssDescription": "Smid dem ind i din foretrukne RSS-læser, hvis du vil have mine nye indlæg der.",
     "atom": "Atom-feed",
-    "subscribeAtom": "Abonner via Atom",
+    "subscribeAtom": "Abonnér via Atom",
     "atomDescription": "Smid dem ind i din foretrukne feedlæser, hvis du foretrækker Atom frem for RSS.",
     "availableIn": "Også på",
     "webmentions": "Webmentions",
@@ -252,7 +253,7 @@
     },
     "writtenOn": "Skrevet den",
     "postedOn": "Udgivet den",
-    "perPage": "Indlæg per side",
+    "perPage": "Indlæg pr. side",
     "paginationLabel": "Blogpaginering"
   },
   "books": {
@@ -319,7 +320,7 @@
     }
   },
   "now": {
-    "title": "Nu",
+    "title": "Lige nu",
     "description": "Hvad jeg laver, tænker på og fokuserer på lige nu.",
     "lastUpdated": "Sidst opdateret",
     "whatIsNow": "Hvad er en /now-side?",
@@ -350,10 +351,10 @@
       "mapping": "Kortlægning"
     },
     "hidden": {
-      "clickToReveal": "Klik 5 gange for at afsløre",
-      "clicksLeft": "({{clicks}} klik mere for at afsløre)",
+      "clickToReveal": "Klik 5 gange for at vise",
+      "clicksLeft": "({{clicks}} klik mere for at vise)",
       "platformPrefix": "Skjult platform",
-      "clickLeft": "(1 klik mere for at afsløre)"
+      "clickLeft": "(1 klik mere for at vise)"
     },
     "listedBefore": "Også listet på ",
     "listedAfter": ", hvor folk deler deres setups.",
@@ -378,8 +379,8 @@
     }
   },
   "moodCat": {
-    "title": "Dagens Humørkat",
-    "refresh": "Ny kat, hvem er du?",
+    "title": "Dagens kat",
+    "refresh": "Ny kat, hvem der?",
     "seeMore": "Se flere katte"
   },
   "tetris": {
@@ -404,7 +405,7 @@
     "moveRight": "Flyt til højre",
     "moveDown": "Flyt ned",
     "rotate": "Rotér",
-    "hardDrop": "Hård drop",
+    "hardDrop": "Hurtigt fald",
     "pauseGame": "Pause spil",
     "musicOn": "Musik til",
     "musicOff": "Musik fra",
@@ -442,11 +443,18 @@
     "stars": "Blinkende stjerner",
     "reduceMotion": "Reducer bevægelse",
     "highContrast": "Høj kontrast",
+    "fontFamily": "Skrifttype",
+    "fontSystem": "System",
+    "fontPersonal": "Standard",
     "timezone": "Tidszone",
     "tzYours": "Din",
     "tzAuthor": "Jaremas",
     "music": "Musik",
     "musicUnavailable": "Ikke tilgængelig i øjeblikket"
+  },
+  "slashes": {
+    "title": "Slashes",
+    "description": "Alle hovedsider på det her site."
   },
   "webrings": {
     "title": "Webringe",
@@ -634,7 +642,7 @@
   "footer": {
     "copyright": "2026, ∴ Jarema, CC BY 4.0",
     "madeWith": "lavet med kærlighed",
-    "andChaos": "og et par dages kodning",
+    "andChaos": "og et par ugers nørkleri",
     "uptime": "Drift"
   },
   "keyboardShortcuts": {
@@ -669,10 +677,10 @@
       "category": "Navigér i 'Om mig'-sektionerne"
     },
     "uses": {
-      "category": "Navigér i 'Jeg bruger'-sektionerne"
+      "category": "Navigér i 'Bruger'-sektionerne"
     },
     "now": {
-      "category": "Navigér i 'Nu'-sektionerne"
+      "category": "Navigér i 'Lige nu'-sektionerne"
     },
     "colophon": {
       "category": "Navigér i kolofonsektionerne"
@@ -749,16 +757,12 @@
       }
     }
   },
-  "slashes": {
-    "title": "Slashes",
-    "description": "Alle hovedsider på det her site."
-  },
   "mrz": {
     "title": "MRZ-generator",
     "description": "Lav ICAO Doc 9303-kompatible maskinlæsbare zoner til pas og ID-kort.",
     "docType": "Dokumenttype",
-    "td1": "Id-kort (TD1)",
-    "td2": "Id-kort (TD2)",
+    "td1": "ID-kort (TD1)",
+    "td2": "ID-kort (TD2)",
     "td3": "Pas (TD3)",
     "code": "Dokumentkode (f.eks. P, I, ID)",
     "state": "Udstedelsesland (3 bogstaver ICAO)",
