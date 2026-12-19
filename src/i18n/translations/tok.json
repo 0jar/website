@@ -3,7 +3,9 @@
     "title": "sina weka tan sitelen ma",
     "description": "soweli kin li sona ala e ma ni.",
     "button": "o tawa lipu open",
-    "sitemap": "o lukin e sitelen ma"
+    "sitemap": "o lukin e sitelen ma",
+    "pageTitle": "404 - lipu li lon ala",
+    "petCat": "o luka pona e soweli"
   },
   "2048": {
     "title": "2048",
@@ -62,7 +64,9 @@
     "et": "toki Esi",
     "da": "toki Tansi",
     "tr": "toki Tuki",
-    "zh": "toki Sonko"
+    "zh": "toki Sonko",
+    "noResults": "toki pi sama ni li lon ala",
+    "selectLanguage": "o wile e toki (lon ni: {{current}})"
   },
   "home": {
     "heading": "o kama pona. mi Jarema.",
@@ -79,7 +83,9 @@
     "yourTime": "tenpo sina",
     "myTime": "tenpo mi",
     "viewAllWebrings": "o lukin e sike lipu ale",
-    "checkOutSites": "o lukin e lipu ni!"
+    "checkOutSites": "o lukin e lipu ni!",
+    "nothingHere": "ijo ala li lon ni :p",
+    "statusError": "mi ken ala lukin e pilin."
   },
   "guestbook": {
     "title": "lipu pi jan kama",
@@ -102,7 +108,12 @@
     "noMessages": "toki ala li lon. sina ken nanpa wan :D",
     "botField": "kulupu esun",
     "botFieldNote": "(tawa esun taso)",
-    "botFieldPlaceholder": "sina jan la o weka!"
+    "botFieldPlaceholder": "sina jan la o weka!",
+    "from": "tan",
+    "via": "kepeken",
+    "successHeading": "pona tawa toki sina!",
+    "successMessage": "toki sina li kama. tenpo lili la mi lukin li pana e ona lon lipu kama.",
+    "backToGuestbook": "o tawa sin lipu kama"
   },
   "about": {
     "title": "sona mi",
@@ -176,7 +187,8 @@
     },
     "elsewhere": {
       "title": "tomo ante lon lipu ni"
-    }
+    },
+    "mapTitle": "sitelen ma pi jan {{author}}"
   },
   "blog": {
     "title": "lipu toki",
@@ -254,7 +266,20 @@
     "writtenOn": "sitelen lon",
     "postedOn": "sitelen sin lon",
     "perPage": "lipu lon poki wan",
-    "paginationLabel": "nasin lipu"
+    "paginationLabel": "nasin lipu",
+    "perPageOption": "{{count}} lon lipu wan",
+    "pagination": {
+      "prev": "pini",
+      "next": "kama",
+      "pageOf": "lipu {{page}} tan {{total}}"
+    },
+    "copyClipboard": "o kama jo e sitelen",
+    "copyCode": "o kama jo e toki ilo",
+    "copyQuote": "o kama jo e toki",
+    "postNav": "tawa lipu toki",
+    "filterAny": "ale",
+    "filterYes": "lon",
+    "filterNo": "ala"
   },
   "books": {
     "title": "lipu",
@@ -335,7 +360,8 @@
       "planning": "lawa tenpo"
     },
     "instrumental": "kalama musi taso",
-    "liveLyrics": "toki pi kalama musi"
+    "liveLyrics": "toki pi kalama musi",
+    "liveBadge": "lon tenpo ni"
   },
   "uses": {
     "title": "kepeken",
@@ -376,12 +402,16 @@
     "links": {
       "pgpKey": "ilo open PGP",
       "sshKey": "ilo open SSH"
-    }
+    },
+    "qrAlt": "sitelen QR pi {{name}}"
   },
   "moodCat": {
     "title": "soweli pi tenpo ni",
     "refresh": "soweli sin, seme?",
-    "seeMore": "o lukin e soweli ante"
+    "seeMore": "o lukin e soweli ante",
+    "altPrefix": "soweli pilin",
+    "imageSource": "tan sitelen",
+    "petsCount": "luka pona {{count}}"
   },
   "tetris": {
     "title": "Tetris",
@@ -429,7 +459,9 @@
     "sha1": "nanpa",
     "message": "toki",
     "date": "tenpo",
-    "viewCommit": "lukin e pali"
+    "viewCommit": "lukin e pali",
+    "commitCaption": "sona pi ante lipu",
+    "repoNav": "nasin tawa pi poki pali"
   },
   "chat": {
     "title": "toki pi jan ale",
@@ -448,9 +480,10 @@
     "fontPersonal": "nasin mi",
     "timezone": "ma tenpo",
     "tzYours": "sina",
-    "tzAuthor": "Jarema",
-    "music": "kalama musi",
-    "musicUnavailable": "lon ala lon tenpo ni"
+    "tzAuthor": "{{author}}",
+    "customCursors": "sitelen luka ante",
+    "themeDark": "kule pimeja",
+    "themeLight": "kule walo"
   },
   "slashes": {
     "title": "lipu lili",
@@ -466,7 +499,13 @@
       "description": "sike lipu ni la mi wile kama lon, taso mi awen e toki ona."
     },
     "previous": "pini",
-    "next": "kama"
+    "next": "kama",
+    "activeHeading": "sike lipu pali",
+    "navLabel": "tawa lon {{name}}",
+    "prevSite": "lipu pini lon {{name}}",
+    "random": "pi sona ala",
+    "randomSite": "lipu pi sona ala lon {{name}}",
+    "nextSite": "lipu kama lon {{name}}"
   },
   "badges": {
     "description": "sitelen lili 88x31 pi mi jo.",
@@ -498,7 +537,8 @@
       "software": "ilo",
       "web": "linja lipu",
       "fun": "musi"
-    }
+    },
+    "displayMode": "nasin lukin"
   },
   "brand": {
     "pageTitle": "lukin mi",
@@ -523,13 +563,14 @@
       "dimensions2": "leko 512x512 (anu mute ni)",
       "formats": {
         "png": "PNG",
-        "svg": "SVG"
+        "webp": "WebP"
       }
     },
     "badge": {
       "title": "sitelen lili",
       "urlLabel": "nasin URL",
-      "htmlLabel": "nasin HTML"
+      "htmlLabel": "nasin HTML",
+      "alt": "sitelen lili 88x31 pi jan {{author}}"
     },
     "colors": {
       "title": "kule",
@@ -595,7 +636,8 @@
       "point4Title": "o nasa ala",
       "point4Text": "o kepeken ala ni tawa ni: sina lukin sama mi, anu sina toki e ni: 'Jarema li olin e ni', taso mi olin ala e ona. mi pilin e ni: sina sona e ante pi 'pana e nasin tawa lipu' en 'lukin sama jan ante'. sina sona ala e ni: 'pali mi li nasa, anu seme?', la ona li nasa.",
       "footer": "ni taso. o kepeken pona la, ale li pona."
-    }
+    },
+    "backToTop": "tawa sewi"
   },
   "colophon": {
     "title": "tan lipu",
@@ -611,7 +653,7 @@
     },
     "writing": {
       "title": "sitelen en ante",
-      "body": "toki mi li lon lipu Markdown lon poki pali. sona toki li lon open lipu. ijo wan li toki e ni: soweli li pilin pona tawa toki anu seme? (toki seme la soweli li pilin pona ala?) lipu sitelen li ken lon poka lipu toki. /now en lipu pi ante pali li kepeken JSON. ante toki pi sinpin li lon lipu ona. mi pana e toki sin la mi pana e lipu tawa poki pali, li awen taso e ni: ilo li pali e lipu li pana e ona lon linluwi.",
+      "body": "toki mi li lon lipu Markdown lon poki pali. sona toki li lon open lipu. ijo wan li toki e ni: soweli li pilin pona tawa toki anu seme? (toki seme la soweli li pilin pona ala?) lipu sitelen li ken lon poka lipu toki. /now en lipu pi ante pali li kepeken YAML. ante toki pi sinpin li lon lipu ona. mi pana e toki sin la mi pana e lipu tawa poki pali, li awen taso e ni: ilo li pali e lipu li pana e ona lon linluwi.",
       "images": "mi jo e nasin lili tawa sitelen pi sinpin ilo. mi pana e sitelen Markdown lon kulupu ona taso, li pana e nimi sitelen la ilo lili li pana kin e nimi lon anpa sitelen. mi wile ala sitelen e nimi sama lon tenpo tu."
     },
     "typography": {
@@ -635,7 +677,7 @@
     },
     "licenses": {
       "title": "ken pi kepeken sin en jan pali",
-      "body": "nasin ken AGPL nanpa 3 anu nanpa sin li lawa e ilo mi. nasin CC BY 4.0 li lawa e toki mi en ijo ante mi. sina kepeken pali mi la o toki e nimi mi, o pana e linja tawa lipu mi. nasin sitelen en sitelen pi jan ante li jo e nasin ken ona.",
+      "body": "nasin ken AGPL nanpa 3 anu nanpa sin li lawa e ilo mi. nasin CC BY-NC-SA 4.0 li lawa e toki mi en ijo ante mi. sina kepeken pali mi la o toki e nimi mi, o pana e linja tawa lipu mi. nasin sitelen en sitelen pi jan ante li jo e nasin ken ona.",
       "fonts": "nasin ken pi nasin sitelen",
       "cursors": "jan pali pi sitelen ilo luka",
       "badges": "sitelen 88x31 en tan ona"
@@ -646,10 +688,13 @@
     }
   },
   "footer": {
-    "copyright": "tenpo sike 2026, jan Jarema, nasin CC BY 4.0",
+    "copyright": "tenpo sike {{year}}, {{author}}, nasin CC BY-NC-SA 4.0",
     "madeWith": "mi pali kepeken olin",
     "andChaos": "en tenpo lili pi musi ilo",
-    "uptime": "tenpo pali"
+    "uptime": "tenpo pali",
+    "badgesLabel": "sitelen lili 88x31",
+    "openCommandBar": "o open e poki wile",
+    "viewAllBadges": "o lukin e sitelen lili ale"
   },
   "keyboardShortcuts": {
     "title": "nasin nena",
@@ -869,5 +914,41 @@
       "morseEncode": "nimi tawa Morse",
       "morseDecode": "Morse tawa nimi"
     }
+  },
+  "banners": {
+    "polyglotTitle": "jan pi toki mute",
+    "polyglotMessage": "sina lukin e lipu ni kepeken toki {{count}}!"
+  },
+  "blank": {
+    "title": "lipu ala",
+    "description": "lipu ni li jo e ijo ala."
+  },
+  "common": {
+    "copied": "mi kama jo",
+    "dismiss": "o pini",
+    "jsRequiredTitle": "ilo JavaScript li wile",
+    "jsRequiredGame": "musi ni li wile e ilo JavaScript lon ilo lukin sina.",
+    "jsRequiredTool": "ilo ni li pali lon ilo lukin sina li wile e JavaScript.",
+    "noscriptNotice": "ilo JavaScript li pini. lipu mute li awen pali, anu o lukin e",
+    "retroVersion": "lipu pi tenpo pini",
+    "skipToContent": "o tawa insa lipu"
+  },
+  "game2048": {
+    "mobileControls": "nena tawa pi ilo luka"
+  },
+  "header": {
+    "homeAria": "{{author}} - lipu open",
+    "mainNav": "nasin tawa suli",
+    "mobileNav": "nasin tawa pi ilo luka",
+    "toggleMenu": "o open anu pini e lipu nasin"
+  },
+  "share": {
+    "copyLink": "o kama jo e linja",
+    "onPlatform": "o pana lon {{platform}}",
+    "viaEmail": "o pana kepeken lipu linluwi"
+  },
+  "webmentions": {
+    "anonymous": "jan pi nimi ala",
+    "replyPermalink": "linja tawa toki pi jan {{author}}"
   }
 }

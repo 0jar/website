@@ -3,7 +3,9 @@
     "title": "Sa oled kaardilt välja rännanud",
     "description": "Kass isegi ei tea seda kohta.",
     "button": "Mine tagasi koju",
-    "sitemap": "Vaata saidikaarti"
+    "sitemap": "Vaata saidikaarti",
+    "pageTitle": "404 - Lehte ei leitud",
+    "petCat": "Silita kassi"
   },
   "2048": {
     "title": "2048",
@@ -62,7 +64,9 @@
     "et": "Eesti",
     "da": "Taani",
     "tr": "Türgi",
-    "zh": "Hiina"
+    "zh": "Hiina",
+    "noResults": "Sobivaid keeli ei leitud",
+    "selectLanguage": "Vali keel (praegu: {{current}})"
   },
   "home": {
     "heading": "tere, mina olen Jarema",
@@ -79,7 +83,9 @@
     "yourTime": "Sinu aeg",
     "myTime": "Minu aeg",
     "viewAllWebrings": "Vaata kõiki veebiringe",
-    "checkOutSites": "Vaata neid saite!"
+    "checkOutSites": "Vaata neid saite!",
+    "nothingHere": "Siin pole veel midagi :p",
+    "statusError": "Oleku laadimine ebaõnnestus."
   },
   "guestbook": {
     "title": "Külalisteraamat",
@@ -102,7 +108,12 @@
     "noMessages": "Siin pole veel midagi. Sa võid olla esimene :D",
     "botField": "Ettevõte",
     "botFieldNote": "(ainult äri või PR)",
-    "botFieldPlaceholder": "Palun jäta vahele, kui oled inimene!"
+    "botFieldPlaceholder": "Palun jäta vahele, kui oled inimene!",
+    "from": "Asukoht",
+    "via": "Kaudu",
+    "successHeading": "Aitäh sissekande eest!",
+    "successMessage": "Sinu sõnum jõudis kohale. Vaatan selle üle ja lisan peagi külalisteraamatusse.",
+    "backToGuestbook": "Tagasi külalisteraamatusse"
   },
   "about": {
     "title": "Minust",
@@ -176,7 +187,8 @@
     },
     "elsewhere": {
       "title": "Mujal sellel saidil"
-    }
+    },
+    "mapTitle": "Kaart {{author}} asukohaga"
   },
   "blog": {
     "title": "Blogi",
@@ -254,7 +266,20 @@
     "writtenOn": "Kirjutatud",
     "postedOn": "Postitatud",
     "perPage": "Postitusi lehel",
-    "paginationLabel": "Blogi lehekülgede jaotus"
+    "paginationLabel": "Blogi lehekülgede jaotus",
+    "perPageOption": "{{count}} lehel",
+    "pagination": {
+      "prev": "Eelmine",
+      "next": "Järgmine",
+      "pageOf": "{{page}}. leht {{total}}-st"
+    },
+    "copyClipboard": "Kopeeri lõikelauale",
+    "copyCode": "Kopeeri kood",
+    "copyQuote": "Kopeeri tsitaat",
+    "postNav": "Postituste navigeerimine",
+    "filterAny": "Kõik",
+    "filterYes": "Jah",
+    "filterNo": "Ei"
   },
   "books": {
     "title": "Raamatud",
@@ -335,7 +360,8 @@
       "planning": "Planeerimine"
     },
     "instrumental": "Instrumentaalpaus",
-    "liveLyrics": "Laulusõnad otse"
+    "liveLyrics": "Laulusõnad otse",
+    "liveBadge": "Otse"
   },
   "uses": {
     "title": "Kasutused",
@@ -376,12 +402,16 @@
     "links": {
       "pgpKey": "PGP avalik võti",
       "sshKey": "SSH avalik võti"
-    }
+    },
+    "qrAlt": "{{name}} QR-kood"
   },
   "moodCat": {
     "title": "Päeva kass",
     "refresh": "Uus kass, kes see?",
-    "seeMore": "Vaata rohkem kasse"
+    "seeMore": "Vaata rohkem kasse",
+    "altPrefix": "Tujukass",
+    "imageSource": "Pildi allikas",
+    "petsCount": "Silitatud {{count}} korda"
   },
   "tetris": {
     "title": "Tetris",
@@ -429,7 +459,9 @@
     "sha1": "SHA1",
     "message": "Sõnum",
     "date": "Kuupäev",
-    "viewCommit": "Vaata sissekannet"
+    "viewCommit": "Vaata sissekannet",
+    "commitCaption": "Saidi arendusloo commitid",
+    "repoNav": "Hoidla navigeerimine"
   },
   "chat": {
     "title": "Avalik vestlus",
@@ -448,9 +480,10 @@
     "fontPersonal": "Vaikimisi",
     "timezone": "Ajavöönd",
     "tzYours": "Sinu",
-    "tzAuthor": "Jarema",
-    "music": "Muusika",
-    "musicUnavailable": "Hetkel pole saadaval"
+    "tzAuthor": "{{author}}",
+    "customCursors": "Kohandatud kursorid",
+    "themeDark": "Tume teema",
+    "themeLight": "Hele teema"
   },
   "slashes": {
     "title": "Kaldkriipsud",
@@ -466,7 +499,13 @@
       "description": "Ringid, kuhu olen kandideerinud ja kust veel vastust ootan."
     },
     "previous": "Eelmine",
-    "next": "Järgmine"
+    "next": "Järgmine",
+    "activeHeading": "Aktiivsed veebiringid",
+    "navLabel": "Navigeeri ringis {{name}}",
+    "prevSite": "Eelmine sait ringis {{name}}",
+    "random": "Juhuslik",
+    "randomSite": "Juhuslik sait ringis {{name}}",
+    "nextSite": "Järgmine sait ringis {{name}}"
   },
   "badges": {
     "description": "88x31 veebimärgid ja nupud, mis ma kokku olen kogunud.",
@@ -498,7 +537,8 @@
       "software": "Tarkvara",
       "web": "Veeb",
       "fun": "Meelelahutus"
-    }
+    },
+    "displayMode": "Kuvamisrežiim"
   },
   "brand": {
     "pageTitle": "Bränd",
@@ -523,13 +563,14 @@
       "dimensions2": "512x512px (või selle kordsed)",
       "formats": {
         "png": "PNG",
-        "svg": "SVG"
+        "webp": "WebP"
       }
     },
     "badge": {
       "title": "Märk",
       "urlLabel": "Otsene URL",
-      "htmlLabel": "HTML-kood"
+      "htmlLabel": "HTML-kood",
+      "alt": "{{author}} 88x31 märk"
     },
     "colors": {
       "title": "Värvid",
@@ -595,7 +636,8 @@
       "point4Title": "Ära tee midagi kahtlast",
       "point4Text": "Ära kasuta neid minu teesklemiseks, väitmaks, et toetan midagi, mida ma ei toeta, või jätmaks muljet, et olen seotud millegi kahtlasega. Usun, et tead vahet lingi jagamisel saidile, mis sulle meeldib, ja kellegi teisena esinemisel. Kui sa pole kindel, kas see, mida teed, on imelik, siis tõenäoliselt ongi.",
       "footer": "Ongi kõik, kasuta neid lihtsalt lugupidavalt ja kõik on korras."
-    }
+    },
+    "backToTop": "Tagasi üles"
   },
   "colophon": {
     "title": "Kolofon",
@@ -611,7 +653,7 @@
     },
     "writing": {
       "title": "Kirjutamine ja toimetamine",
-      "body": "Postitused on koodihoidlas Markdowni failid, mille alguses on veidi metaandmeid (frontmatter). Seal on ka väli selle kohta, kas kass kiitis postituse heaks (millist postitust ta siis heaks ei kiida?). Pildifailid võivad olla otse postituse kõrval. /now ja arenduslogi kasutavad JSON-i ning kasutajaliidese tõlked on omaette failides. Avaldamiseks teen sisuliselt lihtsalt commiti ja ootan, kuni uus versioon üles läheb.",
+      "body": "Postitused on koodihoidlas Markdowni failid, mille alguses on veidi metaandmeid (frontmatter). Seal on ka väli selle kohta, kas kass kiitis postituse heaks (millist postitust ta siis heaks ei kiida?). Pildifailid võivad olla otse postituse kõrval. /now ja arenduslogi kasutavad YAML-i ning kasutajaliidese tõlked on omaette failides. Avaldamiseks teen sisuliselt lihtsalt commiti ja ootan, kuni uus versioon üles läheb.",
       "images": "Ekraanipiltide jaoks on mul väike nipp. Kui panen Markdownis alt-tekstiga pildi omaette lõiku, näitab väike skript sama teksti ka pildiallkirjana. Jälle üks jupp märgendust vähem, mida iga ekraanipildi jaoks kirjutada."
     },
     "typography": {
@@ -635,7 +677,7 @@
     },
     "licenses": {
       "title": "Taaskasutus ja autorid",
-      "body": "Kood on AGPL-i versiooni 3 või hilisema versiooni all. Minu tekstid ja muu enda loodud sisu on CC BY 4.0 litsentsiga. Kui mu tööd kasutad, palun viita mulle ja lisa link algallikale. Teiste autorite kirjatüüpidele, kursoritele, märkidele ja piltidele kehtivad nende enda tingimused.",
+      "body": "Kood on AGPL-i versiooni 3 või hilisema versiooni all. Minu tekstid ja muu enda loodud sisu on CC BY-NC-SA 4.0 litsentsiga. Kui mu tööd kasutad, palun viita mulle ja lisa link algallikale. Teiste autorite kirjatüüpidele, kursoritele, märkidele ja piltidele kehtivad nende enda tingimused.",
       "fonts": "Kirjatüüpide litsentsid",
       "cursors": "Kursorite autorid",
       "badges": "88x31 märgid ja nende allikad"
@@ -646,10 +688,13 @@
     }
   },
   "footer": {
-    "copyright": "2026, ∴ Jarema, CC BY 4.0",
+    "copyright": "{{year}}, {{author}}, CC BY-NC-SA 4.0",
     "madeWith": "armastusega tehtud",
     "andChaos": "ja paar nädalat jamamist",
-    "uptime": "Kättesaadavus"
+    "uptime": "Kättesaadavus",
+    "badgesLabel": "88x31 veebimärgid",
+    "openCommandBar": "Ava käsuriba",
+    "viewAllBadges": "Vaata kõiki märke"
   },
   "keyboardShortcuts": {
     "title": "Kiirklahvid",
@@ -963,5 +1008,41 @@
       "technicalLabel": "Kuidas kontrollida:",
       "technical": "Ava DevTools (F12) → Network, loo QR ja näed, et välja ei lähe ühtegi päringut."
     }
+  },
+  "banners": {
+    "polyglotTitle": "Polüglotist avastaja",
+    "polyglotMessage": "Oled seda saiti külastanud juba {{count}} keeles!"
+  },
+  "blank": {
+    "title": "Tühi leht",
+    "description": "Tahtlikult tühi leht."
+  },
+  "common": {
+    "copied": "Kopeeritud",
+    "dismiss": "Sulge",
+    "jsRequiredTitle": "JavaScript on vajalik",
+    "jsRequiredGame": "See mäng vajab töötamiseks brauseris lubatud JavaScripti.",
+    "jsRequiredTool": "See tööriist töötab kohalikult sinu brauseris ja vajab JavaScripti.",
+    "noscriptNotice": "JavaScript on välja lülitatud. Suurem osa saidist töötab sellegipoolest, või proovi",
+    "retroVersion": "retroversiooni",
+    "skipToContent": "Liigu põhisisu juurde"
+  },
+  "game2048": {
+    "mobileControls": "Mobiili juhtnupud"
+  },
+  "header": {
+    "homeAria": "{{author}} - Avaleht",
+    "mainNav": "Põhinavigeerimine",
+    "mobileNav": "Mobiilinavigeerimine",
+    "toggleMenu": "Ava või sulge menüü"
+  },
+  "share": {
+    "copyLink": "Kopeeri link",
+    "onPlatform": "Jaga platvormil {{platform}}",
+    "viaEmail": "Jaga e-postiga"
+  },
+  "webmentions": {
+    "anonymous": "Anonüümne",
+    "replyPermalink": "Püsilink kasutaja {{author}} vastusele"
   }
 }

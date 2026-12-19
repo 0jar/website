@@ -3,7 +3,9 @@
     "title": "你好像走出地图外了 :))",
     "description": "连猫咪都不知道这个地方在哪。",
     "button": "返回首页",
-    "sitemap": "查看网站地图"
+    "sitemap": "查看网站地图",
+    "pageTitle": "404 - 页面未找到",
+    "petCat": "摸摸猫"
   },
   "2048": {
     "title": "2048",
@@ -36,7 +38,7 @@
     "blog": "博客",
     "books": "书架",
     "now": "现在",
-    "uses": "工具",
+    "uses": "常用清单",
     "contact": "联系",
     "guestbook": "留言簿",
     "colophon": "网站信息",
@@ -62,7 +64,9 @@
     "et": "爱沙尼亚语",
     "da": "丹麦语",
     "tr": "土耳其语",
-    "zh": "中文"
+    "zh": "中文",
+    "noResults": "没有找到匹配的语言",
+    "selectLanguage": "选择语言（当前：{{current}}）"
   },
   "home": {
     "heading": "你好，我是承靖",
@@ -79,7 +83,9 @@
     "yourTime": "你的时间",
     "myTime": "我的时间",
     "viewAllWebrings": "查看所有网站环",
-    "checkOutSites": "去看看这些网站吧！"
+    "checkOutSites": "去看看这些网站吧！",
+    "nothingHere": "这里暂时空空的 :p",
+    "statusError": "无法加载状态。"
   },
   "guestbook": {
     "title": "留言簿",
@@ -102,7 +108,12 @@
     "noMessages": "这里还空着呢，来抢个沙发吧 :D",
     "botField": "公司 / 机构",
     "botFieldNote": "(仅限商务或公关)",
-    "botFieldPlaceholder": "如果你是人类的话请跳过哦！"
+    "botFieldPlaceholder": "如果你是人类的话请跳过哦！",
+    "from": "来自",
+    "via": "途径",
+    "successHeading": "感谢留言！",
+    "successMessage": "你的留言已经收到啦，审核后会很快显示在留言板上。",
+    "backToGuestbook": "返回留言板"
   },
   "about": {
     "title": "关于我",
@@ -176,7 +187,8 @@
     },
     "elsewhere": {
       "title": "站内其他角落"
-    }
+    },
+    "mapTitle": "{{author}} 所在位置的地图"
   },
   "blog": {
     "title": "博客",
@@ -254,7 +266,20 @@
     "writtenOn": "写于",
     "postedOn": "发布于",
     "perPage": "每页文章数",
-    "paginationLabel": "博客分页"
+    "paginationLabel": "博客分页",
+    "perPageOption": "每页 {{count}} 本",
+    "pagination": {
+      "prev": "上一页",
+      "next": "下一页",
+      "pageOf": "第 {{page}} 页，共 {{total}} 页"
+    },
+    "copyClipboard": "复制到剪贴板",
+    "copyCode": "复制代码",
+    "copyQuote": "复制引用",
+    "postNav": "文章导航",
+    "filterAny": "全部",
+    "filterYes": "是",
+    "filterNo": "否"
   },
   "books": {
     "title": "书架",
@@ -335,7 +360,8 @@
       "planning": "正在计划"
     },
     "instrumental": "间奏",
-    "liveLyrics": "实时歌词"
+    "liveLyrics": "实时歌词",
+    "liveBadge": "实时"
   },
   "uses": {
     "title": "工具",
@@ -376,12 +402,16 @@
     "links": {
       "pgpKey": "PGP 公钥",
       "sshKey": "SSH 公钥"
-    }
+    },
+    "qrAlt": "{{name}} 二维码"
   },
   "moodCat": {
     "title": "今日猫咪",
     "refresh": "换张猫咪图看看",
-    "seeMore": "查看更多猫咪"
+    "seeMore": "查看更多猫咪",
+    "altPrefix": "今日猫咪",
+    "imageSource": "图片来源",
+    "petsCount": "已摸猫 {{count}} 次"
   },
   "tetris": {
     "title": "俄罗斯方块",
@@ -429,7 +459,9 @@
     "sha1": "SHA1",
     "message": "备注",
     "date": "提交日期",
-    "viewCommit": "查看提交"
+    "viewCommit": "查看提交",
+    "commitCaption": "网站开发提交记录",
+    "repoNav": "仓库导航"
   },
   "chat": {
     "title": "公共聊天",
@@ -448,9 +480,10 @@
     "fontPersonal": "默认",
     "timezone": "时区",
     "tzYours": "你的",
-    "tzAuthor": "承靖的",
-    "music": "音乐",
-    "musicUnavailable": "暂时不可用"
+    "tzAuthor": "{{author}} 的",
+    "customCursors": "自定义光标",
+    "themeDark": "深色主题",
+    "themeLight": "浅色主题"
   },
   "slashes": {
     "title": "斜杠",
@@ -466,7 +499,13 @@
       "description": "我申请加入、还在等回复的网站环。"
     },
     "previous": "上一个",
-    "next": "下一个"
+    "next": "下一个",
+    "activeHeading": "活跃友链环",
+    "navLabel": "浏览 {{name}}",
+    "prevSite": "{{name}} 中的上一个站点",
+    "random": "随机",
+    "randomSite": "{{name}} 中的随机站点",
+    "nextSite": "{{name}} 中的下一个站点"
   },
   "badges": {
     "description": "我收集的 88x31 网站徽章和按钮。",
@@ -498,7 +537,8 @@
       "software": "软件",
       "web": "网页",
       "fun": "娱乐"
-    }
+    },
+    "displayMode": "显示模式"
   },
   "brand": {
     "pageTitle": "品牌",
@@ -523,13 +563,14 @@
       "dimensions2": "512x512px (或其倍数)",
       "formats": {
         "png": "PNG",
-        "svg": "SVG"
+        "webp": "WebP"
       }
     },
     "badge": {
       "title": "徽章",
       "urlLabel": "直接链接",
-      "htmlLabel": "HTML 代码"
+      "htmlLabel": "HTML 代码",
+      "alt": "{{author}} 的 88x31 徽章"
     },
     "colors": {
       "title": "颜色",
@@ -595,7 +636,8 @@
       "point4Title": "别搞些奇怪的",
       "point4Text": "别用这些素材来冒充我，声称我支持某些我并不支持的东西，或者搞得像我跟什么不正经的东西有关系似的。我相信你分得清“链接到喜欢的网站”和“冒充他人”的区别。如果你不确定自己在做的事是不是很怪，那八成就是很怪。",
       "footer": "就这样，只要用得体面点，咱们就没问题。"
-    }
+    },
+    "backToTop": "回到顶部"
   },
   "colophon": {
     "title": "网站信息",
@@ -611,7 +653,7 @@
     },
     "writing": {
       "title": "写作和编辑",
-      "body": "文章是仓库里的 Markdown 文件，开头用一点 frontmatter 来放元数据。有一项记录猫有没有批准这篇文章（猫有哪篇不批准的？）。图片文件可以直接放在文章文件旁边。/now 和开发日志用 JSON，界面翻译有各自的文件。发文章基本上就是提交一个文件，然后等构建结果部署上线而已。",
+      "body": "文章是仓库里的 Markdown 文件，开头用一点 frontmatter 来放元数据。有一项记录猫有没有批准这篇文章（猫有哪篇不批准的？）。图片文件可以直接放在文章文件旁边。/now 和开发日志用 YAML，界面翻译有各自的文件。发文章基本上就是提交一个文件，然后等构建结果部署上线而已。",
       "images": "放截图有个小窍门。只要带替代文本的 Markdown 图片独占一段，就有个小脚本把那段文字也显示成图注。每次想贴截图，就少写一点标记。"
     },
     "typography": {
@@ -635,7 +677,7 @@
     },
     "licenses": {
       "title": "许可与署名",
-      "body": "代码采用 AGPL 第 3 版或更新版本。我的文章和其他原创非代码内容采用 CC BY 4.0。要是用到了我的作品，记得署名并附上原文链接。别人的字体、光标、徽章和图片各自保留原有条款。",
+      "body": "代码采用 AGPL 第 3 版或更新版本。我的文章和其他原创非代码内容采用 CC BY-NC-SA 4.0。要是用到了我的作品，记得署名并附上原文链接。别人的字体、光标、徽章和图片各自保留原有条款。",
       "fonts": "字体许可",
       "cursors": "光标作者",
       "badges": "88x31 徽章及来源"
@@ -646,10 +688,13 @@
     }
   },
   "footer": {
-    "copyright": "2026，∴ 承靖 (Jarema)，知识共享-署名 4.0 国际 (CC BY-4.0)",
+    "copyright": "{{year}}，{{author}}，CC BY-NC-SA 4.0",
     "madeWith": "用所有的爱制作",
     "andChaos": "和几周瞎折腾代码的时光",
-    "uptime": "运行状态"
+    "uptime": "运行状态",
+    "badgesLabel": "88x31 网页徽章",
+    "openCommandBar": "打开命令面板",
+    "viewAllBadges": "查看所有徽章"
   },
   "keyboardShortcuts": {
     "title": "键盘快捷键",
@@ -937,5 +982,41 @@
       "technicalLabel": "怎么验证：",
       "technical": "打开开发者工具 (F12) → 网络 (Network)，生成一个二维码，不会有任何请求发出去。"
     }
+  },
+  "banners": {
+    "polyglotTitle": "多语言探索者",
+    "polyglotMessage": "你已经用 {{count}} 种语言访问过这个网站啦！"
+  },
+  "blank": {
+    "title": "空白页",
+    "description": "一个故意留白的页面。"
+  },
+  "common": {
+    "copied": "已复制",
+    "dismiss": "关闭",
+    "jsRequiredTitle": "需要启用 JavaScript",
+    "jsRequiredGame": "此游戏需要在浏览器中启用 JavaScript 才能运行。",
+    "jsRequiredTool": "此工具完全在浏览器本地运行，需要启用 JavaScript。",
+    "noscriptNotice": "当前已关闭 JavaScript。本站大部分内容仍可浏览，也可以试试",
+    "retroVersion": "复古版",
+    "skipToContent": "跳到正文内容"
+  },
+  "game2048": {
+    "mobileControls": "移动端控制按钮"
+  },
+  "header": {
+    "homeAria": "{{author}} - 首页",
+    "mainNav": "主导航",
+    "mobileNav": "移动端导航",
+    "toggleMenu": "打开或关闭导航菜单"
+  },
+  "share": {
+    "copyLink": "复制链接",
+    "onPlatform": "分享到 {{platform}}",
+    "viaEmail": "通过邮件分享"
+  },
+  "webmentions": {
+    "anonymous": "匿名",
+    "replyPermalink": "{{author}} 回复的永久链接"
   }
 }

@@ -3,7 +3,9 @@
     "title": "Bạn đi lạc khỏi map mất rồi :))",
     "description": "Mấy con mèo cũng chẳng biết đây là đâu.",
     "button": "Quay về trang chủ",
-    "sitemap": "Xem sơ đồ trang web"
+    "sitemap": "Xem sơ đồ trang web",
+    "pageTitle": "404 - Không tìm thấy trang",
+    "petCat": "Vuốt ve mèo"
   },
   "2048": {
     "title": "2048",
@@ -36,7 +38,7 @@
     "blog": "Blog",
     "books": "Sách",
     "now": "Hiện tại",
-    "uses": "Công cụ",
+    "uses": "Đang dùng",
     "contact": "Liên hệ",
     "guestbook": "Sổ lưu bút",
     "colophon": "Thông tin",
@@ -62,7 +64,9 @@
     "et": "Tiếng Estonia",
     "da": "Tiếng Đan Mạch",
     "tr": "Tiếng Thổ Nhĩ Kỳ",
-    "zh": "Tiếng Trung"
+    "zh": "Tiếng Trung",
+    "noResults": "Không tìm thấy ngôn ngữ phù hợp",
+    "selectLanguage": "Chọn ngôn ngữ (hiện tại: {{current}})"
   },
   "home": {
     "heading": "chào bạn, mình là Jarema",
@@ -79,7 +83,9 @@
     "yourTime": "Giờ của bạn",
     "myTime": "Giờ của mình",
     "viewAllWebrings": "Xem tất cả webring",
-    "checkOutSites": "Xem thêm các trang này nhé!"
+    "checkOutSites": "Xem thêm các trang này nhé!",
+    "nothingHere": "Chưa có gì ở đây cả :p",
+    "statusError": "Không tải được trạng thái."
   },
   "guestbook": {
     "title": "Sổ lưu bút",
@@ -102,7 +108,12 @@
     "noMessages": "Chưa có ai ký hết. Bạn mở hàng luôn đi :D",
     "botField": "Công ty",
     "botFieldNote": "(chỉ công việc hoặc PR)",
-    "botFieldPlaceholder": "Vui lòng bỏ qua nếu bạn là con người nhé!"
+    "botFieldPlaceholder": "Vui lòng bỏ qua nếu bạn là con người nhé!",
+    "from": "Từ",
+    "via": "Qua",
+    "successHeading": "Cảm ơn đã ký sổ!",
+    "successMessage": "Lời nhắn của bạn đã được gửi. Mình sẽ duyệt và thêm lên sổ lưu bút sớm nhé.",
+    "backToGuestbook": "Quay lại sổ lưu bút"
   },
   "about": {
     "title": "Về mình",
@@ -176,7 +187,8 @@
     },
     "elsewhere": {
       "title": "Góc khác trên trang"
-    }
+    },
+    "mapTitle": "Bản đồ vị trí của {{author}}"
   },
   "blog": {
     "title": "Blog",
@@ -254,7 +266,20 @@
     "writtenOn": "Viết",
     "postedOn": "Đăng",
     "perPage": "Số bài mỗi trang",
-    "paginationLabel": "Phân trang blog"
+    "paginationLabel": "Phân trang blog",
+    "perPageOption": "{{count}} mỗi trang",
+    "pagination": {
+      "prev": "Trước",
+      "next": "Sau",
+      "pageOf": "Trang {{page}} trên {{total}}"
+    },
+    "copyClipboard": "Sao chép vào bộ nhớ tạm",
+    "copyCode": "Sao chép mã",
+    "copyQuote": "Sao chép trích dẫn",
+    "postNav": "Điều hướng bài viết",
+    "filterAny": "Tất cả",
+    "filterYes": "Có",
+    "filterNo": "Không"
   },
   "books": {
     "title": "Sách",
@@ -335,7 +360,8 @@
       "planning": "Đang lên kế hoạch"
     },
     "instrumental": "Đoạn nhạc không lời",
-    "liveLyrics": "Lời bài hát trực tiếp"
+    "liveLyrics": "Lời bài hát trực tiếp",
+    "liveBadge": "Trực tiếp"
   },
   "uses": {
     "title": "Công cụ",
@@ -376,12 +402,16 @@
     "links": {
       "pgpKey": "Khóa công khai PGP",
       "sshKey": "Khóa công khai SSH"
-    }
+    },
+    "qrAlt": "Mã QR {{name}}"
   },
   "moodCat": {
     "title": "Mèo của hôm nay",
     "refresh": "Cho xem mèo mới đi",
-    "seeMore": "Xem thêm mèo khác"
+    "seeMore": "Xem thêm mèo khác",
+    "altPrefix": "Mèo tâm trạng",
+    "imageSource": "Nguồn ảnh",
+    "petsCount": "Đã vuốt ve {{count}} lần"
   },
   "tetris": {
     "title": "Tetris",
@@ -429,7 +459,9 @@
     "sha1": "SHA1",
     "message": "Thông điệp",
     "date": "Ngày",
-    "viewCommit": "Xem commit"
+    "viewCommit": "Xem commit",
+    "commitCaption": "Lịch sử các commit phát triển trang web",
+    "repoNav": "Điều hướng kho mã nguồn"
   },
   "chat": {
     "title": "Trò chuyện công khai",
@@ -448,9 +480,10 @@
     "fontPersonal": "Mặc định",
     "timezone": "Múi giờ",
     "tzYours": "Của bạn",
-    "tzAuthor": "Của Jarema",
-    "music": "Nhạc",
-    "musicUnavailable": "Hiện không khả dụng"
+    "tzAuthor": "Của {{author}}",
+    "customCursors": "Con trỏ tùy chỉnh",
+    "themeDark": "Giao diện tối",
+    "themeLight": "Giao diện sáng"
   },
   "slashes": {
     "title": "Slashes",
@@ -466,7 +499,13 @@
       "description": "Mấy webring mình đã đăng ký và vẫn đang chờ họ trả lời."
     },
     "previous": "Trước",
-    "next": "Sau"
+    "next": "Sau",
+    "activeHeading": "Webring đang hoạt động",
+    "navLabel": "Điều hướng {{name}}",
+    "prevSite": "Trang trước trong {{name}}",
+    "random": "Ngẫu nhiên",
+    "randomSite": "Trang ngẫu nhiên trong {{name}}",
+    "nextSite": "Trang tiếp theo trong {{name}}"
   },
   "badges": {
     "description": "Mấy cái huy hiệu và nút web 88x31 mình gom về.",
@@ -498,7 +537,8 @@
       "software": "Phần mềm",
       "web": "Web",
       "fun": "Khác"
-    }
+    },
+    "displayMode": "Chế độ hiển thị"
   },
   "brand": {
     "pageTitle": "Bộ nhận diện",
@@ -523,13 +563,14 @@
       "dimensions2": "512x512px (hoặc bội số to hoặc nhỏ hơn của nó đều được)",
       "formats": {
         "png": "PNG",
-        "svg": "SVG"
+        "webp": "WebP"
       }
     },
     "badge": {
       "title": "Huy hiệu",
       "urlLabel": "URL trực tiếp",
-      "htmlLabel": "Mã HTML"
+      "htmlLabel": "Mã HTML",
+      "alt": "Huy hiệu 88x31 của {{author}}"
     },
     "colors": {
       "title": "Màu sắc",
@@ -595,7 +636,8 @@
       "point4Title": "Đừng làm trò",
       "point4Text": "Đừng dùng mấy cái này để giả danh mình, nhét chữ vào mình, hay làm như kiểu mình dính dáng tới cái gì mờ ám. Mình tin là bạn biết sự khác biệt giữa việc dẫn link tới trang bạn thích và việc giả mạo người khác. Nếu thấy lấn cấn không biết việc bạn định làm có kỳ cục không, thì khả năng cao là có đấy.",
       "footer": "Thế thôi, cứ dùng đàng hoàng là được."
-    }
+    },
+    "backToTop": "Lên đầu trang"
   },
   "colophon": {
     "title": "Thông tin trang web",
@@ -611,7 +653,7 @@
     },
     "writing": {
       "title": "Viết và sửa bài",
-      "body": "Bài viết là các tệp Markdown trong repo, có một ít frontmatter ở đầu tệp để ghi metadata. Có một ô ghi xem mèo đã duyệt bài chưa (mà mèo thì bài nào chả duyệt). File ảnh có thể nằm ngay file bài viết. Trang /now với nhật ký phát triển dùng JSON, còn bản dịch giao diện nằm trong các tệp riêng. Đăng bài về cơ bản chỉ là commit một tệp rồi đợi bản build được đưa lên thôi.",
+      "body": "Bài viết là các tệp Markdown trong repo, có một ít frontmatter ở đầu tệp để ghi metadata. Có một ô ghi xem mèo đã duyệt bài chưa (mà mèo thì bài nào chả duyệt). File ảnh có thể nằm ngay file bài viết. Trang /now với nhật ký phát triển dùng YAML, còn bản dịch giao diện nằm trong các tệp riêng. Đăng bài về cơ bản chỉ là commit một tệp rồi đợi bản build được đưa lên thôi.",
       "images": "Mình có một mẹo nhỏ cho ảnh chụp màn hình. Cứ để ảnh Markdown có alt text đứng riêng một đoạn là có đoạn script nhỏ lấy luôn phần chữ đó làm chú thích. Thế là mỗi lần muốn khoe ảnh chụp màn hình lại đỡ phải gõ thêm một chút markup."
     },
     "typography": {
@@ -635,7 +677,7 @@
     },
     "licenses": {
       "title": "Giấy phép và ghi công",
-      "body": "Mã nguồn dùng AGPL phiên bản 3 trở lên. Bài viết và nội dung khác do mình làm dùng CC BY 4.0. Nếu dùng lại thì ghi tên mình và dẫn link về bản gốc nhé. Phông chữ, con trỏ, badge và hình ảnh của người khác vẫn theo điều khoản riêng của họ.",
+      "body": "Mã nguồn dùng AGPL phiên bản 3 trở lên. Bài viết và nội dung khác do mình làm dùng CC BY-NC-SA 4.0. Nếu dùng lại thì ghi tên mình và dẫn link về bản gốc nhé. Phông chữ, con trỏ, badge và hình ảnh của người khác vẫn theo điều khoản riêng của họ.",
       "fonts": "Giấy phép phông chữ",
       "cursors": "Tác giả bộ con trỏ",
       "badges": "Badge 88x31 và nguồn"
@@ -646,10 +688,13 @@
     }
   },
   "footer": {
-    "copyright": "2026, ∴ Jarema, CC BY 4.0",
+    "copyright": "{{year}}, {{author}}, CC BY-NC-SA 4.0",
     "madeWith": "làm với mọi yêu thương",
     "andChaos": "và vài tuần nghịch code",
-    "uptime": "Trạng thái hoạt động"
+    "uptime": "Trạng thái hoạt động",
+    "badgesLabel": "Huy hiệu web 88x31",
+    "openCommandBar": "Mở bảng lệnh",
+    "viewAllBadges": "Xem tất cả huy hiệu"
   },
   "keyboardShortcuts": {
     "title": "Phím tắt",
@@ -963,5 +1008,41 @@
       "technicalLabel": "Cách tự kiểm tra:",
       "technical": "Mở DevTools (F12) → tab Mạng (Network), tạo thử mã QR là thấy không có request nào gửi đi."
     }
+  },
+  "banners": {
+    "polyglotTitle": "Nhà thám hiểm đa ngôn ngữ",
+    "polyglotMessage": "Bạn đã xem trang này bằng {{count}} ngôn ngữ rồi đấy!"
+  },
+  "blank": {
+    "title": "Trang trống",
+    "description": "Một trang cố tình để trống."
+  },
+  "common": {
+    "copied": "Đã sao chép",
+    "dismiss": "Đóng",
+    "jsRequiredTitle": "Cần bật JavaScript",
+    "jsRequiredGame": "Trò chơi này cần bật JavaScript trong trình duyệt để chạy.",
+    "jsRequiredTool": "Công cụ này chạy trực tiếp trên trình duyệt và cần bật JavaScript.",
+    "noscriptNotice": "JavaScript đang tắt. Phần lớn trang vẫn dùng được, hoặc bạn có thể xem",
+    "retroVersion": "phiên bản cổ điển",
+    "skipToContent": "Bỏ qua đến nội dung chính"
+  },
+  "game2048": {
+    "mobileControls": "Điều khiển trên điện thoại"
+  },
+  "header": {
+    "homeAria": "{{author}} - Trang chủ",
+    "mainNav": "Điều hướng chính",
+    "mobileNav": "Điều hướng di động",
+    "toggleMenu": "Mở hoặc đóng menu"
+  },
+  "share": {
+    "copyLink": "Sao chép liên kết",
+    "onPlatform": "Chia sẻ lên {{platform}}",
+    "viaEmail": "Chia sẻ qua email"
+  },
+  "webmentions": {
+    "anonymous": "Ẩn danh",
+    "replyPermalink": "Liên kết cố định tới phản hồi của {{author}}"
   }
 }

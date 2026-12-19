@@ -3,7 +3,9 @@
     "title": "Jesteś poza mapą",
     "description": "Nawet kot nie zna tego miejsca.",
     "button": "Wróć na stronę główną",
-    "sitemap": "Zobacz mapę strony"
+    "sitemap": "Zobacz mapę strony",
+    "pageTitle": "404 - Nie znaleziono strony",
+    "petCat": "Pogłaszcz kota"
   },
   "2048": {
     "title": "2048",
@@ -62,7 +64,9 @@
     "et": "Estoński",
     "da": "Duński",
     "tr": "Turecki",
-    "zh": "Chiński"
+    "zh": "Chiński",
+    "noResults": "Brak pasujących języków",
+    "selectLanguage": "Wybierz język (obecnie: {{current}})"
   },
   "home": {
     "heading": "cześć, jestem Jarema",
@@ -79,7 +83,9 @@
     "yourTime": "Twój czas",
     "myTime": "Mój czas",
     "viewAllWebrings": "Zobacz wszystkie webringi",
-    "checkOutSites": "Sprawdź te strony!"
+    "checkOutSites": "Sprawdź te strony!",
+    "nothingHere": "Na razie nic tu nie ma :p",
+    "statusError": "Nie udało się wczytać statusu."
   },
   "guestbook": {
     "title": "Księga gości",
@@ -102,7 +108,12 @@
     "noMessages": "Nic tu jeszcze nie ma. Możesz być pierwszą osobą :D",
     "botField": "Firma",
     "botFieldNote": "(tylko biznes lub PR)",
-    "botFieldPlaceholder": "Pomiń to pole, jeśli jesteś człowiekiem!"
+    "botFieldPlaceholder": "Pomiń to pole, jeśli jesteś człowiekiem!",
+    "from": "Skąd",
+    "via": "Przez",
+    "successHeading": "Dzięki za wpis!",
+    "successMessage": "Twoja wiadomość dotarła. Wkrótce ją sprawdzę i dodam do księgi gości.",
+    "backToGuestbook": "Powrót do księgi gości"
   },
   "about": {
     "title": "O mnie",
@@ -176,7 +187,8 @@
     },
     "elsewhere": {
       "title": "Gdzie indziej na tej stronie"
-    }
+    },
+    "mapTitle": "Mapa z lokalizacją {{author}}"
   },
   "blog": {
     "title": "Blog",
@@ -254,7 +266,20 @@
     "writtenOn": "Napisano",
     "postedOn": "Opublikowano",
     "perPage": "Wpisów na stronę",
-    "paginationLabel": "Stronicowanie bloga"
+    "paginationLabel": "Stronicowanie bloga",
+    "perPageOption": "{{count}} na stronę",
+    "pagination": {
+      "prev": "Poprzednia",
+      "next": "Następna",
+      "pageOf": "Strona {{page}} z {{total}}"
+    },
+    "copyClipboard": "Kopiuj do schowka",
+    "copyCode": "Kopiuj kod",
+    "copyQuote": "Kopiuj cytat",
+    "postNav": "Nawigacja po wpisach",
+    "filterAny": "Dowolne",
+    "filterYes": "Tak",
+    "filterNo": "Nie"
   },
   "books": {
     "title": "Książki",
@@ -335,7 +360,8 @@
       "planning": "Planuję"
     },
     "instrumental": "Przerwa instrumentalna",
-    "liveLyrics": "Tekst na żywo"
+    "liveLyrics": "Tekst na żywo",
+    "liveBadge": "Na żywo"
   },
   "uses": {
     "title": "Używam",
@@ -376,12 +402,16 @@
     "links": {
       "pgpKey": "Klucz publiczny PGP",
       "sshKey": "Klucz publiczny SSH"
-    }
+    },
+    "qrAlt": "Kod QR {{name}}"
   },
   "moodCat": {
     "title": "Kot dnia",
     "refresh": "Nowy kot, kto to?",
-    "seeMore": "Zobacz więcej kotów"
+    "seeMore": "Zobacz więcej kotów",
+    "altPrefix": "Kot nastroju",
+    "imageSource": "Źródło obrazka",
+    "petsCount": "Pogłaskano {{count}} razy"
   },
   "tetris": {
     "title": "Tetris",
@@ -429,7 +459,9 @@
     "sha1": "SHA1",
     "message": "Wiadomość",
     "date": "Data",
-    "viewCommit": "Zobacz commita"
+    "viewCommit": "Zobacz commita",
+    "commitCaption": "Historia commitów rozwoju strony",
+    "repoNav": "Nawigacja po repozytorium"
   },
   "chat": {
     "title": "Czat publiczny",
@@ -448,9 +480,10 @@
     "fontPersonal": "Domyślny",
     "timezone": "Strefa czasowa",
     "tzYours": "Twoja",
-    "tzAuthor": "Jaremy",
-    "music": "Muzyka",
-    "musicUnavailable": "Obecnie niedostępna"
+    "tzAuthor": "{{author}}",
+    "customCursors": "Własne kursory",
+    "themeDark": "Ciemny motyw",
+    "themeLight": "Jasny motyw"
   },
   "slashes": {
     "title": "Slashes",
@@ -466,7 +499,13 @@
       "description": "Ringi, do których się zgłosiłem i nadal czekam na odpowiedź."
     },
     "previous": "Poprzedni",
-    "next": "Następny"
+    "next": "Następny",
+    "activeHeading": "Aktywne webringi",
+    "navLabel": "Nawiguj w {{name}}",
+    "prevSite": "Poprzednia strona w {{name}}",
+    "random": "Losowa",
+    "randomSite": "Losowa strona w {{name}}",
+    "nextSite": "Następna strona w {{name}}"
   },
   "badges": {
     "description": "Przyciski i odznaki 88x31, które zebrałem.",
@@ -498,7 +537,8 @@
       "software": "Oprogramowanie",
       "web": "Strony",
       "fun": "Rozrywka"
-    }
+    },
+    "displayMode": "Tryb wyświetlania"
   },
   "brand": {
     "pageTitle": "Marka",
@@ -523,13 +563,14 @@
       "dimensions2": "512x512px (lub wielokrotności)",
       "formats": {
         "png": "PNG",
-        "svg": "SVG"
+        "webp": "WebP"
       }
     },
     "badge": {
       "title": "Odznaka",
       "urlLabel": "Bezpośredni URL",
-      "htmlLabel": "Kod HTML"
+      "htmlLabel": "Kod HTML",
+      "alt": "Odznaka 88x31 {{author}}"
     },
     "colors": {
       "title": "Kolory",
@@ -595,7 +636,8 @@
       "point4Title": "Bez dziwactw",
       "point4Text": "Nie używaj tego, żeby się pode mnie podszywać, twierdzić, że popieram coś, czego nie popieram, albo sprawiać wrażenie, że jestem powiązany z czymś podejrzanym. Wierzę, że znasz różnicę między linkowaniem do strony, którą lubisz, a udawaniem kogoś innego. Jeśli masz wątpliwości, czy to, co robisz, jest dziwne, to prawdopodobnie jest.",
       "footer": "To tyle, po prostu używaj z szacunkiem i będzie git."
-    }
+    },
+    "backToTop": "Powrót na górę"
   },
   "colophon": {
     "title": "Kolofon",
@@ -611,7 +653,7 @@
     },
     "writing": {
       "title": "Pisanie i redagowanie",
-      "body": "Wpisy to pliki Markdown w repozytorium, z odrobiną frontmatteru na metadane. Jest pole, które mówi, czy kot zatwierdził wpis (a którego wpisu niby nie zatwierdza?). Pliki z obrazkami mogą leżeć zaraz obok wpisu. /now i dziennik zmian używają JSON-a, a tłumaczenia interfejsu mają własne pliki. Publikowanie to w zasadzie commit pliku i czekanie, aż nowa wersja pojawi się na stronie.",
+      "body": "Wpisy to pliki Markdown w repozytorium, z odrobiną frontmatteru na metadane. Jest pole, które mówi, czy kot zatwierdził wpis (a którego wpisu niby nie zatwierdza?). Pliki z obrazkami mogą leżeć zaraz obok wpisu. /now i dziennik zmian używają YAML-a, a tłumaczenia interfejsu mają własne pliki. Publikowanie to w zasadzie commit pliku i czekanie, aż nowa wersja pojawi się na stronie.",
       "images": "Mam mały patent na zrzuty ekranu. Kiedy obrazek z tekstem alternatywnym stoi w Markdownie w osobnym akapicie, krótki skrypt pokazuje ten sam tekst jako podpis. Za każdym razem jest trochę mniej znaczników do pisania."
     },
     "typography": {
@@ -635,7 +677,7 @@
     },
     "licenses": {
       "title": "Licencje i autorzy",
-      "body": "Kod jest na licencji AGPL w wersji 3 lub nowszej. Moje teksty i inne autorskie treści są na CC BY 4.0. Jeśli wykorzystasz moją pracę, podaj autora i link do źródła. Cudze fonty, kursory, odznaki i obrazki zachowują własne warunki.",
+      "body": "Kod jest na licencji AGPL w wersji 3 lub nowszej. Moje teksty i inne autorskie treści są na CC BY-NC-SA 4.0. Jeśli wykorzystasz moją pracę, podaj autora i link do źródła. Cudze fonty, kursory, odznaki i obrazki zachowują własne warunki.",
       "fonts": "Licencje fontów",
       "cursors": "Autorzy kursorów",
       "badges": "Odznaki 88x31 i ich źródła"
@@ -646,10 +688,13 @@
     }
   },
   "footer": {
-    "copyright": "2026, ∴ Jarema, CC BY 4.0",
+    "copyright": "{{year}}, {{author}}, CC BY-NC-SA 4.0",
     "madeWith": "zrobione z miłością",
     "andChaos": "i kilkoma tygodniami dłubania w kodzie",
-    "uptime": "Uptime"
+    "uptime": "Uptime",
+    "badgesLabel": "Odznaki sieciowe 88x31",
+    "openCommandBar": "Otwórz paletę poleceń",
+    "viewAllBadges": "Zobacz wszystkie odznaki"
   },
   "keyboardShortcuts": {
     "title": "Skróty klawiaturowe",
@@ -869,5 +914,41 @@
       "morseEncode": "Tekst na kod Morse'a",
       "morseDecode": "Kod Morse'a na tekst"
     }
+  },
+  "banners": {
+    "polyglotTitle": "Odkrywca poliglota",
+    "polyglotMessage": "Odwiedziłeś tę stronę już w {{count}} językach!"
+  },
+  "blank": {
+    "title": "Pusta strona",
+    "description": "Celowo pusta strona."
+  },
+  "common": {
+    "copied": "Skopiowano",
+    "dismiss": "Zamknij",
+    "jsRequiredTitle": "Wymagany JavaScript",
+    "jsRequiredGame": "Ta gra wymaga włączonego JavaScriptu w przeglądarce.",
+    "jsRequiredTool": "To narzędzie działa lokalnie w przeglądarce i wymaga JavaScriptu.",
+    "noscriptNotice": "JavaScript jest wyłączony. Większość strony nadal działa, albo sprawdź",
+    "retroVersion": "wersję retro",
+    "skipToContent": "Przejdź do głównej treści"
+  },
+  "game2048": {
+    "mobileControls": "Sterowanie mobilne"
+  },
+  "header": {
+    "homeAria": "{{author}} - Strona główna",
+    "mainNav": "Główna nawigacja",
+    "mobileNav": "Nawigacja mobilna",
+    "toggleMenu": "Otwórz lub zamknij menu"
+  },
+  "share": {
+    "copyLink": "Kopiuj link",
+    "onPlatform": "Udostępnij w {{platform}}",
+    "viaEmail": "Udostępnij e-mailem"
+  },
+  "webmentions": {
+    "anonymous": "Anonim",
+    "replyPermalink": "Stały link do odpowiedzi użytkownika {{author}}"
   }
 }

@@ -3,7 +3,9 @@
     "title": "You've wandered off the map",
     "description": "The cat doesn't even know this place.",
     "button": "Go back home",
-    "sitemap": "View site map"
+    "sitemap": "View site map",
+    "pageTitle": "404 - Page not found",
+    "petCat": "Pet the cat"
   },
   "2048": {
     "title": "2048",
@@ -62,7 +64,9 @@
     "et": "Estonian",
     "da": "Danish",
     "tr": "Turkish",
-    "zh": "Chinese"
+    "zh": "Chinese",
+    "noResults": "No matching languages",
+    "selectLanguage": "Select language (current: {{current}})"
   },
   "home": {
     "heading": "hi there, i'm Jarema",
@@ -79,7 +83,9 @@
     "yourTime": "Your time",
     "myTime": "My time",
     "viewAllWebrings": "View all webrings",
-    "checkOutSites": "Check these sites out!"
+    "checkOutSites": "Check these sites out!",
+    "nothingHere": "Nothing here yet :p",
+    "statusError": "Couldn't load status."
   },
   "guestbook": {
     "title": "Guestbook",
@@ -102,7 +108,12 @@
     "noMessages": "Nothing here yet. You could be the first :D",
     "botField": "Company",
     "botFieldNote": "(business or PR only)",
-    "botFieldPlaceholder": "Please skip if you're a human!"
+    "botFieldPlaceholder": "Please skip if you're a human!",
+    "from": "From",
+    "via": "Via",
+    "successHeading": "Thanks for signing!",
+    "successMessage": "Your message came through. I'll review it and add it to the guestbook soon.",
+    "backToGuestbook": "Back to guestbook"
   },
   "about": {
     "title": "About me",
@@ -176,7 +187,8 @@
     },
     "elsewhere": {
       "title": "Elsewhere on this site"
-    }
+    },
+    "mapTitle": "Map showing {{author}}'s location"
   },
   "blog": {
     "title": "Blog",
@@ -254,7 +266,20 @@
     "writtenOn": "Written on",
     "postedOn": "Posted on",
     "perPage": "Posts per page",
-    "paginationLabel": "Blog pagination"
+    "paginationLabel": "Blog pagination",
+    "perPageOption": "{{count}} per page",
+    "pagination": {
+      "prev": "Previous",
+      "next": "Next",
+      "pageOf": "Page {{page}} of {{total}}"
+    },
+    "copyClipboard": "Copy to clipboard",
+    "copyCode": "Copy code",
+    "copyQuote": "Copy quote",
+    "postNav": "Post navigation",
+    "filterAny": "Any",
+    "filterYes": "Yes",
+    "filterNo": "No"
   },
   "books": {
     "title": "Books",
@@ -335,7 +360,8 @@
       "planning": "Planning"
     },
     "instrumental": "Instrumental break",
-    "liveLyrics": "Live lyrics"
+    "liveLyrics": "Live lyrics",
+    "liveBadge": "Live"
   },
   "uses": {
     "title": "Uses",
@@ -376,12 +402,16 @@
     "links": {
       "pgpKey": "PGP public key",
       "sshKey": "SSH public key"
-    }
+    },
+    "qrAlt": "{{name}} QR code"
   },
   "moodCat": {
     "title": "Cat of the day",
     "refresh": "New cat, who dis?",
-    "seeMore": "See more cats"
+    "seeMore": "See more cats",
+    "altPrefix": "Mood cat",
+    "imageSource": "Image source",
+    "petsCount": "Petted {{count}} times"
   },
   "tetris": {
     "title": "Tetris",
@@ -429,7 +459,9 @@
     "sha1": "SHA1",
     "message": "Message",
     "date": "Date",
-    "viewCommit": "View commit"
+    "viewCommit": "View commit",
+    "commitCaption": "Site development history commits",
+    "repoNav": "Repository navigation"
   },
   "chat": {
     "title": "Public chat",
@@ -448,9 +480,10 @@
     "fontPersonal": "Personal",
     "timezone": "Timezone",
     "tzYours": "Yours",
-    "tzAuthor": "Jarema's",
-    "music": "Music",
-    "musicUnavailable": "Currently unavailable"
+    "tzAuthor": "{{author}}'s",
+    "customCursors": "Custom cursors",
+    "themeDark": "Dark theme",
+    "themeLight": "Light theme"
   },
   "slashes": {
     "title": "Slashes",
@@ -466,7 +499,13 @@
       "description": "Rings I've applied to and am still waiting to hear back from."
     },
     "previous": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "activeHeading": "Active webrings",
+    "navLabel": "Navigate {{name}}",
+    "prevSite": "Previous site in {{name}}",
+    "random": "Random",
+    "randomSite": "Random site in {{name}}",
+    "nextSite": "Next site in {{name}}"
   },
   "badges": {
     "description": "88x31 web badges and buttons I've collected.",
@@ -498,7 +537,8 @@
       "software": "Software",
       "web": "Web",
       "fun": "Fun"
-    }
+    },
+    "displayMode": "Display mode"
   },
   "brand": {
     "pageTitle": "Brand",
@@ -523,13 +563,14 @@
       "dimensions2": "512x512px (or its multiples)",
       "formats": {
         "png": "PNG",
-        "svg": "SVG"
+        "webp": "WebP"
       }
     },
     "badge": {
       "title": "Badge",
       "urlLabel": "Direct URL",
-      "htmlLabel": "HTML code"
+      "htmlLabel": "HTML code",
+      "alt": "{{author}}'s 88x31 badge"
     },
     "colors": {
       "title": "Colours",
@@ -595,7 +636,8 @@
       "point4Title": "Don't be weird about it",
       "point4Text": "Don't use these to impersonate me, claim I endorsed something I didn't, or make it look like I'm affiliated with something sketchy. I trust you know the difference between linking to a site you like and pretending to be someone else. If you're unsure whether what you're doing is weird, it probably is.",
       "footer": "That's it, just use them respectfully and we're good."
-    }
+    },
+    "backToTop": "Back to top"
   },
   "colophon": {
     "title": "Colophon",
@@ -611,7 +653,7 @@
     },
     "writing": {
       "title": "Writing and editing",
-      "body": "Posts are Markdown files in the repo, with a bit of frontmatter for the metadata. There's a field for whether a cat approved the post (spoiler, it always does). Images can be right there with the text. The /now page and the devlog use JSON, the interface translations are in their files. Publishing a post is basically just committing a file and waiting for the build to deploy.",
+      "body": "Posts are Markdown files in the repo, with a bit of frontmatter for the metadata. There's a field for whether a cat approved the post (spoiler, it always does). Images can be right there with the text. The /now page and the devlog use YAML, the interface translations are in their files. Publishing a post is basically just committing a file and waiting for the build to deploy.",
       "images": "There’s a little shortcut for screenshots. When I put a Markdown image in a paragraph of its own with alt text, a small script also shows that text as a caption. One less bit of markup to type every time I want to show a screenshot."
     },
     "typography": {
@@ -635,7 +677,7 @@
     },
     "licenses": {
       "title": "Reuse and credits",
-      "body": "The code is under the AGPL, version 3 or later. My writing and other original non-code content are under CC BY 4.0. If you reuse my work, please credit me and link back. Other people’s fonts, cursors, badges, and images keep their own terms.",
+      "body": "The code is under the AGPL, version 3 or later. My writing and other original non-code content are under CC BY-NC-SA 4.0. If you reuse my work, please credit me and link back. Other people’s fonts, cursors, badges, and images keep their own terms.",
       "fonts": "Font licenses",
       "cursors": "Cursor credits",
       "badges": "88x31 badges and their sources"
@@ -646,10 +688,13 @@
     }
   },
   "footer": {
-    "copyright": "2026, ∴ Jarema, CC BY 4.0",
+    "copyright": "{{year}}, {{author}}, CC BY-NC-SA 4.0",
     "madeWith": "made with love",
     "andChaos": "and a few weeks of screwing around",
-    "uptime": "Uptime"
+    "uptime": "Uptime",
+    "badgesLabel": "88x31 web badges",
+    "openCommandBar": "Open command palette",
+    "viewAllBadges": "View all badges"
   },
   "keyboardShortcuts": {
     "title": "Keyboard shortcuts",
@@ -963,5 +1008,41 @@
       "technicalLabel": "How to check:",
       "technical": "Open DevTools (F12) → Network, generate a QR, and you'll see zero requests go out."
     }
+  },
+  "banners": {
+    "polyglotTitle": "Polyglot explorer",
+    "polyglotMessage": "You've visited this site in {{count}} languages!"
+  },
+  "blank": {
+    "title": "Blank page",
+    "description": "A deliberately blank page."
+  },
+  "common": {
+    "copied": "Copied",
+    "dismiss": "Dismiss",
+    "jsRequiredTitle": "JavaScript required",
+    "jsRequiredGame": "This game needs JavaScript enabled in your browser to run.",
+    "jsRequiredTool": "This tool runs locally in your browser and needs JavaScript enabled.",
+    "noscriptNotice": "JavaScript is turned off. Most of this site still works, or try the",
+    "retroVersion": "retro version",
+    "skipToContent": "Skip to main content"
+  },
+  "game2048": {
+    "mobileControls": "Mobile controls"
+  },
+  "header": {
+    "homeAria": "{{author}} - Home",
+    "mainNav": "Main navigation",
+    "mobileNav": "Mobile navigation",
+    "toggleMenu": "Toggle navigation menu"
+  },
+  "share": {
+    "copyLink": "Copy link",
+    "onPlatform": "Share on {{platform}}",
+    "viaEmail": "Share via email"
+  },
+  "webmentions": {
+    "anonymous": "Anonymous",
+    "replyPermalink": "Permalink to {{author}}'s reply"
   }
 }

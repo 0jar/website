@@ -3,7 +3,9 @@
     "title": "Du er kommet uden for kortet",
     "description": "Katten kender ikke engang dette sted.",
     "button": "Gå tilbage til forsiden",
-    "sitemap": "Se sitemap"
+    "sitemap": "Se sitemap",
+    "pageTitle": "404 - Siden blev ikke fundet",
+    "petCat": "Kæl med katten"
   },
   "2048": {
     "title": "2048",
@@ -62,7 +64,9 @@
     "et": "Estisk",
     "da": "Dansk",
     "tr": "Tyrkisk",
-    "zh": "Kinesisk"
+    "zh": "Kinesisk",
+    "noResults": "Ingen matchende sprog",
+    "selectLanguage": "Vælg sprog (nuværende: {{current}})"
   },
   "home": {
     "heading": "hej, jeg er Jarema",
@@ -79,7 +83,9 @@
     "yourTime": "Din tid",
     "myTime": "Min tid",
     "viewAllWebrings": "Se alle webringe",
-    "checkOutSites": "Tjek disse sider ud!"
+    "checkOutSites": "Tjek disse sider ud!",
+    "nothingHere": "Intet her endnu :p",
+    "statusError": "Kunne ikke indlæse status."
   },
   "guestbook": {
     "title": "Gæstebog",
@@ -102,7 +108,12 @@
     "noMessages": "Der er ikke noget her endnu. Du kan blive den første :D",
     "botField": "Virksomhed",
     "botFieldNote": "(kun erhverv eller PR)",
-    "botFieldPlaceholder": "Spring venligst over, hvis du er et menneske!"
+    "botFieldPlaceholder": "Spring venligst over, hvis du er et menneske!",
+    "from": "Fra",
+    "via": "Via",
+    "successHeading": "Tak for din hilsen!",
+    "successMessage": "Din besked er modtaget. Jeg gennemgår den og tilføjer den til gæstebogen snart.",
+    "backToGuestbook": "Tilbage til gæstebogen"
   },
   "about": {
     "title": "Om mig",
@@ -176,7 +187,8 @@
     },
     "elsewhere": {
       "title": "Andre steder på siden"
-    }
+    },
+    "mapTitle": "Kort over {{author}}s placering"
   },
   "blog": {
     "title": "Blog",
@@ -254,7 +266,20 @@
     "writtenOn": "Skrevet den",
     "postedOn": "Udgivet den",
     "perPage": "Indlæg pr. side",
-    "paginationLabel": "Blogpaginering"
+    "paginationLabel": "Blogpaginering",
+    "perPageOption": "{{count}} pr. side",
+    "pagination": {
+      "prev": "Forrige",
+      "next": "Næste",
+      "pageOf": "Side {{page}} af {{total}}"
+    },
+    "copyClipboard": "Kopiér til udklipsholder",
+    "copyCode": "Kopiér kode",
+    "copyQuote": "Kopiér citat",
+    "postNav": "Indlægsnavigation",
+    "filterAny": "Alle",
+    "filterYes": "Ja",
+    "filterNo": "Nej"
   },
   "books": {
     "title": "Bøger",
@@ -335,7 +360,8 @@
       "planning": "Planlægger"
     },
     "instrumental": "Instrumentalt mellemspil",
-    "liveLyrics": "Live-sangtekst"
+    "liveLyrics": "Live-sangtekst",
+    "liveBadge": "Live"
   },
   "uses": {
     "title": "Bruger",
@@ -376,12 +402,16 @@
     "links": {
       "pgpKey": "PGP offentlig nøgle",
       "sshKey": "SSH offentlig nøgle"
-    }
+    },
+    "qrAlt": "{{name}} QR-kode"
   },
   "moodCat": {
     "title": "Dagens kat",
     "refresh": "Ny kat, hvem der?",
-    "seeMore": "Se flere katte"
+    "seeMore": "Se flere katte",
+    "altPrefix": "Humørkat",
+    "imageSource": "Billedkilde",
+    "petsCount": "Kælet {{count}} gange"
   },
   "tetris": {
     "title": "Tetris",
@@ -429,7 +459,9 @@
     "sha1": "SHA1",
     "message": "Besked",
     "date": "Dato",
-    "viewCommit": "Se commit"
+    "viewCommit": "Se commit",
+    "commitCaption": "Sidens udviklingshistorik",
+    "repoNav": "Arkivnavigation"
   },
   "chat": {
     "title": "Offentlig chat",
@@ -448,9 +480,10 @@
     "fontPersonal": "Standard",
     "timezone": "Tidszone",
     "tzYours": "Din",
-    "tzAuthor": "Jaremas",
-    "music": "Musik",
-    "musicUnavailable": "Ikke tilgængelig i øjeblikket"
+    "tzAuthor": "{{author}}s",
+    "customCursors": "Tilpassede markører",
+    "themeDark": "Mørkt tema",
+    "themeLight": "Lyst tema"
   },
   "slashes": {
     "title": "Slashes",
@@ -466,7 +499,13 @@
       "description": "Ringe jeg har ansøgt om at komme med i og stadig venter på svar fra."
     },
     "previous": "Forrige",
-    "next": "Næste"
+    "next": "Næste",
+    "activeHeading": "Aktive webringe",
+    "navLabel": "Navigér i {{name}}",
+    "prevSite": "Forrige side i {{name}}",
+    "random": "Tilfældig",
+    "randomSite": "Tilfældig side i {{name}}",
+    "nextSite": "Næste side i {{name}}"
   },
   "badges": {
     "description": "88x31-badges og knapper jeg har samlet sammen.",
@@ -498,7 +537,8 @@
       "software": "Software",
       "web": "Web",
       "fun": "Sjov"
-    }
+    },
+    "displayMode": "Visningstilstand"
   },
   "brand": {
     "pageTitle": "Brand",
@@ -523,13 +563,14 @@
       "dimensions2": "512x512px (eller multipla heraf)",
       "formats": {
         "png": "PNG",
-        "svg": "SVG"
+        "webp": "WebP"
       }
     },
     "badge": {
       "title": "Badge",
       "urlLabel": "Direkte URL",
-      "htmlLabel": "HTML-kode"
+      "htmlLabel": "HTML-kode",
+      "alt": "{{author}}s 88x31-badge"
     },
     "colors": {
       "title": "Farver",
@@ -595,7 +636,8 @@
       "point4Title": "Lad være med at være mærkelig",
       "point4Text": "Brug ikke disse til at udgive dig for at være mig, påstå at jeg støtter noget jeg ikke gør, eller få det til at se ud som om jeg er associeret med noget skummelt. Jeg stoler på, at du kender forskellen på at linke til et site du kan lide, og at lade som om du er en anden. Hvis du er i tvivl om, hvorvidt det du gør er mærkeligt, så er det det sandsynligvis.",
       "footer": "Det var det hele, bare brug dem med respekt, så er vi gode."
-    }
+    },
+    "backToTop": "Tilbage til toppen"
   },
   "colophon": {
     "title": "Kolofon",
@@ -611,7 +653,7 @@
     },
     "writing": {
       "title": "Skrivning og redigering",
-      "body": "Indlæggene er Markdown-filer i repoet med lidt frontmatter til metadata. Der er et felt til, om en kat har godkendt indlægget (hvilket indlæg godkender katten ikke?). Billedfilerne kan ligge lige ved siden af indlægget. /now og devloggen bruger JSON, og oversættelserne af brugerfladen har deres egne filer. At udgive er egentlig bare at committe en fil og vente på, at den nye version går i luften.",
+      "body": "Indlæggene er Markdown-filer i repoet med lidt frontmatter til metadata. Der er et felt til, om en kat har godkendt indlægget (hvilket indlæg godkender katten ikke?). Billedfilerne kan ligge lige ved siden af indlægget. /now og devloggen bruger YAML, og oversættelserne af brugerfladen har deres egne filer. At udgive er egentlig bare at committe en fil og vente på, at den nye version går i luften.",
       "images": "Jeg har en lille genvej til skærmbilleder. Når et Markdown-billede med alt-tekst står i sit eget afsnit, viser et lille script også teksten som billedtekst. Så er der lidt mindre markup at skrive, næste gang jeg vil vise et skærmbillede."
     },
     "typography": {
@@ -635,7 +677,7 @@
     },
     "licenses": {
       "title": "Genbrug og kreditering",
-      "body": "Koden er udgivet under AGPL, version 3 eller nyere. Mine tekster og andet originalt indhold er udgivet under CC BY 4.0. Hvis du genbruger noget, så kreditér mig gerne og link tilbage. Andres skrifttyper, markører, badges og billeder har deres egne vilkår.",
+      "body": "Koden er udgivet under AGPL, version 3 eller nyere. Mine tekster og andet originalt indhold er udgivet under CC BY-NC-SA 4.0. Hvis du genbruger noget, så kreditér mig gerne og link tilbage. Andres skrifttyper, markører, badges og billeder har deres egne vilkår.",
       "fonts": "Skrifttypelicenser",
       "cursors": "Kreditering af markører",
       "badges": "88x31-badges og deres kilder"
@@ -646,10 +688,13 @@
     }
   },
   "footer": {
-    "copyright": "2026, ∴ Jarema, CC BY 4.0",
+    "copyright": "{{year}}, {{author}}, CC BY-NC-SA 4.0",
     "madeWith": "lavet med kærlighed",
     "andChaos": "og et par ugers nørkleri",
-    "uptime": "Drift"
+    "uptime": "Drift",
+    "badgesLabel": "88x31 web-badges",
+    "openCommandBar": "Åbn kommandopalet",
+    "viewAllBadges": "Se alle badges"
   },
   "keyboardShortcuts": {
     "title": "Tastaturgenveje",
@@ -869,5 +914,41 @@
       "morseEncode": "Tekst til morsekode",
       "morseDecode": "Morsekode til tekst"
     }
+  },
+  "banners": {
+    "polyglotTitle": "Flersproget opdagelsesrejsende",
+    "polyglotMessage": "Du har besøgt denne side på {{count}} sprog!"
+  },
+  "blank": {
+    "title": "Tom side",
+    "description": "En bevidst tom side."
+  },
+  "common": {
+    "copied": "Kopieret",
+    "dismiss": "Luk",
+    "jsRequiredTitle": "JavaScript påkrævet",
+    "jsRequiredGame": "Dette spil kræver, at JavaScript er aktiveret i din browser.",
+    "jsRequiredTool": "Dette værktøj kører lokalt i din browser og kræver JavaScript.",
+    "noscriptNotice": "JavaScript er slået fra. Det meste af siden virker stadig, eller prøv",
+    "retroVersion": "retroversionen",
+    "skipToContent": "Spring til hovedindhold"
+  },
+  "game2048": {
+    "mobileControls": "Mobilbetjening"
+  },
+  "header": {
+    "homeAria": "{{author}} - Forside",
+    "mainNav": "Hovednavigation",
+    "mobileNav": "Mobilnavigation",
+    "toggleMenu": "Åbn eller luk menu"
+  },
+  "share": {
+    "copyLink": "Kopiér link",
+    "onPlatform": "Del på {{platform}}",
+    "viaEmail": "Del via e-mail"
+  },
+  "webmentions": {
+    "anonymous": "Anonym",
+    "replyPermalink": "Permalink til svar fra {{author}}"
   }
 }
