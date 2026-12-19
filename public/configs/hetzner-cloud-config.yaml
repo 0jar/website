@@ -1,12 +1,13 @@
 #cloud-config
+# Template cloud-init configuration for hardening a fresh server.
+# Replace placeholder username, SSH public key, and port before use.
 users:
-  - name: ernesti
-    groups: users, admin
-    sudo: ALL=(ALL) NOPASSWD:ALL
+  - name: admin
+    groups: users, sudo
+    sudo: ALL=(ALL) ALL
     shell: /bin/bash
     ssh_authorized_keys:
-      -ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJkOil4OnL2KdjrXUGNQqxJGcjdHmkEzXKLDWBv/hdjH
-      -ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAks4/ss3py29ZYQnlNU06A9AMGHzxUwby8L/kCCg3Ni
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPLACEHOLDERREPLACEWITHYOUROWNSSHKEY admin@example
 packages:
   - fail2ban
   - ufw
@@ -14,6 +15,7 @@ package_update: true
 package_upgrade: true
 write_files:
   - path: /etc/ssh/sshd_config.d/ssh-hardening.conf
+    permissions: "0644"
     content: |
       PermitRootLogin no
       PasswordAuthentication no
@@ -25,10 +27,12 @@ write_files:
       X11Forwarding no
       AllowAgentForwarding no
       AuthorizedKeysFile .ssh/authorized_keys
-      AllowUsers ernesti
+      AllowUsers admin
 runcmd:
-  - printf "[sshd]\nenabled = true\nport = ssh, 2222\nbanaction = iptables-multiport" > /etc/fail2ban/jail.local
-  - systemctl enable fail2ban
-  - ufw allow 2222
-  - ufw enable
+  - printf "[sshd]\nenabled = true\nport = ssh, 2222\nbanaction = iptables-multiport\n" > /etc/fail2ban/jail.local
+  - systemctl enable --now fail2ban
+  - ufw allow 2222/tcp
+  - ufw allow 80/tcp
+  - ufw allow 443/tcp
+  - ufw --force enable
   - reboot
