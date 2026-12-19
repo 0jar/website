@@ -1,14 +1,16 @@
 ---
-// Catch-all locale page
 import { locales } from "@/i18n/routing";
 import { localePages } from "@/lib/constants";
+
+const views = import.meta.glob<{ default: typeof import("../index.astro").default }>(["../*/index.astro", "!../retro/index.astro"]);
 
 export function getStaticPaths() {
   return locales.flatMap((locale) => localePages.map((page) => ({ params: { locale, page } })));
 }
 
-const views = import.meta.glob<{ default: typeof import("../index.astro").default }>("../*/index.astro");
-const { default: View } = await views[`../${Astro.params.page}/index.astro`]();
+const loader = views[`../${Astro.params.page}/index.astro`];
+if (!loader) throw new Error(`Unknown locale page: ${Astro.params.page}`);
+const { default: View } = await loader();
 ---
 
 <View />

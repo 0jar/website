@@ -4,6 +4,7 @@ interface IconSpec {
   filled?: string;
   viewBox?: string;
   dashed?: boolean;
+  strokeWidth?: string;
 }
 
 const icon = (d: string, opts?: Omit<IconSpec, "d">): IconSpec => ({ d, ...opts });
@@ -74,6 +75,7 @@ export const icons = {
   menu: icon("M4 6h16M4 12h16M4 18h16"),
   "message-square": icon("M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"),
   moon: icon("M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"),
+  "mouse-pointer": icon("M4 4l7.07 17 2.51-7.39L21 11.07Z"),
   motion: icon("M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20Z", { dashed: true }),
   music: icon(
     "M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3",
@@ -87,6 +89,7 @@ export const icons = {
   ),
   reddit: icon("M120 138s-8 6-24 6-24-6-24-6", {
     viewBox: "0 0 192 192",
+    strokeWidth: "12",
     filled: "M68 98a12 12 0 1 0 0 24 12 12 0 1 0 0-24ZM124 98a12 12 0 1 0 0 24 12 12 0 1 0 0-24Z",
   }),
   refresh: icon("M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8M21 3v5h-5"),

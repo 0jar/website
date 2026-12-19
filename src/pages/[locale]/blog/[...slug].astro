@@ -1,8 +1,7 @@
 ---
-// Locale blog post, same rendering as root blog post.
+import type { CollectionEntry } from "astro:content";
+import BlogPost from "../../blog/[...slug].astro";
 import { locales } from "@/i18n/routing";
-import { type CollectionEntry } from "astro:content";
-
 import { getPublishedPosts } from "@/lib/blog";
 
 export async function getStaticPaths() {
@@ -18,7 +17,6 @@ export async function getStaticPaths() {
     }));
 }
 
-import BlogPost from "../../blog/[...slug].astro";
 const { post } = Astro.props;
 ---
 

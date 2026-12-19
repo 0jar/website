@@ -27,30 +27,55 @@ export const siteDescription =
 export const siteKeywords =
   "Jarema, 0jar, digital garden, personal website, blog, economics, coding, tech, multilingual, student, cat, personal blog, digital playground, independent blog, independent writer, indie web, technology, now page, about page, personal reflections, ideas, thoughts, observation journal, how to build a personal site, economics and coding personal site";
 
+const repoOwner = "0jar";
+const repoName = "website";
+const repoUrl = `https://codeberg.org/${repoOwner}/${repoName}`;
+const iMoodUsername = "jarema";
+const statusCafeUsername = "jar";
+const hardcoverUsername = "jar";
+
 export const author = {
   name: "Jarema",
   displayName: "∴ Jarema",
   email: "hello@jarema.me",
   note: "Economics major, sometimes coder, most times cat whisperer.",
   image: "/favicons-128.png",
+  avatar: "/favicon-128.png",
+  photo: "/jaaaremaa.jpg",
   keyUrl: "/keys/pgp",
-  repoUrl: "https://codeberg.org/0jar/website",
-  repoOwner: "0jar",
-  repoName: "website",
+  keyPath: "/keys/pgp",
+  sshKeyPath: "/keys/ssh",
+  pgpFingerprint: "81B2 C838 … DD14 3AFF",
+  sshFingerprint: "SHA256:8Dhj3S6…bOPWAU",
+  repoUrl,
+  licenseUrl: `${repoUrl}/src/branch/main/LICENSE`,
+  repoOwner,
+  repoName,
   country: "Vietnam/Estonia",
   category: "student",
   listenBrainzUsername: "jarema",
-  iMoodUsername: "jarema",
-  statusCafeUsername: "jar",
-  hardcoverUsername: "jar",
+  iMoodUsername,
+  statusCafeUsername,
+  hardcoverUsername,
 } as const;
 
+export const contentLicense = {
+  name: "CC BY-NC-SA 4.0",
+  url: "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+} as const;
+
+export const migrationPostPath = "/blog/2026/04/welcome-home-astro/";
+
+export const badgeEmbedSnippet = (lang = "en") =>
+  `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badge.png"\n       alt="${getSiteName(lang)}" width="88" height="31">\n</a>`;
+
 export const socialLinks = {
-  codeberg: "https://codeberg.org/0jar",
-  github: "https://github.com/0jar",
+  codeberg: `https://codeberg.org/${repoOwner}`,
+  github: `https://github.com/${repoOwner}`,
   pronounsPage: "https://pronouns.page/@jerryv",
   fediverse: ["@jar@blob.cat", "@jar@toot.io", "@jarema@mas.to"],
   neocities: "https://neocities.org/site/jarema",
+  catsWithJobs: "https://www.reddit.com/r/Catswithjobs/",
 } as const;
 
 export const footerLinks = {
@@ -78,14 +103,14 @@ export const services = {
     artworkSearchUrl: "https://itunes.apple.com/search",
   },
   iMood: {
-    profileUrl: "https://www.imood.com/users/jarema",
-    widgetUrl: "https://moods.imood.com/display/uname-jarema/fg-F2F2F2/bg-1A0F2E/imood.gif",
+    profileUrl: `https://www.imood.com/users/${iMoodUsername}`,
+    widgetUrl: `https://moods.imood.com/display/uname-${iMoodUsername}/fg-F2F2F2/bg-1A0F2E/imood.gif`,
   },
   statusCafe: {
-    profileUrl: "https://status.cafe/users/jar",
+    profileUrl: `https://status.cafe/users/${statusCafeUsername}`,
   },
   hardcover: {
-    profileUrl: "https://hardcover.app/@jar",
+    profileUrl: `https://hardcover.app/@${encodeURIComponent(hardcoverUsername)}`,
   },
   mapTiler: {
     embedUrl: "https://api.maptiler.com/tiles/satellite-night/?key=ZtNe0LkdF7pMF24Pxqme#3/58.38/26.72",
@@ -128,7 +153,7 @@ export const supportedLanguages = [
 
 export type SupportedLanguage = (typeof supportedLanguages)[number]["code"];
 
-export const languageFallbacks: Partial<Record<string, readonly SupportedLanguage[]>> = {
+const languageFallbacks: Partial<Record<string, readonly SupportedLanguage[]>> = {
   "vi-Hani": ["vi"],
 };
 
@@ -138,7 +163,7 @@ export const hrefLangLanguages = supportedLanguages.filter((l) => l.code !== "to
 
 export const completedLanguages: readonly string[] = ["en", "vi", "et", "ru", "da", "zh"];
 
-export const ogLocaleMap: Record<string, string> = {
+export const ogLocaleMap: Record<SupportedLanguage, string> = {
   en: "en_US",
   vi: "vi_VN",
   "vi-Hani": "vi_VN",

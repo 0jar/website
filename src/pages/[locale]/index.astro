@@ -1,8 +1,8 @@
 ---
-// Locale homepage, same content as root homepage
-import { localeStaticPaths } from "@/i18n/routing";
-export const getStaticPaths = localeStaticPaths;
 import HomePage from "../index.astro";
+import { localeStaticPaths } from "@/i18n/routing";
+
+export const getStaticPaths = localeStaticPaths;
 ---
 
 <HomePage />

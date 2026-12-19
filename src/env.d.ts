@@ -1,5 +1,8 @@
 /// <reference path="../.astro/types.d.ts" />
-/// <reference types="astro/client" />
+interface ImportMetaEnv {
+  readonly NEOCITIES?: string;
+}
+
 declare namespace App {
   interface Locals {
     lang: import("@/lib/constants").SupportedLanguage;

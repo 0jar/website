@@ -6,7 +6,9 @@ export async function getData<C extends "now" | "webrings" | "badges" | "scrapbo
 }
 
 export async function getSingle<C extends "about" | "books" | "brand" | "contact" | "guestbook" | "uses">(name: C): Promise<CollectionEntry<C>["data"]> {
-  return (await getEntry(name, name))!.data;
+  const entry = await getEntry(name, name);
+  if (!entry) throw new Error(`Missing singleton data collection: ${name}`);
+  return entry.data;
 }
 
 export async function getNowItems() {

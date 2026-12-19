@@ -9,10 +9,10 @@ import zh from "./translations/zh.json";
 import pl from "./translations/pl.json";
 import tok from "./translations/tok.json";
 import viHani from "./translations/vi-Hani.json";
+import { getNestedValue, interpolate } from "@/i18n/utils";
+import { getLanguageChain, type SupportedLanguage } from "@/lib/constants";
 
-export { supportedLanguages, type SupportedLanguage } from "@/lib/constants";
-
-export const translations: Record<string, Record<string, unknown>> = {
+const translations: Record<SupportedLanguage, Record<string, unknown>> = {
   en,
   vi,
   ru,
@@ -23,9 +23,6 @@ export const translations: Record<string, Record<string, unknown>> = {
   tok,
   "vi-Hani": viHani,
 };
-
-import { getNestedValue, interpolate } from "@/i18n/utils";
-import { getLanguageChain, type SupportedLanguage } from "@/lib/constants";
 
 function mergeSection(base: unknown, override: unknown): unknown {
   if (override === undefined) return base;
@@ -41,7 +38,7 @@ function mergeSection(base: unknown, override: unknown): unknown {
 
 export function t(lang: string, key: string, params?: Record<string, string | number>): string {
   for (const code of getLanguageChain(lang)) {
-    const dict = translations[code];
+    const dict = translations[code as SupportedLanguage];
     if (!dict) continue;
     const value = getNestedValue(dict, key);
     if (value) return interpolate(value, params);
@@ -50,9 +47,12 @@ export function t(lang: string, key: string, params?: Record<string, string | nu
 }
 
 export function getClientMessages(lang: string, sections: readonly string[]): Record<string, unknown> {
-  const chain = getLanguageChain(lang).reverse();
+  const chain = [...getLanguageChain(lang)].reverse();
   return Object.fromEntries(
-    sections.map((section) => [section, chain.reduce<unknown>((acc, code) => mergeSection(acc, translations[code]?.[section]), undefined)]),
+    sections.map((section) => [
+      section,
+      chain.reduce<unknown>((acc, code) => mergeSection(acc, translations[code as SupportedLanguage]?.[section]), undefined),
+    ]),
   );
 }
 

@@ -1,10 +1,13 @@
 import { supportedLanguages, type SupportedLanguage } from "@/lib/constants";
 
-const isNeocities = (typeof process !== "undefined" && Boolean(process.env.NEOCITIES)) || Boolean(import.meta.env?.NEOCITIES);
+const neocitiesFlag = (typeof process !== "undefined" ? process.env.NEOCITIES : undefined) ?? import.meta.env?.NEOCITIES;
+const isNeocities = neocitiesFlag === "1" || neocitiesFlag === "true";
 
 export const locales: readonly SupportedLanguage[] = isNeocities
   ? []
   : supportedLanguages.map((l) => l.code).filter((c): c is Exclude<SupportedLanguage, "en"> => c !== "en");
+
+const localeSet = new Set<string>(locales);
 
 export function localeStaticPaths() {
   return locales.map((locale) => ({ params: { locale } }));
@@ -12,11 +15,11 @@ export function localeStaticPaths() {
 
 export function getLocaleFromUrl(url: URL): SupportedLanguage {
   const [, segment] = url.pathname.split("/");
-  return (locales as readonly string[]).includes(segment) ? (segment as SupportedLanguage) : "en";
+  return localeSet.has(segment) ? (segment as SupportedLanguage) : "en";
 }
 
 export function localePath(locale: string, path: string): string {
-  const clean = path.startsWith("/") ? path : `/${path}`;
+  const clean = `/${path.replace(/^\/+/, "")}`;
   return locale === "en" ? clean : `/${locale}${clean}`;
 }
 

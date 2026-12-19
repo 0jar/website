@@ -9,5 +9,5 @@ export function getNestedValue(obj: unknown, path: string): string | undefined {
 
 export function interpolate(value: string, params?: Record<string, string | number>): string {
   if (!params) return value;
-  return Object.entries(params).reduce((s, [k, v]) => s.replaceAll(`{{${k}}}`, () => String(v)), value);
+  return value.replace(/\{\{(\w+)\}\}/g, (match, key: string) => (Object.hasOwn(params, key) ? String(params[key]) : match));
 }
