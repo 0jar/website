@@ -172,8 +172,8 @@ categories:
             link: https://kagi.com/
             note:
               en: primary, worth paying for
-              vi: chính, đáng tiền
-              et: peamine, raha väärt
+              vi: chính, đáng từng đồng
+              et: peamine, iga senti väärt
               ru: основной, стоит своих денег
           - name: Brave Search
             link: https://search.brave.com/
@@ -211,10 +211,10 @@ categories:
           - name: Flatseal
             link: https://github.com/tchx84/Flatseal
             note:
-              en: Flatpak permissions
-              vi: quyền Flatpak
-              et: Flatpak õigused
-              ru: права Flatpak
+              en: Flatpak app permissions
+              vi: cấp quyền cho Flatpak
+              et: Flatpaki rakenduste õigused
+              ru: права приложений Flatpak
           - name: Gear Lever
             link: https://github.com/mijorus/gearlever
             note:
@@ -225,10 +225,10 @@ categories:
           - name: Bottles
             link: https://github.com/bottlesdevs/Bottles
             note:
-              en: Windows apps
-              vi: ứng dụng Windows
-              et: Windowsi rakendused
-              ru: ПО Windows
+              en: Windows apps on Linux
+              vi: chạy ứng dụng Windows trên Linux
+              et: Windowsi rakendused Linuxis
+              ru: приложения Windows на Linux
       - name:
           en: Android utilities
           vi: Tiện ích Android
@@ -306,11 +306,6 @@ categories:
               ru: мобильный
           - name: Spark
             link: https://sparkmailapp.com/
-            note:
-              en: desktop & mobile
-              vi: máy tính & điện thoại
-              et: töölaud & mobiil
-              ru: десктоп и мобильный
       - name:
           en: Email providers
           vi: Dịch vụ email
@@ -391,8 +386,8 @@ categories:
             link: https://calendar.google.com/
             note:
               en: only because appointments link here
-              vi: chỉ vì lịch hẹn toàn gắn vào đây
-              et: ainult sest kohtumised lähevad sinna
+              vi: chỉ vì lịch hẹn liên kết vào đây
+              et: ainult sest kohtumised on siia lingitud
               ru: только потому что встречи привязаны сюда
       - name:
           en: Notes
@@ -454,10 +449,10 @@ categories:
           - name: IQAir AirVisual
             link: https://www.iqair.com/air-quality-app
             note:
-              en: watching Hanoi's AQI
-              vi: canh chỉ số bụi Hà Nội
-              et: Hanoi õhukvaliteet
-              ru: воздух в Ханое
+              en: watching Hanoi's air quality
+              vi: canh chất lượng không khí Hà Nội
+              et: Hanoi õhukvaliteedi jälgimine
+              ru: слежу за качеством воздуха в Ханое
           - name: TradingView
             link: https://www.tradingview.com/
             note:
@@ -577,10 +572,10 @@ categories:
           - name: Vaultwarden
             link: https://github.com/dani-garcia/vaultwarden
             note:
-              en: self-hosted, light on the server
-              vi: tự host, nhẹ máy chủ
-              et: ise hostitud, kerge serverile
-              ru: self-hosted, лёгкий для сервера
+              en: self-hosted
+              vi: tự host
+              et: ise hostitud
+              ru: self-hosted
       - name:
           en: Hardware key
           vi: Khóa phần cứng
@@ -659,18 +654,8 @@ categories:
         apps:
           - name: Curtail
             link: https://github.com/Huluti/Curtail
-            note:
-              en: desktop
-              vi: máy tính
-              et: töölaud
-              ru: десктоп
           - name: Halftone
             link: https://github.com/tfuxu/Halftone
-            note:
-              en: desktop
-              vi: máy tính
-              et: töölaud
-              ru: десктоп
       - name:
           en: Video editing
           vi: Dựng video
@@ -750,9 +735,9 @@ categories:
             link: https://listenbrainz.org/
             note:
               en: check the Now page!
-              vi: xem trang Now nhé!
-              et: vaata Now lehte!
-              ru: загляни на страницу Now!
+              vi: xem trang Hiện tại nhé!
+              et: vaata lehte Nüüd!
+              ru: загляни на страницу «Сейчас»!
       - name:
           en: Reading
           vi: Đọc sách & truyện
@@ -777,9 +762,9 @@ categories:
             link: https://hardcover.app/
             note:
               en: book tracking, see the Books page!
-              vi: theo dõi sách, xem trang Books nhé!
-              et: raamatute jälgimine, vaata Books lehte!
-              ru: трекер книг, загляни на страницу Books!
+              vi: theo dõi sách, xem trang Sách nhé!
+              et: raamatute jälgimine, vaata lehte Raamatud!
+              ru: трекер книг, загляни на страницу «Книги»!
       - name:
           en: Video
           vi: Video
@@ -837,11 +822,6 @@ categories:
         apps:
           - name: Stremio
             link: https://www.stremio.com/
-            note:
-              en: streaming media centre
-              vi: trung tâm xem phim trực tuyến
-              et: voogedastusmeediakeskus
-              ru: медиацентр для стриминга
         hidden: true
       - name:
           en: Game stores
@@ -874,7 +854,7 @@ categories:
             link: https://github.com/moonlight-stream/moonlight-qt
             note:
               en: client
-              vi: máy khách
+              vi: máy điều khiển
               et: klient
               ru: клиент
   - title: mapping
