@@ -1,6 +1,9 @@
 Font licenses and credits
 
 The following files identify the SIL Open Font License 1.1 in their font metadata.
+Note: WOFF2 files converted, instanced (Recursive-wght.woff2), or split into
+unicode-range subsets (subsets/noto-sc/*.woff2, subsets/noto-tc/*.woff2) are
+Modified Versions redistributed under the same SIL Open Font License 1.1.
 
 AtkinsonHyperlegible-Bold.woff2, AtkinsonHyperlegible-Regular.woff2
 Copyright 2020 Braille Institute of America, Inc.
@@ -17,7 +20,7 @@ Copyright 2020 The Grandstander Project Authors (https://github.com/Etcetera-Typ
 Lexend-Bold.woff2, Lexend-Regular.woff2
 Copyright 2019 The Lexend Project Authors (https://github.com/googlefonts/lexend)
 
-NotoSansSC-VariableFont_wght.ttf, NotoSansTC-VariableFont_wght.ttf
+subsets/noto-sc/*.woff2, subsets/noto-tc/*.woff2 (from NotoSansSC / NotoSansTC variable fonts)
 (c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
 
 OpenDyslexic-Regular.woff2
@@ -26,13 +29,13 @@ Copyright © 2019 by Abbie Gonzalez. All rights reserved.
 Outfit[wght].woff2
 Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
 
-Recursive-VariableFont_CASL,CRSV,MONO,slnt,wght.ttf
-Copyright 2019 The Recursive Project Authors (github.com/arrowtype/recursive)
+Recursive-wght.woff2 (instanced wght-axis subset of Recursive)
+Copyright 2019 The Recursive Project Authors (https://github.com/arrowtype/recursive)
 
 SpaceGrotesk[wght].woff2
 Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
 
-MonaspiceNeNerdFont-Regular.otf
+MonaspiceNeNerdFont-Regular.woff2
 Copyright (c) 2023, GitHub https://github.com/githubnext/monaspace
 with Reserved Font Name "Monaspace", including subfamilies: "Argon", "Neon", "Xenon", "Radon", and "Krypton"
 Patched by the Nerd Fonts project. Additional glyph credits and licenses are listed at
@@ -132,10 +135,11 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
-Tiresias_Infofont.woff
+Tiresias_Infofont.woff2
 Copyright © 2000 The Royal National Institute for the Blind.
 Fedora lists Tiresias Infofont under GPL-3.0-or-later WITH Font-exception-2.0.
 https://packages.fedoraproject.org/pkgs/tiresias-fonts/tiresias-info-fonts/
 
-Han-Nom-Gothic.otf
-UBPSHNVN. 2013. Project and font information: https://www.hannom-rcv.org/font.html
+subsets/han-nom/*.woff2 (from Han-Nom-Gothic)
+UBPSHNVN (Ủy ban Phục sinh Hán Nôm Việt Nam), 2013. Free for non-commercial and educational use.
+Project and font information: https://www.hannom-rcv.org/font.html
