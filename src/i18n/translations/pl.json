@@ -1,18 +1,19 @@
 {
   "404": {
-    "title": "Zgubiłeś się",
+    "title": "Jesteś poza mapą",
     "description": "Nawet kot nie zna tego miejsca.",
-    "button": "Wróć do domu",
+    "button": "Wróć na stronę główną",
     "sitemap": "Zobacz mapę strony"
   },
   "2048": {
+    "title": "2048",
     "description": "Łącz takie same kafelki, aż dobijesz do 2048.",
     "score": "Wynik",
     "best": "Rekord",
     "gameOver": "Koniec gry",
     "finalScore": "Końcowy wynik",
     "tryAgain": "Spróbuj ponownie",
-    "youWin": "Wygrałeś!",
+    "youWin": "Wygrana!",
     "currentScore": "Aktualny wynik",
     "keepPlaying": "Graj dalej",
     "newGame": "Nowa gra",
@@ -20,15 +21,14 @@
     "instructions1": "Przesuwaj kafelki strzałkami albo WASD. Dwa kafelki z tą samą liczbą łączą się w jeden.",
     "instructions2": "Po każdym ruchu na planszy pojawia się nowa 2 albo 4.",
     "instructions3": "Złóż kafelek 2048, żeby wygrać.",
+    "instructions4": "Po zdobyciu 2048 możesz grać dalej i bić wyższy wynik.",
     "controls": "Sterowanie",
     "moveLeft": "W lewo",
     "moveRight": "W prawo",
     "moveUp": "W górę",
     "moveDown": "W dół",
     "touchInstructions": "Na telefonie użyj przycisków pod planszą.",
-    "undo": "Cofnij",
-    "title": "2048",
-    "instructions4": "Po zdobyciu 2048 możesz grać dalej i bić wyższy wynik."
+    "undo": "Cofnij"
   },
   "nav": {
     "home": "Strona główna",
@@ -40,11 +40,12 @@
     "contact": "Kontakt",
     "guestbook": "Księga gości",
     "colophon": "Kolofon",
-    "webring": "Webring",
+    "webring": "Webringi",
+    "badges": "Odznaki",
     "scrapbook": "Devlog",
     "slashes": "Mapa strony",
     "brand": "Zestaw marki",
-    "badges": "Odznaki",
+    "chat": "Czat",
     "tools": "Narzędzia"
   },
   "languageNotice": {
@@ -69,7 +70,7 @@
     "contactButton": "Skontaktuj się ze mną",
     "aboutButton": "O mnie",
     "blogButton": "Czytaj mojego bloga",
-    "guestbookButton": "Podpisz się w mojej książce gości",
+    "guestbookButton": "Wpisz się do mojej księgi gości",
     "recentPosts": "Ostatnie wpisy na blogu",
     "latestNow": "Co robię teraz",
     "currentMood": "Obecny nastrój",
@@ -98,10 +99,10 @@
     "leaveMessage": "Napisz coś...",
     "submit": "Wyślij",
     "messages": "Wiadomości",
-    "noMessages": "Nic tu jeszcze nie ma. Możesz być pierwszy :D",
+    "noMessages": "Nic tu jeszcze nie ma. Możesz być pierwszą osobą :D",
     "botField": "Firma",
     "botFieldNote": "(tylko biznes lub PR)",
-    "botFieldPlaceholder": "Proszę pominąć, jeśli jesteś człowiekiem!"
+    "botFieldPlaceholder": "Pomiń to pole, jeśli jesteś człowiekiem!"
   },
   "about": {
     "title": "O mnie",
@@ -181,8 +182,8 @@
     "title": "Blog",
     "description": "Myśli, refleksje i czasem narzekania. Pisane o różnych porach i w różnych nastrojach.",
     "language": "Język",
-    "sort": "Sortuj wpisy",
     "category": "Kategoria",
+    "sort": "Sortuj wpisy",
     "noPosts": "Jeszcze nic nie wrzuciłem. Daj mi chwilę.",
     "search": "Szukaj wpisów...",
     "sortNew": "Najnowsze najpierw",
@@ -211,7 +212,7 @@
     "atomDescription": "Wrzuć to do ulubionego czytnika, jeśli wolisz Atom zamiast RSS.",
     "availableIn": "Dostępne też po",
     "webmentions": "Wzmianki",
-    "webmentionsNone": "Jeszcze żadnych webmentions. Nikt na razie tego nie podlinkował.",
+    "webmentionsNone": "Brak wzmianek. Nikt na razie tego nie podlinkował.",
     "webmentionLike": "polubił(a) to",
     "webmentionRepost": "udostępnił(a) to",
     "webmentionReply": "odpowiedział(a)",
@@ -235,7 +236,7 @@
       "military": "wojsko",
       "fedora": "Fedora",
       "linux": "Linux",
-      "hardening": "utwardzanie",
+      "hardening": "wzmacnianie zabezpieczeń",
       "values": "wartości",
       "personal-philosophy": "osobista filozofia"
     },
@@ -352,7 +353,7 @@
     "hidden": {
       "clickToReveal": "Kliknij 5 razy, by pokazać",
       "clicksLeft": "(jeszcze {{clicks}} kliknięć, by pokazać)",
-      "platformPrefix": "Ukryta Platforma",
+      "platformPrefix": "Ukryta platforma",
       "clickLeft": "(jeszcze 1 kliknięcie, by pokazać)"
     },
     "listedBefore": "Też na ",
@@ -393,7 +394,7 @@
     "gameOver": "Koniec gry",
     "paused": "Pauza",
     "playing": "Grasz",
-    "ready": "Gotowy",
+    "ready": "Gotowe",
     "playAgain": "Zagraj ponownie",
     "pause": "Pauza",
     "resume": "Wznów",
@@ -428,7 +429,7 @@
     "sha1": "SHA1",
     "message": "Wiadomość",
     "date": "Data",
-    "viewCommit": "Zobacz committa"
+    "viewCommit": "Zobacz commita"
   },
   "chat": {
     "title": "Czat publiczny",
@@ -442,11 +443,18 @@
     "stars": "Migoczące gwiazdy",
     "reduceMotion": "Ogranicz animacje",
     "highContrast": "Wysoki kontrast",
+    "fontFamily": "Font",
+    "fontSystem": "Systemowy",
+    "fontPersonal": "Domyślny",
     "timezone": "Strefa czasowa",
     "tzYours": "Twoja",
     "tzAuthor": "Jaremy",
     "music": "Muzyka",
     "musicUnavailable": "Obecnie niedostępna"
+  },
+  "slashes": {
+    "title": "Slashes",
+    "description": "Wszystkie główne strony w tym serwisie."
   },
   "webrings": {
     "title": "Webringi",
@@ -463,7 +471,7 @@
   "badges": {
     "description": "Przyciski i odznaki 88x31, które zebrałem.",
     "pageTitle": "Kolekcja klasycznych odznak",
-    "pageDescription": "Zebrałem te odznaki 88x31, aby pokazać, na czym zależy mi i tej stronie. To powrót do ery Geocities, kiedy internet nie był jeszcze zalany korporacyjnym i generowanym przez AI chłamem. Jeśli masz odznakę, którą chciałbyś, żebym tu dodał, po prostu daj znać.",
+    "pageDescription": "Zebrałem te odznaki 88x31, aby pokazać, na czym zależy mi i tej stronie. To powrót do ery Geocities, kiedy internet nie był jeszcze zalany korporacyjnym i generowanym przez AI chłamem. Jeśli masz odznakę, którą mam tu dodać, po prostu daj znać.",
     "myBadgeTitle": "Moja odznaka (kliknij, aby rozwinąć)",
     "myBadgeIntro": "Użyj tej odznaki, aby zalinkować moją stronę:",
     "hotlinkUrl": "Hotlinkowanie jest spoko! Oto URL:",
@@ -494,7 +502,7 @@
   },
   "brand": {
     "pageTitle": "Marka",
-    "pageDescription": "Moje logo, kolory, fonty i przycisk. Bierz, co potrzebujesz, jeśli linkujesz albo wspominasz o tej stronie.",
+    "pageDescription": "Moje logo, kolory, fonty i odznaka. Bierz, co potrzebujesz, jeśli linkujesz albo wspominasz o tej stronie.",
     "name": {
       "title": "Nazwa",
       "nameLabel": "Imię",
@@ -539,7 +547,7 @@
       "lightMode": "Tryb jasny"
     },
     "fonts": {
-      "title": "Czcionki",
+      "title": "Fonty",
       "names": {
         "heading": "Lexend",
         "body": "Lexend",
@@ -576,10 +584,10 @@
       "point1Text": "Nie musisz pytać o zgodę na użycie odznaki, logo czy linkowanie do tej strony. Bierz, hotlinkuj, wrzucaj na swoją stronę. Nie obchodzi mnie to. A wręcz byłoby mi miło.",
       "point2Title": "Zachowaj pikselowy styl odznaki",
       "point2Text": "Jeśli używasz odznaki (badge), proszę dodaj 'image-rendering: pixelated' (lub 'crisp-edges' w Firefox) w swoim CSS. Bez tego przeglądarki rozmyją piksele i będzie to wyglądać jak śmieć. To pixel art, traktuj to jak pixel art.",
-      "point3Title": "Atrybucja jest miła, ale opcjonalna",
+      "point3Title": "Podanie źródła mile widziane, ale opcjonalne",
       "point3Text": "Jeśli piszesz o stronie lub używasz tych materiałów w poście na blogu, link zwrotny byłby mile widziany. Ale jeśli tylko wrzucasz moją odznakę na swoją stronę z linkami, nie musisz robić nic więcej. Mój kod HTML dla odznaki już tu linkuje.",
       "point4Title": "Bez dziwactw",
-      "point4Text": "Nie używaj tego, żeby się pode mnie podszywać, twierdzić, że popieram coś, czego nie popieram, albo sprawiać wrażenie, że jestem powiązany z czymś podejrzanym. Wierzę, że znasz różnicę między linkowaniem do strony, którą lubisz, a udawaniem kogoś innego. Jeśli nie jesteś pewien, czy to co robisz jest dziwne, to prawdopodobnie jest.",
+      "point4Text": "Nie używaj tego, żeby się pode mnie podszywać, twierdzić, że popieram coś, czego nie popieram, albo sprawiać wrażenie, że jestem powiązany z czymś podejrzanym. Wierzę, że znasz różnicę między linkowaniem do strony, którą lubisz, a udawaniem kogoś innego. Jeśli masz wątpliwości, czy to, co robisz, jest dziwne, to prawdopodobnie jest.",
       "footer": "To tyle, po prostu używaj z szacunkiem i będzie git."
     }
   },
@@ -634,7 +642,7 @@
   "footer": {
     "copyright": "2026, ∴ Jarema, CC BY 4.0",
     "madeWith": "zrobione z miłością",
-    "andChaos": "i kilkoma dniami kodowania",
+    "andChaos": "i kilkoma tygodniami dłubania w kodzie",
     "uptime": "Uptime"
   },
   "keyboardShortcuts": {
@@ -652,8 +660,8 @@
     "switchLightMode": "Przełącz na tryb jasny",
     "appearance": "Wygląd",
     "cycleLanguage": "Zmień język",
-    "pressToOpen": "Naciśnij . aby otworzyć paletę poleceń",
-    "escToClose": "ESC aby zamknąć",
+    "pressToOpen": "Naciśnij ., aby otworzyć paletę poleceń",
+    "escToClose": "ESC, aby zamknąć",
     "fun": "Zabawa",
     "games": "Gry",
     "tetris": "Zagraj w Tetris",
@@ -711,7 +719,7 @@
       "custom": "Niestandardowa",
       "readingWpm": "Czytanie (słowa na minutę)",
       "speakingWpm": "Mówienie (słowa na minutę)",
-      "englishDefaultsWarning": "Szacunki czasu używają teraz domyślnych prędkości dla angielskiego. Przełącz na \"Własny\", jeśli chcesz wpisać własne WPM."
+      "englishDefaultsWarning": "Szacunki czasu używają teraz domyślnych prędkości dla angielskiego. Przełącz na \"Niestandardowa\", jeśli chcesz wpisać własne WPM."
     },
     "advanced": {
       "title": "Ustawienia zaawansowane",
@@ -748,10 +756,6 @@
         "description": "Generuj kody QR płatności EMVCo dla PromptPay, PayNow, FPS, Pix, KHQR, DuitNow, QR Ph, VietQR i własnych schematów."
       }
     }
-  },
-  "slashes": {
-    "title": "Slashes",
-    "description": "Wszystkie główne strony w tym serwisie."
   },
   "mrz": {
     "title": "Generator MRZ",
@@ -799,7 +803,7 @@
       "casing": "Wielkość liter",
       "encode": "Kodowanie",
       "decode": "Dekodowanie",
-      "hash": "Skrót",
+      "hash": "Hash",
       "clean": "Czyszczenie",
       "lines": "Wiersze",
       "cipher": "Szyfr"
