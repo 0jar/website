@@ -1,4 +1,5 @@
 ---
+import { createHash } from "node:crypto";
 import "@/styles/globals.css";
 import Header from "@/components/layout/Header.astro";
 import Footer from "@/components/layout/Footer.astro";
@@ -20,7 +21,7 @@ import {
 } from "@/lib/constants";
 import { locales, localePath, stripLocale } from "@/i18n/routing";
 import { scriptJson } from "@/lib/utils/escape";
-import { getClientMessages } from "@/i18n";
+import { getClientMessages, t } from "@/i18n";
 
 interface BreadcrumbItem {
   name: string;
@@ -41,13 +42,15 @@ interface Props {
   isHomePage?: boolean;
   lang?: string;
   breadcrumbs?: BreadcrumbItem[];
-  structuredData?: unknown | unknown[];
+  structuredData?: unknown;
   keywords?: string | string[];
   canonicalUrl?: string;
   ogType?: string;
   ogImage?: string;
   metaTags?: MetaTag[];
   showFooter?: boolean;
+  loadCjkFonts?: boolean;
+  allowFormAction?: boolean;
 }
 
 const basePath = stripLocale(Astro.url.pathname);
@@ -66,7 +69,12 @@ const {
   ogImage,
   metaTags = [],
   showFooter = true,
+  loadCjkFonts = false,
+  allowFormAction = false,
 } = Astro.props;
+
+const needsCjkFonts = loadCjkFonts || lang === "zh" || lang === "vi-Hani" || basePath === "/brand/";
+Astro.csp?.insertDirective(allowFormAction ? "form-action 'self'" : "form-action 'none'");
 
 const clientMessages = getClientMessages(lang, ["nav", "keyboardShortcuts", "actionSearch", ...clientSections]);
 
@@ -82,11 +90,14 @@ const resolvedOgImage = ogImage ? (/^https?:\/\//.test(ogImage) ? ogImage : new 
 const defaultBreadcrumbs: BreadcrumbItem[] = (() => {
   const segments = basePath.split("/").filter(Boolean);
   const isBlogDatedPath = segments[0] === "blog" && /^\d{4}$/.test(segments[1] ?? "") && /^(0?[1-9]|1[0-2])$/.test(segments[2] ?? "");
-  const items: BreadcrumbItem[] = [{ name: "Home", url: new URL(localePath(lang, "/"), siteUrl).href }];
-  const prettify = (s: string) =>
-    decodeURIComponent(s)
-      .replace(/[-_]+/g, " ")
-      .replace(/\b\w/g, (c) => c.toUpperCase());
+  const items: BreadcrumbItem[] = [{ name: t(lang, "nav.home"), url: new URL(localePath(lang, "/"), siteUrl).href }];
+  const prettify = (s: string) => {
+    let decoded = s;
+    try {
+      decoded = decodeURIComponent(s);
+    } catch {}
+    return decoded.replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  };
 
   segments.forEach((segment, index) => {
     if (isBlogDatedPath && (index === 1 || index === 2)) return;
@@ -100,7 +111,7 @@ const defaultBreadcrumbs: BreadcrumbItem[] = (() => {
 })();
 
 const personSameAs = [...alternativeDomains, socialLinks.github];
-const ogLocale = ogLocaleMap[lang] ?? "en_US";
+const ogLocale = ogLocaleMap[lang as keyof typeof ogLocaleMap] ?? "en_US";
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -137,28 +148,34 @@ const breadcrumbStructuredData = {
   })),
 };
 
-const analyticsWebsiteIds = services.analytics.websiteIds;
-const analyticsScriptUrl = services.analytics.scriptUrl;
+const analyticsConfig = {
+  scriptUrl: services.analytics.scriptUrl,
+  websiteIds: services.analytics.websiteIds,
+};
+
+const hashScript = (code: string) => `sha256-${createHash("sha256").update(code).digest("base64")}` as const;
+
+const headBootstrapScript = `try{const r=document.documentElement,t=localStorage.getItem("theme"),m=t==="system"?"light dark":t==="light"?"light":"dark",res=t==="light"?"light":t==="system"&&!matchMedia("(prefers-color-scheme:dark)").matches?"light":"dark";document.querySelector('meta[name="color-scheme"]')?.setAttribute("content",m);document.querySelector('meta[name="theme-color"]')?.setAttribute("content",res==="light"?${JSON.stringify(themeColors.light)}:${JSON.stringify(themeColors.dark)});r.classList.replace("dark",res);r.style.colorScheme=res;const f=localStorage.getItem("font-family");const fm={lexend:"lexend-font",atkinson:"atkinson-font","be-vietnam-pro":"be-vietnam-pro-font",geist:"geist-font",grandstander:"grandstander-font",outfit:"outfit-font",recursive:"recursive-font","space-grotesk":"space-grotesk-font",tiresias:"tiresias-font",dyslexia:"dyslexia-font"};if(f&&Object.hasOwn(fm,f))r.classList.add(fm[f]);else if(f==="system")r.classList.add("system-font");if(localStorage.getItem("high-contrast")==="true")r.classList.add("high-contrast");const rm=localStorage.getItem("reduce-motion");if(rm==="true"||(rm===null&&matchMedia("(prefers-reduced-motion:reduce)").matches))r.classList.add("reduce-motion");if(localStorage.getItem("stars-enabled")==="false")r.dataset.noStars="";if(localStorage.getItem("custom-cursors")==="false")r.dataset.noCustomCursors="";if(localStorage.getItem("languageNoticeDismissed")==="true")r.dataset.langNoticeDismissed="";}catch{}`;
+
+const mountTemplatesScript = `document.querySelectorAll("template[data-mount]").forEach((t)=>t.replaceWith(t.content));`;
+
+Astro.csp?.insertScriptHash(hashScript(headBootstrapScript));
+Astro.csp?.insertScriptHash(hashScript(mountTemplatesScript));
 ---
 
 <!doctype html>
-<!-- Hello from Jarema :D -->
 <html lang={lang} data-locale={lang} class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
-    <script is:inline>
-      try {
-        var t = localStorage.getItem("theme");
-        var m = t === "system" ? "light dark" : t === "light" ? "light" : "dark";
-        var r = t === "light" ? "light" : t === "system" && !matchMedia("(prefers-color-scheme:dark)").matches ? "light" : "dark";
-        document.querySelector('meta[name="color-scheme"]').content = m;
-        document.documentElement.classList.replace("dark", r);
-        document.documentElement.style.colorScheme = r;
-      } catch {}
-    </script>
+    <meta name="theme-color" content={themeColors.dark} />
+    <script is:inline set:html={headBootstrapScript} />
     <script id="client-messages" type="application/json" is:inline set:html={scriptJson(clientMessages)} />
+    <script id="analytics-config" type="application/json" is:inline set:html={scriptJson(analyticsConfig)} />
+    <link rel="preload" href="/fonts/Lexend-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Lexend-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    {needsCjkFonts && <link rel="stylesheet" href="/fonts/cjk-fonts.css" />}
     <meta name="generator" content={Astro.generator} />
 
     <title>{fullTitle}</title>
@@ -170,9 +187,6 @@ const analyticsScriptUrl = services.analytics.scriptUrl;
     <link rel="alternate icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-
-    <meta name="theme-color" content={themeColors.dark} media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content={themeColors.light} media="(prefers-color-scheme: light)" />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalHref} />
@@ -243,20 +257,6 @@ const analyticsScriptUrl = services.analytics.scriptUrl;
     <script type="application/ld+json" is:inline set:html={scriptJson(breadcrumbStructuredData)} />
     {extraStructuredData.map((data) => <script type="application/ld+json" is:inline set:html={scriptJson(data)} />)}
 
-    <script is:inline define:vars={{ analyticsWebsiteIds, analyticsScriptUrl }}>
-      try {
-        const host = location.hostname;
-        if (!/^(localhost|::1|0\.0\.0\.0)$/.test(host) && !host.startsWith("127.") && !host.includes("neocities.org")) {
-          const siteId = host === "z.is-a.dev" || host.endsWith(".z.is-a.dev") ? analyticsWebsiteIds["z.is-a.dev"] : analyticsWebsiteIds["jarema.me"];
-          const s = document.createElement("script");
-          s.defer = true;
-          s.src = analyticsScriptUrl;
-          s.dataset.websiteId = siteId;
-          document.head.appendChild(s);
-        }
-      } catch {}
-    </script>
-
     <slot name="head" />
   </head>
   <body class="min-h-screen bg-background">
@@ -267,11 +267,14 @@ const analyticsScriptUrl = services.analytics.scriptUrl;
         href="#main-content"
         class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-background focus:text-foreground focus:px-4 focus:py-2 focus:rounded-md focus:shadow-lg focus:ring-2 focus:ring-ring focus:outline-none"
       >
-        Skip to main content
+        {t(lang, "common.skipToContent")}
       </a>
       <noscript>
-        <p class="no-flex-sep">
-          Is someone viewing this on a simple browser? You might want to use the <a href="/retro/">retro version</a> instead, I gotchu.
+        <p class="px-4 py-2 text-center text-sm bg-muted border-b border-dashed text-muted-foreground">
+          {t(lang, "common.noscriptNotice")}{" "}
+          <a href="/retro/" class="text-primary underline">
+            {t(lang, "common.retroVersion")}
+          </a>
         </p>
       </noscript>
 
@@ -287,21 +290,9 @@ const analyticsScriptUrl = services.analytics.scriptUrl;
     <CommandBar />
     <Banners />
 
-    <script is:inline>
-      document.querySelectorAll('script[type="text/html"][data-mount]').forEach((el) => {
-        const tpl = document.createElement("template");
-        tpl.innerHTML = (el.textContent || "").replace(/<\\\/script/gi, "<" + "/script");
-        tpl.content.querySelectorAll("script").forEach((old) => {
-          const fresh = document.createElement("script");
-          for (const attr of old.attributes) fresh.setAttribute(attr.name, attr.value);
-          fresh.textContent = old.textContent;
-          old.replaceWith(fresh);
-        });
-        el.replaceWith(tpl.content);
-      });
-    </script>
+    <script is:inline set:html={mountTemplatesScript} />
 
-    <div hidden style="display: none">
+    <div hidden>
       <div class="h-card vcard">
         <a class="p-name u-url u-uid fn url uid" href={siteUrl}>{author.name}</a>{" "}
         <img class="u-photo u-logo photo logo" src={author.image} alt="" loading="lazy" decoding="async" />{" "}
@@ -319,8 +310,108 @@ const analyticsScriptUrl = services.analytics.scriptUrl;
             </>
           ))
         }
-        <a class="u-url url" rel="me" href={Astro.url.href}>{Astro.url.href}</a>
+        <a class="u-url url" rel="me" href={canonicalHref}>{canonicalHref}</a>
       </div>
     </div>
+
+    <script>
+      try {
+        const host = location.hostname;
+        if (!/^(localhost|::1|0\.0\.0\.0)$/.test(host) && !host.startsWith("127.") && !/(^|\.)neocities\.org$/i.test(host)) {
+          const cfgEl = document.getElementById("analytics-config");
+          const cfg = JSON.parse(cfgEl?.textContent || "{}") as { scriptUrl?: string; websiteIds?: Record<string, string> };
+          const entries = Object.entries(cfg.websiteIds ?? {});
+          const matched = entries.find(([domain]) => host === domain || host.endsWith(`.${domain}`));
+          const siteId = matched?.[1];
+          if (cfg.scriptUrl && siteId) {
+            const s = document.createElement("script");
+            s.defer = true;
+            s.src = cfg.scriptUrl;
+            s.dataset.websiteId = siteId;
+            document.head.appendChild(s);
+          }
+        }
+      } catch {}
+
+      const prefetched = new Set<string>();
+      const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+      if (!conn?.saveData) {
+        document.addEventListener(
+          "pointerdown",
+          (e) => {
+            const a = (e.target as Element | null)?.closest<HTMLAnchorElement>("a[href]");
+            if (!a || a.target || a.hasAttribute("download")) return;
+            const url = new URL(a.href, location.href);
+            if (url.origin !== location.origin || url.pathname === location.pathname || prefetched.has(url.href)) return;
+            prefetched.add(url.href);
+            const link = document.createElement("link");
+            link.rel = "prefetch";
+            link.href = url.href;
+            document.head.appendChild(link);
+          },
+          { passive: true },
+        );
+      }
+
+      const motionQuery = matchMedia("(prefers-reduced-motion: reduce)");
+      const isReduced = () => motionQuery.matches || document.documentElement.classList.contains("reduce-motion");
+      const frozenGifs = new WeakMap<HTMLImageElement, HTMLCanvasElement>();
+      const drawGifFrame = (img: HTMLImageElement, canvas: HTMLCanvasElement) => {
+        if (!img.naturalWidth || !img.naturalHeight) return false;
+        const w = Number(img.getAttribute("width")) || img.naturalWidth;
+        const h = Number(img.getAttribute("height")) || img.naturalHeight;
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return false;
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(img, 0, 0, w, h);
+        return true;
+      };
+      const syncGifMotion = () => {
+        const reduced = isReduced();
+        document.querySelectorAll<HTMLImageElement>('img[src$=".gif"]').forEach((img) => {
+          if (new URL(img.src, location.href).origin !== location.origin) return;
+          let canvas = frozenGifs.get(img);
+          if (reduced) {
+            if (!canvas) {
+              canvas = document.createElement("canvas");
+              canvas.className = img.className;
+              for (const attr of img.attributes) {
+                if (attr.name.startsWith("data-astro-cid-")) canvas.setAttribute(attr.name, attr.value);
+              }
+              canvas.hidden = true;
+              if (img.alt) {
+                canvas.setAttribute("role", "img");
+                canvas.setAttribute("aria-label", img.alt);
+              } else {
+                canvas.setAttribute("aria-hidden", "true");
+              }
+              img.after(canvas);
+              frozenGifs.set(img, canvas);
+            }
+            const showFrozen = () => {
+              if (!isReduced()) return;
+              if (drawGifFrame(img, canvas!)) {
+                img.hidden = true;
+                canvas!.hidden = false;
+              }
+            };
+            if (img.complete && img.naturalWidth) {
+              showFrozen();
+            } else {
+              img.loading = "eager";
+              img.addEventListener("load", showFrozen, { once: true });
+            }
+          } else if (canvas) {
+            canvas.hidden = true;
+            img.hidden = false;
+          }
+        });
+      };
+      syncGifMotion();
+      motionQuery.addEventListener("change", syncGifMotion);
+      new MutationObserver(syncGifMotion).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    </script>
   </body>
 </html>

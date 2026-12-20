@@ -25,31 +25,6 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Noto Sans SC";
-  src: url("/fonts/NotoSansSC-VariableFont_wght.woff2") format("woff2");
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
-}
-@font-face {
-  font-family: "Noto Sans TC";
-  src: url("/fonts/NotoSansTC-VariableFont_wght.woff2") format("woff2");
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+3000-303F, U+3100-312F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF;
-}
-@font-face {
-  font-family: "Han Nom Gothic";
-  src: url("/fonts/Han-Nom-Gothic.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  unicode-range:
-    U+4E00-9FFF, U+3400-4DBF, U+2E80-2FFF, U+3000-303F, U+20000-2A6DF, U+2A700-2B73F, U+2B740-2B81F, U+2B820-2CEAF, U+2F800-2FA1F, U+F900-FAFF, U+FF0C;
-}
-@font-face {
   font-family: "MonaspiceNe Nerd Font";
   src: url("/fonts/MonaspiceNeNerdFont-Regular.woff2") format("woff2");
   font-weight: 400;
@@ -124,7 +99,7 @@
 }
 @font-face {
   font-family: "Recursive";
-  src: url("/fonts/Recursive-VariableFont_CASL,CRSV,MONO,slnt,wght.woff2") format("woff2");
+  src: url("/fonts/Recursive-wght.woff2") format("woff2");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
@@ -139,7 +114,6 @@
 
 @layer base {
   :root {
-    color-scheme: light dark;
     --background: 270 30% 10%;
     --foreground: 0 0% 98%;
     --body-opacity: 0.9;
@@ -157,8 +131,8 @@
     --accent-foreground: 0 0% 98%;
     --destructive: 0 90% 72%;
     --destructive-foreground: 0 0% 10%;
-    --border: 270 25% 25%;
-    --input: 270 25% 25%;
+    --border: 270 22% 38%;
+    --input: 270 22% 40%;
     --ring: 195 100% 65%;
     --radius: 0.875rem;
 
@@ -170,14 +144,8 @@
     --font-monaspice: "MonaspiceNe Nerd Font", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     --font-zh-hans: "Noto Sans SC", var(--font-system);
     --font-vi-hani: "Han Nom Gothic", "Noto Sans TC", "Noto Sans SC", serif;
-  }
-
-  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
-    color-scheme: dark;
-  }
-
-  :root:has(> head > meta[name="color-scheme"][content="light"]) {
-    color-scheme: light;
+    --font-active-heading: var(--font-personal-heading);
+    --font-active-body: var(--font-personal-body);
   }
 
   .light {
@@ -197,8 +165,8 @@
     --accent-foreground: 270 20% 15%;
     --destructive: 0 78% 42%;
     --destructive-foreground: 0 0% 98%;
-    --border: 270 18% 78%;
-    --input: 270 18% 76%;
+    --border: 270 16% 62%;
+    --input: 270 16% 58%;
     --ring: 220 100% 35%;
   }
 
@@ -206,7 +174,8 @@
     --foreground: 0 0% 100%;
     --body-opacity: 1;
     --muted-foreground: 270 5% 85%;
-    --border: 270 20% 40%;
+    --border: 270 20% 58%;
+    --input: 270 20% 58%;
     --primary: 195 100% 70%;
     --destructive: 0 100% 78%;
     --card: 270 30% 8%;
@@ -224,6 +193,16 @@
     --popover: 0 0% 100%;
   }
 
+  [data-locale="zh"] {
+    --font-active-heading: var(--font-zh-hans);
+    --font-active-body: var(--font-zh-hans);
+  }
+
+  [data-locale="vi-Hani"] {
+    --font-active-heading: var(--font-vi-hani);
+    --font-active-body: var(--font-vi-hani);
+  }
+
   html {
     scrollbar-color: hsl(var(--primary) / 0.4) transparent;
   }
@@ -239,6 +218,7 @@
 
   body {
     @apply bg-background text-body text-sm sm:text-base leading-relaxed;
+    font-family: var(--font-active-body);
     font-feature-settings:
       "rlig" 1,
       "calt" 1;
@@ -250,14 +230,19 @@
   h4,
   h5,
   h6 {
-    @apply font-heading text-foreground;
+    font-family: var(--font-active-heading);
+    @apply text-foreground;
   }
 
   p,
   span,
   li,
-  a {
-    @apply font-body;
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
   }
 
   :is(pre, code, kbd, samp),
@@ -295,18 +280,17 @@
     mood-cat figure,
     .ui-switch,
     .ui-segmented,
-    [class~="bg-background"],
-    [class~="bg-card"],
-    [class~="bg-popover"],
-    [class~="bg-primary"],
-    [class~="bg-secondary"],
-    [class~="bg-muted"],
-    [class~="bg-accent"],
-    [class*="bg-[#"],
-    [class*="bg-black"],
+    .bg-background,
+    .bg-card,
+    .bg-popover,
+    .bg-primary,
+    .bg-secondary,
+    .bg-muted,
+    .bg-accent,
     [class*="bg-background/"],
     [class*="bg-card/"],
     [class*="bg-muted/"],
+    [class*="bg-black"],
     [class*="bg-gradient-"],
     [class*="hover:bg-"]:hover
   ) {
@@ -414,6 +398,43 @@
     width: 0.6rem;
     height: 1px;
   }
+
+  .mood-cat-img {
+    max-width: 420px;
+    max-height: 320px;
+    width: auto;
+    height: auto;
+  }
+
+  @supports (object-fit: cover) {
+    .mood-cat-frame {
+      height: 320px;
+    }
+    .mood-cat-img {
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      object-fit: cover;
+      object-position: center;
+    }
+  }
+}
+
+@layer utilities {
+  .pixelated {
+    image-rendering: pixelated;
+  }
+
+  @supports (display: flex) {
+    .no-flex-sep {
+      display: none;
+    }
+  }
+}
+
+html[data-lang-notice-dismissed] #lang-notice {
+  display: none;
 }
 
 :is(main, footer) .bg-muted\/25 {
@@ -425,73 +446,89 @@
   --text-bg: transparent;
 }
 
-/* Custom cursor overrides (designed by NOiiRE) */
+/* Custom cursor overrides (designed by NOiiRE, personal use) */
 @media (pointer: fine) {
-  *,
-  *::before,
-  *::after {
-    cursor: url("/cursor/normal.png"), auto;
+  html:not([data-no-custom-cursors]) :is(*, *::before, *::after) {
+    cursor:
+      url("/cursor/normal.png") 2 2,
+      auto;
   }
-  :is(
-    a,
-    button,
-    [role="button"],
-    [role="link"],
-    [role="switch"],
-    label[for],
-    summary,
-    select,
-    [type="submit"],
-    [type="reset"],
-    [type="button"],
-    [onclick],
-    [tabindex="0"]
-  ) {
-    cursor: url("/cursor/link.png"), pointer !important;
+  html:not([data-no-custom-cursors])
+    :is(
+      p,
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      li,
+      blockquote,
+      figcaption,
+      dt,
+      dd,
+      td,
+      th,
+      caption,
+      legend,
+      input[type="text"],
+      input[type="email"],
+      input[type="password"],
+      input[type="search"],
+      input[type="url"],
+      input[type="tel"],
+      input[type="number"],
+      input[type="date"],
+      input[type="time"],
+      textarea,
+      [contenteditable="true"],
+      [role="textbox"]
+    ) {
+    cursor:
+      url("/cursor/text.png") 16 16,
+      text;
   }
-  :is(
-    p,
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6,
-    li,
-    blockquote,
-    figcaption,
-    dt,
-    dd,
-    td,
-    th,
-    caption,
-    legend,
-    input[type="text"],
-    input[type="email"],
-    input[type="password"],
-    input[type="search"],
-    input[type="url"],
-    input[type="tel"],
-    input[type="number"],
-    input[type="date"],
-    input[type="time"],
-    textarea,
-    [contenteditable="true"],
-    [role="textbox"]
-  ) {
-    cursor: url("/cursor/text.png"), text !important;
+  html:not([data-no-custom-cursors])
+    :is(
+      a,
+      a *,
+      button,
+      button *,
+      [role="button"],
+      [role="link"],
+      [role="switch"],
+      label[for],
+      summary,
+      summary *,
+      select,
+      [type="submit"],
+      [type="reset"],
+      [type="button"],
+      [tabindex="0"]
+    ) {
+    cursor:
+      url("/cursor/link.png") 6 2,
+      pointer;
   }
-  :is([title], abbr[title], [role="tooltip"], [data-tooltip], [aria-describedby]) {
-    cursor: url("/cursor/help.png"), help !important;
+  html:not([data-no-custom-cursors]) :is(abbr[title], [role="tooltip"], [data-tooltip]) {
+    cursor:
+      url("/cursor/help.png") 4 2,
+      help;
   }
-  :is([disabled], [aria-disabled="true"], button:disabled, input:disabled, select:disabled, textarea:disabled) {
-    cursor: url("/cursor/unavailable.png"), not-allowed !important;
+  html:not([data-no-custom-cursors]) :is([disabled], [aria-disabled="true"], button:disabled, input:disabled, select:disabled, textarea:disabled) {
+    cursor:
+      url("/cursor/unavailable.png") 16 16,
+      not-allowed;
   }
-  [aria-busy="true"] {
-    cursor: url("/cursor/busy.png"), wait !important;
+  html:not([data-no-custom-cursors]) [aria-busy="true"] {
+    cursor:
+      url("/cursor/busy.png") 16 16,
+      wait;
   }
-  [draggable="true"] {
-    cursor: url("/cursor/move.png"), move !important;
+  html:not([data-no-custom-cursors]) [draggable="true"] {
+    cursor:
+      url("/cursor/move.png") 16 16,
+      move;
   }
 }
 
@@ -506,66 +543,68 @@
     scroll-behavior: auto !important;
   }
 }
-:is(.reduce-motion *, .reduce-motion ::before, .reduce-motion ::after) {
+:is(.reduce-motion, .reduce-motion *, .reduce-motion ::before, .reduce-motion ::after) {
   animation-duration: 0.01ms !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
 }
 
-/* User font preferences */
-:is(.dyslexia-font, .dyslexia-font *) {
-  font-family: "OpenDyslexic", sans-serif !important;
+/* User font preferences (override locale defaults without overriding monospace code) */
+html.system-font {
+  --font-active-heading: var(--font-system);
+  --font-active-body: var(--font-system);
 }
-.personal-fonts :is(h1, h2, h3, h4, h5, h6) {
-  font-family: var(--font-personal-heading);
+html.lexend-font {
+  --font-active-heading: "Lexend", var(--font-system);
+  --font-active-body: "Lexend", var(--font-system);
 }
-:is(.personal-fonts, .personal-fonts :is(p, span, li, a, button)) {
-  font-family: var(--font-personal-body);
+html.atkinson-font {
+  --font-active-heading: "Atkinson Hyperlegible", sans-serif;
+  --font-active-body: "Atkinson Hyperlegible", sans-serif;
 }
-
-.lexend-font {
-  --preferred-font-family: "Lexend", var(--font-system);
+html.be-vietnam-pro-font {
+  --font-active-heading: "Be Vietnam Pro", var(--font-system);
+  --font-active-body: "Be Vietnam Pro", var(--font-system);
 }
-.atkinson-font {
-  --preferred-font-family: "Atkinson Hyperlegible", sans-serif;
+html.dyslexia-font {
+  --font-active-heading: "OpenDyslexic", sans-serif;
+  --font-active-body: "OpenDyslexic", sans-serif;
 }
-.be-vietnam-pro-font {
-  --preferred-font-family: "Be Vietnam Pro", var(--font-system);
+html.geist-font {
+  --font-active-heading: "Geist", sans-serif;
+  --font-active-body: "Geist", sans-serif;
 }
-.geist-font {
-  --preferred-font-family: "Geist", sans-serif;
+html.grandstander-font {
+  --font-active-heading: "Grandstander", sans-serif;
+  --font-active-body: "Grandstander", sans-serif;
 }
-.grandstander-font {
-  --preferred-font-family: "Grandstander", sans-serif;
+html.outfit-font {
+  --font-active-heading: "Outfit", sans-serif;
+  --font-active-body: "Outfit", sans-serif;
 }
-.outfit-font {
-  --preferred-font-family: "Outfit", sans-serif;
+html.recursive-font {
+  --font-active-heading: "Recursive", sans-serif;
+  --font-active-body: "Recursive", sans-serif;
 }
-.recursive-font {
-  --preferred-font-family: "Recursive", sans-serif;
+html.space-grotesk-font {
+  --font-active-heading: "Space Grotesk", var(--font-system);
+  --font-active-body: "Space Grotesk", var(--font-system);
 }
-.space-grotesk-font {
-  --preferred-font-family: "Space Grotesk", var(--font-system);
-}
-.tiresias-font {
-  --preferred-font-family: "Tiresias Infofont", sans-serif;
-}
-
-:is(.lexend-font, .atkinson-font, .be-vietnam-pro-font, .geist-font, .grandstander-font, .outfit-font, .recursive-font, .space-grotesk-font, .tiresias-font)
-  :not(pre, code, kbd, samp, pre *, code *, kbd *, samp *) {
-  font-family: var(--preferred-font-family);
+html.tiresias-font {
+  --font-active-heading: "Tiresias Infofont", sans-serif;
+  --font-active-body: "Tiresias Infofont", sans-serif;
 }
 
 :is(.font-monaspice, .font-monaspice *) {
   font-family: var(--font-monaspice) !important;
 }
 :is(.font-vi-hani, .font-vi-hani *) {
-  font-family: var(--font-vi-hani) !important;
+  font-family: var(--font-vi-hani);
 }
 
 .font-preview-select {
-  min-width: 140px;
+  max-width: 100%;
   appearance: none;
 }
 .font-preview-select option {
@@ -576,28 +615,17 @@
   font-size: 0.875rem;
 }
 
-:is([data-locale="zh"], [data-locale="zh"] *) {
-  font-family: "Noto Sans SC", var(--font-system) !important;
-}
-:is(html[data-locale="vi-Hani"], [data-locale="vi-Hani"], [data-locale="vi-Hani"] *) {
-  font-family: var(--font-vi-hani) !important;
-}
-
 /* Stars and light-mode particles background */
-:is(.stars-1a, .stars-2a, .stars-3a, .particles-1) {
-  background: transparent;
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-}
 :is(.stars-1a, .stars-2a, .stars-3a) {
+  background: transparent;
+  position: absolute;
+  inset: 0;
   opacity: 0;
   visibility: hidden;
 }
 .dark :is(.stars-1a, .stars-2a, .stars-3a) {
   visibility: visible;
+  opacity: 0.7;
 }
 [data-no-stars] :is(.stars-1a, .stars-2a, .stars-3a, .particles-1) {
   visibility: hidden !important;
@@ -610,17 +638,11 @@
     radial-gradient(1.5px 1.5px at 20% 40%, #fff 70%, transparent);
   background-size: 247px 183px;
 }
-.dark .stars-1a {
-  animation: stars-twinkle-1 4s ease-in-out infinite;
-}
 .stars-2a {
   background-image:
     radial-gradient(1px 1px at 20% 0%, #fff 80%, transparent), radial-gradient(1px 1px at 40% 20%, #fff 80%, transparent),
     radial-gradient(1.5px 1.5px at 60% 70%, #fff 80%, transparent);
   background-size: 331px 277px;
-}
-.dark .stars-2a {
-  animation: stars-twinkle-2 6s ease-in-out 1s infinite;
 }
 .stars-3a {
   background-image:
@@ -628,8 +650,17 @@
     radial-gradient(1px 1px at 90% 80%, #fff 90%, transparent);
   background-size: 229px 193px;
 }
-.dark .stars-3a {
-  animation: stars-twinkle-3 9s ease-in-out 2.5s infinite;
+
+@media (prefers-reduced-motion: no-preference) {
+  .dark:not(.reduce-motion) .stars-1a {
+    animation: stars-twinkle-1 4s ease-in-out infinite;
+  }
+  .dark:not(.reduce-motion) .stars-2a {
+    animation: stars-twinkle-2 6s ease-in-out 1s infinite;
+  }
+  .dark:not(.reduce-motion) .stars-3a {
+    animation: stars-twinkle-3 9s ease-in-out 2.5s infinite;
+  }
 }
 
 @keyframes stars-twinkle-1 {
@@ -667,13 +698,18 @@
 }
 
 .particles-1 {
+  position: absolute;
+  inset: -200px 0 0 0;
+  height: calc(100% + 200px);
   opacity: 1;
   visibility: visible;
   background-image: radial-gradient(4px 4px at 20px 30px, rgb(0 0 0 / 0.4), transparent), radial-gradient(2px 2px at 40px 70px, rgb(0 0 0 / 0.4), transparent);
   background-size: 200px 200px;
 }
-.light .particles-1 {
-  animation: particles-animation 60s linear infinite;
+@media (prefers-reduced-motion: no-preference) {
+  .light:not(.reduce-motion) .particles-1 {
+    animation: particles-animation 12s linear infinite;
+  }
 }
 .dark .particles-1 {
   opacity: 0;
@@ -685,7 +721,7 @@
     transform: translateY(0);
   }
   to {
-    transform: translateY(1000px);
+    transform: translateY(200px);
   }
 }
 
@@ -708,6 +744,7 @@ footer a:hover {
 }
 .prose ul > li::marker {
   content: "★ ";
+  content: "★ " / "";
   color: hsl(var(--primary) / 0.85);
 }
 .prose hr {
@@ -715,6 +752,7 @@ footer a:hover {
 }
 .prose hr::after {
   content: "^._.^";
+  content: "^._.^" / "";
   @apply relative -top-3 inline-block px-3 text-xs font-monaspice text-muted-foreground bg-background;
 }
 .prose blockquote {
@@ -723,6 +761,7 @@ footer a:hover {
 }
 .prose blockquote::before {
   content: "^·-·^";
+  content: "^·-·^" / "";
   @apply absolute -top-2 left-4 px-2 text-base font-monaspice text-primary bg-background leading-none;
 }
 .prose blockquote > :first-child {
@@ -753,44 +792,7 @@ footer a:hover {
   @apply opacity-100;
 }
 .copy-button.copied {
-  @apply bg-green-600/20 text-green-600;
-}
-
-.pixelated {
-  image-rendering: pixelated;
-}
-
-.text-center {
-  text-align: left;
-}
-
-.mood-cat-img {
-  max-width: 420px;
-  max-height: 320px;
-  width: auto;
-  height: auto;
-}
-
-@supports (display: flex) {
-  .text-center {
-    text-align: center;
-  }
-  .no-flex-sep {
-    display: none;
-  }
-}
-
-@supports (object-fit: cover) {
-  .mood-cat-frame {
-    height: 320px;
-  }
-  .mood-cat-img {
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    max-height: none;
-    object-fit: cover;
-  }
+  @apply bg-emerald-700/15 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300;
 }
 
 /* Brand page font previews remain fixed regardless of user font preference */
@@ -808,4 +810,8 @@ footer a:hover {
 }
 .brand-font-preview .font-vi-hani {
   font-family: var(--font-vi-hani) !important;
+}
+
+[hidden] {
+  display: none !important;
 }
