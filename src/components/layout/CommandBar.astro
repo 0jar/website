@@ -24,13 +24,13 @@ const lang = Astro.locals.lang;
       <path d="M17.5 11.5 L15 6 L9 11.5 Z" fill="hsl(var(--primary) / 0.35)"></path>
     </svg>
     <div class="relative flex items-center gap-2 p-4 pb-2">
-      <Icon name="search" size={16} class="absolute left-7 text-muted-foreground" />
+      <Icon name="search" size={16} class="absolute left-7 text-muted-foreground pointer-events-none" />
       <input
         id="command-input"
         type="text"
         autofocus
         role="combobox"
-        aria-expanded="true"
+        aria-expanded="false"
         aria-autocomplete="list"
         aria-controls="command-results"
         aria-label={t(lang, "actionSearch.title")}
@@ -45,8 +45,13 @@ const lang = Astro.locals.lang;
     </div>
 
     <div id="command-results" role="listbox" aria-label={t(lang, "actionSearch.title")} class="max-h-[52vh] overflow-y-auto px-2 pb-2"></div>
-    <p id="command-empty" role="status" class="p-4 text-center text-muted-foreground hidden">
-      <T key="actionSearch.noResults" />
+    <p
+      id="command-empty"
+      role="status"
+      aria-live="polite"
+      data-empty={t(lang, "actionSearch.noResults")}
+      class="p-4 text-center text-muted-foreground empty:hidden"
+    >
     </p>
 
     <div class="flex justify-between gap-2 border-t border-dashed p-2.5 text-xs text-muted-foreground">
@@ -64,58 +69,64 @@ const lang = Astro.locals.lang;
   import { editingField } from "@/lib/utils/keyboard";
   import { readStorage } from "@/lib/utils/storage";
 
-  const dialog = document.querySelector<HTMLDialogElement>("#command-dialog")!;
-  const locale = getPageLocale();
-  const path = stripLocale(location.pathname);
-  const nav = new Map(Object.entries(routes).map(([key, href]) => [keyboardShortcuts[key], href]));
-
-  async function openPalette() {
-    if (dialog.open) return;
-    const { mountPalette } = await import("@/lib/commands/bar");
-    if (dialog.open) return;
-    mountPalette(dialog);
-    dialog.showModal();
-  }
-
-  document.getElementById("footer-command-bar-trigger")?.addEventListener("click", openPalette);
-
-  // Progressive fallback for browsers without declarative <dialog closedby="any">
-  if (!("closedBy" in HTMLDialogElement.prototype)) {
-    const outside = (e: PointerEvent) => {
-      const r = dialog.getBoundingClientRect();
-      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-    };
-    let pressedOutside = false;
-    dialog.addEventListener("pointerdown", (e) => {
-      pressedOutside = outside(e);
-    });
-    dialog.addEventListener("pointerup", (e) => {
-      if (pressedOutside && outside(e)) dialog.close();
-    });
-  }
-
-  window.addEventListener("keydown", (event) => {
-    if (
-      event.defaultPrevented ||
-      event.isComposing ||
-      event.repeat ||
-      event.altKey ||
-      event.ctrlKey ||
-      event.metaKey ||
-      dialog.open ||
-      editingField(event.target) ||
-      readStorage("keyboard-shortcuts") === "false"
-    ) {
-      return;
+  const dialog = document.querySelector<HTMLDialogElement>("#command-dialog");
+  if (dialog) {
+    const locale = getPageLocale();
+    const path = stripLocale(location.pathname);
+    const nav = new Map<string, string>();
+    for (const [key, href] of Object.entries(routes)) {
+      const shortcut = keyboardShortcuts[key];
+      if (shortcut) nav.set(shortcut, href);
     }
-    const { key } = event;
-    const isGame = path === routes.game2048 || path === routes.tetris;
-    if (key === ".") openPalette();
-    else if (key === "m") cycleTheme();
-    else if (key === "y") cycleLanguage();
-    else if (key === "r" && !isGame) document.querySelector<HTMLButtonElement>("mood-cat [data-refresh]")?.click();
-    else if (nav.has(key) && (!isGame || key === "h")) location.assign(localePath(locale, nav.get(key)!));
-    else return;
-    event.preventDefault();
-  });
+
+    async function openPalette() {
+      if (!dialog || dialog.open) return;
+      const { mountPalette } = await import("@/lib/commands/bar");
+      if (dialog.open) return;
+      mountPalette(dialog);
+      dialog.showModal();
+    }
+
+    document.getElementById("footer-command-bar-trigger")?.addEventListener("click", openPalette);
+
+    // Progressive fallback for browsers without declarative <dialog closedby="any">
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      const outside = (e: PointerEvent) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      dialog.addEventListener("pointerdown", (e) => {
+        pressedOutside = outside(e);
+      });
+      dialog.addEventListener("pointerup", (e) => {
+        if (pressedOutside && outside(e)) dialog.close();
+      });
+    }
+
+    window.addEventListener("keydown", (event) => {
+      if (
+        event.defaultPrevented ||
+        event.isComposing ||
+        event.repeat ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        dialog.open ||
+        editingField(event.target) ||
+        readStorage("keyboard-shortcuts") === "false"
+      ) {
+        return;
+      }
+      const { key } = event;
+      const isGame = path === routes.game2048 || path === routes.tetris;
+      if (key === keyboardShortcuts.commandPalette) openPalette();
+      else if (key === keyboardShortcuts.themeToggle) cycleTheme();
+      else if (key === keyboardShortcuts.languageToggle) cycleLanguage();
+      else if (key === keyboardShortcuts.refreshCat && !isGame) document.querySelector<HTMLButtonElement>("mood-cat [data-refresh]")?.click();
+      else if (nav.has(key) && (!isGame || key === keyboardShortcuts.home)) location.assign(localePath(locale, nav.get(key)!));
+      else return;
+      event.preventDefault();
+    });
+  }
 </script>
