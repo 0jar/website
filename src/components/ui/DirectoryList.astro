@@ -26,18 +26,24 @@ const title = t(lang, titleKey);
   <div class="container max-w-3xl mx-auto px-4 py-8 lg:py-12">
     <PageHeader titleKey={titleKey} descKey={descKey} />
 
-    <nav aria-label={title} class="divide-y divide-dashed border-y">
-      {
-        items.map(({ path, titleKey: itemTitle, descKey: itemDesc }) => (
-          <a href={localePath(lang, path)} class="group flex items-baseline justify-between gap-4 py-4">
-            <div class="flex-1 min-w-0">
-              <T key={itemTitle} tag="h2" class="text-lg font-semibold group-hover:text-primary group-hover:translate-x-1 transition-all" />
-              <T key={itemDesc} tag="p" class="text-muted-foreground mt-1" />
-            </div>
-            <span class="text-xs sm:text-sm font-monaspice text-muted-foreground shrink-0">{path}</span>
-          </a>
-        ))
-      }
+    <nav aria-label={title}>
+      <ul class="divide-y divide-dashed border-y list-none m-0 p-0" role="list">
+        {
+          items.map(({ path, titleKey: itemTitle, descKey: itemDesc }) => (
+            <li>
+              <a href={localePath(lang, path)} class="group flex items-baseline justify-between gap-4 py-4">
+                <div class="flex-1 min-w-0">
+                  <T key={itemTitle} tag="h2" class="text-lg font-semibold group-hover:text-primary group-hover:translate-x-1 transition-all" />
+                  <T key={itemDesc} tag="p" class="text-muted-foreground mt-1" />
+                </div>
+                <span class="text-xs sm:text-sm font-monaspice text-muted-foreground shrink-0" aria-hidden="true">
+                  {path}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </nav>
   </div>
 </BaseLayout>

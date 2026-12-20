@@ -1,18 +1,27 @@
 ---
-// Server-side translation component
+import type { HTMLTag } from "astro/types";
 import { t } from "@/i18n";
 
 interface Props {
   key: string;
   params?: Record<string, string | number>;
-  tag?: string;
+  tag?: HTMLTag | "Fragment";
   class?: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 const { key, params, tag = "span", class: className, ...rest } = Astro.props;
 const lang = Astro.locals?.lang || "en";
-const Tag = tag as any;
+const text = t(lang, key, params);
+const Tag = tag === "Fragment" ? null : tag;
 ---
 
-<Tag class={className} {...rest}>{t(lang, key, params)}</Tag>
+{
+  Tag ? (
+    <Tag class={className} {...rest}>
+      {text}
+    </Tag>
+  ) : (
+    text
+  )
+}

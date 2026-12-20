@@ -10,17 +10,31 @@ const { timezone, ...attrs } = Astro.props;
 <time {...attrs} data-clock={timezone ?? ""}>--:--:--</time>
 
 <script>
-  const clocks = Array.from(document.querySelectorAll<HTMLTimeElement>("time[data-clock]"), (el) => ({
-    el,
-    format: new Intl.DateTimeFormat("en-GB", {
-      timeStyle: "medium",
-      timeZone: el.dataset.clock || undefined,
-    }),
-  }));
-  function tick() {
-    const now = Date.now();
-    for (const { el, format } of clocks) el.textContent = format.format(now);
+  const clocks = Array.from(document.querySelectorAll<HTMLTimeElement>("time[data-clock]")).flatMap((el) => {
+    try {
+      return [{ el, format: new Intl.DateTimeFormat("en-GB", { timeStyle: "medium", timeZone: el.dataset.clock || undefined }) }];
+    } catch {
+      return [];
+    }
+  });
+
+  if (clocks.length > 0) {
+    let timer: number | undefined;
+    const tick = () => {
+      const now = new Date();
+      const iso = now.toISOString();
+      for (const { el, format } of clocks) {
+        el.textContent = format.format(now);
+        el.dateTime = iso;
+      }
+    };
+    const start = () => {
+      clearInterval(timer);
+      if (document.hidden) return;
+      tick();
+      timer = window.setInterval(tick, 1000);
+    };
+    document.addEventListener("visibilitychange", start);
+    start();
   }
-  tick();
-  setInterval(tick, 1000);
 </script>

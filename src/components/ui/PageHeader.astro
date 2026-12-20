@@ -1,15 +1,13 @@
 ---
 import T from "@/components/ui/T.astro";
 
-interface Props {
-  titleKey?: string;
+type Props = ({ titleKey: string; title?: undefined } | { title: string; titleKey?: undefined }) & {
   descKey?: string;
-  title?: string;
   titleLang?: string;
   titleClass?: string;
   divider?: boolean;
   class?: string;
-}
+};
 
 const { titleKey, descKey, title, titleLang, titleClass, divider = false, class: className } = Astro.props;
 const headingClass = ["text-3xl sm:text-4xl font-bold mb-3", titleClass].filter(Boolean).join(" ");

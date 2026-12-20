@@ -5,7 +5,6 @@ interface Props {
 }
 
 const { id, mount = false } = Astro.props;
-const html = (await Astro.slots.render("default")).replace(/<\/script/gi, "<\\/script");
 ---
 
-<script type="text/html" id={id} data-mount={mount ? "" : undefined} is:inline set:html={html} />
+<template id={id} data-mount={mount ? "" : undefined}><slot /></template>

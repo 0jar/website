@@ -5,12 +5,12 @@ export interface Props {
   name: IconName;
   size?: number | string;
   class?: string;
+  "stroke-width"?: string | number;
   [key: string]: unknown;
 }
 
-const { name, size = 24, class: className = "", ...rest } = Astro.props;
+const { name, size = 24, class: className = "", "stroke-width": strokeWidthProp, ...rest } = Astro.props;
 const spec = icons[name];
-const isReddit = name === "reddit";
 ---
 
 <svg
@@ -20,7 +20,7 @@ const isReddit = name === "reddit";
   viewBox={spec.viewBox ?? "0 0 24 24"}
   fill={spec.fill ? "currentColor" : "none"}
   stroke={spec.fill ? undefined : "currentColor"}
-  stroke-width={spec.fill ? undefined : isReddit ? "12" : "2"}
+  stroke-width={spec.fill ? undefined : (strokeWidthProp ?? spec.strokeWidth ?? "2")}
   stroke-linecap={spec.fill ? undefined : "round"}
   stroke-linejoin={spec.fill ? undefined : "round"}
   aria-hidden="true"
