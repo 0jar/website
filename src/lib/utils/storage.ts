@@ -8,6 +8,6 @@ export function readStorage(key: string): string | null {
 
 export function writeStorage(key: string, value: string): void {
   try {
-    localStorage.setItem(key, value);
+    if (typeof window !== "undefined") window.localStorage.setItem(key, value);
   } catch {}
 }

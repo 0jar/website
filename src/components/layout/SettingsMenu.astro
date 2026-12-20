@@ -4,24 +4,18 @@ import JsOnly from "@/components/ui/JsOnly.astro";
 import Switch from "@/components/ui/Switch.astro";
 import T from "@/components/ui/T.astro";
 import type { IconName } from "@/lib/constants/icons";
+import { author } from "@/lib/constants";
+import { t } from "@/i18n";
 
+const lang = Astro.locals.lang;
 const segBtnCls = "ui-segmented-btn py-1 text-xs";
 
 const toggles: readonly { id: string; i18n: string; defaultOn: boolean; icon: IconName }[] = [
-  {
-    id: "settings-shortcuts-toggle",
-    i18n: "keyboardShortcuts.title",
-    defaultOn: true,
-    icon: "keyboard",
-  },
+  { id: "settings-shortcuts-toggle", i18n: "keyboardShortcuts.title", defaultOn: true, icon: "keyboard" },
   { id: "settings-stars-toggle", i18n: "settings.stars", defaultOn: true, icon: "stars" },
+  { id: "settings-cursors-toggle", i18n: "settings.customCursors", defaultOn: true, icon: "mouse-pointer" },
   { id: "settings-motion-toggle", i18n: "settings.reduceMotion", defaultOn: false, icon: "motion" },
-  {
-    id: "settings-contrast-toggle",
-    i18n: "settings.highContrast",
-    defaultOn: false,
-    icon: "contrast",
-  },
+  { id: "settings-contrast-toggle", i18n: "settings.highContrast", defaultOn: false, icon: "contrast" },
 ];
 
 const fonts = [
@@ -42,30 +36,33 @@ const fonts = [
 
 <JsOnly mount>
   <details id="settings-menu" data-dropdown class="group relative">
-    <summary class="p-2 rounded-lg hover:bg-muted transition-colors cursor-pointer list-none [&::-webkit-details-marker]:hidden" aria-label="Settings">
+    <summary
+      class="p-2 rounded-lg hover:bg-muted transition-colors cursor-pointer list-none [&::-webkit-details-marker]:hidden"
+      aria-label={t(lang, "settings.title")}
+    >
       <Icon name="settings" size={20} class="transition-transform duration-300 group-hover:rotate-45 group-open:rotate-90" />
     </summary>
     <div
       class="absolute right-0 top-full mt-2 w-72 rounded-xl border bg-background/95 backdrop-blur-sm shadow-[0_4px_0_0_hsl(var(--border)/0.55),0_12px_24px_-8px_rgba(0,0,0,0.3)] py-3.5 px-4 z-50 space-y-4"
       role="group"
-      aria-label="Settings"
+      aria-labelledby="settings-menu-title"
     >
-      <T key="settings.title" tag="p" class="text-base font-semibold text-foreground" />
+      <T key="settings.title" id="settings-menu-title" tag="p" class="text-base font-semibold text-foreground" />
       <hr class="border-dashed border-border" />
 
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <Icon name="palette" size={18} class="text-muted-foreground" />
-          <T key="settings.theme" class="text-sm font-medium" />
+          <T key="settings.theme" id="settings-theme-label" class="text-sm font-medium" />
         </div>
-        <div class="ui-segmented" role="radiogroup" aria-label="Theme selection">
+        <div class="ui-segmented" role="radiogroup" aria-labelledby="settings-theme-label">
           <button
             type="button"
             data-set-theme="system"
             class={`settings-theme-btn px-2.5 ${segBtnCls}`}
             role="radio"
             aria-checked="false"
-            aria-label="Auto (system theme)"
+            aria-label={t(lang, "settings.themeAuto")}
           >
             <T key="settings.themeAuto" />
           </button>
@@ -75,11 +72,18 @@ const fonts = [
             class={`settings-theme-btn px-2 ${segBtnCls}`}
             role="radio"
             aria-checked="false"
-            aria-label="Light theme"
+            aria-label={t(lang, "settings.themeLight")}
           >
             <Icon name="sun" size={14} />
           </button>
-          <button type="button" data-set-theme="dark" class={`settings-theme-btn px-2 ${segBtnCls}`} role="radio" aria-checked="false" aria-label="Dark theme">
+          <button
+            type="button"
+            data-set-theme="dark"
+            class={`settings-theme-btn px-2 ${segBtnCls}`}
+            role="radio"
+            aria-checked="false"
+            aria-label={t(lang, "settings.themeDark")}
+          >
             <Icon name="moon" size={14} />
           </button>
         </div>
@@ -102,13 +106,16 @@ const fonts = [
           <Icon name="font" size={18} class="text-muted-foreground" />
           <T key="settings.fontFamily" class="text-sm font-medium" id="font-family-label" />
         </div>
-        <select
-          id="settings-font-select"
-          aria-labelledby="font-family-label"
-          class="font-preview-select px-3 py-1.5 text-sm font-medium bg-muted text-foreground border border-border rounded-[10px] transition-all hover:bg-muted/80 hover:border-primary/50"
-        >
-          {fonts.map((f) => <option value={f.val}>{f.key ? <T key={f.key} /> : f.label}</option>)}
-        </select>
+        <div class="relative w-40 shrink-0">
+          <select
+            id="settings-font-select"
+            aria-labelledby="font-family-label"
+            class="font-preview-select w-full truncate pl-3 pr-7 py-1.5 text-sm font-medium bg-muted text-foreground border border-border rounded-[10px] transition-all hover:bg-muted/80 hover:border-primary/50"
+          >
+            {fonts.map((f) => <option value={f.val}>{f.key ? t(lang, f.key) : f.label}</option>)}
+          </select>
+          <Icon name="chevron-down" size={14} class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
+        </div>
       </div>
 
       <hr class="border-dashed border-border" />
@@ -116,27 +123,16 @@ const fonts = [
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <Icon name="clock" size={18} class="text-muted-foreground" />
-          <T key="settings.timezone" class="text-sm font-medium" />
+          <T key="settings.timezone" id="settings-tz-label" class="text-sm font-medium" />
         </div>
-        <div class="ui-segmented" role="radiogroup" aria-label="Timezone selection">
+        <div class="ui-segmented" role="radiogroup" aria-labelledby="settings-tz-label">
           <button type="button" data-set-tz="local" class={`settings-tz-btn px-2.5 ${segBtnCls}`} role="radio" aria-checked="true">
             <T key="settings.tzYours" />
           </button>
           <button type="button" data-set-tz="author" class={`settings-tz-btn px-2.5 ${segBtnCls}`} role="radio" aria-checked="false">
-            <T key="settings.tzAuthor" />
+            <T key="settings.tzAuthor" params={{ author: author.name }} />
           </button>
         </div>
-      </div>
-
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <Icon name="music-off" size={18} class="text-muted-foreground" />
-          <div>
-            <T key="settings.music" class="text-sm font-medium" />
-            <T key="settings.musicUnavailable" tag="p" class="text-xs text-muted-foreground" />
-          </div>
-        </div>
-        <Switch disabled aria-label="Music currently unavailable" class="settings-toggle" />
       </div>
     </div>
   </details>
@@ -149,10 +145,10 @@ const fonts = [
   import type { Theme } from "@/lib/constants";
 
   initThemeSync();
-  const syncTheme = bindRadioGroup(".settings-theme-btn", "theme", "dark", (v) => applyTheme(v as Theme));
+  const syncTheme = bindRadioGroup(".settings-theme-btn", "setTheme", "theme", "dark", (v) => applyTheme(v as Theme));
   document.addEventListener("theme-change", syncTheme);
 
-  bindRadioGroup(".settings-tz-btn", "timezone-anchor", "local", () => document.dispatchEvent(new CustomEvent("timezone-change")));
+  bindRadioGroup(".settings-tz-btn", "setTz", "timezone-anchor", "local", () => document.dispatchEvent(new CustomEvent("timezone-change")));
 
   const fontSelect = document.getElementById("settings-font-select") as HTMLSelectElement | null;
   if (fontSelect) {
@@ -167,14 +163,20 @@ const fonts = [
 
   bindToggle("settings-shortcuts-toggle", "keyboard-shortcuts", () => {});
   bindToggle("settings-stars-toggle", "stars-enabled", (on) => document.documentElement.toggleAttribute("data-no-stars", !on));
+  bindToggle("settings-cursors-toggle", "custom-cursors", (on) => document.documentElement.toggleAttribute("data-no-custom-cursors", !on));
   bindToggle("settings-contrast-toggle", "high-contrast", (on) => document.documentElement.classList.toggle("high-contrast", on));
-  bindToggle("settings-motion-toggle", "reduce-motion", (on) => {
-    document.documentElement.classList.toggle("reduce-motion", on);
-    const starsBtn = document.getElementById("settings-stars-toggle") as HTMLButtonElement | null;
-    if (!starsBtn) return;
-    starsBtn.disabled = on;
-    const starsOn = !on && (readStorage("stars-enabled") ?? "true") === "true";
-    setToggle(starsBtn, starsOn);
-    document.documentElement.toggleAttribute("data-no-stars", !starsOn);
-  });
+  bindToggle(
+    "settings-motion-toggle",
+    "reduce-motion",
+    (on) => {
+      document.documentElement.classList.toggle("reduce-motion", on);
+      const starsBtn = document.getElementById("settings-stars-toggle") as HTMLButtonElement | null;
+      if (!starsBtn) return;
+      starsBtn.disabled = on;
+      const starsOn = !on && (readStorage("stars-enabled") ?? "true") === "true";
+      setToggle(starsBtn, starsOn);
+      document.documentElement.toggleAttribute("data-no-stars", !starsOn);
+    },
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
 </script>

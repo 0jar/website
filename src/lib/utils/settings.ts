@@ -1,27 +1,31 @@
 import { readStorage, writeStorage } from "./storage";
 
-const fontClasses = [
-  "personal-fonts",
-  "atkinson-font",
-  "be-vietnam-pro-font",
-  "dyslexia-font",
-  "geist-font",
-  "grandstander-font",
-  "lexend-font",
-  "outfit-font",
-  "recursive-font",
-  "space-grotesk-font",
-  "tiresias-font",
-] as const;
+export const fontClassMap: Record<string, string> = {
+  personal: "",
+  system: "system-font",
+  lexend: "lexend-font",
+  atkinson: "atkinson-font",
+  "be-vietnam-pro": "be-vietnam-pro-font",
+  dyslexia: "dyslexia-font",
+  geist: "geist-font",
+  grandstander: "grandstander-font",
+  outfit: "outfit-font",
+  recursive: "recursive-font",
+  "space-grotesk": "space-grotesk-font",
+  tiresias: "tiresias-font",
+};
+
+const allFontClasses = Object.values(fontClassMap).filter(Boolean);
 
 export function setToggle(btn: HTMLElement, on: boolean): void {
   btn.setAttribute("aria-checked", String(on));
 }
 
-export function bindToggle(id: string, key: string, onUpdate: (on: boolean) => void): void {
+export function bindToggle(id: string, key: string, onUpdate: (on: boolean) => void, getDefault?: () => boolean): void {
   const btn = document.getElementById(id);
   if (!btn) return;
-  const on = (readStorage(key) ?? btn.getAttribute("aria-checked")) === "true";
+  const stored = readStorage(key);
+  const on = stored !== null ? stored === "true" : getDefault ? getDefault() : btn.getAttribute("aria-checked") === "true";
   setToggle(btn, on);
   onUpdate(on);
   btn.addEventListener("click", () => {
@@ -32,14 +36,15 @@ export function bindToggle(id: string, key: string, onUpdate: (on: boolean) => v
   });
 }
 
-export function bindRadioGroup(selector: string, key: string, fallback: string, onUpdate: (value: string) => void): () => void {
+export function bindRadioGroup(selector: string, datasetKey: string, key: string, fallback: string, onUpdate: (value: string) => void): () => void {
   const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>(selector));
-  const getValue = (btn: HTMLButtonElement) => Object.values(btn.dataset)[0] ?? "";
+  const getValue = (btn: HTMLButtonElement) => btn.dataset[datasetKey] ?? "";
 
   function sync() {
-    const current = readStorage(key) || fallback;
+    const stored = readStorage(key) || fallback;
+    const matched = buttons.some((b) => getValue(b) === stored) ? stored : buttons.some((b) => getValue(b) === fallback) ? fallback : getValue(buttons[0]);
     for (const button of buttons) {
-      const active = getValue(button) === current;
+      const active = getValue(button) === matched;
       button.tabIndex = active ? 0 : -1;
       button.setAttribute("aria-checked", String(active));
     }
@@ -67,7 +72,8 @@ export function bindRadioGroup(selector: string, key: string, fallback: string, 
 }
 
 export function applyFont(font: string): void {
-  document.documentElement.classList.remove(...fontClasses);
-  const className = font === "personal" ? "personal-fonts" : font === "system" ? "" : `${font}-font`;
-  if (className) document.documentElement.classList.add(className);
+  document.documentElement.classList.remove(...allFontClasses);
+  if (Object.hasOwn(fontClassMap, font) && fontClassMap[font]) {
+    document.documentElement.classList.add(fontClassMap[font]);
+  }
 }

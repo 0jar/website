@@ -1,11 +1,11 @@
-import { themes, type Theme } from "@/lib/constants";
+import { themeColors, themes, type Theme } from "@/lib/constants";
 import { readStorage, writeStorage } from "./storage";
 
-const mediaQuery = () => window.matchMedia("(prefers-color-scheme: dark)");
+const darkQuery = () => window.matchMedia("(prefers-color-scheme: dark)");
 
 function resolveTheme(theme: string | null): "light" | "dark" {
   if (theme === "light") return "light";
-  if (theme === "system") return mediaQuery().matches ? "dark" : "light";
+  if (theme === "system") return darkQuery().matches ? "dark" : "light";
   return "dark";
 }
 
@@ -17,6 +17,8 @@ function syncDocumentTheme(theme: Theme) {
 
   const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
   if (meta) meta.content = theme === "system" ? "light dark" : resolved;
+  const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (themeColor) themeColor.content = themeColors[resolved];
   root.style.colorScheme = resolved;
 }
 
@@ -41,7 +43,8 @@ export function initThemeSync(): void {
   if (listenersBound) return;
   listenersBound = true;
 
-  mediaQuery().addEventListener("change", () => {
+  const mql = darkQuery();
+  mql.addEventListener("change", () => {
     if (getSavedTheme() === "system") {
       syncDocumentTheme("system");
       document.dispatchEvent(new Event("theme-change"));
@@ -49,7 +52,7 @@ export function initThemeSync(): void {
   });
 
   window.addEventListener("storage", (e) => {
-    if (e.key !== "theme") return;
+    if (e.key !== null && e.key !== "theme") return;
     syncDocumentTheme(getSavedTheme());
     document.dispatchEvent(new Event("theme-change"));
   });
