@@ -23,6 +23,8 @@ const controls = [
   { keys: ["↑", "W"], key: "moveUp" },
   { keys: ["↓", "S"], key: "moveDown" },
 ];
+const keyCls =
+  "inline-flex min-w-7 h-7 px-1.5 border bg-muted/60 shadow-[0_2px_0_0_hsl(var(--border))] text-xs items-center justify-center rounded-md font-monaspice font-medium";
 ---
 
 <BaseLayout title={tl("title")} description={tl("description")}>
@@ -32,10 +34,12 @@ const controls = [
 
       <noscript>
         <div class="mb-8 border-y py-4 text-center">
-          <p class="font-semibold mb-1">JavaScript required</p>
-          <p class="text-sm text-muted-foreground">This game needs JavaScript to run. Please enable JavaScript and reload the page.</p>
+          <T key="common.jsRequiredTitle" tag="p" class="font-semibold mb-1" />
+          <T key="common.jsRequiredGame" tag="p" class="text-sm text-muted-foreground" />
         </div>
       </noscript>
+
+      <p id="g2048-live" class="sr-only" role="status" aria-live="polite"></p>
 
       <div class="flex flex-col md:flex-row justify-center items-center md:items-start gap-8">
         <div class="flex flex-col gap-4">
@@ -55,7 +59,7 @@ const controls = [
             }
           </div>
 
-          <div class="bg-card border rounded-lg p-4 relative" role="region" aria-label={tl("title")}>
+          <div id="g2048-board" tabindex="-1" class="bg-card border rounded-lg p-4 relative focus:outline-none" role="region" aria-label={tl("title")}>
             <div class="grid grid-cols-4 gap-2 bg-muted rounded-lg p-2 w-[min(80vw,340px)]" aria-hidden="true">
               {
                 Array.from({ length: 16 }).map(() => (
@@ -69,10 +73,10 @@ const controls = [
 
             <div
               id="g2048-win"
-              role="status"
+              data-label={tl("youWin")}
               class="hidden absolute inset-0 flex flex-col items-center justify-center bg-background/80 backdrop-blur-sm rounded-lg animate-fade-in z-10"
             >
-              <T key="2048.youWin" tag="h2" class="text-2xl font-bold mb-3 text-green-500" />
+              <T key="2048.youWin" tag="h2" class="text-2xl font-bold mb-3 text-emerald-700 dark:text-emerald-400" />
               <p class="text-base mb-4"><T key="2048.currentScore" />: <span id="g2048-win-score" class="font-bold">0</span></p>
               <div class="flex gap-3">
                 <button id="g2048-continue" type="button" class="px-4 py-2 border rounded-lg hover:bg-muted transition-colors text-sm font-medium">
@@ -90,10 +94,10 @@ const controls = [
 
             <div
               id="g2048-over"
-              role="status"
+              data-label={tl("gameOver")}
               class="hidden absolute inset-0 flex flex-col items-center justify-center bg-background/80 backdrop-blur-sm rounded-lg animate-fade-in z-10"
             >
-              <T key="2048.gameOver" tag="h2" class="text-2xl font-bold mb-3 text-red-500" />
+              <T key="2048.gameOver" tag="h2" class="text-2xl font-bold mb-3 text-destructive" />
               <p class="text-base mb-4"><T key="2048.finalScore" />: <span id="g2048-over-score" class="font-bold">0</span></p>
               <button
                 data-2048-reset
@@ -105,7 +109,7 @@ const controls = [
             </div>
           </div>
 
-          <nav class="md:hidden flex justify-center" aria-label="Mobile controls">
+          <div class="md:hidden flex justify-center" role="group" aria-label={t(lang, "game2048.mobileControls")}>
             <div class="grid grid-cols-3 gap-2">
               {
                 mobileDirs.map((item) =>
@@ -125,7 +129,7 @@ const controls = [
                 )
               }
             </div>
-          </nav>
+          </div>
 
           <div class="flex gap-2 w-full">
             <button
@@ -159,17 +163,19 @@ const controls = [
             {
               controls.map(({ keys, key }) => (
                 <li class="flex items-center gap-2.5">
-                  <div class="flex gap-1" aria-hidden="true">
+                  <div class="flex gap-1">
                     {keys.map((k) => (
-                      <kbd class="inline-flex w-7 h-7 border bg-muted/60 shadow-[0_2px_0_0_hsl(var(--border))] text-xs items-center justify-center rounded-md font-monaspice font-medium">
-                        {k}
-                      </kbd>
+                      <kbd class={keyCls}>{k}</kbd>
                     ))}
                   </div>
                   <T key={`2048.${key}`} />
                 </li>
               ))
             }
+            <li class="flex items-center gap-2.5">
+              <kbd class={keyCls}>Ctrl/⌘+Z</kbd>
+              <T key="2048.undo" />
+            </li>
           </ul>
 
           <T key="2048.touchInstructions" tag="p" class="mt-6 text-sm text-muted-foreground md:hidden" />

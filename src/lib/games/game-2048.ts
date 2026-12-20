@@ -8,6 +8,7 @@ interface GameState {
   score: number;
 }
 
+const validDirs = new Set<Direction>(["left", "right", "up", "down"]);
 const keyMap: Record<string, Direction> = {
   ArrowLeft: "left",
   KeyA: "left",
@@ -57,6 +58,8 @@ function addRandomTile(board: GameBoard): GameBoard {
   }
   return next;
 }
+
+const freshBoard = (): GameBoard => addRandomTile(addRandomTile(emptyBoard()));
 
 function hasValidMoves(board: GameBoard): boolean {
   for (let i = 0; i < 4; i++) {
@@ -113,28 +116,39 @@ const tileColor = (v: number, dark: boolean) =>
 const fontSize = (v: number) => ["text-2xl", "text-2xl", "text-xl", "text-lg", "text-base"][v ? Math.floor(Math.log10(v)) + 1 : 1] ?? "text-sm";
 
 export function initGame2048(): void {
-  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
   const cells = Array.from(document.querySelectorAll<HTMLElement>("[data-2048-cell]"));
-  if (!cells.length) return;
-
-  const scoreEl = $("g2048-score");
-  const bestEl = $("g2048-best");
-  const undoBtn = $<HTMLButtonElement>("g2048-undo");
+  const boardRegion = byId("g2048-board");
+  const scoreEl = byId("g2048-score");
+  const bestEl = byId("g2048-best");
+  const undoBtn = byId<HTMLButtonElement>("g2048-undo");
+  const continueBtn = byId<HTMLButtonElement>("g2048-continue");
+  const winOverlay = byId("g2048-win");
+  const overOverlay = byId("g2048-over");
+  const winScore = byId("g2048-win-score");
+  const overScore = byId("g2048-over-score");
+  const liveEl = byId("g2048-live");
   const resetBtns = document.querySelectorAll<HTMLButtonElement>("[data-2048-reset]");
   const dirBtns = document.querySelectorAll<HTMLButtonElement>("[data-2048-dir]");
-  const winOverlay = $("g2048-win");
-  const overOverlay = $("g2048-over");
-  const winScore = $("g2048-win-score");
-  const overScore = $("g2048-over-score");
 
-  let board = addRandomTile(emptyBoard());
+  if (!cells.length || !scoreEl || !bestEl || !undoBtn || !continueBtn || !winOverlay || !overOverlay || !winScore || !overScore) return;
+
+  let board = freshBoard();
   let score = 0;
   let bestScore = Number(readStorage("2048-best-score")) || 0;
   let gameOver = false;
   let gameWon = false;
   let hasWonBefore = false;
   let isAnimating = false;
+  let moveTimer: number | undefined;
   let history: GameState[] = [];
+
+  const controller = new AbortController();
+  const { signal } = controller;
+
+  const announce = (msg: string) => {
+    if (liveEl) liveEl.textContent = msg;
+  };
 
   function render() {
     const dark = document.documentElement.classList.contains("dark");
@@ -150,18 +164,39 @@ export function initGame2048(): void {
       bestScore = score;
       writeStorage("2048-best-score", String(bestScore));
     }
-    scoreEl.textContent = String(score);
-    bestEl.textContent = String(bestScore);
-    winScore.textContent = String(score);
-    overScore.textContent = String(score);
+    scoreEl!.textContent = String(score);
+    bestEl!.textContent = String(bestScore);
+    winScore!.textContent = String(score);
+    overScore!.textContent = String(score);
 
-    winOverlay.classList.toggle("hidden", !gameWon);
-    overOverlay.classList.toggle("hidden", gameWon || !gameOver);
+    winOverlay!.classList.toggle("hidden", !gameWon);
+    overOverlay!.classList.toggle("hidden", gameWon || !gameOver);
 
-    undoBtn.disabled = history.length === 0 || isAnimating;
+    undoBtn!.disabled = history.length === 0 || isAnimating;
     dirBtns.forEach((btn) => {
       btn.disabled = gameOver || gameWon || isAnimating;
     });
+  }
+
+  function finishMove(movedBoard: GameBoard, gained: number) {
+    board = addRandomTile(movedBoard);
+    if (hasWon(board) && !hasWonBefore) {
+      gameWon = true;
+      hasWonBefore = true;
+    }
+    if (!hasValidMoves(board)) gameOver = true;
+    isAnimating = false;
+    render();
+
+    if (gameWon) {
+      announce(`${winOverlay!.dataset.label || "You win"} ${score}`);
+      continueBtn!.focus();
+    } else if (gameOver) {
+      announce(`${overOverlay!.dataset.label || "Game over"} ${score}`);
+      overOverlay!.querySelector<HTMLButtonElement>("[data-2048-reset]")?.focus();
+    } else if (gained > 0) {
+      announce(`${score}`);
+    }
   }
 
   function processMove(dir: Direction) {
@@ -170,19 +205,21 @@ export function initGame2048(): void {
     if (areEqual(board, result.newBoard)) return;
 
     history = [...history, { board, score }].slice(-20);
-    isAnimating = true;
+    board = result.newBoard;
     score += result.score;
-    render();
 
-    window.setTimeout(() => {
-      board = addRandomTile(result.newBoard);
-      if (hasWon(board) && !hasWonBefore) {
-        gameWon = true;
-        hasWonBefore = true;
-      }
-      if (!hasValidMoves(board)) gameOver = true;
-      isAnimating = false;
-      render();
+    const reduceMotion = document.documentElement.classList.contains("reduce-motion") || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      finishMove(result.newBoard, result.score);
+      return;
+    }
+
+    isAnimating = true;
+    render();
+    clearTimeout(moveTimer);
+    moveTimer = window.setTimeout(() => {
+      moveTimer = undefined;
+      finishMove(result.newBoard, result.score);
     }, 150);
   }
 
@@ -192,11 +229,15 @@ export function initGame2048(): void {
     board = prev.board;
     score = prev.score;
     gameOver = false;
+    gameWon = false;
     render();
+    announce(`${score}`);
   }
 
   function resetGame() {
-    board = addRandomTile(emptyBoard());
+    clearTimeout(moveTimer);
+    moveTimer = undefined;
+    board = freshBoard();
     score = 0;
     gameOver = false;
     gameWon = false;
@@ -204,28 +245,58 @@ export function initGame2048(): void {
     isAnimating = false;
     history = [];
     render();
+    boardRegion?.focus();
   }
 
-  undoBtn.addEventListener("click", undoMove);
-  resetBtns.forEach((btn) => btn.addEventListener("click", resetGame));
-  $("g2048-continue").addEventListener("click", () => {
-    gameWon = false;
-    render();
-  });
-  dirBtns.forEach((btn) => btn.addEventListener("click", () => processMove(btn.dataset.dir as Direction)));
+  undoBtn.addEventListener("click", undoMove, { signal });
+  resetBtns.forEach((btn) => btn.addEventListener("click", resetGame, { signal }));
+  continueBtn.addEventListener(
+    "click",
+    () => {
+      gameWon = false;
+      render();
+      boardRegion?.focus();
+    },
+    { signal },
+  );
+  dirBtns.forEach((btn) =>
+    btn.addEventListener(
+      "click",
+      () => {
+        const dir = btn.dataset.dir as Direction | undefined;
+        if (dir && validDirs.has(dir)) processMove(dir);
+      },
+      { signal },
+    ),
+  );
 
-  window.addEventListener("keydown", (e) => {
-    if (e.defaultPrevented || editingField(e.target) || document.querySelector("dialog[open]") || gameWon || gameOver) return;
-    const dir = keyMap[e.code];
-    if (dir) {
-      e.preventDefault();
-      processMove(dir);
-    } else if (e.code === "KeyZ" && (e.ctrlKey || e.metaKey)) {
-      e.preventDefault();
-      undoMove();
-    }
-  });
+  window.addEventListener(
+    "keydown",
+    (e) => {
+      if (e.defaultPrevented || editingField(e.target) || document.querySelector("dialog[open]")) return;
+      if (e.code === "KeyZ" && (e.ctrlKey || e.metaKey)) {
+        e.preventDefault();
+        undoMove();
+        return;
+      }
+      if (gameWon || gameOver) return;
+      const dir = keyMap[e.code];
+      if (dir) {
+        e.preventDefault();
+        processMove(dir);
+      }
+    },
+    { signal },
+  );
 
-  document.addEventListener("theme-change", render);
+  document.addEventListener("theme-change", render, { signal });
+  window.addEventListener(
+    "pagehide",
+    () => {
+      clearTimeout(moveTimer);
+      controller.abort();
+    },
+    { once: true },
+  );
   render();
 }
