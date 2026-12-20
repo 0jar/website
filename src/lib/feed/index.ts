@@ -1,11 +1,11 @@
-import { getPublishedPosts } from "@/lib/blog";
+import { getPublishedPosts, postPath } from "@/lib/blog";
 import { hrefLangLanguages, supportedLanguages, siteDescription, getSiteName, siteUrl, author } from "@/lib/constants";
 import { locales } from "@/i18n/routing";
 import { escapeXml } from "@/lib/utils/escape";
 import rss from "@astrojs/rss";
 
 interface FeedPost {
-  slug: string;
+  path: string;
   title: string;
   excerpt: string;
   date: Date;
@@ -33,13 +33,13 @@ async function feedPosts(language?: string): Promise<FeedPost[]> {
   const posts = await getPublishedPosts();
   return posts
     .filter((p) => !language || p.data.language === language)
-    .map(({ id, data }) => ({
-      slug: id,
-      title: data.title,
-      excerpt: data.excerpt ?? "",
-      date: data.date,
-      updated: data.updated,
-      tags: data.tags,
+    .map((post) => ({
+      path: postPath(post, language ?? post.data.language),
+      title: post.data.title,
+      excerpt: post.data.excerpt ?? "",
+      date: post.data.date,
+      updated: post.data.updated,
+      tags: post.data.tags,
     }));
 }
 
@@ -51,40 +51,50 @@ function feedMeta(language?: string) {
   };
 }
 
+function latestDate(posts: FeedPost[]): Date {
+  let latest = 0;
+  for (const post of posts) {
+    const ts = (post.updated ?? post.date).getTime();
+    if (ts > latest) latest = ts;
+  }
+  return latest ? new Date(latest) : new Date(0);
+}
+
 function alternateLinks(kind: "rss" | "atom", language?: string): string {
   const tag = kind === "rss" ? "atom:link" : "link";
   const mime = kind === "rss" ? "application/rss+xml" : "application/atom+xml";
   return hrefLangLanguages
     .filter((l) => l.code !== language && (l.code === "en" || (locales as readonly string[]).includes(l.code)))
-    .map((l) => `  <${tag} href="${siteUrl}/${kind}/${l.code}.xml" rel="alternate" type="${mime}" hreflang="${l.code}" />`)
+    .map((l) => `  <${tag} href="${escapeXml(`${siteUrl}/${kind}/${l.code}.xml`)}" rel="alternate" type="${mime}" hreflang="${escapeXml(l.code)}" />`)
     .join("\n");
 }
 
 function generateAtomFeed({ posts, title, description, language, feedUrl }: FeedOptions): string {
   const entries = posts
-    .map(
-      (post) => `
+    .map((post) => {
+      const url = escapeXml(`${siteUrl}${post.path}`);
+      return `
   <entry>
     <title>${escapeXml(post.title)}</title>
-    <link href="${siteUrl}/blog/${post.slug}/" rel="alternate" type="text/html"/>
-    <id>${siteUrl}/blog/${post.slug}/</id>
+    <link href="${url}" rel="alternate" type="text/html"/>
+    <id>${url}</id>
     <published>${post.date.toISOString()}</published>
     <updated>${(post.updated ?? post.date).toISOString()}</updated>
     <summary type="text">${escapeXml(post.excerpt)}</summary>
     ${post.tags.map((tag) => `<category term="${escapeXml(tag)}"/>`).join("\n    ")}
-  </entry>`,
-    )
+  </entry>`;
+    })
     .join("");
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet href="/atom.xsl" type="text/xsl"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>${escapeXml(title)}</title>
-  <link href="${siteUrl}" rel="alternate" type="text/html"/>
-  <link href="${feedUrl}" rel="self" type="application/atom+xml"/>
-  <updated>${new Date().toISOString()}</updated>
+  <link href="${escapeXml(siteUrl)}" rel="alternate" type="text/html"/>
+  <link href="${escapeXml(feedUrl)}" rel="self" type="application/atom+xml"/>
+  <updated>${latestDate(posts).toISOString()}</updated>
   <author><name>${escapeXml(author.name)}</name></author>
-  <id>${siteUrl}/</id>
+  <id>${escapeXml(`${siteUrl}/`)}</id>
   <subtitle>${escapeXml(description)}</subtitle>
 ${alternateLinks("atom", language)}${entries}
 </feed>`;
@@ -99,23 +109,19 @@ function generateJSONFeed({ posts, title, description, language, feedUrl }: Feed
     description,
     authors: [{ name: author.name, url: siteUrl }],
     language,
-    items: posts.map((post) => ({
-      id: `${siteUrl}/blog/${post.slug}/`,
-      url: `${siteUrl}/blog/${post.slug}/`,
-      title: post.title,
-      content_text: post.excerpt,
-      summary: post.excerpt,
-      date_published: post.date.toISOString(),
-      date_modified: (post.updated ?? post.date).toISOString(),
-      tags: post.tags,
-    })),
-  };
-}
-
-function cacheHeaders(contentType?: string): Record<string, string> {
-  return {
-    "Cache-Control": "public, max-age=3600, s-maxage=3600",
-    ...(contentType ? { "Content-Type": contentType } : {}),
+    items: posts.map((post) => {
+      const url = `${siteUrl}${post.path}`;
+      return {
+        id: url,
+        url,
+        title: post.title,
+        content_text: post.excerpt,
+        summary: post.excerpt,
+        date_published: post.date.toISOString(),
+        date_modified: (post.updated ?? post.date).toISOString(),
+        tags: post.tags,
+      };
+    }),
   };
 }
 
@@ -125,8 +131,9 @@ export async function getRSSResponse(language?: string) {
   const lang = language || "en";
   const feedUrl = language ? `${siteUrl}/rss/${language}.xml` : `${siteUrl}/rss.xml`;
 
-  const customData = `  <language>${lang}</language>
-  <atom:link href="${feedUrl}" rel="self" type="application/rss+xml" />
+  const customData = `  <language>${escapeXml(lang)}</language>
+  <lastBuildDate>${latestDate(posts).toUTCString()}</lastBuildDate>
+  <atom:link href="${escapeXml(feedUrl)}" rel="self" type="application/rss+xml" />
 ${alternateLinks("rss", language)}`;
 
   return rss({
@@ -138,7 +145,7 @@ ${alternateLinks("rss", language)}`;
       title: post.title,
       pubDate: post.date,
       description: post.excerpt,
-      link: `/blog/${post.slug}/`,
+      link: post.path,
       categories: post.tags,
     })),
     customData,
@@ -147,7 +154,7 @@ ${alternateLinks("rss", language)}`;
 }
 
 async function feedResponse(format: "atom" | "json", language?: string) {
-  const posts = await feedPosts(language ?? (format === "json" ? "en" : undefined));
+  const posts = await feedPosts(language);
   const { title, description } = feedMeta(language);
   const lang = language || "en";
   const base = format === "json" ? "feed" : "atom";
@@ -156,10 +163,10 @@ async function feedResponse(format: "atom" | "json", language?: string) {
   const opts: FeedOptions = { posts, title, description, language: lang, feedUrl };
 
   if (format === "json") {
-    return Response.json(generateJSONFeed(opts), { headers: cacheHeaders() });
+    return Response.json(generateJSONFeed(opts));
   }
   return new Response(generateAtomFeed(opts), {
-    headers: cacheHeaders("application/atom+xml; charset=utf-8"),
+    headers: { "Content-Type": "application/atom+xml; charset=utf-8" },
   });
 }
 
