@@ -60,11 +60,195 @@ const boardHeight = 20;
 const wallKicks = [0, -1, 1, -2, 2];
 const linePoints = [0, 100, 300, 500, 800];
 const pieceTypes = Object.keys(tetrominos) as TetrominoType[];
+const midiHz = (n: number) => 440 * 2 ** ((n - 69) / 12);
+const synthTracks: readonly { title: string; stepMs: number; melody: readonly [number, number][]; bass: readonly [number, number][] }[] = [
+  {
+    title: "Korobeiniki (8-bit)",
+    stepMs: 145,
+    melody: [
+      [76, 2],
+      [71, 1],
+      [72, 1],
+      [74, 2],
+      [72, 1],
+      [71, 1],
+      [69, 2],
+      [69, 1],
+      [72, 1],
+      [76, 2],
+      [74, 1],
+      [72, 1],
+      [71, 3],
+      [72, 1],
+      [74, 2],
+      [76, 2],
+      [72, 2],
+      [69, 2],
+      [69, 4],
+      [0, 1],
+      [74, 2],
+      [77, 1],
+      [81, 2],
+      [79, 1],
+      [77, 1],
+      [76, 3],
+      [72, 1],
+      [76, 2],
+      [74, 1],
+      [72, 1],
+      [71, 2],
+      [71, 1],
+      [72, 1],
+      [74, 2],
+      [76, 2],
+      [72, 2],
+      [69, 2],
+      [69, 4],
+    ],
+    bass: [
+      [52, 2],
+      [64, 2],
+      [52, 2],
+      [64, 2],
+      [45, 2],
+      [57, 2],
+      [45, 2],
+      [57, 2],
+      [56, 2],
+      [64, 2],
+      [52, 2],
+      [64, 2],
+      [45, 2],
+      [57, 2],
+      [45, 2],
+      [48, 2],
+      [50, 2],
+      [62, 2],
+      [50, 2],
+      [62, 2],
+      [48, 2],
+      [60, 2],
+      [48, 2],
+      [60, 2],
+      [52, 2],
+      [64, 2],
+      [56, 2],
+      [64, 2],
+      [45, 2],
+      [57, 2],
+      [45, 2],
+      [52, 2],
+    ],
+  },
+  {
+    title: "Starlight Pulse (8-bit)",
+    stepMs: 155,
+    melody: [
+      [72, 2],
+      [76, 2],
+      [79, 2],
+      [76, 2],
+      [74, 2],
+      [77, 2],
+      [79, 2],
+      [74, 2],
+      [76, 2],
+      [79, 2],
+      [84, 2],
+      [81, 2],
+      [79, 3],
+      [76, 1],
+      [74, 4],
+    ],
+    bass: [
+      [48, 2],
+      [55, 2],
+      [48, 2],
+      [55, 2],
+      [50, 2],
+      [57, 2],
+      [55, 2],
+      [59, 2],
+      [48, 2],
+      [55, 2],
+      [53, 2],
+      [57, 2],
+      [55, 2],
+      [59, 2],
+      [55, 4],
+    ],
+  },
+];
 
-const playlist = Array.from({ length: 5 }, (_, i) => ({
-  url: `https://www.soundhelix.com/examples/mp3/SoundHelix-Song-${i + 1}.mp3`,
-  title: `SoundHelix Song ${i + 1}`,
-}));
+class ChiptunePlayer {
+  private ctx: AudioContext | null = null;
+  private timer: number | undefined;
+  private melIdx = 0;
+  private bassIdx = 0;
+  private melRem = 0;
+  private bassRem = 0;
+  trackIndex = 0;
+  playing = false;
+
+  private playTone(freq: number, durSec: number, type: OscillatorType, gainLevel: number) {
+    if (!this.ctx || freq <= 0) return;
+    const now = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(gainLevel, now + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.04, durSec * 0.92));
+    osc.connect(gain);
+    gain.connect(this.ctx.destination);
+    osc.start(now);
+    osc.stop(now + durSec);
+  }
+
+  start(idx = this.trackIndex): boolean {
+    const AudioCtx = window.AudioContext ?? (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return false;
+    this.stop();
+    if (!this.ctx) this.ctx = new AudioCtx();
+    if (this.ctx.state === "suspended") void this.ctx.resume();
+
+    this.trackIndex = idx % synthTracks.length;
+    this.melIdx = 0;
+    this.bassIdx = 0;
+    this.melRem = 0;
+    this.bassRem = 0;
+    this.playing = true;
+
+    const track = synthTracks[this.trackIndex];
+    const step = () => {
+      if (!this.playing) return;
+      if (this.melRem <= 0) {
+        const [note, len] = track.melody[this.melIdx];
+        this.melIdx = (this.melIdx + 1) % track.melody.length;
+        this.melRem = len;
+        if (note > 0) this.playTone(midiHz(note), (len * track.stepMs) / 1000, "square", 0.045);
+      }
+      if (this.bassRem <= 0) {
+        const [note, len] = track.bass[this.bassIdx];
+        this.bassIdx = (this.bassIdx + 1) % track.bass.length;
+        this.bassRem = len;
+        if (note > 0) this.playTone(midiHz(note), (len * track.stepMs) / 1000, "triangle", 0.07);
+      }
+      this.melRem--;
+      this.bassRem--;
+    };
+    step();
+    this.timer = window.setInterval(step, track.stepMs);
+    return true;
+  }
+
+  stop() {
+    clearInterval(this.timer);
+    this.timer = undefined;
+    this.playing = false;
+  }
+}
 
 const emptyBoard = (): Board => Array.from({ length: boardHeight }, () => Array(boardWidth).fill(null));
 const randomPiece = (): TetrominoType => pieceTypes[Math.floor(Math.random() * pieceTypes.length)];
@@ -99,23 +283,43 @@ const cellClass = (cell: string | null) =>
   cell === "ghost" ? "aspect-square bg-slate-700/50 border border-slate-500/30" : cell ? `aspect-square ${cell} shadow-inner` : "aspect-square bg-slate-900/50";
 
 export function initTetris(): void {
-  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
   const cells = Array.from(document.querySelectorAll<HTMLElement>("[data-tetris-cell]"));
-  if (!cells.length) return;
+  const boardWrap = byId("tetris-board-wrap");
+  const nextGrid = byId("tetris-next");
+  const scoreEl = byId("tetris-score");
+  const levelEl = byId("tetris-level");
+  const statusEl = byId("tetris-status");
+  const overScoreEl = byId("tetris-over-score");
+  const startOverlay = byId("tetris-start-overlay");
+  const pauseOverlay = byId("tetris-pause-overlay");
+  const overOverlay = byId("tetris-over-overlay");
+  const resetBtn = byId<HTMLButtonElement>("tetris-reset-btn");
+  const musicBtn = byId<HTMLButtonElement>("tetris-music-btn");
+  const resumeBtn = byId<HTMLButtonElement>("tetris-resume-btn");
+  const trackBanner = byId("tetris-track-banner");
+  const trackTitle = byId("tetris-track-title");
+  const liveEl = byId("tetris-live");
 
-  const boardWrap = $("tetris-board-wrap");
-  const nextGrid = $("tetris-next");
-  const scoreEl = $("tetris-score");
-  const levelEl = $("tetris-level");
-  const statusEl = $("tetris-status");
-  const overScoreEl = $("tetris-over-score");
-  const startOverlay = $("tetris-start-overlay");
-  const pauseOverlay = $("tetris-pause-overlay");
-  const overOverlay = $("tetris-over-overlay");
-  const resetBtn = $<HTMLButtonElement>("tetris-reset-btn");
-  const musicBtn = $<HTMLButtonElement>("tetris-music-btn");
-  const trackBanner = $("tetris-track-banner");
-  const trackTitle = $("tetris-track-title");
+  if (
+    !cells.length ||
+    !boardWrap ||
+    !nextGrid ||
+    !scoreEl ||
+    !levelEl ||
+    !statusEl ||
+    !overScoreEl ||
+    !startOverlay ||
+    !pauseOverlay ||
+    !overOverlay ||
+    !resetBtn ||
+    !musicBtn ||
+    !resumeBtn ||
+    !trackBanner ||
+    !trackTitle
+  ) {
+    return;
+  }
 
   let board = emptyBoard();
   let currentPiece: Piece | null = null;
@@ -127,18 +331,20 @@ export function initTetris(): void {
   let isPaused = false;
   let isStarted = false;
   let tickTimer: number | undefined;
+  const prevClasses = new Array<string>(boardWidth * boardHeight).fill("");
 
-  let audio: HTMLAudioElement | null = null;
-  let isMusicPlaying = false;
-  let trackIndex = 0;
-
+  const synth = new ChiptunePlayer();
   let touchStart: { x: number; y: number } | null = null;
   let lastMove = 0;
   let lastDrop = 0;
 
+  const announce = (msg: string) => {
+    if (liveEl) liveEl.textContent = msg;
+  };
+
   function renderNext() {
     const { shape, color } = tetrominos[nextPiece];
-    nextGrid.style.gridTemplateColumns = `repeat(${shape[0].length}, 20px)`;
+    nextGrid!.style.gridTemplateColumns = `repeat(${shape[0].length}, 20px)`;
     const frag = document.createDocumentFragment();
     shape.forEach((row) => {
       row.forEach((filled) => {
@@ -147,7 +353,7 @@ export function initTetris(): void {
         frag.appendChild(div);
       });
     });
-    nextGrid.replaceChildren(frag);
+    nextGrid!.replaceChildren(frag);
   }
 
   function render() {
@@ -172,24 +378,29 @@ export function initTetris(): void {
 
     for (let y = 0; y < boardHeight; y++) {
       for (let x = 0; x < boardWidth; x++) {
-        cells[y * boardWidth + x].className = cellClass(display[y][x]);
+        const idx = y * boardWidth + x;
+        const cls = cellClass(display[y][x]);
+        if (prevClasses[idx] !== cls) {
+          prevClasses[idx] = cls;
+          cells[idx].className = cls;
+        }
       }
     }
 
-    scoreEl.textContent = String(score);
-    levelEl.textContent = String(level);
-    overScoreEl.textContent = String(score);
+    scoreEl!.textContent = String(score);
+    levelEl!.textContent = String(level);
+    overScoreEl!.textContent = String(score);
 
     const state = gameOver ? "over" : isPaused ? "paused" : isStarted ? "playing" : "ready";
-    statusEl.className = `font-bold ${gameOver ? "text-red-500" : isPaused ? "text-amber-500" : "text-green-500"}`;
-    statusEl.textContent = statusEl.dataset[state] || "";
+    statusEl!.className = `font-bold ${gameOver ? "text-destructive" : isPaused ? "text-amber-800 dark:text-amber-400" : "text-emerald-700 dark:text-emerald-400"}`;
+    statusEl!.textContent = statusEl!.dataset[state] || "";
 
-    startOverlay.classList.toggle("hidden", isStarted);
-    pauseOverlay.classList.toggle("hidden", !isPaused);
-    overOverlay.classList.toggle("hidden", !gameOver);
+    startOverlay!.classList.toggle("hidden", isStarted);
+    pauseOverlay!.classList.toggle("hidden", !isPaused);
+    overOverlay!.classList.toggle("hidden", !gameOver);
 
-    resetBtn.querySelector("[data-label-reset]")!.classList.toggle("hidden", gameOver);
-    resetBtn.querySelector("[data-label-again]")!.classList.toggle("hidden", !gameOver);
+    resetBtn!.querySelector("[data-label-reset]")?.classList.toggle("hidden", gameOver);
+    resetBtn!.querySelector("[data-label-again]")?.classList.toggle("hidden", !gameOver);
   }
 
   function syncTimer() {
@@ -221,6 +432,7 @@ export function initTetris(): void {
         level = nextLevel;
         syncTimer();
       }
+      announce(`${statusEl!.dataset.playing || ""} ${score}`);
     }
 
     const shape = copyShape(nextPiece);
@@ -229,11 +441,14 @@ export function initTetris(): void {
       gameOver = true;
       currentPiece = null;
       syncTimer();
-    } else {
-      currentPiece = { type: nextPiece, shape, x: startX, y: 0 };
-      nextPiece = randomPiece();
-      renderNext();
+      render();
+      announce(`${statusEl!.dataset.over || "Game over"} ${score}`);
+      overOverlay!.querySelector<HTMLButtonElement>("[data-tetris-start]")?.focus();
+      return;
     }
+    currentPiece = { type: nextPiece, shape, x: startX, y: 0 };
+    nextPiece = randomPiece();
+    renderNext();
     render();
   }
 
@@ -283,6 +498,8 @@ export function initTetris(): void {
     renderNext();
     render();
     syncTimer();
+    announce(statusEl!.dataset.playing || "");
+    boardWrap!.focus();
   }
 
   function togglePause() {
@@ -290,57 +507,34 @@ export function initTetris(): void {
     isPaused = !isPaused;
     render();
     syncTimer();
+    announce(isPaused ? statusEl!.dataset.paused || "" : statusEl!.dataset.playing || "");
+    if (isPaused) resumeBtn!.focus();
+    else boardWrap!.focus();
   }
 
   function syncMusicUi() {
-    musicBtn.setAttribute("aria-pressed", String(isMusicPlaying));
-    musicBtn.className = `px-4 py-2 rounded-lg transition-colors flex items-center gap-2 ${
-      isMusicPlaying ? "bg-primary text-primary-foreground" : "border hover:bg-muted"
+    musicBtn!.setAttribute("aria-pressed", String(synth.playing));
+    musicBtn!.className = `px-4 py-2 rounded-lg transition-colors flex items-center gap-2 ${
+      synth.playing ? "bg-primary text-primary-foreground" : "border hover:bg-muted"
     }`;
-    musicBtn.querySelector("[data-label-on]")!.classList.toggle("hidden", !isMusicPlaying);
-    musicBtn.querySelector("[data-label-off]")!.classList.toggle("hidden", isMusicPlaying);
-    trackBanner.classList.toggle("hidden", !isMusicPlaying);
-    trackTitle.textContent = playlist[trackIndex].title;
-  }
-
-  function playTrack(idx: number) {
-    trackIndex = idx % playlist.length;
-    if (!audio) {
-      audio = new Audio();
-      audio.volume = 0.5;
-      audio.crossOrigin = "anonymous";
-      const advance = () => {
-        if (isMusicPlaying) playTrack(trackIndex + 1);
-      };
-      audio.onended = advance;
-      audio.onerror = advance;
-    }
-    audio.src = playlist[trackIndex].url;
-    audio
-      .play()
-      .then(() => {
-        isMusicPlaying = true;
-        syncMusicUi();
-      })
-      .catch(() => {
-        isMusicPlaying = false;
-        trackIndex = (trackIndex + 1) % playlist.length;
-        syncMusicUi();
-      });
+    musicBtn!.querySelector("[data-label-on]")?.classList.toggle("hidden", !synth.playing);
+    musicBtn!.querySelector("[data-label-off]")?.classList.toggle("hidden", synth.playing);
+    trackBanner!.classList.toggle("hidden", !synth.playing);
+    trackTitle!.textContent = synthTracks[synth.trackIndex].title;
   }
 
   function toggleMusic() {
-    if (isMusicPlaying && audio) {
-      audio.pause();
-      isMusicPlaying = false;
-      syncMusicUi();
+    if (synth.playing) {
+      synth.stop();
+      synth.trackIndex = (synth.trackIndex + 1) % synthTracks.length;
     } else {
-      playTrack(trackIndex);
+      synth.start(synth.trackIndex);
     }
+    syncMusicUi();
   }
 
   document.querySelectorAll("[data-tetris-start]").forEach((btn) => btn.addEventListener("click", startGame));
-  $("tetris-resume-btn").addEventListener("click", togglePause);
+  resumeBtn.addEventListener("click", togglePause);
   musicBtn.addEventListener("click", toggleMusic);
 
   const keyActions: Record<string, () => void> = {
@@ -376,6 +570,7 @@ export function initTetris(): void {
   boardWrap.addEventListener(
     "touchstart",
     (e) => {
+      if (!isStarted || gameOver || isPaused || !e.touches.length) return;
       touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
     },
     { passive: true },
@@ -384,7 +579,8 @@ export function initTetris(): void {
   boardWrap.addEventListener(
     "touchmove",
     (e) => {
-      if (!touchStart || !isStarted || gameOver || isPaused) return;
+      if (!touchStart || !isStarted || gameOver || isPaused || !e.touches.length) return;
+      e.preventDefault();
       const { clientX, clientY } = e.touches[0];
       const dx = clientX - touchStart.x,
         dy = clientY - touchStart.y,
@@ -400,11 +596,14 @@ export function initTetris(): void {
         lastDrop = now;
       }
     },
-    { passive: true },
+    { passive: false },
   );
 
   boardWrap.addEventListener("touchend", (e) => {
-    if (!touchStart) return;
+    if (!touchStart || !isStarted || gameOver || isPaused || !e.changedTouches.length) {
+      touchStart = null;
+      return;
+    }
     const { clientX, clientY } = e.changedTouches[0];
     const dx = clientX - touchStart.x,
       dy = clientY - touchStart.y;
@@ -413,9 +612,13 @@ export function initTetris(): void {
     touchStart = null;
   });
 
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && isStarted && !gameOver && !isPaused) togglePause();
+  });
+
   window.addEventListener("pagehide", () => {
     clearInterval(tickTimer);
-    audio?.pause();
+    synth.stop();
   });
 
   renderNext();

@@ -11,7 +11,7 @@ const tl = (key: string) => t(lang, `tetris.${key}`);
 const btnPrimary = "px-6 py-2.5 bg-primary text-primary-foreground rounded-lg font-bold hover:bg-primary/95 dark:hover:bg-primary/90 transition-colors";
 const keyBadge =
   "inline-flex w-7 h-7 border bg-muted/60 shadow-[0_2px_0_0_hsl(var(--border))] text-xs items-center justify-center rounded-md font-monaspice font-medium";
-const overlayCls = "absolute inset-0 flex flex-col items-center justify-center bg-black/80 rounded-lg animate-fade-in";
+const overlayCls = "absolute inset-0 flex flex-col items-center justify-center bg-black/80 text-white rounded-lg animate-fade-in";
 
 const controls = [
   { keys: ["←", "A"], key: "moveLeft" },
@@ -28,38 +28,36 @@ const controls = [
 
       <noscript>
         <div class="mb-8 border-y py-4 text-center">
-          <p class="font-semibold mb-1">JavaScript required</p>
-          <p class="text-muted-foreground">This game needs JavaScript to run. Please enable JavaScript and reload the page.</p>
+          <T key="common.jsRequiredTitle" tag="p" class="font-semibold mb-1" />
+          <T key="common.jsRequiredGame" tag="p" class="text-muted-foreground" />
         </div>
       </noscript>
 
+      <p id="tetris-live" class="sr-only" role="status" aria-live="polite"></p>
+
       <div class="flex flex-col md:flex-row justify-center items-center md:items-start gap-8">
         <div class="bg-card border rounded-lg p-4 relative" role="region" aria-label={tl("title")}>
-          <div id="tetris-board-wrap" class="relative">
-            <div
-              aria-hidden="true"
-              class="grid gap-px bg-slate-800"
-              style="grid-template-columns: repeat(10, 1fr); width: min(80vw, 300px); aspect-ratio: 10 / 20;"
-            >
+          <div id="tetris-board-wrap" tabindex="-1" class="relative touch-none focus:outline-none">
+            <div aria-hidden="true" class="grid grid-cols-10 gap-px bg-slate-800 w-[min(80vw,300px)] aspect-[10/20]">
               {Array.from({ length: 200 }).map(() => <div data-tetris-cell class="aspect-square bg-slate-900/50" />)}
             </div>
 
-            <div id="tetris-start-overlay" role="status" class={overlayCls}>
+            <div id="tetris-start-overlay" class={overlayCls}>
               <button data-tetris-start type="button" class={btnPrimary}>
                 <T key="tetris.start" />
               </button>
             </div>
 
-            <div id="tetris-pause-overlay" role="status" class={`hidden ${overlayCls}`}>
-              <T key="tetris.pause" tag="p" class="text-2xl font-bold mb-4" />
+            <div id="tetris-pause-overlay" class={`hidden ${overlayCls}`}>
+              <T key="tetris.pause" tag="p" class="text-2xl font-bold mb-4 text-white" />
               <button id="tetris-resume-btn" type="button" class={btnPrimary}>
                 <T key="tetris.resume" />
               </button>
             </div>
 
-            <div id="tetris-over-overlay" role="status" class={`hidden ${overlayCls}`}>
-              <T key="tetris.gameOver" tag="p" class="text-2xl font-bold mb-2 text-destructive" />
-              <p class="mb-4"><T key="tetris.score" />: <span id="tetris-over-score">0</span></p>
+            <div id="tetris-over-overlay" class={`hidden ${overlayCls}`}>
+              <T key="tetris.gameOver" tag="p" class="text-2xl font-bold mb-2 text-red-400" />
+              <p class="mb-4 text-white"><T key="tetris.score" />: <span id="tetris-over-score">0</span></p>
               <button data-tetris-start type="button" class={btnPrimary}>
                 <T key="tetris.playAgain" />
               </button>
@@ -83,7 +81,7 @@ const controls = [
                 <dt class="text-muted-foreground"><T key="tetris.status" /></dt>
                 <dd
                   id="tetris-status"
-                  class="font-semibold text-green-500"
+                  class="font-semibold text-emerald-700 dark:text-emerald-400"
                   data-ready={tl("ready")}
                   data-playing={tl("playing")}
                   data-paused={tl("paused")}
@@ -108,7 +106,7 @@ const controls = [
               {
                 controls.map(({ keys, key }) => (
                   <li class="flex items-center gap-2.5">
-                    <div class="flex gap-1" aria-hidden="true">
+                    <div class="flex gap-1">
                       {keys.map((k) => (
                         <kbd class={keyBadge}>{k}</kbd>
                       ))}
