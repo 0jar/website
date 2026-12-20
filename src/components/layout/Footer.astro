@@ -3,12 +3,16 @@ import Icon from "@/components/ui/Icon.astro";
 import JsOnly from "@/components/ui/JsOnly.astro";
 import T from "@/components/ui/T.astro";
 import { Image } from "astro:assets";
-import { flagColors, footerLinks, routes } from "@/lib/constants";
+import { author, flagColors, footerLinks, routes } from "@/lib/constants";
 import { getData } from "@/lib/data";
 import { localePath } from "@/i18n/routing";
+import { t } from "@/i18n";
 
 const lang = Astro.locals.lang;
-const footerBadges = (await getData("badges")).filter((badge) => badge.footer);
+const allBadges = await getData("badges");
+const footerBadges = allBadges.filter((badge) => badge.footer);
+const personalBadge = allBadges.find((badge) => badge.id === "personal");
+const currentYear = new Date().getFullYear();
 ---
 
 <footer class="w-full border-t border-dashed pt-1 xl:py-0">
@@ -32,8 +36,8 @@ const footerBadges = (await getData("badges")).filter((badge) => badge.footer);
       <path d="M7 23 Q7 19 10.5 19 Q14 19 14 23" fill="hsl(var(--background))" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
       <path d="M50 23 Q50 19 53.5 19 Q57 19 57 23" fill="hsl(var(--background))" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
     </svg>
-    <div class="flex flex-col xl:flex-row items-center gap-2 xl:gap-1.5 text-sm text-center text-muted-foreground select-none cursor-default">
-      <T key="footer.copyright" tag="p" />
+    <div class="flex flex-col xl:flex-row items-center gap-2 xl:gap-1.5 text-sm text-center text-muted-foreground">
+      <T key="footer.copyright" params={{ year: currentYear, author: author.displayName }} tag="p" />
       <span class="hidden xl:inline" aria-hidden="true">•</span>
       <p class="group text-center lowercase">
         <T key="footer.madeWith" />{" "}
@@ -58,7 +62,7 @@ const footerBadges = (await getData("badges")).filter((badge) => badge.footer);
           id="footer-command-bar-trigger"
           type="button"
           class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors h-8 w-8 text-muted-foreground hover:text-foreground hover:bg-accent"
-          aria-label="Open command bar"
+          aria-label={t(lang, "footer.openCommandBar")}
           aria-haspopup="dialog"
           aria-controls="command-dialog"
         >
@@ -68,7 +72,7 @@ const footerBadges = (await getData("badges")).filter((badge) => badge.footer);
     </JsOnly>
   </div>
 
-  <nav class="pt-1 flex justify-center flex-wrap gap-2 mx-auto max-w-[670px]" aria-label="Web badges and external links">
+  <div class="pt-1 flex justify-center flex-wrap gap-2 mx-auto max-w-[670px]" role="region" aria-label={t(lang, "footer.badgesLabel")}>
     {
       footerBadges.map(({ src, alt, url }) => {
         const img = (
@@ -82,6 +86,7 @@ const footerBadges = (await getData("badges")).filter((badge) => badge.footer);
               !url && "hover:-translate-y-1 odd:hover:-rotate-2 even:hover:rotate-2",
             ]}
             loading="lazy"
+            decoding="async"
           />
         );
         return url ? (
@@ -100,18 +105,21 @@ const footerBadges = (await getData("badges")).filter((badge) => badge.footer);
         );
       })
     }
-  </nav>
+  </div>
 
-  <a class="flex justify-center mt-2 pb-3 group" href={localePath(lang, routes.badges)} aria-label="View all badges">
-    <Image
-      src="/badges/badge.png"
-      alt="A smiling Jarema in blue headphones under the stars"
-      width={88}
-      height={31}
-      class="transition-all duration-200 group-hover:-translate-y-1 group-hover:-rotate-2 group-hover:brightness-110"
-      loading="lazy"
-    />
-  </a>
+  <div class="flex justify-center mt-2 pb-3">
+    <a class="inline-flex group rounded" href={localePath(lang, routes.badges)} aria-label={t(lang, "footer.viewAllBadges")}>
+      <Image
+        src={personalBadge?.src ?? "/badges/badge.png"}
+        alt={personalBadge?.alt ?? t(lang, "brand.badge.alt", { author: author.name })}
+        width={88}
+        height={31}
+        class="transition-all duration-200 group-hover:-translate-y-1 group-hover:-rotate-2 group-hover:brightness-110"
+        loading="lazy"
+        decoding="async"
+      />
+    </a>
+  </div>
 
   <div class="train-track relative w-full overflow-x-clip pt-3">
     <svg height="15" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="block w-full" preserveAspectRatio="none">
@@ -119,7 +127,16 @@ const footerBadges = (await getData("badges")).filter((badge) => badge.footer);
       <rect fill={flagColors.purple} height="5" width="100%" x="0" y="5"></rect>
       <rect fill={flagColors.blue} height="5" width="100%" x="0" y="10"></rect>
     </svg>
-    <img src="/badges/train.gif" alt="" width="88" height="31" aria-hidden="true" loading="lazy" class="train pixelated pointer-events-none select-none" />
+    <img
+      src="/badges/train.gif"
+      alt=""
+      width="88"
+      height="31"
+      aria-hidden="true"
+      loading="lazy"
+      decoding="async"
+      class="train pixelated pointer-events-none select-none"
+    />
   </div>
 
   <div aria-hidden="true" class="h-3"></div>
@@ -138,7 +155,7 @@ const footerBadges = (await getData("badges")).filter((badge) => badge.footer);
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .train {
+    :global(html:not(.reduce-motion)) .train {
       animation: train-ride 36s linear infinite;
     }
   }

@@ -2,7 +2,6 @@
 import Icon from "@/components/ui/Icon.astro";
 import JsOnly from "@/components/ui/JsOnly.astro";
 import { supportedLanguages } from "@/lib/constants";
-import { locales } from "@/i18n/routing";
 import { t } from "@/i18n";
 import { normalizeSearch } from "@/lib/utils/text";
 
@@ -15,18 +14,18 @@ const { paths } = Astro.props;
 const currentInfo = supportedLanguages.find((l) => l.code === lang) ?? supportedLanguages[0];
 
 const sections = [
-  { label: t(lang, "language.main"), langs: supportedLanguages.filter((l) => "main" in l && paths[l.code]) },
-  { label: t(lang, "language.other"), langs: supportedLanguages.filter((l) => "other" in l && paths[l.code]) },
+  { id: "lang-section-main", label: t(lang, "language.main"), langs: supportedLanguages.filter((l) => "main" in l && paths[l.code]) },
+  { id: "lang-section-other", label: t(lang, "language.other"), langs: supportedLanguages.filter((l) => "other" in l && paths[l.code]) },
 ];
 const itemCls = "relative flex items-center gap-2 rounded-sm px-2 py-1.5 text-sm transition-colors hover:bg-accent hover:text-accent-foreground";
 ---
 
 {
-  locales.length > 0 && Object.keys(paths).length > 1 && (
+  Object.keys(paths).length > 1 && (
     <details id="lang-toggle" data-dropdown class="group relative">
       <summary
         class="inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm font-medium transition-all border border-input bg-background shadow-[0_2px_0_0_hsl(var(--border))] active:translate-y-[1px] active:shadow-none hover:border-primary/60 hover:bg-accent hover:text-accent-foreground h-9 px-3 cursor-pointer list-none [&::-webkit-details-marker]:hidden"
-        aria-label={`${currentInfo.name} - Select language`}
+        aria-label={t(lang, "language.selectLanguage", { current: currentInfo.name })}
       >
         <Icon name="languages" size={16} class="mr-2 text-muted-foreground" />
         <span>{currentInfo.name}</span>
@@ -44,13 +43,22 @@ const itemCls = "relative flex items-center gap-2 rounded-sm px-2 py-1.5 text-sm
               class="w-full px-3 py-1.5 text-sm rounded-lg border bg-background"
             />
           </div>
+          <p
+            id="lang-search-status"
+            role="status"
+            aria-live="polite"
+            data-empty={t(lang, "language.noResults")}
+            class="px-2 py-1.5 text-xs text-center text-muted-foreground empty:hidden"
+          />
         </JsOnly>
 
-        {sections.map(({ label, langs }, i) => (
+        {sections.map(({ id, label, langs }, i) => (
           <div class="lang-section-group">
             {i > 0 && <div class="my-1.5 border-t border-dashed border-border" />}
-            <div class="px-2 py-1.5 text-xs font-semibold text-muted-foreground">{label}</div>
-            <ul class="grid grid-cols-2 gap-1 list-none m-0 p-0">
+            <div id={id} class="px-2 py-1.5 text-xs font-semibold text-muted-foreground">
+              {label}
+            </div>
+            <ul aria-labelledby={id} class="grid grid-cols-2 gap-1 list-none m-0 p-0">
               {langs.map((l, j) => (
                 <>
                   {j > 0 && (
@@ -63,7 +71,7 @@ const itemCls = "relative flex items-center gap-2 rounded-sm px-2 py-1.5 text-sm
                       href={paths[l.code]}
                       hreflang={l.code}
                       lang={l.code}
-                      aria-current={paths[l.code] === Astro.url.pathname ? "page" : undefined}
+                      aria-current={l.code === lang ? "page" : undefined}
                       class:list={[itemCls, l.code === lang && "bg-accent"]}
                     >
                       <span class="truncate">{l.name}</span>
@@ -85,15 +93,26 @@ const itemCls = "relative flex items-center gap-2 rounded-sm px-2 py-1.5 text-sm
 
   const details = document.getElementById("lang-toggle") as HTMLDetailsElement | null;
   const search = document.getElementById("lang-search") as HTMLInputElement | null;
+  const status = document.getElementById("lang-search-status");
   if (details && search) {
+    const items = Array.from(details.querySelectorAll<HTMLElement>(".lang-item"));
+    const groups = Array.from(details.querySelectorAll<HTMLElement>(".lang-section-group")).map((el) => ({
+      el,
+      items: Array.from(el.querySelectorAll<HTMLElement>(".lang-item")),
+    }));
+
     const filter = (q: string) => {
       const needle = normalizeSearch(q);
-      details.querySelectorAll<HTMLElement>(".lang-item").forEach((el) => {
-        el.classList.toggle("hidden", needle !== "" && !(el.dataset.search ?? "").includes(needle));
-      });
-      details.querySelectorAll<HTMLElement>(".lang-section-group").forEach((g) => {
-        g.classList.toggle("hidden", !g.querySelector(".lang-item:not(.hidden)"));
-      });
+      let visible = 0;
+      for (const el of items) {
+        const hide = needle !== "" && !(el.dataset.search ?? "").includes(needle);
+        el.classList.toggle("hidden", hide);
+        if (!hide) visible++;
+      }
+      for (const group of groups) {
+        group.el.classList.toggle("hidden", !group.items.some((i) => !i.classList.contains("hidden")));
+      }
+      if (status) status.textContent = needle && visible === 0 ? status.dataset.empty || "" : "";
     };
     search.addEventListener("input", () => filter(search.value));
     details.addEventListener("toggle", () => {

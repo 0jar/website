@@ -9,53 +9,57 @@ const lang = Astro.locals.lang;
 const isComplete = completedLanguages.includes(lang);
 ---
 
-{
-  !isComplete && lang !== "en" && (
-    <div id="lang-notice" role="status" class="fixed top-16 inset-x-0 z-50 flex justify-center p-4 pointer-events-none">
-      <div class="pointer-events-auto bg-amber-100 dark:bg-amber-900 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-100 px-4 py-3 rounded-lg shadow-md flex items-center max-w-xl">
+<div class="fixed top-16 inset-x-0 z-50 flex flex-col items-center gap-2 p-4 pointer-events-none">
+  {
+    !isComplete && lang !== "en" && (
+      <div
+        id="lang-notice"
+        role="status"
+        class="pointer-events-auto bg-amber-100 dark:bg-amber-900 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-100 px-4 py-3 rounded-lg shadow-md flex items-center max-w-xl"
+      >
         <Icon name="info" size={20} class="mr-3 flex-shrink-0" />
         <T key="languageNotice.message" tag="p" class="text-sm" />
         <button
           type="button"
           data-dismiss="lang-notice"
-          class="ml-4 p-1 rounded-full hover:bg-amber-200 dark:hover:bg-amber-800 transition-colors"
+          class="ml-4 p-1.5 rounded-full hover:bg-amber-200 dark:hover:bg-amber-800 transition-colors"
           aria-label={t(lang, "languageNotice.dismiss")}
         >
           <Icon name="close" size={16} />
         </button>
       </div>
-    </div>
-  )
-}
+    )
+  }
 
-<JsOnly mount>
-  <div
-    id="easter-egg"
-    role="status"
-    data-lang-codes={JSON.stringify(supportedLanguages.map((l) => l.code))}
-    class="fixed top-16 inset-x-0 z-50 flex justify-center p-4 hidden pointer-events-none"
-  >
+  <JsOnly mount>
     <div
-      class="pointer-events-auto bg-purple-100 dark:bg-purple-900 border border-purple-200 dark:border-purple-800 text-purple-800 dark:text-purple-100 px-4 py-3 rounded-lg shadow-md flex items-center max-w-xl"
+      id="easter-egg-region"
+      role="status"
+      aria-live="polite"
+      data-lang-codes={JSON.stringify(supportedLanguages.map((l) => l.code))}
+      class="w-full flex justify-center"
     >
-      <Icon name="wand" size={20} class="mr-3 flex-shrink-0" />
-      <div class="flex flex-col">
-        <p class="text-sm font-medium">Achievement Unlocked: Polyglot!</p>
-        <p class="text-xs opacity-80">
-          You&apos;ve visited all {supportedLanguages.length} language versions of this site. Impressive!
-        </p>
-      </div>
-      <button
-        type="button"
-        data-dismiss="easter-egg"
-        class="ml-4 p-1 rounded-full hover:bg-purple-200 dark:hover:bg-purple-800 transition-colors"
-        aria-label="Dismiss"
+      <div
+        id="easter-egg"
+        class="hidden pointer-events-auto bg-purple-100 dark:bg-purple-900 border border-purple-200 dark:border-purple-800 text-purple-800 dark:text-purple-100 px-4 py-3 rounded-lg shadow-md flex items-center max-w-xl"
       >
-        <Icon name="close" size={16} />
-      </button>
+        <Icon name="wand" size={20} class="mr-3 flex-shrink-0" />
+        <div class="flex flex-col">
+          <T key="banners.polyglotTitle" tag="p" class="text-sm font-medium" />
+          <T key="banners.polyglotMessage" params={{ count: supportedLanguages.length }} tag="p" class="text-xs opacity-80" />
+        </div>
+        <button
+          type="button"
+          data-dismiss="easter-egg"
+          class="ml-4 p-1.5 rounded-full hover:bg-purple-200 dark:hover:bg-purple-800 transition-colors"
+          aria-label={t(lang, "common.dismiss")}
+        >
+          <Icon name="close" size={16} />
+        </button>
+      </div>
     </div>
-  </div>
-</JsOnly>
+  </JsOnly>
+</div>
 
 <script>
   import { readStorage, writeStorage } from "@/lib/utils/storage";
@@ -71,7 +75,9 @@ const isComplete = completedLanguages.includes(lang);
       const target = id && document.getElementById(id);
       if (!target) return;
       target.classList.add("hidden");
+      if (id === "lang-notice") document.documentElement.dataset.langNoticeDismissed = "";
       if (dismissalKeys[target.id]) writeStorage(dismissalKeys[target.id], "true");
+      document.getElementById("main-content")?.focus();
     });
   });
 
@@ -80,19 +86,20 @@ const isComplete = completedLanguages.includes(lang);
     notice.classList.add("hidden");
   }
 
+  const region = document.getElementById("easter-egg-region");
   const egg = document.getElementById("easter-egg");
-  if (egg) {
+  if (region && egg) {
     try {
       const locale = document.documentElement.dataset.locale || "en";
-      const allCodes: string[] = JSON.parse(egg.dataset.langCodes || "[]");
+      const allCodes: string[] = JSON.parse(region.dataset.langCodes || "[]");
       const visited = new Set<string>(JSON.parse(readStorage("language-tracker") || "[]"));
-      visited.add(locale);
-      writeStorage("language-tracker", JSON.stringify([...visited]));
+      if (!visited.has(locale)) {
+        visited.add(locale);
+        writeStorage("language-tracker", JSON.stringify([...visited]));
+      }
       if (readStorage(dismissalKeys[egg.id]) !== "true" && allCodes.length > 0 && allCodes.every((c) => visited.has(c))) {
         egg.classList.remove("hidden");
       }
-    } catch {
-      // Ignore malformed storage data
-    }
+    } catch {}
   }
 </script>

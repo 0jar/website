@@ -6,6 +6,7 @@ import SettingsMenu from "./SettingsMenu.astro";
 import { Image } from "astro:assets";
 import { navItems, author } from "@/lib/constants";
 import { localePath, stripLocale } from "@/i18n/routing";
+import { t } from "@/i18n";
 
 interface Props {
   languagePaths: Record<string, string>;
@@ -28,10 +29,10 @@ const navBase = "text-sm transition-colors hover:text-primary whitespace-nowrap 
       <a
         href={localePath(lang, "/")}
         class="group flex items-center gap-2 flex-shrink-0 transition-opacity hover:opacity-90 rounded-md"
-        aria-label={`${author.name} - Homepage`}
+        aria-label={t(lang, "header.homeAria", { author: author.name })}
       >
         <Image
-          src="/favicon-128.png"
+          src={author.avatar}
           alt=""
           width={32}
           height={32}
@@ -39,10 +40,10 @@ const navBase = "text-sm transition-colors hover:text-primary whitespace-nowrap 
           loading="eager"
           fetchpriority="high"
         />
-        <span class="font-heading font-bold text-xl sm:inline-block">{author.displayName}</span>
+        <span class="font-heading font-bold text-xl">{author.displayName}</span>
       </a>
 
-      <nav class="max-lg:hidden lg:flex items-center ml-6 min-w-0" aria-label="Main navigation">
+      <nav class="hidden lg:flex items-center ml-6 min-w-0" aria-label={t(lang, "header.mainNav")}>
         <ul class="flex items-center gap-4 lg:gap-6 list-none m-0 p-0">
           {
             navState.map(({ href, key, active }, i) => (
@@ -73,18 +74,18 @@ const navBase = "text-sm transition-colors hover:text-primary whitespace-nowrap 
       <LanguageToggle paths={Astro.props.languagePaths} />
       <SettingsMenu />
 
-      <div class="hidden max-lg:block">
+      <div class="lg:hidden">
         <details data-dropdown class="group relative">
           <summary
             class="p-2 rounded-md hover:bg-muted transition-colors cursor-pointer list-none [&::-webkit-details-marker]:hidden"
-            aria-label="Toggle navigation menu"
+            aria-label={t(lang, "header.toggleMenu")}
           >
             <Icon name="menu" size={20} class="group-open:hidden" />
             <Icon name="close" size={20} class="hidden group-open:block" />
           </summary>
           <nav
             class="absolute right-0 top-full mt-2 w-48 rounded-xl border bg-background/95 backdrop-blur-sm shadow-[0_4px_0_0_hsl(var(--border)/0.55),0_12px_24px_-8px_rgba(0,0,0,0.3)] py-2 z-50"
-            aria-label="Mobile navigation"
+            aria-label={t(lang, "header.mobileNav")}
           >
             <ul class="list-none m-0 p-0">
               {
@@ -114,8 +115,10 @@ const navBase = "text-sm transition-colors hover:text-primary whitespace-nowrap 
 <script>
   const dropdowns = () => document.querySelectorAll<HTMLDetailsElement>("details[data-dropdown][open]");
   document.addEventListener("click", (e) => {
+    const open = dropdowns();
+    if (!open.length) return;
     const target = e.target as Node;
-    dropdowns().forEach((el) => {
+    open.forEach((el) => {
       if (!el.contains(target)) el.open = false;
     });
   });
