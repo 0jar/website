@@ -1,5 +1,4 @@
 ---
-import { createHash } from "node:crypto";
 import "@/styles/globals.css";
 import Header from "@/components/layout/Header.astro";
 import Footer from "@/components/layout/Footer.astro";
@@ -50,7 +49,6 @@ interface Props {
   metaTags?: MetaTag[];
   showFooter?: boolean;
   loadCjkFonts?: boolean;
-  allowFormAction?: boolean;
 }
 
 const basePath = stripLocale(Astro.url.pathname);
@@ -70,11 +68,9 @@ const {
   metaTags = [],
   showFooter = true,
   loadCjkFonts = false,
-  allowFormAction = false,
 } = Astro.props;
 
 const needsCjkFonts = loadCjkFonts || lang === "zh" || lang === "vi-Hani" || basePath === "/brand/";
-Astro.csp?.insertDirective(allowFormAction ? "form-action 'self'" : "form-action 'none'");
 
 const clientMessages = getClientMessages(lang, ["nav", "keyboardShortcuts", "actionSearch", ...clientSections]);
 
@@ -153,14 +149,9 @@ const analyticsConfig = {
   websiteIds: services.analytics.websiteIds,
 };
 
-const hashScript = (code: string) => `sha256-${createHash("sha256").update(code).digest("base64")}` as const;
-
 const headBootstrapScript = `try{const r=document.documentElement,t=localStorage.getItem("theme"),m=t==="system"?"light dark":t==="light"?"light":"dark",res=t==="light"?"light":t==="system"&&!matchMedia("(prefers-color-scheme:dark)").matches?"light":"dark";document.querySelector('meta[name="color-scheme"]')?.setAttribute("content",m);document.querySelector('meta[name="theme-color"]')?.setAttribute("content",res==="light"?${JSON.stringify(themeColors.light)}:${JSON.stringify(themeColors.dark)});r.classList.replace("dark",res);r.style.colorScheme=res;const f=localStorage.getItem("font-family");const fm={lexend:"lexend-font",atkinson:"atkinson-font","be-vietnam-pro":"be-vietnam-pro-font",geist:"geist-font",grandstander:"grandstander-font",outfit:"outfit-font",recursive:"recursive-font","space-grotesk":"space-grotesk-font",tiresias:"tiresias-font",dyslexia:"dyslexia-font"};if(f&&Object.hasOwn(fm,f))r.classList.add(fm[f]);else if(f==="system")r.classList.add("system-font");if(localStorage.getItem("high-contrast")==="true")r.classList.add("high-contrast");const rm=localStorage.getItem("reduce-motion");if(rm==="true"||(rm===null&&matchMedia("(prefers-reduced-motion:reduce)").matches))r.classList.add("reduce-motion");if(localStorage.getItem("stars-enabled")==="false")r.dataset.noStars="";if(localStorage.getItem("custom-cursors")==="false")r.dataset.noCustomCursors="";if(localStorage.getItem("languageNoticeDismissed")==="true")r.dataset.langNoticeDismissed="";}catch{}`;
 
 const mountTemplatesScript = `document.querySelectorAll("template[data-mount]").forEach((t)=>t.replaceWith(t.content));`;
-
-Astro.csp?.insertScriptHash(hashScript(headBootstrapScript));
-Astro.csp?.insertScriptHash(hashScript(mountTemplatesScript));
 ---
 
 <!doctype html>

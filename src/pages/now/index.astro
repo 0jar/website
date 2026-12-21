@@ -9,8 +9,6 @@ import { formatDate, dateLong } from "@/lib/utils/timezone";
 
 const lang = Astro.locals.lang;
 const sortedItems = await getNowItems();
-Astro.csp?.insertDirective("connect-src api.listenbrainz.org itunes.apple.com status.cafe");
-Astro.csp?.insertDirective("img-src *.ytimg.com *.rcd.gg *.googleusercontent.com moods.imood.com *.mzstatic.com");
 ---
 
 <BaseLayout title={t(lang, "now.title")} description={t(lang, "now.description")}>

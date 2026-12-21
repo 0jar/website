@@ -34,8 +34,6 @@ interface Props {
 
 const lang = Astro.locals.lang;
 const { post } = Astro.props;
-Astro.csp?.insertDirective("img-src https:");
-Astro.csp?.insertStyleResource({ resource: "'unsafe-inline'", kind: "attribute" });
 const { Content } = await render(post);
 const { title, excerpt, date, updated, written, language, tags, categories: rawCategories, readingTime, mood, catApproved, alternates } = post.data;
 

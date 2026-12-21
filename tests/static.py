@@ -19,21 +19,11 @@ class Links(HTMLParser):
     self.page = page
     self.rel_page = page.relative_to(root).as_posix()
     self.is_retro = self.rel_page.startswith("retro/")
-    self.has_csp = False
-    self.allows_style_attr = False
-    self.has_inline_style_attr = False
     self.json_script = False
     self.json_chunks: list[str] = []
 
   def handle_starttag(self, tag, attrs):
     attr_map = dict(attrs)
-    if tag == "meta" and (attr_map.get("http-equiv") or "").lower() == "content-security-policy":
-      self.has_csp = True
-      content = attr_map.get("content") or ""
-      if "style-src-attr 'unsafe-inline'" in content:
-        self.allows_style_attr = True
-    if "style" in attr_map:
-      self.has_inline_style_attr = True
     if tag == "fragment":
       errors.add(f"{self.rel_page} contains a literal <Fragment> element")
     if tag == "script":
@@ -138,8 +128,6 @@ for page in pages:
   parser = Links(page)
   parser.feed(page.read_text(encoding="utf-8"))
   parser.close()
-  if parser.has_csp and parser.has_inline_style_attr and not parser.allows_style_attr:
-    errors.add(f"{parser.rel_page} uses inline style= without style-src-attr 'unsafe-inline' in CSP")
 
 for name in ("rss.xml", "atom.xml", "feed.json"):
   feed = root / name
@@ -175,4 +163,4 @@ check_public_configs()
 
 if errors:
   sys.exit("\n".join(sorted(errors)))
-print(f"Checked local links, CSP/retro invariants, security.txt, configs, and embedded JSON in {len(pages)} HTML files, all feeds, and the sitemap.")
+print(f"Checked local links, retro invariants, security.txt, configs, and embedded JSON in {len(pages)} HTML files, all feeds, and the sitemap.")

@@ -11,7 +11,6 @@ import { getSingle } from "@/lib/data";
 import { scriptJson } from "@/lib/utils/escape";
 
 const lang = Astro.locals.lang;
-Astro.csp?.insertStyleResource({ resource: "'unsafe-inline'", kind: "attribute" });
 const { colors, logos, fontSamples, fonts: rawFonts, usagePoints } = await getSingle("brand");
 const fonts = rawFonts.map((f) => ({
   ...f,

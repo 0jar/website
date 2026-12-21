@@ -13,10 +13,6 @@ import { getSingle } from "@/lib/data";
 import { dateLong, formatDate } from "@/lib/utils/timezone";
 
 const lang = Astro.locals.lang;
-Astro.csp?.insertDirective("connect-src api.maptiler.com");
-Astro.csp?.insertDirective("frame-src api.maptiler.com");
-Astro.csp?.insertDirective("img-src api.maptiler.com tiles.openstreetmap.org");
-Astro.csp?.insertStyleResource({ resource: "'unsafe-inline'", kind: "attribute" });
 const hostname = new URL(siteUrl).hostname;
 const aboutData = await getSingle("about");
 

@@ -6,11 +6,6 @@ import { t } from "@/i18n";
 import { services } from "@/lib/constants";
 
 const lang = Astro.locals.lang;
-Astro.csp?.insertDirective("connect-src iframe.chat");
-Astro.csp?.insertDirective("frame-src iframe.chat");
-Astro.csp?.insertDirective("img-src https:");
-Astro.csp?.insertScriptResource("'self'");
-Astro.csp?.insertScriptResource("https://iframe.chat");
 ---
 
 <BaseLayout title={t(lang, "chat.title")} description={t(lang, "chat.description")}>

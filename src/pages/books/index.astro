@@ -9,8 +9,6 @@ import { normalizeSearch } from "@/lib/utils/text";
 import { dateLong, formatDate } from "@/lib/utils/timezone";
 
 const lang = Astro.locals.lang;
-Astro.csp?.insertDirective("img-src assets.hardcover.app");
-Astro.csp?.insertStyleResource({ resource: "'unsafe-inline'", kind: "attribute" });
 
 const shelf = await getBookshelf();
 const hardcoverOrigin = new URL(services.hardcover.profileUrl).origin;

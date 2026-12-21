@@ -16,8 +16,6 @@ import { localePath } from "@/i18n/routing";
 const activeWebringItems = (await getData("webrings")).filter((w) => w.status === "active");
 const friendSites = (await getData("badges")).filter((badge) => badge.category === "friend");
 const lang = Astro.locals.lang;
-Astro.csp?.insertDirective("connect-src api.listenbrainz.org itunes.apple.com status.cafe");
-Astro.csp?.insertDirective("img-src *.ytimg.com *.rcd.gg *.googleusercontent.com moods.imood.com *.mzstatic.com");
 const resolvedSiteName = getSiteName(lang);
 const btn =
   "w-full sm:w-auto inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm sm:text-base font-medium transition-all h-10 px-6 active:translate-y-[2px]";

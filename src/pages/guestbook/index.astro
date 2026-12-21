@@ -8,7 +8,6 @@ import { httpUrl } from "@/lib/utils/url";
 import { formatDate, dateTimestamp } from "@/lib/utils/timezone";
 
 const lang = Astro.locals.lang;
-Astro.csp?.insertDirective("img-src https:");
 const currentDomain = new URL(siteUrl).hostname;
 const { messages: rawMessages } = await getSingle("guestbook");
 const safeIso = (raw: string) => {
@@ -70,7 +69,7 @@ const extraFields = [
 ];
 ---
 
-<BaseLayout title={t(lang, "guestbook.title")} description={t(lang, "guestbook.description")} allowFormAction>
+<BaseLayout title={t(lang, "guestbook.title")} description={t(lang, "guestbook.description")}>
   <div id="guestbook-root" data-neocities-url={socialLinks.neocities} class="container mx-auto px-4 py-8 lg:py-12 max-w-3xl">
     <PageHeader titleKey="guestbook.title" descKey="guestbook.description" divider />
 

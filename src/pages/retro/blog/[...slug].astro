@@ -21,8 +21,6 @@ interface Props {
 const { post, prev, next } = Astro.props;
 const { Content } = await render(post);
 const dateStr = post.data.date.toLocaleDateString("en-GB", { year: "numeric", month: "long", day: "numeric" });
-Astro.csp?.insertDirective("img-src https:");
-Astro.csp?.insertStyleResource({ resource: "'unsafe-inline'", kind: "attribute" });
 ---
 
 <RetroLayout title={`${post.data.title} - ${author.name}'s retro site`}>

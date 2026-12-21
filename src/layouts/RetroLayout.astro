@@ -5,10 +5,9 @@ import { getData } from "@/lib/data";
 
 interface Props {
   title?: string;
-  allowFormAction?: boolean;
 }
 
-const { title = `${author.name} - Retro version`, allowFormAction = false } = Astro.props;
+const { title = `${author.name} - Retro version` } = Astro.props;
 const currentYear = new Date().getFullYear();
 const lastUpdated = new Date().toLocaleDateString("en-GB", {
   year: "numeric",
@@ -64,8 +63,6 @@ const badges = allBadges
   }));
 
 const isRetroHome = Astro.url.pathname === "/retro/" || Astro.url.pathname === "/retro";
-Astro.csp?.insertDirective("img-src moods.imood.com");
-Astro.csp?.insertDirective(allowFormAction ? "form-action 'self'" : "form-action 'none'");
 ---
 
 <!doctype html>

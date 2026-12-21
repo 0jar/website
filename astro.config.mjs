@@ -9,21 +9,6 @@ export default defineConfig({
   prefetch: false,
   ...(process.env.NETLIFY ? { adapter: netlify() } : {}),
 
-  security: {
-    csp: {
-      directives: [
-        "default-src 'none'",
-        "connect-src 'self' jarema.me gateway.umami.is cloud.umami.is",
-        "font-src 'self'",
-        "img-src 'self'",
-        "manifest-src 'self'",
-        "media-src 'self'",
-        "base-uri 'self'",
-        "upgrade-insecure-requests",
-      ],
-    },
-  },
-
   redirects: {
     "/blog/default-apps-2024": "/blog/2024/07/app-defaults-2024/",
   },
