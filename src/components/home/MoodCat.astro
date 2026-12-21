@@ -3,35 +3,51 @@ import Icon from "@/components/ui/Icon.astro";
 import JsOnly from "@/components/ui/JsOnly.astro";
 import T from "@/components/ui/T.astro";
 import { cats } from "@/lib/constants/cats";
-import { routes } from "@/lib/constants";
+import { routes, socialLinks } from "@/lib/constants";
 import { localePath } from "@/i18n/routing";
+import { t } from "@/i18n";
 
 interface Props {
   isHomepage?: boolean;
 }
 
+const lang = Astro.locals.lang;
 const { isHomepage = false } = Astro.props;
 const initial = cats[Math.floor(Math.random() * cats.length)];
+const headingId = `mood-cat-heading-${isHomepage ? "home" : "page"}`;
+const altPrefix = t(lang, "moodCat.altPrefix");
 ---
 
-<mood-cat data-current={initial.image} class="flex flex-col h-full">
-  <section aria-labelledby="mood-cat-heading" class="flex flex-col h-full">
-    <h2 id="mood-cat-heading" class="text-2xl font-bold mb-4 flex-shrink-0">
-      <a
-        href={localePath(Astro.locals.lang, routes.now)}
-        class="group inline-flex items-center gap-2 no-underline hover:underline decoration-wavy decoration-primary/70 underline-offset-4 text-inherit"
-      >
-        <Icon name="cat" size={20} class="text-primary transition-transform duration-200 group-hover:rotate-12" />
-        <T key="moodCat.title" />
-      </a>
-    </h2>
+<mood-cat
+  data-current={initial.image}
+  data-alt-prefix={altPrefix}
+  data-pets-label={t(lang, "moodCat.petsCount", { count: "{{count}}" })}
+  class="flex flex-col h-full"
+>
+  <section aria-labelledby={headingId} class="flex flex-col h-full">
+    <div class="flex items-baseline justify-between gap-3 mb-4 flex-shrink-0">
+      <h2 id={headingId} class="text-2xl font-bold">
+        <a
+          href={localePath(lang, routes.now)}
+          class="group inline-flex items-center gap-2 no-underline hover:underline decoration-wavy decoration-primary/70 underline-offset-4 text-inherit"
+        >
+          <Icon name="cat" size={20} class="text-primary transition-transform duration-200 group-hover:rotate-12" />
+          <T key="moodCat.title" />
+        </a>
+      </h2>
+      <p data-cat-count class="hidden text-xs text-muted-foreground items-center gap-1 tabular-nums shrink-0" aria-live="polite">
+        <Icon name="cat" size={12} class="text-primary" />
+        <span data-cat-num></span>
+        <span class="sr-only" data-cat-sr></span>
+      </p>
+    </div>
 
     <figure class:list={["relative rounded-xl overflow-hidden bg-muted border-2 border-border/80 flex-1 m-0", isHomepage && "min-h-0"]}>
       <div class:list={["mood-cat-frame w-full relative", isHomepage && "lg:absolute lg:inset-0 lg:h-full"]}>
         <img
           src={initial.image}
-          alt={`Mood cat: ${initial.caption}`}
-          class="mood-cat-img max-w-full h-auto transition-opacity duration-150 ease-in-out"
+          alt={`${altPrefix}: ${initial.caption}`}
+          class="mood-cat-img transition-opacity duration-150 ease-in-out"
           loading="eager"
           decoding="async"
           fetchpriority={isHomepage ? "high" : undefined}
@@ -41,8 +57,10 @@ const initial = cats[Math.floor(Math.random() * cats.length)];
         />
         <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 pt-8 text-center" aria-live="polite">
           <p class="text-white text-sm sm:text-base font-medium" data-caption>{initial.caption}</p>
-          <p class:list={["text-white/80 text-xs mt-1", !initial.url && "hidden"]} data-attr>
-            <a href={initial.url || "#"} target="_blank" rel="noopener noreferrer" class="hover:text-white underline"> Image source </a>
+          <p class="text-white/80 text-xs mt-1" data-attr>
+            <a href={initial.url} target="_blank" rel="noopener noreferrer" class="hover:text-white underline">
+              {t(lang, "moodCat.imageSource")}
+            </a>
           </p>
         </figcaption>
       </div>
@@ -60,7 +78,7 @@ const initial = cats[Math.floor(Math.random() * cats.length)];
         </button>
       </JsOnly>
       <a
-        href="https://www.reddit.com/r/Catswithjobs/"
+        href={socialLinks.catsWithJobs}
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex items-center gap-2 px-3.5 py-1.5 text-sm font-medium border rounded-lg shadow-[0_2px_0_0_hsl(var(--border))] active:translate-y-[1px] active:shadow-none hover:border-primary/60 hover:bg-accent hover:text-accent-foreground transition-all"
@@ -69,10 +87,6 @@ const initial = cats[Math.floor(Math.random() * cats.length)];
         <T key="moodCat.seeMore" />
       </a>
     </div>
-    <p data-cat-count class="hidden mt-2 text-center text-xs text-muted-foreground items-center justify-center gap-1 tabular-nums" aria-live="polite">
-      <Icon name="cat" size={12} class="text-primary" />
-      <span data-cat-num></span>
-    </p>
   </section>
 </mood-cat>
 
@@ -80,41 +94,69 @@ const initial = cats[Math.floor(Math.random() * cats.length)];
   import { cats } from "@/lib/constants/cats";
 
   class MoodCat extends HTMLElement {
+    private controller?: AbortController;
+    private swapTimer?: number;
+
     connectedCallback() {
       if (cats.length < 2) return;
+      this.controller?.abort();
+      this.controller = new AbortController();
+
       let current = this.dataset.current || "";
       let pets = 0;
+      const altPrefix = this.dataset.altPrefix || "Mood cat";
+      const petsTemplate = this.dataset.petsLabel || "";
       const img = this.querySelector<HTMLImageElement>("[data-image]");
       const caption = this.querySelector("[data-caption]");
-      const attr = this.querySelector("[data-attr]");
-      const link = attr?.querySelector("a");
+      const link = this.querySelector<HTMLAnchorElement>("[data-attr] a");
       const counter = this.querySelector("[data-cat-count]");
       const countNum = this.querySelector("[data-cat-num]");
+      const countSr = this.querySelector("[data-cat-sr]");
 
-      this.querySelector("[data-refresh]")?.addEventListener("click", () => {
-        let next = cats[Math.floor(Math.random() * cats.length)];
-        while (next.image === current) next = cats[Math.floor(Math.random() * cats.length)];
-        current = next.image;
-        pets++;
-        if (pets >= 3 && counter && countNum) {
-          countNum.textContent = `×${pets}`;
-          counter.classList.remove("hidden");
-          counter.classList.add("flex");
-        }
-        if (img) img.style.opacity = "0";
-        window.setTimeout(() => {
-          if (img) {
-            img.src = next.image;
-            img.alt = `Mood cat: ${next.caption}`;
+      const applyNext = (next: (typeof cats)[number]) => {
+        if (img) {
+          const reveal = () => {
             img.style.opacity = "1";
+          };
+          img.addEventListener("load", reveal, { once: true });
+          img.addEventListener("error", reveal, { once: true });
+          img.src = next.image;
+          img.alt = `${altPrefix}: ${next.caption}`;
+          if (img.complete) reveal();
+        }
+        if (caption) caption.textContent = next.caption;
+        if (link) link.href = next.url;
+      };
+
+      this.querySelector("[data-refresh]")?.addEventListener(
+        "click",
+        () => {
+          let next = cats[Math.floor(Math.random() * cats.length)];
+          while (next.image === current) next = cats[Math.floor(Math.random() * cats.length)];
+          current = next.image;
+          pets++;
+          if (pets >= 3 && counter && countNum) {
+            countNum.textContent = `×${pets}`;
+            if (countSr && petsTemplate) countSr.textContent = petsTemplate.replace("{{count}}", String(pets));
+            counter.classList.remove("hidden");
+            counter.classList.add("inline-flex");
           }
-          if (caption) caption.textContent = next.caption;
-          if (attr && link) {
-            attr.classList.toggle("hidden", !next.url);
-            if (next.url) link.href = next.url;
+          clearTimeout(this.swapTimer);
+          const reduceMotion = document.documentElement.classList.contains("reduce-motion") || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (reduceMotion) {
+            applyNext(next);
+            return;
           }
-        }, 150);
-      });
+          if (img) img.style.opacity = "0";
+          this.swapTimer = window.setTimeout(() => applyNext(next), 150);
+        },
+        { signal: this.controller.signal },
+      );
+    }
+
+    disconnectedCallback() {
+      this.controller?.abort();
+      clearTimeout(this.swapTimer);
     }
   }
 

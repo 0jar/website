@@ -1,4 +1,10 @@
-export const cats = [
+export interface MoodCatEntry {
+  image: string;
+  caption: string;
+  url: string;
+}
+
+export const cats: readonly MoodCatEntry[] = [
   {
     image: "/moodcat/cat-on-laptop.png",
     caption: "meowtivated",
