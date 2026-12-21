@@ -2,7 +2,7 @@ import { author, siteUrl } from "@/lib/constants";
 import { getSingle } from "@/lib/data";
 import { fetchHardcoverBookshelf, type BookshelfData } from "@/lib/hardcover-api";
 
-export { statusOrder, type BookEntry, type BookshelfData, type BookStatus } from "@/lib/hardcover-api";
+export { statusOrder, type BookStatus } from "@/lib/hardcover-api";
 
 const emptyShelf = (): BookshelfData => ({
   username: author.hardcoverUsername,

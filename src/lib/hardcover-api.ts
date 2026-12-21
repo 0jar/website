@@ -47,7 +47,7 @@ export interface BookshelfData {
   books: BookEntry[];
 }
 
-export const hardcoverEndpoint = "https://api.hardcover.app/v1/graphql";
+const hardcoverEndpoint = "https://api.hardcover.app/v1/graphql";
 
 const hardcoverQuery = `query Bookshelf {
   me {
@@ -133,7 +133,8 @@ const safeHttpsUrl = (raw: string | null | undefined): string | null => {
   }
 };
 
-const safeHexColor = (raw: string | null | undefined): string | null => (raw && /^#[0-9a-fA-F]{3,8}$/.test(raw.trim()) ? raw.trim() : null);
+const safeHexColor = (raw: string | null | undefined): string | null =>
+  raw && /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(raw.trim()) ? raw.trim() : null;
 
 const safeSlug = (raw: string | null | undefined): string | null => (raw && /^[a-z0-9-]+$/i.test(raw.trim()) ? raw.trim() : null);
 
@@ -183,7 +184,12 @@ export async function fetchHardcoverBookshelf(
   const rateLimit = response.headers.get("ratelimit");
   if (!response.ok) throw new Error(`Hardcover API returned HTTP ${response.status}${rateLimit ? ` (${rateLimit})` : ""}`);
 
-  const json = (await response.json()) as RawResponse;
+  let json: RawResponse;
+  try {
+    json = (await response.json()) as RawResponse;
+  } catch {
+    throw new Error("Hardcover API returned invalid JSON");
+  }
   if (json.errors?.length) throw new Error(`Hardcover GraphQL error: ${json.errors.map((e) => e.message).join("; ")}`);
 
   const me = Array.isArray(json.data?.me) ? json.data?.me[0] : json.data?.me;
@@ -195,7 +201,7 @@ export async function fetchHardcoverBookshelf(
     if (!status || !title) continue;
 
     const img = ub.edition?.cached_image?.url ? ub.edition.cached_image : ub.book?.cached_image;
-    const pages = ub.edition?.pages ?? ub.book?.pages ?? null;
+    const pages = ub.edition?.pages || ub.book?.pages || null;
     const releaseDate = ub.book?.release_date || ub.edition?.release_date || null;
     const releaseYear = ub.book?.release_year ?? (releaseDate ? Number(releaseDate.slice(0, 4)) || null : null);
     const format = ub.edition?.edition_format?.trim() || (ub.edition?.reading_format_id ? readingFormatById[ub.edition.reading_format_id] || null : null);

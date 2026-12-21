@@ -1,4 +1,4 @@
-import { writeFileSync } from "node:fs";
+import { renameSync, unlinkSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fetchHardcoverBookshelf } from "../src/lib/hardcover-api.ts";
 
@@ -24,11 +24,16 @@ const scalarKeys = [
   "coverColor",
 ];
 
+const unsafeYamlWordRe =
+  /^(?:true|false|null|yes|no|on|off|y|n|~|---|\.\.\.|[+-]?(?:\.inf|\.nan|0x[0-9a-f]+|0o[0-7]+|(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)|\d{4}-\d{2}-\d{2}.*)$/i;
+const safePlainScalarRe = /^[A-Za-z0-9_][A-Za-z0-9_./:+-]*$/;
+
 const yamlScalar = (val) => {
   if (val === null || val === undefined) return "null";
-  if (typeof val === "number" || typeof val === "boolean") return String(val);
+  if (typeof val === "number") return Number.isFinite(val) ? String(val) : "null";
+  if (typeof val === "boolean") return String(val);
   const str = String(val);
-  if (/^[A-Za-z0-9_./:@+-]+$/.test(str) && !/^(true|false|null|yes|no|on|off|~|\d+(\.\d+)?|\d{4}-\d{2}-\d{2}.*)$/i.test(str)) {
+  if (safePlainScalarRe.test(str) && !unsafeYamlWordRe.test(str) && !str.includes(": ") && !str.endsWith(":")) {
     return str;
   }
   return JSON.stringify(str);
@@ -42,6 +47,9 @@ function toBooksYaml(snapshot) {
     snapshot.books.length ? "books:" : "books: []",
   ];
   for (const book of snapshot.books) {
+    if (typeof book.id !== "number" || !Number.isInteger(book.id)) {
+      throw new Error(`Invalid book id: ${String(book.id)}`);
+    }
     lines.push(`  - id: ${book.id}`);
     for (const key of scalarKeys) {
       if (key === "pages") {
@@ -60,11 +68,25 @@ if (!token) {
   process.exit(1);
 }
 
-const { data, rateLimit } = await fetchHardcoverBookshelf(token, {
-  userAgent: "hardcover-books-sync",
-  fallbackUsername: "user",
-  fallbackName: "User",
-});
+try {
+  const { data, rateLimit } = await fetchHardcoverBookshelf(token, {
+    userAgent: "hardcover-books-sync",
+    fallbackUsername: "user",
+    fallbackName: "User",
+  });
 
-writeFileSync(snapshotPath, toBooksYaml(data));
-console.log(`Synced ${data.books.length} books for @${data.username} to src/content/data/books.yaml${rateLimit ? ` | RateLimit: ${rateLimit}` : ""}`);
+  const tmpPath = `${snapshotPath}.tmp.${process.pid}`;
+  try {
+    writeFileSync(tmpPath, toBooksYaml(data), "utf8");
+    renameSync(tmpPath, snapshotPath);
+  } catch (err) {
+    try {
+      unlinkSync(tmpPath);
+    } catch {}
+    throw err;
+  }
+  console.log(`Synced ${data.books.length} books for @${data.username} to src/content/data/books.yaml${rateLimit ? ` | RateLimit: ${rateLimit}` : ""}`);
+} catch (err) {
+  console.error(`Failed to sync Hardcover bookshelf: ${err instanceof Error ? err.message : String(err)}`);
+  process.exit(1);
+}

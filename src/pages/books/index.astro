@@ -3,13 +3,18 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import Icon from "@/components/ui/Icon.astro";
 import T from "@/components/ui/T.astro";
 import { t } from "@/i18n";
+import { services } from "@/lib/constants";
 import { getBookshelf, statusOrder, type BookStatus } from "@/lib/hardcover";
 import { normalizeSearch } from "@/lib/utils/text";
 import { dateLong, formatDate } from "@/lib/utils/timezone";
 
 const lang = Astro.locals.lang;
+Astro.csp?.insertDirective("img-src assets.hardcover.app");
+Astro.csp?.insertStyleResource({ resource: "'unsafe-inline'", kind: "attribute" });
+
 const shelf = await getBookshelf();
-const profileUrl = `https://hardcover.app/@${encodeURIComponent(shelf.username)}`;
+const hardcoverOrigin = new URL(services.hardcover.profileUrl).origin;
+const profileUrl = `${hardcoverOrigin}/@${encodeURIComponent(shelf.username)}`;
 
 const statusLabelKey: Record<BookStatus, string> = {
   reading: "books.statuses.reading",
@@ -44,6 +49,7 @@ const sortOptions: readonly [string, string][] = [
 ];
 
 const perPageChoices = [10, 15, 20, 30, 60] as const;
+const initialPageSize = 15;
 
 function localizeFormat(raw: string | null): string | null {
   if (!raw) return null;
@@ -89,13 +95,13 @@ const structuredData = {
         "@type": "Book",
         name: book.title,
         ...(book.authors.length ? { author: book.authors.map((name) => ({ "@type": "Person", name })) } : {}),
-        ...(book.slug ? { url: `https://hardcover.app/books/${encodeURIComponent(book.slug)}` } : {}),
+        ...(book.slug ? { url: `${hardcoverOrigin}/books/${encodeURIComponent(book.slug)}` } : {}),
       },
     })),
   },
 };
 
-const safeColor = (c: string | null) => (c && /^#[0-9a-fA-F]{3,8}$/.test(c) ? c : null);
+const safeColor = (c: string | null) => (c && /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(c) ? c : null);
 const safeCover = (u: string | null) => (u && u.startsWith("https://") ? u : null);
 ---
 
@@ -125,7 +131,7 @@ const safeCover = (u: string | null) => (u && u.startsWith("https://") ? u : nul
                 {headerStats.map((stat, i) => (
                   <>
                     {i > 0 && (
-                      <span aria-hidden="true" class="text-border">
+                      <span aria-hidden="true" class="text-muted-foreground">
                         |
                       </span>
                     )}
@@ -138,7 +144,7 @@ const safeCover = (u: string | null) => (u && u.startsWith("https://") ? u : nul
               {shelf.syncedAt && (
                 <p>
                   <T key="books.syncedAt" />{" "}
-                  <time datetime={shelf.syncedAt} data-date={shelf.syncedAt}>
+                  <time id="books-synced-at" datetime={shelf.syncedAt} data-date={shelf.syncedAt}>
                     {formatDate(shelf.syncedAt, lang, dateLong)}
                   </time>
                 </p>
@@ -161,7 +167,7 @@ const safeCover = (u: string | null) => (u && u.startsWith("https://") ? u : nul
                   <label for="book-search" class="sr-only">
                     <T key="books.searchPlaceholder" />
                   </label>
-                  <Icon name="search" size={16} class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                  <Icon name="search" size={16} class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
                   <input
                     type="search"
                     id="book-search"
@@ -224,7 +230,7 @@ const safeCover = (u: string | null) => (u && u.startsWith("https://") ? u : nul
 
             <div id="books-container" data-view="list">
               {shelf.books.map((book, index) => {
-                const bookUrl = book.slug ? `https://hardcover.app/books/${encodeURIComponent(book.slug)}` : profileUrl;
+                const bookUrl = book.slug ? `${hardcoverOrigin}/books/${encodeURIComponent(book.slug)}` : profileUrl;
                 const authorLine = book.authors.join(", ");
                 const formatLabel = localizeFormat(book.format);
                 const coverUrl = safeCover(book.coverUrl);
@@ -236,12 +242,6 @@ const safeCover = (u: string | null) => (u && u.startsWith("https://") ? u : nul
                 const releaseLabel = hasExactRelease ? formatDate(book.releaseDate!, lang, dateLong) : book.releaseYear ? String(book.releaseYear) : null;
                 const pagesText = book.pages ? `${book.pages} ${pagesUnit}` : null;
                 const ratingAria = book.rating !== null ? t(lang, "books.ratingOutOf", { rating: book.rating }) : undefined;
-                const gridMeta: { text: string; accent?: boolean; aria?: string }[] = [
-                  ...(book.releaseYear ? [{ text: String(book.releaseYear) }] : []),
-                  ...(formatLabel ? [{ text: formatLabel }] : []),
-                  ...(pagesText ? [{ text: pagesText }] : []),
-                  ...(book.rating !== null ? [{ text: `★ ${book.rating}`, accent: true, aria: ratingAria }] : []),
-                ];
                 const listDates = [
                   ...(book.lastReadDate ? [{ key: "books.finishedOn", date: book.lastReadDate }] : []),
                   ...(book.dateAdded ? [{ key: "books.addedOn", date: book.dateAdded }] : []),
@@ -249,7 +249,8 @@ const safeCover = (u: string | null) => (u && u.startsWith("https://") ? u : nul
 
                 return (
                   <article
-                    class="book-card group"
+                    class="book-card group relative"
+                    hidden={index >= initialPageSize}
                     data-status={book.status}
                     data-status-order={statusOrder.indexOf(book.status)}
                     data-search={searchKey}
@@ -260,17 +261,15 @@ const safeCover = (u: string | null) => (u && u.startsWith("https://") ? u : nul
                     data-pages={book.pages ?? ""}
                     data-recent={sortTime}
                   >
-                    <a
-                      href={bookUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="book-cover relative block aspect-[2/3] overflow-hidden rounded-lg border bg-muted/40"
+                    <div
+                      class="book-cover relative aspect-[2/3] overflow-hidden rounded-lg border bg-muted/40"
                       style={coverTint ? `background-color: color-mix(in srgb, ${coverTint} 22%, hsl(var(--muted)))` : undefined}
+                      aria-hidden="true"
                     >
                       {coverUrl ? (
                         <img
                           src={coverUrl}
-                          alt={book.title}
+                          alt=""
                           width={180}
                           height={270}
                           loading={index < 2 ? undefined : "lazy"}
@@ -285,57 +284,21 @@ const safeCover = (u: string | null) => (u && u.startsWith("https://") ? u : nul
                           {authorLine && <p class="text-xs text-muted-foreground line-clamp-2">{authorLine}</p>}
                         </div>
                       )}
-
-                      <div class="book-overlay">
-                        <p class="text-base sm:text-sm font-bold leading-snug line-clamp-5 text-foreground">{book.title}</p>
-                        {authorLine && <p class="text-sm sm:text-xs text-muted-foreground line-clamp-3 mt-1">{authorLine}</p>}
-                        <div class="mt-auto pt-2 flex flex-col gap-0.5 text-sm sm:text-xs text-muted-foreground tabular-nums">
-                          <div class="flex flex-wrap items-center gap-x-1.5">
-                            <span>
-                              <T key={statusLabelKey[book.status]} />
-                            </span>
-                            {book.status === "reading" && book.progress !== null && (
-                              <>
-                                <span aria-hidden="true" class="text-border">
-                                  |
-                                </span>
-                                <span class="font-medium text-primary">{book.progress}%</span>
-                              </>
-                            )}
-                          </div>
-                          {gridMeta.length > 0 && (
-                            <div class="flex flex-wrap items-center gap-x-1.5">
-                              {gridMeta.map((item, i) => (
-                                <>
-                                  {i > 0 && (
-                                    <span aria-hidden="true" class="text-border">
-                                      |
-                                    </span>
-                                  )}
-                                  <span class={item.accent ? "font-medium text-primary" : undefined} aria-label={item.aria}>
-                                    {item.text}
-                                  </span>
-                                </>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    </a>
+                    </div>
 
                     <div class="book-details min-w-0 flex-1 flex flex-col justify-between gap-3">
                       <div class="min-w-0">
-                        <h2 class="text-base sm:text-lg font-bold leading-snug group-hover:text-primary group-hover:translate-x-1 transition-all">
-                          <a href={bookUrl} target="_blank" rel="noopener noreferrer">
+                        <h2 class="book-title text-base sm:text-lg font-bold leading-snug group-hover:text-primary transition-all">
+                          <a href={bookUrl} target="_blank" rel="noopener noreferrer" class="book-link">
                             {book.title}
                           </a>
                         </h2>
-                        {authorLine && <p class="text-sm sm:text-base text-muted-foreground mt-1">{authorLine}</p>}
+                        {authorLine && <p class="book-author text-sm sm:text-base text-muted-foreground mt-1">{authorLine}</p>}
                       </div>
 
-                      <div class="flex flex-col gap-1.5 text-xs sm:text-sm text-muted-foreground">
+                      <div class="book-meta flex flex-col gap-1.5 text-xs sm:text-sm text-muted-foreground">
                         {book.status === "reading" && book.progress !== null && (
-                          <div class="flex items-center gap-2.5 max-w-xs tabular-nums">
+                          <div class="book-list-only flex items-center gap-2.5 max-w-xs tabular-nums">
                             <div
                               class="h-1.5 flex-1 rounded-full bg-muted overflow-hidden"
                               role="progressbar"
@@ -353,11 +316,11 @@ const safeCover = (u: string | null) => (u && u.startsWith("https://") ? u : nul
                         )}
 
                         {listDates.length > 0 && (
-                          <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                          <div class="book-list-only flex flex-wrap items-center gap-x-2 gap-y-0.5">
                             {listDates.map((item, i) => (
                               <>
                                 {i > 0 && (
-                                  <span aria-hidden="true" class="text-border">
+                                  <span aria-hidden="true" class="text-muted-foreground">
                                     |
                                   </span>
                                 )}
@@ -376,9 +339,10 @@ const safeCover = (u: string | null) => (u && u.startsWith("https://") ? u : nul
                           <span class="text-foreground">
                             <T key={statusLabelKey[book.status]} />
                           </span>
+                          {book.status === "reading" && book.progress !== null && <span class="book-grid-only font-medium text-primary">{book.progress}%</span>}
                           {releaseLabel && (
                             <>
-                              <span aria-hidden="true" class="text-border">
+                              <span aria-hidden="true" class="text-muted-foreground">
                                 |
                               </span>
                               {hasExactRelease ? (
@@ -392,7 +356,7 @@ const safeCover = (u: string | null) => (u && u.startsWith("https://") ? u : nul
                           )}
                           {formatLabel && (
                             <>
-                              <span aria-hidden="true" class="text-border">
+                              <span aria-hidden="true" class="text-muted-foreground">
                                 |
                               </span>
                               <span>{formatLabel}</span>
@@ -400,7 +364,7 @@ const safeCover = (u: string | null) => (u && u.startsWith("https://") ? u : nul
                           )}
                           {pagesText && (
                             <>
-                              <span aria-hidden="true" class="text-border">
+                              <span aria-hidden="true" class="text-muted-foreground">
                                 |
                               </span>
                               <span>{pagesText}</span>
@@ -408,7 +372,7 @@ const safeCover = (u: string | null) => (u && u.startsWith("https://") ? u : nul
                           )}
                           {book.rating !== null && (
                             <>
-                              <span aria-hidden="true" class="text-border">
+                              <span aria-hidden="true" class="text-muted-foreground">
                                 |
                               </span>
                               <span class="font-medium text-primary" aria-label={ratingAria}>
@@ -419,7 +383,7 @@ const safeCover = (u: string | null) => (u && u.startsWith("https://") ? u : nul
                         </div>
 
                         {book.review && (
-                          <details class="mt-1">
+                          <details class="book-list-only mt-1 relative z-10">
                             <summary class="cursor-pointer hover:text-foreground select-none">
                               <T key={book.hasSpoilers ? "books.reviewSpoilers" : "books.review"} />
                             </summary>
@@ -475,25 +439,32 @@ const safeCover = (u: string | null) => (u && u.startsWith("https://") ? u : nul
     align-items: stretch;
     gap: 1.25rem;
     padding-block: 1.5rem;
-    border-bottom: 1px dashed hsl(var(--border));
   }
-  #books-container[data-view="list"] .book-card:last-child {
-    border-bottom: none;
+  #books-container[data-view="list"] .book-card:not([hidden]) ~ .book-card:not([hidden]) {
+    border-top: 1px dashed hsl(var(--border));
   }
   #books-container[data-view="list"] .book-cover {
     width: 5rem;
     flex-shrink: 0;
     align-self: flex-start;
   }
+  #books-container[data-view="list"] .book-grid-only,
+  #books-container[data-view="grid"] .book-list-only,
+  #books-container .book-card[hidden] {
+    display: none;
+  }
+  #books-container[data-view="list"] .book-card:hover .book-title {
+    transform: translateX(0.25rem);
+  }
+  #books-container .book-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
   @media (min-width: 640px) {
     #books-container[data-view="list"] .book-cover {
       width: 6rem;
     }
-  }
-  #books-container[data-view="list"] .book-overlay,
-  #books-container[data-view="grid"] .book-details,
-  #books-container .book-card[hidden] {
-    display: none;
   }
   #books-container[data-view="grid"] {
     display: grid;
@@ -518,22 +489,37 @@ const safeCover = (u: string | null) => (u && u.startsWith("https://") ? u : nul
   #books-container[data-view="grid"] .book-cover {
     width: 100%;
   }
-  #books-container[data-view="grid"] .book-overlay {
+  #books-container[data-view="grid"] .book-details {
     position: absolute;
     inset: 0;
     z-index: 10;
-    display: flex;
-    flex-direction: column;
     padding: 0.625rem;
+    border-radius: 0.5rem;
     background-color: hsl(var(--background) / 0.92);
     opacity: 0;
     transition: opacity 150ms ease;
     --text-bg: transparent;
   }
-  #books-container[data-view="grid"] .book-card:hover .book-overlay,
-  #books-container[data-view="grid"] .book-cover:hover .book-overlay,
-  #books-container[data-view="grid"] .book-cover:focus-visible .book-overlay,
-  #books-container[data-view="grid"] .book-cover:active .book-overlay {
+  #books-container[data-view="grid"] .book-title {
+    font-size: 0.875rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  #books-container[data-view="grid"] .book-author {
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  #books-container[data-view="grid"] .book-meta {
+    font-size: 0.75rem;
+  }
+  #books-container[data-view="grid"] .book-card:hover .book-details,
+  #books-container[data-view="grid"] .book-card:focus-within .book-details {
     opacity: 1;
   }
 </style>
@@ -541,9 +527,11 @@ const safeCover = (u: string | null) => (u && u.startsWith("https://") ? u : nul
 <script>
   import { getPageLocale, t } from "@/i18n/client";
   import { normalizeSearch } from "@/lib/utils/text";
-  import { bindTimezoneUpdates } from "@/lib/utils/timezone";
+  import { bindTimezoneUpdates, dateLong, updateDateElements } from "@/lib/utils/timezone";
 
-  bindTimezoneUpdates(document, getPageLocale());
+  const locale = getPageLocale();
+  const syncedAt = document.getElementById("books-synced-at");
+  if (syncedAt?.parentElement) bindTimezoneUpdates(syncedAt.parentElement, locale, dateLong);
 
   const container = document.getElementById("books-container");
   const searchInput = document.getElementById("book-search") as HTMLInputElement | null;
@@ -564,6 +552,7 @@ const safeCover = (u: string | null) => (u && u.startsWith("https://") ? u : nul
     const desktopGrid = window.matchMedia("(min-width: 1024px)");
     let activeShelf = "all";
     let currentPage = 1;
+    let searchTimer: number | undefined;
 
     const num = (v: string | undefined, fallback: number) => (v ? Number(v) : fallback);
     const comparators: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
@@ -582,6 +571,12 @@ const safeCover = (u: string | null) => (u && u.startsWith("https://") ? u : nul
       if (value !== "auto") return Math.max(1, Number(value) || 15);
       if (container.dataset.view === "grid") return desktopGrid.matches ? 30 : tabletGrid.matches ? 20 : 10;
       return 15;
+    };
+
+    const syncVisibleDates = () => {
+      for (const card of cards) {
+        if (!card.hidden) updateDateElements(card, locale, dateLong);
+      }
     };
 
     const render = (resetPage = false) => {
@@ -603,6 +598,7 @@ const safeCover = (u: string | null) => (u && u.startsWith("https://") ? u : nul
       matched.forEach((card, i) => {
         card.hidden = i < start || i >= end;
       });
+      syncVisibleDates();
 
       if (countEl) {
         countEl.textContent =
@@ -649,7 +645,10 @@ const safeCover = (u: string | null) => (u && u.startsWith("https://") ? u : nul
       container.dataset.view = btn.dataset.viewBtn ?? "list";
       render(true);
     });
-    searchInput?.addEventListener("input", () => render(true));
+    searchInput?.addEventListener("input", () => {
+      clearTimeout(searchTimer);
+      searchTimer = window.setTimeout(() => render(true), 120);
+    });
     sortSelect?.addEventListener("change", applySort);
     perPageSelect?.addEventListener("change", () => render(true));
     prevBtn?.addEventListener("click", () => goToPage(-1));
@@ -659,6 +658,7 @@ const safeCover = (u: string | null) => (u && u.startsWith("https://") ? u : nul
     };
     tabletGrid.addEventListener("change", onBreakpoint);
     desktopGrid.addEventListener("change", onBreakpoint);
+    document.addEventListener("timezone-change", syncVisibleDates);
 
     render();
   }
