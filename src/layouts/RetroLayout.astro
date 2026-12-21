@@ -1,12 +1,14 @@
 ---
-// Retro layout — no JavaScript, HTML 3.2 compatible table layout for vintage browsers
-import { siteUrl, author, socialLinks } from "@/lib/constants";
+// Retro layout: zero JavaScript, vintage-friendly table layout with semantic landmarks
+import { siteUrl, author, socialLinks, contentLicense } from "@/lib/constants";
+import { getData } from "@/lib/data";
 
 interface Props {
   title?: string;
+  allowFormAction?: boolean;
 }
 
-const { title = `${author.name} - Retro version` } = Astro.props;
+const { title = `${author.name} - Retro version`, allowFormAction = false } = Astro.props;
 const currentYear = new Date().getFullYear();
 const lastUpdated = new Date().toLocaleDateString("en-GB", {
   year: "numeric",
@@ -30,62 +32,56 @@ const retroNav = [
   { href: "/retro/contact/", label: "Contact" },
 ];
 
-const badges = [
-  { file: "sweet.png", alt: "Sweet homepage" },
-  {
-    file: "any_browser.gif",
-    alt: "Best viewed with any browser",
-    href: "https://www.anybrowser.org/campaign/",
-  },
-  { file: "lynxnow.gif", alt: "Lynx Now!" },
-  { file: "dumbass.gif", alt: "Dumbass webmaster ahead" },
-  { file: "join_logo.gif", alt: "Miaow" },
-  { file: "bannars.gif", alt: "Miaow" },
-  { file: "teto.gif", alt: "Teto" },
-  { file: "button2019.gif", alt: "Still using buttons in 2019!" },
-  {
-    file: "people_pledge_badge_party_cream_pink_88x31.png",
-    alt: "People Pledge",
-    href: "https://people.pledge.party",
-  },
-  { file: "kagi-smallweb-yellow.gif", alt: "Kagi Small Web", href: "https://kagi.com/smallweb" },
-  { file: "internetprivacy.gif", alt: "Internet Privacy Now!" },
-  {
-    file: "saynotoweb3_88x31.gif",
-    alt: "Keep the web free, say no to Web3",
-    href: "https://yesterweb.org/no-to-web3/",
-  },
-  { file: "valid-rss-rogers.png", alt: "Valid RSS feed", href: "/rss.xml" },
-  { file: "valid-atom.png", alt: "Valid Atom feed", href: "/atom.xml" },
-  { file: "humanstxt.png", alt: "humans.txt", href: "/humans.txt" },
-  { file: "got_html.gif", alt: "Got HTML?" },
-  { file: "fedora.gif", alt: "Fedora Linux", href: "https://fedoraproject.org/" },
-  {
-    file: "anythingbut.gif",
-    alt: "Anything but Chrome",
-    href: "/blog/2025/08/anything-but-chrome/",
-  },
-  { file: "retrokid.gif", alt: "Retro" },
-];
+const retroBadgeIds = new Set([
+  "sweet",
+  "any-browser",
+  "lynx",
+  "dumbass",
+  "miaow",
+  "realm",
+  "teto",
+  "button-2019",
+  "people-pledge",
+  "kagi-smallweb-yellow",
+  "internet-privacy",
+  "no-web3",
+  "valid-rss",
+  "valid-atom",
+  "humanstxt",
+  "got-html",
+  "fedora",
+  "anything-but",
+  "retrokid",
+]);
+
+const allBadges = await getData("badges");
+const badges = allBadges
+  .filter((b) => retroBadgeIds.has(b.id))
+  .map((b) => ({
+    src: b.src,
+    alt: b.alt,
+    href: b.url?.startsWith("/blog/") ? `/retro${b.url.endsWith("/") ? b.url : `${b.url}/`}` : b.url === "/retro" ? "/retro/" : b.url,
+  }));
 
 const isRetroHome = Astro.url.pathname === "/retro/" || Astro.url.pathname === "/retro";
+Astro.csp?.insertDirective("img-src moods.imood.com");
+Astro.csp?.insertDirective(allowFormAction ? "form-action 'self'" : "form-action 'none'");
 ---
 
 <!doctype html>
 <html lang="en">
-  <!-- Hello from Jarema :D -->
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>{title}</title>
     <link rel="stylesheet" href="/retro.css" type="text/css" />
   </head>
-  <body style="background-color: #1A0F2E; color: #F2F2F2; font-family: Times New Roman, Times, serif; margin: 0; padding: 0;">
+  <body>
     <a class="retro-skip" href="#main-content">Skip to main content</a>
-    <div class="h-card vcard" hidden style="display: none">
+    <div class="h-card vcard" hidden>
       <a class="p-name u-url u-uid fn url uid" href={siteUrl}>{author.name}</a>
-      <img class="u-photo photo" src={author.image} alt="" />
+      <img class="u-photo photo" src={author.image} alt="" loading="lazy" decoding="async" />
       <a class="u-email email" href={`mailto:${author.email}`}>{author.email}</a>
       <a class="u-key key" href={author.keyUrl}>{author.keyUrl}</a>
       <span class="p-category category">{author.category}</span>
@@ -93,46 +89,46 @@ const isRetroHome = Astro.url.pathname === "/retro/" || Astro.url.pathname === "
     </div>
 
     <div class="retro-wrap">
-      <table role="presentation" align="center" width="100%" cellpadding="0" cellspacing="0" style="max-width: 800px; table-layout: fixed; margin: 0 auto;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="retro-shell">
         <tbody>
           <tr>
-            <td style="background-color: #2A1F45; color: #F2F2F2; padding: 10px; text-align: center;">
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-                <tbody>
-                  <tr>
-                    <td style="text-align: left;">
-                      <font size="5" color="#F2F2F2"><b>☆ {author.name} ☆</b></font><br />
-                      <font size="2" color="#54D4FF"><i>A personal website since 2024</i></font>
-                    </td>
-                    <td style="text-align: right; vertical-align: middle;">
-                      <font size="2" color="#F2F2F2">
-                        [<a href="/retro/" style="color: #54D4FF;">Home</a>]
-                        {" "}[<a href="/retro/about/" style="color: #54D4FF;">About</a>]
-                        {" "}[<a href="/retro/blog/" style="color: #54D4FF;">Blog</a>]
-                        {" "}[<a href="/retro/contact/" style="color: #54D4FF;">Contact</a>]
-                      </font>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+            <td class="retro-bar">
+              <header>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="retro-stack">
+                  <tbody>
+                    <tr>
+                      <td class="retro-left">
+                        <span class="retro-site-title">☆ {author.name} ☆</span><br />
+                        <span class="retro-site-sub">A personal website since 2024</span>
+                      </td>
+                      <td class="retro-right retro-small">
+                        <nav aria-label="Quick links">
+                          [<a href="/retro/">Home</a>]{" "}
+                          [<a href="/retro/about/">About</a>]{" "}
+                          [<a href="/retro/blog/">Blog</a>]{" "}
+                          [<a href="/retro/contact/">Contact</a>]
+                        </nav>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </header>
             </td>
           </tr>
 
           <tr>
-            <td style="padding: 5px 0;">
-              <hr style="border: none; height: 3px; background-color: #54D4FF;" />
+            <td>
+              <hr class="retro-divider" />
             </td>
           </tr>
 
           <tr>
-            <td style="padding: 5px 10px;">
-              <table role="presentation" width="100%" cellpadding="5" cellspacing="0" style="background-color: #2A1F45; border: 2px solid #54D4FF;">
+            <td class="retro-notice-cell">
+              <table role="presentation" width="100%" cellpadding="5" cellspacing="0" class="retro-notice">
                 <tbody>
                   <tr>
                     <td>
-                      <font size="3" color="#F2F2F2">
-                        <b>Note:</b> You are viewing the <b>retro version</b> of this website. Welcome!
-                      </font>
+                      <strong>Note:</strong> You are viewing the <strong>retro version</strong> of this website. Welcome!
                     </td>
                   </tr>
                 </tbody>
@@ -141,67 +137,68 @@ const isRetroHome = Astro.url.pathname === "/retro/" || Astro.url.pathname === "
           </tr>
 
           <tr>
-            <td style="padding: 10px;">
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="10" style="table-layout: fixed;">
+            <td class="retro-body-cell">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="10" class="retro-columns">
                 <tbody>
                   <tr>
-                    <td style="vertical-align: top; width: 75%; background-color: #2A1F45; color: #F2F2F2; padding: 15px; border: 2px inset #4A3F6F;">
+                    <td class="retro-main-cell">
                       <main id="main-content" tabindex="-1"><slot /></main>
                       {
                         !isRetroHome && (
-                          <>
-                            <br />
-                            <center>
-                              <font size="2">
-                                <a href="/retro/">&lt;&lt; Back to homepage</a>
-                              </font>
-                            </center>
-                          </>
+                          <p class="retro-center retro-small">
+                            <a href="/retro/">&lt;&lt; Back to homepage</a>
+                          </p>
                         )
                       }
                     </td>
 
-                    <td style="vertical-align: top; width: 25%; background-color: #2A1F45; color: #F2F2F2; padding: 10px; border: 2px inset #4A3F6F;">
-                      <center><font size="3" color="#54D4FF"><b>Navigation</b></font></center>
-                      <hr />
-                      <ul style="padding-left: 20px; margin: 5px 0;">
-                        {
-                          retroNav.map(({ href, label }) => (
-                            <li>
-                              <a href={href} style="color: #54D4FF;">
-                                {label}
-                              </a>
-                            </li>
-                          ))
-                        }
-                      </ul>
+                    <td class="retro-side-cell">
+                      <aside aria-label="Sidebar">
+                        <nav aria-label="Site navigation">
+                          <h2 class="retro-side-heading">Navigation</h2>
+                          <hr />
+                          <ul>
+                            {
+                              retroNav.map(({ href, label }) => (
+                                <li>
+                                  <a href={href}>{label}</a>
+                                </li>
+                              ))
+                            }
+                          </ul>
+                        </nav>
 
-                      <hr />
-                      <center><font size="3" color="#54D4FF"><b>Site info</b></font></center>
-                      <hr />
-                      <font size="2">
-                        <p><b>Last updated:</b><br />{lastUpdated}</p>
-                        <p><b>Webmaster:</b><br />{author.displayName}</p>
-                      </font>
+                        <hr />
+                        <h2 class="retro-side-heading">Site info</h2>
+                        <hr />
+                        <div class="retro-small">
+                          <p><strong>Last updated:</strong><br />{lastUpdated}</p>
+                          <p><strong>Webmaster:</strong><br />{author.displayName}</p>
+                        </div>
 
-                      <hr />
-                      <center><font size="3" color="#54D4FF"><b>Links</b></font></center>
-                      <hr />
-                      <font size="2">
-                        <ul style="padding-left: 20px; margin: 5px 0;">
-                          <li><a href={socialLinks.github} style="color: #54D4FF;">GitHub</a></li>
-                          <li><a href="/rss.xml" style="color: #54D4FF;">RSS feed</a></li>
-                          <li><a href="/" style="color: #54D4FF;">Modern site</a></li>
+                        <hr />
+                        <h2 class="retro-side-heading">Links</h2>
+                        <hr />
+                        <ul class="retro-small">
+                          <li><a href={socialLinks.github}>GitHub</a></li>
+                          <li><a href="/rss.xml">RSS feed</a></li>
+                          <li><a href="/">Modern site</a></li>
                         </ul>
-                      </font>
 
-                      <hr />
-                      <center>
-                        <font size="2">
-                          <img src="/badges/underconstruction.png" alt="Under construction" width="88" height="31" style="image-rendering: pixelated;" />
+                        <hr />
+                        <p class="retro-center retro-small">
+                          <img
+                            src="/badges/underconstruction.png"
+                            alt="Under construction"
+                            width="88"
+                            height="31"
+                            class="retro-pixel"
+                            loading="lazy"
+                            decoding="async"
+                          />
                           <br />This site is always under construction!
-                        </font>
-                      </center>
+                        </p>
+                      </aside>
                     </td>
                   </tr>
                 </tbody>
@@ -210,22 +207,22 @@ const isRetroHome = Astro.url.pathname === "/retro/" || Astro.url.pathname === "
           </tr>
 
           <tr>
-            <td style="background-color: #2A1F45; color: #F2F2F2; padding: 10px; text-align: center;">
-              <font size="2" color="#F2F2F2">
+            <td class="retro-bar">
+              <footer class="retro-small">
                 <p>
-                  {currentYear}, {author.displayName}, CC BY 4.0<br />
-                  <a href={`mailto:${author.email}`} style="color: #54D4FF;">{author.email}</a>
+                  {currentYear}, {author.displayName}, <a href={contentLicense.url}>{contentLicense.name}</a><br />
+                  <a href={`mailto:${author.email}`}>{author.email}</a>
                 </p>
                 <p>
-                  This page has been accessed <font color="#54D4FF"><b>∞</b></font> times since you loaded it!<br />
+                  This page has been accessed <strong class="retro-accent">∞</strong> times since you loaded it!<br />
                   You are visitor #42069 (probably)
                 </p>
                 <p>
-                  [<a href="/" style="color: #54D4FF;">View modern version</a>]
-                  {" | "}[<a href="/sitemap.xml" style="color: #54D4FF;">Sitemap</a>]
-                  {" | "}[<a href="/rss.xml" style="color: #54D4FF;">RSS</a>]
+                  [<a href="/">View modern version</a>]
+                  {" | "}[<a href="/sitemap.xml">Sitemap</a>]
+                  {" | "}[<a href="/rss.xml">RSS</a>]
                 </p>
-              </font>
+              </footer>
             </td>
           </tr>
         </tbody>
@@ -233,8 +230,8 @@ const isRetroHome = Astro.url.pathname === "/retro/" || Astro.url.pathname === "
 
       <div class="retro-badges">
         {
-          badges.map(({ file, alt, href }) => {
-            const image = <img src={`/badges/${file}`} alt={alt} width="88" height="31" loading="lazy" />;
+          badges.map(({ src, alt, href }) => {
+            const image = <img src={src} alt={alt} width="88" height="31" loading="lazy" decoding="async" />;
             return href ? <a href={href}>{image}</a> : image;
           })
         }
