@@ -1,20 +1,30 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Icon from "@/components/ui/Icon.astro";
-import { t } from "@/i18n/index";
+import T from "@/components/ui/T.astro";
+import { t } from "@/i18n";
+import { routes } from "@/lib/constants";
+import { localePath } from "@/i18n/routing";
 
-const lang = Astro.locals?.lang || "en";
+const lang = Astro.locals.lang;
 ---
 
-<BaseLayout languagePaths={{}} title={`Success - ${t(lang, "guestbook.title")}`} description="Guestbook submission successful.">
+<BaseLayout
+  languagePaths={{}}
+  title={`${t(lang, "guestbook.successHeading")} - ${t(lang, "guestbook.title")}`}
+  description={t(lang, "guestbook.successMessage")}
+  metaTags={[{ name: "robots", content: "noindex" }]}
+>
   <div class="container mx-auto px-4 py-16 lg:py-24 max-w-3xl text-center">
     <Icon name="heart" size={28} class="text-pink-500 mb-4 mx-auto" />
-    <h1 class="text-3xl sm:text-4xl font-bold mb-3">Thanks!</h1>
-    <p class="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
-      Your message has been submitted. I'll review it and it should appear in the guestbook soon.
-    </p>
-    <a href="/guestbook/" class="inline-block px-5 py-2 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity font-medium">
-      ← Back to Guestbook
+    <T key="guestbook.successHeading" tag="h1" class="text-3xl sm:text-4xl font-bold mb-3" />
+    <T key="guestbook.successMessage" tag="p" class="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto mb-8" />
+    <a
+      href={localePath(lang, routes.guestbook)}
+      class="inline-block px-5 py-2 bg-primary text-primary-foreground rounded-lg hover:opacity-90 transition-opacity font-medium"
+    >
+      <span aria-hidden="true">←</span>
+      <T key="guestbook.backToGuestbook" />
     </a>
   </div>
 </BaseLayout>

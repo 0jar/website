@@ -11,8 +11,8 @@ contactLinks:
     icon: mail
   - id: email
     name: Email
-    handle: hi@jarema.me
-    url: mailto:hi@jarema.me
+    handle: hello@jarema.me
+    url: mailto:hello@jarema.me
     icon: mail
   - id: calendar
     name: Cal.com
@@ -81,6 +81,10 @@ otherLinks:
     handle: "@jerryv"
     usePronounsUrls: true
     icon: user
+    localizedNames:
+      ru: "Pronouns.page (18+)"
+    localizedNotes:
+      ru: "Этот сайт имеет возрастное ограничение 18+. Оставаясь на сайте, вы подтверждаете, что достигли совершеннолетия, и самостоятельно несёте ответственность за свои действия."
 qrConfigs:
   - id: zalo
     name: Zalo

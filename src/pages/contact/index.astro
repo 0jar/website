@@ -5,6 +5,7 @@ import PageHeader from "@/components/ui/PageHeader.astro";
 import T from "@/components/ui/T.astro";
 import { Image } from "astro:assets";
 import { t } from "@/i18n";
+import { author } from "@/lib/constants";
 import type { IconName } from "@/lib/constants/icons";
 import { getSingle } from "@/lib/data";
 
@@ -16,9 +17,6 @@ const iconName = (name: string, fallback: IconName): IconName => (name as IconNa
 const visibleQr = qrConfigs.filter(({ id }) => (id === "zalo" && (lang === "vi" || lang === "vi-Hani")) || (id === "wechat" && lang === "zh"));
 
 const pronounsHref = pronounsUrls[lang as keyof typeof pronounsUrls] ?? pronounsUrls.default;
-const isRu = lang === "ru";
-const ruNote =
-  "Этот сайт имеет возрастное ограничение 18+. Оставаясь на сайте, вы подтверждаете, что достигли совершеннолетия, и самостоятельно несёте ответственность за свои действия.";
 
 interface LinkItem {
   url: string;
@@ -38,8 +36,8 @@ const sections: { titleKey: string; items: LinkItem[]; showQr?: boolean }[] = [
   {
     titleKey: "contact.sectionTitles.keys",
     items: [
-      { url: "/keys/pgp", icon: "shield", name: t(lang, "contact.links.pgpKey"), handle: "81B2 C838 … DD14 3AFF" },
-      { url: "/keys/ssh", icon: "key", name: t(lang, "contact.links.sshKey"), handle: "SHA256:8Dhj3S6…bOPWAU" },
+      { url: author.keyPath, icon: "shield", name: t(lang, "contact.links.pgpKey"), handle: author.pgpFingerprint },
+      { url: author.sshKeyPath, icon: "key", name: t(lang, "contact.links.sshKey"), handle: author.sshFingerprint },
     ],
   },
   {
@@ -57,9 +55,9 @@ const sections: { titleKey: string; items: LinkItem[]; showQr?: boolean }[] = [
     items: otherLinks.map((link) => ({
       url: link.usePronounsUrls ? pronounsHref : (link.url ?? "#"),
       icon: iconName(link.icon, "globe"),
-      name: link.usePronounsUrls && isRu ? "Pronouns.page (18+)" : link.name,
+      name: link.localizedNames?.[lang] ?? link.name,
       handle: link.handle,
-      note: link.usePronounsUrls && isRu ? ruNote : undefined,
+      note: link.localizedNotes?.[lang],
     })),
   },
 ];
@@ -70,7 +68,7 @@ const sections: { titleKey: string; items: LinkItem[]; showQr?: boolean }[] = [
     <div class="max-w-3xl mx-auto">
       <PageHeader titleKey="contact.title" descKey="contact.description" class="mb-10">
         <T key="contact.message" tag="p" class="mt-4 lowercase" />
-        <T key="contact.disclaimer" tag="p" class="text-xs sm:text-sm text-muted-foreground/70 mt-1.5 italic lowercase" />
+        <T key="contact.disclaimer" tag="p" class="text-xs sm:text-sm text-muted-foreground mt-1.5 italic lowercase" />
       </PageHeader>
 
       {
@@ -79,12 +77,12 @@ const sections: { titleKey: string; items: LinkItem[]; showQr?: boolean }[] = [
             <T key={titleKey} tag="h2" class="text-xl sm:text-2xl font-bold pb-2 border-b border-border/60" />
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8">
               {items.map(({ url, icon, name, handle, rel, note }) => {
-                const isMail = url.startsWith("mailto:");
+                const isExternal = !url.startsWith("mailto:") && !url.startsWith("/");
                 return (
                   <a
                     href={url}
-                    target={isMail ? undefined : "_blank"}
-                    rel={isMail ? undefined : (rel ?? "noopener noreferrer")}
+                    target={isExternal ? "_blank" : undefined}
+                    rel={isExternal ? (rel ?? "noopener noreferrer") : undefined}
                     class="group py-3 border-b border-dashed hover:text-primary transition-colors block"
                   >
                     <div class="flex items-center justify-between gap-3">
@@ -95,13 +93,9 @@ const sections: { titleKey: string; items: LinkItem[]; showQr?: boolean }[] = [
                           {handle && <span class="text-xs sm:text-sm text-muted-foreground block truncate">{handle}</span>}
                         </span>
                       </span>
-                      {!isMail && (
-                        <span class="flex items-center gap-1.5 shrink-0 text-muted-foreground">
-                          {note && (
-                            <span title={note}>
-                              <Icon name="info" size={14} />
-                            </span>
-                          )}
+                      {isExternal && (
+                        <span class="flex items-center gap-1.5 shrink-0 text-muted-foreground" aria-hidden="true">
+                          {note && <Icon name="info" size={14} />}
                           <Icon name="external-link" size={14} />
                         </span>
                       )}
@@ -123,7 +117,15 @@ const sections: { titleKey: string; items: LinkItem[]; showQr?: boolean }[] = [
                     <Icon name="chevron-down" size={16} class="text-muted-foreground transition-transform duration-200 group-open:rotate-180" />
                   </summary>
                   <div class="py-6 flex flex-col items-center text-center">
-                    <Image src={img} alt={`${name} QR Code`} width={192} height={192} class="w-48 h-48 object-contain mb-3" />
+                    <Image
+                      src={img}
+                      alt={t(lang, "contact.qrAlt", { name })}
+                      width={192}
+                      height={192}
+                      loading="lazy"
+                      decoding="async"
+                      class="w-48 h-48 object-contain mb-3"
+                    />
                     <p class="text-muted-foreground">{desc}</p>
                     {link && (
                       <a href={link} target="_blank" rel="noopener noreferrer" class="mt-2 text-primary hover:underline">
