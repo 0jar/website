@@ -9,6 +9,8 @@ import { formatDate, dateLong } from "@/lib/utils/timezone";
 
 const lang = Astro.locals.lang;
 const sortedItems = await getNowItems();
+Astro.csp?.insertDirective("connect-src api.listenbrainz.org itunes.apple.com status.cafe");
+Astro.csp?.insertDirective("img-src *.ytimg.com *.rcd.gg *.googleusercontent.com moods.imood.com *.mzstatic.com");
 ---
 
 <BaseLayout title={t(lang, "now.title")} description={t(lang, "now.description")}>
@@ -17,7 +19,7 @@ const sortedItems = await getNowItems();
       <PageHeader titleKey="now.title" descKey="now.description" class="mb-10">
         {
           sortedItems.length > 0 && (
-            <p class="text-sm text-muted-foreground/70 mt-4">
+            <p class="text-sm text-muted-foreground mt-4">
               <T key="now.lastUpdated" />:{" "}
               <time id="last-updated-date" data-date={sortedItems[0].date} datetime={sortedItems[0].date}>
                 {formatDate(sortedItems[0].date, lang, dateLong)}

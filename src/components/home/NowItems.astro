@@ -45,7 +45,7 @@ const coverBox = `${compact ? "w-11 h-11" : "w-14 h-14"} rounded-md flex-shrink-
     <div class="flex items-baseline justify-between gap-3 mb-1.5">
       <Heading class="text-sm sm:text-base font-semibold">
         {t(lang, "now.categories.listening")}
-        <span data-live class="ml-1.5 text-xs sm:text-sm font-normal text-primary">(live)</span>
+        <span data-live class="ml-1.5 text-xs sm:text-sm font-normal text-primary">({t(lang, "now.liveBadge")})</span>
       </Heading>
       <time class="text-xs sm:text-sm text-muted-foreground shrink-0"></time>
     </div>
@@ -71,145 +71,171 @@ const coverBox = `${compact ? "w-11 h-11" : "w-14 h-14"} rounded-md flex-shrink-
         <span class="text-primary select-none" aria-hidden="true">♪</span>
         <span>{t(lang, "now.liveLyrics")}</span>
       </p>
-      <p data-lyric class="font-medium text-foreground break-words" aria-live="polite"></p>
+      <p data-lyric class="font-medium text-foreground break-words"></p>
     </div>
   </article>
 </JsOnly>
 
 <script>
   import { recentTrack } from "@/lib/utils/now";
-  import { bindTimezoneUpdates, dateFull, updateDateElements } from "@/lib/utils/timezone";
+  import { bindTimezoneUpdates, dateFull, dateLong, updateDateElements } from "@/lib/utils/timezone";
 
-  const list = document.getElementById("now-items-container")!;
-  const lang = document.documentElement.lang || "en";
-  const limit = Number(list.dataset.limit);
-  const instrumentalLabel = list.dataset.instrumental || "Instrumental break";
-  const instrumentalRe = /^(?:[\u{1D100}-\u{1D1FF}][\u{1D100}-\u{1D1FF}\s]*|♪(?:\s*♪){0,2})$/u;
-  const formatLyric = (raw: string) => {
-    const instrumental = instrumentalRe.test(raw.trim());
-    return { text: instrumental ? instrumentalLabel : raw, instrumental };
-  };
-  const setLyric = (el: HTMLElement, raw: string) => {
-    const { text, instrumental } = formatLyric(raw);
-    el.textContent = text;
-    el.classList.toggle("italic", instrumental);
-    el.classList.toggle("text-muted-foreground", instrumental);
-    el.classList.toggle("text-foreground", !instrumental);
-    el.classList.remove("animate-fade-in");
-    void el.offsetWidth;
-    el.classList.add("animate-fade-in");
-  };
-  let lastKey = "";
-  let lastTitle = "";
-  let liveLyrics = false;
-  let inFlight = false;
-  let pollTimer: number | undefined;
-  bindTimezoneUpdates(list, lang, dateFull);
+  const rawList = document.getElementById("now-items-container");
+  if (rawList) {
+    const list = rawList;
+    const lang = document.documentElement.lang || "en";
+    const limit = Number(list.dataset.limit);
+    const instrumentalLabel = list.dataset.instrumental || "Instrumental break";
+    const instrumentalRe = /^(?:[\u{1D100}-\u{1D1FF}][\u{1D100}-\u{1D1FF}\s]*|♪(?:\s*♪){0,2})$/u;
+    const formatLyric = (raw: string) => {
+      const instrumental = instrumentalRe.test(raw.trim());
+      return { text: instrumental ? instrumentalLabel : raw, instrumental };
+    };
+    const setLyric = (el: HTMLElement, raw: string) => {
+      const { text, instrumental } = formatLyric(raw);
+      el.textContent = text;
+      el.classList.toggle("italic", instrumental);
+      el.classList.toggle("text-muted-foreground", instrumental);
+      el.classList.toggle("text-foreground", !instrumental);
+      el.classList.remove("animate-fade-in");
+      requestAnimationFrame(() => el.classList.add("animate-fade-in"));
+    };
 
-  function schedulePoll() {
-    clearTimeout(pollTimer);
-    if (!limit && liveLyrics && !document.hidden) {
-      pollTimer = window.setTimeout(() => showRecentTrack(), 6_000);
-    }
-  }
+    let lastKey = "";
+    let lastTitle = "";
+    let liveLyrics = false;
+    let inFlight = false;
+    let failures = 0;
+    let renderGen = 0;
+    let pollTimer: number | undefined;
 
-  async function showRecentTrack() {
-    if (inFlight) return;
-    inFlight = true;
-    try {
-      const track = await recentTrack();
-      if (!track) {
-        liveLyrics = false;
-        clearTimeout(pollTimer);
-        return;
-      }
+    bindTimezoneUpdates(list, lang, dateFull);
+    const lastUpdated = document.getElementById("last-updated-date");
+    if (lastUpdated?.parentElement) bindTimezoneUpdates(lastUpdated.parentElement, lang, dateLong);
 
-      liveLyrics = track.liveLyrics;
-      const key = `${track.live}|${track.liveLyrics}|${track.artist}`;
-      if (key === lastKey) {
-        if (track.title !== lastTitle) {
-          lastTitle = track.title;
-          const lyricEl = list.querySelector<HTMLElement>('[data-category="listening"] [data-lyric]');
-          if (lyricEl) setLyric(lyricEl, track.title);
-        }
-        return;
-      }
-      lastKey = key;
-      lastTitle = track.title;
-
-      const tpl = document.getElementById("listening-card")!;
-      const box = document.createElement("template");
-      box.innerHTML = tpl.textContent || "";
-      const card = box.content.firstElementChild as HTMLElement;
-      const [splitPrimary, splitSecondary] = track.liveLyrics && !limit && track.artistParts ? track.artistParts : ["", ""];
-      const primaryText = track.liveLyrics ? splitPrimary || track.artist : track.title;
-      const link = card.querySelector("a")!;
-      if (track.url) {
-        link.textContent = primaryText;
-        link.href = track.url;
-      } else {
-        const title = document.createElement("p");
-        title.className = "font-medium";
-        title.textContent = primaryText;
-        link.replaceWith(title);
-      }
-
-      const secondary = card.querySelector<HTMLElement>("[data-artist]")!;
-      const lyricBox = card.querySelector<HTMLElement>("[data-lyric-box]")!;
-      const lyricEl = card.querySelector<HTMLElement>("[data-lyric]")!;
-      if (track.liveLyrics) {
-        if (limit) {
-          secondary.textContent = `♪ ${formatLyric(track.title).text}`;
-          secondary.classList.add("italic");
-          lyricBox.remove();
-        } else {
-          if (splitSecondary) secondary.textContent = splitSecondary;
-          else secondary.remove();
-          setLyric(lyricEl, track.title);
-          lyricBox.hidden = false;
-        }
-      } else {
-        secondary.textContent = track.artist;
-        lyricBox.remove();
-      }
-
-      const cover = card.querySelector<HTMLElement>("[data-cover]")!;
-      const image = cover.querySelector("img")!;
-      track.artwork.then((src) => {
-        if (!src) return cover.remove();
-        image.addEventListener("load", () => image.classList.remove("opacity-0"), { once: true });
-        image.addEventListener("error", () => cover.remove(), { once: true });
-        image.src = src;
-        image.hidden = false;
-        if (image.complete && image.naturalWidth > 0) image.classList.remove("opacity-0");
-      });
-
-      const time = card.querySelector("time")!;
-      if (track.live) time.remove();
-      else {
-        card.querySelector("[data-live]")!.remove();
-        time.dataset.date = time.dateTime = track.date.toISOString();
-      }
-
-      list.querySelectorAll('[data-category="listening"]').forEach((el) => el.remove());
-      const next = limit && Array.from(list.children).find((el) => Date.parse(el.querySelector("time")!.dateTime) <= track.date.getTime());
-      if (limit) list.insertBefore(card, next || null);
-      else list.prepend(card);
-      if (limit && list.children.length > limit) list.lastElementChild!.remove();
-      updateDateElements(list, lang, dateFull);
-    } catch {
-    } finally {
-      inFlight = false;
-      schedulePoll();
-    }
-  }
-
-  if (!limit) {
-    document.addEventListener("visibilitychange", () => {
+    function schedulePoll() {
       clearTimeout(pollTimer);
-      if (!document.hidden && liveLyrics) showRecentTrack();
-    });
-  }
+      if (limit || document.hidden) return;
+      const baseDelay = liveLyrics ? 6_000 : 60_000;
+      const delay = failures > 0 ? Math.min(300_000, baseDelay * 2 ** Math.min(failures, 4)) : baseDelay;
+      pollTimer = window.setTimeout(() => showRecentTrack(), delay);
+    }
 
-  showRecentTrack();
+    async function showRecentTrack() {
+      if (inFlight) return;
+      inFlight = true;
+      try {
+        const track = await recentTrack();
+        if (!track) {
+          liveLyrics = false;
+          failures++;
+          return;
+        }
+        failures = 0;
+        liveLyrics = track.liveLyrics;
+        const key = `${track.live}|${track.liveLyrics}|${track.artist}`;
+        if (key === lastKey) {
+          if (track.title !== lastTitle) {
+            lastTitle = track.title;
+            const lyricEl = list.querySelector<HTMLElement>('[data-category="listening"] [data-lyric]');
+            if (lyricEl) setLyric(lyricEl, track.title);
+          }
+          return;
+        }
+        lastKey = key;
+        lastTitle = track.title;
+        const gen = ++renderGen;
+
+        const tpl = document.getElementById("listening-card") as HTMLTemplateElement | null;
+        const card = tpl?.content.firstElementChild?.cloneNode(true) as HTMLElement | undefined;
+        if (!card) return;
+
+        const [splitPrimary, splitSecondary] = track.liveLyrics && !limit && track.artistParts ? track.artistParts : ["", ""];
+        const primaryText = track.liveLyrics ? splitPrimary || track.artist : track.title;
+        const link = card.querySelector("a");
+        if (link) {
+          if (track.url) {
+            link.textContent = primaryText;
+            link.href = track.url;
+          } else {
+            const title = document.createElement("p");
+            title.className = "font-medium";
+            title.textContent = primaryText;
+            link.replaceWith(title);
+          }
+        }
+
+        const secondary = card.querySelector<HTMLElement>("[data-artist]");
+        const lyricBox = card.querySelector<HTMLElement>("[data-lyric-box]");
+        const lyricEl = card.querySelector<HTMLElement>("[data-lyric]");
+        if (track.liveLyrics) {
+          if (limit) {
+            if (secondary) {
+              secondary.textContent = `♪ ${formatLyric(track.title).text}`;
+              secondary.classList.add("italic");
+            }
+            lyricBox?.remove();
+          } else {
+            if (secondary) {
+              if (splitSecondary) secondary.textContent = splitSecondary;
+              else secondary.remove();
+            }
+            if (lyricEl) setLyric(lyricEl, track.title);
+            if (lyricBox) lyricBox.hidden = false;
+          }
+        } else {
+          if (secondary) secondary.textContent = track.artist;
+          lyricBox?.remove();
+        }
+
+        const cover = card.querySelector<HTMLElement>("[data-cover]");
+        const image = cover?.querySelector("img");
+        if (cover && image) {
+          track.artwork.then((src) => {
+            if (gen !== renderGen || !card.isConnected) return;
+            if (!src) return cover.remove();
+            image.addEventListener("load", () => image.classList.remove("opacity-0"), { once: true });
+            image.addEventListener("error", () => cover.remove(), { once: true });
+            image.src = src;
+            image.hidden = false;
+            if (image.complete && image.naturalWidth > 0) image.classList.remove("opacity-0");
+          });
+        }
+
+        const time = card.querySelector("time");
+        if (track.live) {
+          time?.remove();
+        } else {
+          card.querySelector("[data-live]")?.remove();
+          if (time) time.dataset.date = time.dateTime = track.date.toISOString();
+        }
+
+        list.querySelectorAll('[data-category="listening"]').forEach((el) => el.remove());
+        const next = limit
+          ? Array.from(list.children).find((el) => {
+              const dt = el.querySelector("time")?.dateTime;
+              return dt ? Date.parse(dt) <= track.date.getTime() : false;
+            })
+          : null;
+        if (limit) list.insertBefore(card, next || null);
+        else list.prepend(card);
+        if (limit && list.children.length > limit) list.lastElementChild?.remove();
+        updateDateElements(list, lang, dateFull);
+      } catch {
+        failures++;
+      } finally {
+        inFlight = false;
+        schedulePoll();
+      }
+    }
+
+    if (!limit) {
+      document.addEventListener("visibilitychange", () => {
+        clearTimeout(pollTimer);
+        if (!document.hidden) showRecentTrack();
+      });
+    }
+
+    showRecentTrack();
+  }
 </script>

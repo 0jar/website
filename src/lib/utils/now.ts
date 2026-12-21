@@ -1,5 +1,5 @@
 import { author, services } from "@/lib/constants";
-import { httpUrl } from "./url";
+import { httpUrl, httpsUrl } from "./url";
 
 interface Listen {
   listened_at?: number;
@@ -36,7 +36,7 @@ async function searchArtwork(term: string) {
   const res = await fetch(`${services.listenBrainz.artworkSearchUrl}?${params}`, { signal: AbortSignal.timeout(5000) });
   if (!res.ok) return undefined;
   const json = (await res.json()) as { results?: Array<{ artworkUrl100?: string }> };
-  return httpUrl(json.results?.[0]?.artworkUrl100);
+  return httpsUrl(json.results?.[0]?.artworkUrl100);
 }
 
 function fetchArtwork(artist: string, title: string, artistParts: [string, string] | null, liveLyrics: boolean) {
@@ -50,16 +50,19 @@ function fetchArtwork(artist: string, title: string, artistParts: [string, strin
     return searchArtwork(`${artistParts[0]} ${artistParts[1]}`).catch(() => undefined);
   })();
 
-  if (artworkCache.size > 30) artworkCache.clear();
+  if (artworkCache.size >= 30) artworkCache.delete(artworkCache.keys().next().value!);
   artworkCache.set(key, request);
+  request.then((val) => {
+    if (!val && artworkCache.get(key) === request) artworkCache.delete(key);
+  });
   return request;
 }
 
 export async function recentTrack() {
-  if (/(^|\.)neocities\.org$/.test(location.hostname)) return;
+  if (/(^|\.)neocities\.org$/i.test(location.hostname)) return;
   const user = encodeURIComponent(author.listenBrainzUsername);
   const playing = await fetchListen(`/user/${user}/playing-now`).catch(() => null);
-  const listen = playing ?? (await fetchListen(`/user/${user}/listens?count=1`));
+  const listen = playing ?? (await fetchListen(`/user/${user}/listens?count=1`).catch(() => null));
   const meta = listen?.track_metadata;
   const title = meta?.track_name?.trim();
   const artist = meta?.artist_name?.trim();
