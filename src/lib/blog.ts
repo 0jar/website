@@ -4,9 +4,16 @@ import { localePath, locales } from "@/i18n/routing";
 import { t } from "@/i18n";
 import { normalizeSearch } from "@/lib/utils/text";
 
-export async function getPublishedPosts() {
+let publishedPostsPromise: Promise<CollectionEntry<"blog">[]> | null = null;
+
+async function loadPublishedPosts() {
   const posts = await getCollection("blog", ({ data }) => !data.draft);
   return posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+}
+
+export function getPublishedPosts() {
+  if (import.meta.env.DEV) return loadPublishedPosts();
+  return (publishedPostsPromise ??= loadPublishedPosts());
 }
 
 export function postPath(post: CollectionEntry<"blog">, locale: string) {

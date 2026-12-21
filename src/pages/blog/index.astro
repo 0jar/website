@@ -102,7 +102,7 @@ const checkboxFilterGroups = [
   {
     key: "blog.mood",
     filterType: "moods",
-    items: Array.from(uniqueMoods).map((v) => ({ value: v, label: v })),
+    items: Array.from(uniqueMoods).map((v) => ({ value: v.toLowerCase(), label: v })),
   },
   {
     key: "blog.category",
@@ -156,19 +156,17 @@ const defaultPerPage = 10;
                       <T key="blog.languageFeeds" tag="p" class="text-sm font-medium mb-2" />
                       <ul class="grid grid-cols-2 gap-1.5 list-none m-0 p-0">
                         {feedLangEntries.map(([code, name]) => (
-                          <>
-                            <li class="inline">
-                              <a
-                                href={`${path}/${code}.xml`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="text-xs px-2 py-1 rounded flex items-center justify-between hover:bg-muted transition-colors"
-                              >
-                                <span>{name}</span>
-                                <Icon name={id} size={14} class="text-muted-foreground" />
-                              </a>
-                            </li>{" "}
-                          </>
+                          <li>
+                            <a
+                              href={`${path}/${code}.xml`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="text-xs px-2 py-1 rounded flex items-center justify-between hover:bg-muted transition-colors"
+                            >
+                              <span>{name}</span>
+                              <Icon name={id} size={14} class="text-muted-foreground" />
+                            </a>
+                          </li>
                         ))}
                       </ul>
                     </div>
@@ -185,7 +183,7 @@ const defaultPerPage = 10;
         <div class="flex flex-wrap gap-2">
           <div class="relative flex-1 min-w-40">
             <label for="blog-search" class="sr-only"><T key="blog.search" /></label>
-            <Icon name="search" size={16} class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+            <Icon name="search" size={16} class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <input
               type="search"
               id="blog-search"
@@ -207,7 +205,7 @@ const defaultPerPage = 10;
             {
               perPageChoices.map((n) => (
                 <option value={String(n)} selected={n === defaultPerPage}>
-                  {serverT(lang, "books.perPageOption", { count: n })}
+                  {serverT(lang, "blog.perPageOption", { count: n })}
                 </option>
               ))
             }
@@ -261,10 +259,16 @@ const defaultPerPage = 10;
               <legend class="text-sm font-medium"><T key="blog.cat" /></legend>
               <div class="flex flex-wrap gap-x-4 gap-y-2 pt-1">
                 {
-                  ["any", "yes", "no"].map((value) => (
+                  (
+                    [
+                      ["any", "blog.filterAny"],
+                      ["yes", "blog.filterYes"],
+                      ["no", "blog.filterNo"],
+                    ] as const
+                  ).map(([value, labelKey]) => (
                     <label class={filterOptionClass}>
                       <input type="radio" name="cat-approved" value={value} class="accent-primary" checked={value === "any"} />
-                      <span>{value[0].toUpperCase() + value.slice(1)}</span>
+                      <T key={labelKey} />
                     </label>
                   ))
                 }
@@ -309,7 +313,7 @@ const defaultPerPage = 10;
                     <time datetime={post.data.date.toISOString()} data-date={post.data.date.toISOString()}>
                       {formatDate(post.data.date, lang, dateLong)}
                     </time>
-                    <span aria-hidden="true" class="text-border">
+                    <span aria-hidden="true" class="text-muted-foreground">
                       |
                     </span>
                     <span>
@@ -317,7 +321,7 @@ const defaultPerPage = 10;
                     </span>
                     {post.data.language && (
                       <>
-                        <span aria-hidden="true" class="text-border">
+                        <span aria-hidden="true" class="text-muted-foreground">
                           |
                         </span>
                         <span>{languageNames[post.data.language] || post.data.language}</span>
@@ -325,7 +329,7 @@ const defaultPerPage = 10;
                     )}
                     {post.data.mood && (
                       <>
-                        <span aria-hidden="true" class="text-border">
+                        <span aria-hidden="true" class="text-muted-foreground">
                           |
                         </span>
                         <span>
@@ -335,7 +339,7 @@ const defaultPerPage = 10;
                     )}
                     {post.data.catApproved && (
                       <>
-                        <span aria-hidden="true" class="text-border">
+                        <span aria-hidden="true" class="text-muted-foreground">
                           |
                         </span>
                         <span class="inline-flex items-center gap-1">
@@ -378,16 +382,16 @@ const defaultPerPage = 10;
           class="flex items-center gap-1.5 px-3 py-2 text-sm border rounded-lg shadow-[0_2px_0_0_hsl(var(--border))] active:translate-y-[1px] active:shadow-none hover:border-primary/60 hover:bg-accent transition-all disabled:opacity-40 disabled:pointer-events-none"
         >
           <Icon name="arrow-left" size={16} />
-          <T key="books.pagination.prev" />
+          <T key="blog.pagination.prev" />
         </button>
-        <p id="blog-page-info" class="text-sm text-muted-foreground tabular-nums" aria-live="polite" data-template={serverT(lang, "books.pagination.pageOf")}>
+        <p id="blog-page-info" class="text-sm text-muted-foreground tabular-nums" aria-live="polite" data-template={serverT(lang, "blog.pagination.pageOf")}>
         </p>
         <button
           id="blog-next"
           type="button"
           class="flex items-center gap-1.5 px-3 py-2 text-sm border rounded-lg shadow-[0_2px_0_0_hsl(var(--border))] active:translate-y-[1px] active:shadow-none hover:border-primary/60 hover:bg-accent transition-all disabled:opacity-40 disabled:pointer-events-none"
         >
-          <T key="books.pagination.next" />
+          <T key="blog.pagination.next" />
           <Icon name="arrow-right" size={16} />
         </button>
       </nav>
@@ -544,8 +548,16 @@ const defaultPerPage = 10;
     i.checked = initial.includes(i.value);
   });
 
+  let searchTimer: number | undefined;
   form.addEventListener("submit", (e) => e.preventDefault());
-  form.addEventListener("input", () => applyFilters());
+  form.addEventListener("input", (e) => {
+    if (e.target === search) {
+      window.clearTimeout(searchTimer);
+      searchTimer = window.setTimeout(() => applyFilters(), 120);
+      return;
+    }
+    applyFilters();
+  });
   form.addEventListener("reset", () =>
     queueMicrotask(() => {
       applyFilters();

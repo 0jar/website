@@ -1,22 +1,27 @@
 ---
-import { getPublishedPosts } from "@/lib/blog";
+import { getPublishedPosts, postPath } from "@/lib/blog";
 import type { CollectionEntry } from "astro:content";
 import { siteUrl, getSiteName } from "@/lib/constants";
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
+  const seen = new Set<string>();
   return posts.map((post: CollectionEntry<"blog">) => {
     const d = post.data.date;
+    const params = {
+      year: String(d.getUTCFullYear()),
+      month: String(d.getUTCMonth() + 1).padStart(2, "0"),
+      day: String(d.getUTCDate()).padStart(2, "0"),
+      hour: String(d.getUTCHours()).padStart(2, "0"),
+      minute: String(d.getUTCMinutes()).padStart(2, "0"),
+    };
+    const key = `${params.year}/${params.month}/${params.day}/${params.hour}/${params.minute}`;
+    if (seen.has(key)) throw new Error(`Duplicate permashortlink UTC timestamp: ${key} (${post.id})`);
+    seen.add(key);
     return {
-      params: {
-        year: String(d.getUTCFullYear()),
-        month: String(d.getUTCMonth() + 1).padStart(2, "0"),
-        day: String(d.getUTCDate()).padStart(2, "0"),
-        hour: String(d.getUTCHours()).padStart(2, "0"),
-        minute: String(d.getUTCMinutes()).padStart(2, "0"),
-      },
+      params,
       props: {
-        id: post.id,
+        post,
         title: post.data.title,
         description: post.data.excerpt || `Read "${post.data.title}" on ${getSiteName(post.data.language || "en")}.`,
         language: post.data.language || "en",
@@ -25,20 +30,22 @@ export async function getStaticPaths() {
   });
 }
 
-const { id, title, description, language } = Astro.props;
-const canonicalUrl = `${siteUrl}/blog/${id}/`;
+const { post, title, description, language } = Astro.props;
+const canonicalUrl = new URL(postPath(post, language), siteUrl).href;
 const ogImage = `${siteUrl}/android-chrome-512x512.png`;
 const resolvedSiteName = getSiteName(language);
 const fullTitle = `${title} - ${resolvedSiteName}`;
 ---
 
 <!doctype html>
-<html lang={language} style="background-color:hsl(270,30%,10%)">
+<html lang={language}>
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
     <link rel="canonical" href={canonicalUrl} />
     <meta http-equiv="refresh" content={`0; url=${canonicalUrl}`} />
-    <meta property="description" content={description} />
+    <meta name="description" content={description} />
     <meta property="og:type" content="article" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={fullTitle} />

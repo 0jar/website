@@ -1,12 +1,14 @@
 ---
 import Icon from "@/components/ui/Icon.astro";
 import type { IconName } from "@/lib/constants/icons";
+import { t } from "@/i18n";
 
 interface Props {
   title: string;
   url: string;
 }
 
+const lang = Astro.locals.lang;
 const { title, url } = Astro.props;
 const encodedTitle = encodeURIComponent(title || "Post");
 const encodedUrl = encodeURIComponent(url || "");
@@ -14,85 +16,46 @@ const encodedUrl = encodeURIComponent(url || "");
 const shareLinks: readonly { url: string; label: string; icon: IconName }[] = [
   {
     url: `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`,
-    label: "Share on Twitter",
+    label: t(lang, "share.onPlatform", { platform: "Twitter" }),
     icon: "twitter",
   },
-  {
-    url: `https://bsky.app/intent/compose?text=${encodedTitle}%20${encodedUrl}`,
-    label: "Share on Bluesky",
-    icon: "bluesky",
-  },
-  {
-    url: `https://threads.net/intent/post?text=${encodedTitle}%20${encodedUrl}`,
-    label: "Share on Threads",
-    icon: "threads",
-  },
-  {
-    url: `https://reddit.com/submit?url=${encodedUrl}&title=${encodedTitle}`,
-    label: "Share on Reddit",
-    icon: "reddit",
-  },
-  {
-    url: `https://mastodon.social/share?text=${encodedTitle}%20${encodedUrl}`,
-    label: "Share on Mastodon",
-    icon: "mastodon",
-  },
-  {
-    url: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
-    label: "Share on Facebook",
-    icon: "facebook",
-  },
-  {
-    url: `mailto:?subject=${encodedTitle}&body=${encodedUrl}`,
-    label: "Share via Email",
-    icon: "mail",
-  },
+  { url: `https://bsky.app/intent/compose?text=${encodedTitle}%20${encodedUrl}`, label: t(lang, "share.onPlatform", { platform: "Bluesky" }), icon: "bluesky" },
+  { url: `https://threads.net/intent/post?text=${encodedTitle}%20${encodedUrl}`, label: t(lang, "share.onPlatform", { platform: "Threads" }), icon: "threads" },
+  { url: `https://reddit.com/submit?url=${encodedUrl}&title=${encodedTitle}`, label: t(lang, "share.onPlatform", { platform: "Reddit" }), icon: "reddit" },
+  { url: `https://mastodon.social/share?text=${encodedTitle}%20${encodedUrl}`, label: t(lang, "share.onPlatform", { platform: "Mastodon" }), icon: "mastodon" },
+  { url: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`, label: t(lang, "share.onPlatform", { platform: "Facebook" }), icon: "facebook" },
+  { url: `mailto:?subject=${encodedTitle}&body=${encodedUrl}`, label: t(lang, "share.viaEmail"), icon: "mail" },
 ];
 
 const btnClasses =
   "inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 w-10";
 ---
 
-<div class="flex flex-wrap gap-2">
-  <button id="copy-share-btn" type="button" data-url={url} class={btnClasses} aria-label="Copy link" title="Copy link">
+<div class="flex flex-wrap gap-2" data-share-group>
+  <button type="button" data-copy-share data-url={url} data-copied={t(lang, "common.copied")} class={btnClasses} aria-label={t(lang, "share.copyLink")}>
     <Icon name="link" size={16} class="copy-icon" />
-    <Icon name="check" size={16} class="check-icon hidden text-green-500" />
+    <Icon name="check" size={16} class="check-icon hidden text-emerald-700 dark:text-emerald-400" />
   </button>
 
   {
-    shareLinks.map(({ url: shareUrl, label, icon }) => (
-      <a
-        href={shareUrl}
-        target={shareUrl.startsWith("mailto:") ? undefined : "_blank"}
-        rel={shareUrl.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-        class={btnClasses}
-        aria-label={label}
-        title={label}
-      >
-        <Icon name={icon} size={16} />
-      </a>
-    ))
+    shareLinks.map(({ url: shareUrl, label, icon }) => {
+      const isMail = shareUrl.startsWith("mailto:");
+      return (
+        <a href={shareUrl} target={isMail ? undefined : "_blank"} rel={isMail ? undefined : "noopener noreferrer"} class={btnClasses} aria-label={label}>
+          <Icon name={icon} size={16} />
+        </a>
+      );
+    })
   }
+  <span class="sr-only" role="status" aria-live="polite" data-share-status></span>
 </div>
 
 <script>
-  import { bindCopyFeedback } from "@/lib/utils/clipboard";
+  import { bindIconCopy } from "@/lib/utils/clipboard";
 
-  const btn = document.getElementById("copy-share-btn");
-  if (btn) {
-    const copyIcon = btn.querySelector(".copy-icon");
-    const checkIcon = btn.querySelector(".check-icon");
-    bindCopyFeedback(
-      btn,
-      () => btn.getAttribute("data-url") || "",
-      () => {
-        copyIcon?.classList.add("hidden");
-        checkIcon?.classList.remove("hidden");
-        return () => {
-          copyIcon?.classList.remove("hidden");
-          checkIcon?.classList.add("hidden");
-        };
-      },
-    );
-  }
+  document.querySelectorAll<HTMLElement>("[data-share-group]").forEach((group) => {
+    const btn = group.querySelector<HTMLButtonElement>("[data-copy-share]");
+    const live = group.querySelector<HTMLElement>("[data-share-status]");
+    if (btn) bindIconCopy(btn, () => btn.dataset.url || "", live, btn.dataset.copied);
+  });
 </script>
