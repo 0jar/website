@@ -13,6 +13,10 @@ import { getSingle } from "@/lib/data";
 import { dateLong, formatDate } from "@/lib/utils/timezone";
 
 const lang = Astro.locals.lang;
+Astro.csp?.insertDirective("connect-src api.maptiler.com");
+Astro.csp?.insertDirective("frame-src api.maptiler.com");
+Astro.csp?.insertDirective("img-src api.maptiler.com tiles.openstreetmap.org");
+Astro.csp?.insertStyleResource({ resource: "'unsafe-inline'", kind: "attribute" });
 const hostname = new URL(siteUrl).hostname;
 const aboutData = await getSingle("about");
 
@@ -20,21 +24,21 @@ const commits = [...aboutData.commits]
   .sort((a, b) => b.date.getTime() - a.date.getTime())
   .map((c) => {
     const d = c.date;
-    const isYearOnly = d.getMonth() === 0 && d.getDate() === 1;
+    const isYearOnly = d.getUTCMonth() === 0 && d.getUTCDate() === 1;
     return {
       hash: c.hash,
       msg: pickLocalized(c.content, lang),
-      date: isYearOnly ? String(d.getFullYear()) : formatDate(d, lang, dateLong),
+      date: isYearOnly ? String(d.getUTCFullYear()) : formatDate(d, lang, dateLong),
       author: author.name,
       badges: c.badges,
     };
   });
 
 const fastfetchColors: Record<string, string> = {
-  system: "text-sky-600 dark:text-sky-400",
+  system: "text-sky-700 dark:text-sky-400",
   desktop: "text-purple-600 dark:text-purple-400",
-  terminal: "text-emerald-600 dark:text-emerald-400",
-  hardware: "text-amber-600 dark:text-amber-400",
+  terminal: "text-emerald-700 dark:text-emerald-400",
+  hardware: "text-amber-800 dark:text-amber-400",
 };
 
 const whoamiLines = [1, 2, 3, 4, 5, 6] as const;
@@ -67,7 +71,7 @@ const sectionHeading = "text-xl font-bold pb-2 mb-3.5 border-b border-border/60"
           <div class="mt-3 flex items-center gap-2 text-muted-foreground">
             <a href={localePath(lang, routes.contact)} class="text-primary hover:underline"><T key="nav.contact" /></a>
             <span aria-hidden="true">·</span>
-            <a href="/keys/pgp" class="hover:text-primary hover:underline"><T key="contact.links.pgpKey" /></a>
+            <a href={author.keyPath} class="hover:text-primary hover:underline"><T key="contact.links.pgpKey" /></a>
           </div>
           <span class="p-category hidden">{author.category}</span>
         </div>
@@ -110,15 +114,16 @@ const sectionHeading = "text-xl font-bold pb-2 mb-3.5 border-b border-border/60"
               width="100%"
               height="180"
               src={services.mapTiler.embedUrl}
-              title={`Map showing ${author.name}'s location`}
+              title={t(lang, "about.mapTitle", { author: author.name })}
               loading="lazy"
               referrerpolicy="no-referrer"
+              sandbox="allow-scripts allow-same-origin"
               class="w-full h-44 rounded-md border mt-3"></iframe>
           </details>
         </div>
 
         <div class="px-4 py-3.5 border-t border-dashed bg-muted/40 flex justify-center overflow-x-auto" aria-hidden="true">
-          <pre class="font-monaspice text-[11px] leading-[1.5] tracking-[0.03em] text-muted-foreground/85 select-all">{aboutData.mrz.join("\n")}</pre>
+          <pre class="font-monaspice text-[11px] leading-[1.5] tracking-[0.03em] text-muted-foreground select-all">{aboutData.mrz.join("\n")}</pre>
         </div>
       </aside>
 
@@ -136,7 +141,7 @@ const sectionHeading = "text-xl font-bold pb-2 mb-3.5 border-b border-border/60"
         </section>
 
         <section id="whoami" class="scroll-mt-24">
-          <h2 class={`${sectionHeading} font-monaspice`}><span class="text-primary">$</span> whoami</h2>
+          <h2 class={`${sectionHeading} font-monaspice`}><span class="text-primary" aria-hidden="true">$</span> whoami</h2>
           <ul class="tree-list leading-relaxed">
             {whoamiLines.map((n) => <li>{t(lang, `about.terminal.whoami.line${n}`)}</li>)}
           </ul>
@@ -156,7 +161,7 @@ const sectionHeading = "text-xl font-bold pb-2 mb-3.5 border-b border-border/60"
           </div>
           <figure class="max-w-xs mx-auto lg:max-w-none lg:mx-0">
             <Image
-              src="/jaaaremaa.jpg"
+              src={author.photo}
               alt={t(lang, "about.name.imageAlt")}
               width={600}
               height={800}
@@ -224,7 +229,7 @@ const sectionHeading = "text-xl font-bold pb-2 mb-3.5 border-b border-border/60"
 
       <section id="fastfetch" class="scroll-mt-24">
         <div class="flex items-baseline justify-between gap-4 pb-2 mb-3.5 border-b border-border/60">
-          <h2 class="text-base font-semibold font-monaspice"><span class="text-primary">$</span> fastfetch</h2>
+          <h2 class="text-base font-semibold font-monaspice"><span class="text-primary" aria-hidden="true">$</span> fastfetch</h2>
           <a
             href={localePath(lang, routes.uses)}
             class="group inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary transition-colors"
@@ -260,7 +265,7 @@ const sectionHeading = "text-xl font-bold pb-2 mb-3.5 border-b border-border/60"
     </div>
 
     <section id="history" class="mt-12 pt-8 border-t border-dashed scroll-mt-24">
-      <h2 class="font-monaspice text-base font-semibold mb-4"><span class="text-primary">$</span> git log --oneline</h2>
+      <h2 class="font-monaspice text-base font-semibold mb-4"><span class="text-primary" aria-hidden="true">$</span> git log --oneline</h2>
       <CommitTimeline commits={commits} />
     </section>
 

@@ -44,7 +44,7 @@ const resolveText = (value?: string | Record<string, string>) => (typeof value =
             usesCategories.map((category, i) => (
               <>
                 {i > 0 && (
-                  <span aria-hidden="true" class="text-border">
+                  <span aria-hidden="true" class="text-muted-foreground">
                     |
                   </span>
                 )}
@@ -88,7 +88,7 @@ const resolveText = (value?: string | Record<string, string>) => (typeof value =
                               <span class="font-medium text-muted-foreground group-hover:text-primary transition-colors">{placeholder}</span>
                               <span>
                                 <T key="uses.hidden.clickToReveal" class="text-muted-foreground" />
-                                <span class="clicks-label text-muted-foreground/80 ml-1.5">
+                                <span class="clicks-label text-muted-foreground ml-1.5">
                                   <T key="uses.hidden.clicksLeft" params={{ clicks: 5 }} />
                                 </span>
                               </span>
@@ -96,7 +96,7 @@ const resolveText = (value?: string | Record<string, string>) => (typeof value =
                             <span class="sr-only" aria-live="polite" />
                           </>
                         )}
-                        <div hidden={item.hidden || undefined}>
+                        <div hidden={item.hidden || undefined} tabindex={item.hidden ? -1 : undefined}>
                           <div class="grid grid-cols-1 sm:grid-cols-[13rem_minmax(0,1fr)] gap-x-8 gap-y-1 items-baseline">
                             <div class:list={["font-medium", item.link ? "text-foreground" : "text-muted-foreground"]}>
                               {item.link ? (
@@ -157,8 +157,13 @@ const resolveText = (value?: string | Record<string, string>) => (typeof value =
         }
       </div>
 
-      <p id="uses-no-results" class="hidden text-muted-foreground py-8 text-center">
-        <T key="uses.noResults" />
+      <p
+        id="uses-no-results"
+        role="status"
+        aria-live="polite"
+        data-empty={t(lang, "uses.noResults")}
+        class="text-muted-foreground py-8 text-center empty:hidden"
+      >
       </p>
     </div>
   </div>
@@ -187,21 +192,25 @@ const resolveText = (value?: string | Record<string, string>) => (typeof value =
       details.hidden = false;
       button.hidden = true;
       if (item.dataset.revealedSearch) item.dataset.search = item.dataset.revealedSearch;
-      details.querySelector("a")?.focus();
+      if (live) live.textContent = details.textContent?.trim().slice(0, 80) || "";
+      (details.querySelector<HTMLElement>("a") ?? details).focus();
     });
   });
 
   const searchInput = document.getElementById("uses-search") as HTMLInputElement | null;
   const noResults = document.getElementById("uses-no-results");
-  const categories = Array.from(document.querySelectorAll<HTMLElement>(".uses-category"));
+  const categories = Array.from(document.querySelectorAll<HTMLElement>(".uses-category")).map((section) => ({
+    section,
+    items: Array.from(section.querySelectorAll<HTMLElement>(".uses-item")),
+  }));
 
   searchInput?.addEventListener("input", () => {
     const query = normalizeSearch(searchInput.value);
     let visibleCategories = 0;
 
-    for (const section of categories) {
+    for (const { section, items } of categories) {
       let visibleItems = 0;
-      for (const item of section.querySelectorAll<HTMLElement>(".uses-item")) {
+      for (const item of items) {
         const match = !query || (item.dataset.search ?? "").includes(query);
         item.hidden = !match;
         if (match) visibleItems += 1;
@@ -210,6 +219,6 @@ const resolveText = (value?: string | Record<string, string>) => (typeof value =
       if (visibleItems > 0) visibleCategories += 1;
     }
 
-    noResults?.classList.toggle("hidden", visibleCategories > 0);
+    if (noResults) noResults.textContent = visibleCategories === 0 ? noResults.dataset.empty || "" : "";
   });
 </script>

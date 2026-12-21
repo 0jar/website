@@ -6,17 +6,18 @@ import CardList from "@/components/ui/CardList.astro";
 import T from "@/components/ui/T.astro";
 import { Image } from "astro:assets";
 import { t } from "@/i18n";
-import { siteUrl, getSiteName, author } from "@/lib/constants";
+import { siteUrl, author, badgeEmbedSnippet } from "@/lib/constants";
 import { getSingle } from "@/lib/data";
+import { scriptJson } from "@/lib/utils/escape";
 
 const lang = Astro.locals.lang;
-const resolvedSiteName = getSiteName(lang);
+Astro.csp?.insertStyleResource({ resource: "'unsafe-inline'", kind: "attribute" });
 const { colors, logos, fontSamples, fonts: rawFonts, usagePoints } = await getSingle("brand");
 const fonts = rawFonts.map((f) => ({
   ...f,
   samples: ("customSamples" in f ? f.customSamples : fontSamples) ?? fontSamples,
 }));
-const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badge.png" alt="${resolvedSiteName}" width="88" height="31" style="image-rendering: pixelated;">\n</a>`;
+const embedSnippet = badgeEmbedSnippet(lang);
 const nameMeanings = [
   t(lang, "brand.name.meanings.hebrew"),
   t(lang, "brand.name.meanings.slavic"),
@@ -49,18 +50,7 @@ const nameMeanings = [
           ))
         }
       </div>
-      <script is:inline define:vars={{ nameMeanings }}>
-        const el = document.getElementById("name-meaning");
-        if (el) {
-          const n = nameMeanings.length;
-          let i = Math.floor(Math.random() * n);
-          try {
-            if (sessionStorage.getItem("name-meaning") === String(i)) i = (i + 1 + Math.floor(Math.random() * (n - 1))) % n;
-            sessionStorage.setItem("name-meaning", String(i));
-          } catch {}
-          el.textContent = nameMeanings[i];
-        }
-      </script>
+      <script id="name-meanings-data" type="application/json" set:html={scriptJson(nameMeanings)} />
     </section>
 
     <section class="mb-12">
@@ -73,14 +63,14 @@ const nameMeanings = [
                 <T key={`brand.logo.${key}`} />
               </p>
               <div class="bg-background rounded p-8 mb-4 flex items-center justify-center">
-                <Image src={`${src}.png`} alt={alt} width={128} height={128} class="pixelated" />
+                <Image src={`${src}.png`} alt={alt} width={128} height={128} loading="lazy" decoding="async" class="pixelated" />
               </div>
               <div class="flex items-center justify-between gap-3">
                 <p class="text-xs sm:text-sm text-muted-foreground">
                   <T key={`brand.logo.${dimKey}`} />
                 </p>
                 <div class="flex gap-3">
-                  {(["png", "svg"] as const).map((format) => (
+                  {(["png", "webp"] as const).map((format) => (
                     <a href={`${src}.${format}`} target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm text-primary hover:underline">
                       <T key={`brand.logo.formats.${format}`} />
                     </a>
@@ -96,7 +86,15 @@ const nameMeanings = [
     <section class="mb-12">
       <T key="brand.badge.title" tag="h2" class="text-2xl font-bold mb-5" />
       <Card as="div" hover={false} class="space-y-4">
-        <img src="/badges/badge.png" alt={`${author.name}'s badge`} width="176" height="62" class="pixelated" />
+        <img
+          src="/badges/badge.png"
+          alt={t(lang, "brand.badge.alt", { author: author.name })}
+          width="176"
+          height="62"
+          loading="lazy"
+          decoding="async"
+          class="pixelated"
+        />
         <div>
           <p class="text-muted-foreground mb-1"><T key="brand.badge.urlLabel" /></p>
           <code class="block bg-muted/60 px-3 py-2 rounded overflow-x-auto select-all">{siteUrl}/badges/badge.png</code>
@@ -189,7 +187,29 @@ const nameMeanings = [
     </section>
 
     <div class="pt-4 border-t">
-      <a href="#main-content" class="text-muted-foreground hover:text-primary transition-colors">↑ Back to top</a>
+      <a href="#main-content" class="text-muted-foreground hover:text-primary transition-colors">
+        <span aria-hidden="true">↑</span>
+        <T key="brand.backToTop" />
+      </a>
     </div>
   </div>
 </BaseLayout>
+
+<script>
+  const el = document.getElementById("name-meaning");
+  const dataEl = document.getElementById("name-meanings-data");
+  if (el && dataEl) {
+    try {
+      const meanings = JSON.parse(dataEl.textContent || "[]") as string[];
+      const n = meanings.length;
+      if (n > 1) {
+        let i = Math.floor(Math.random() * n);
+        try {
+          if (sessionStorage.getItem("name-meaning") === String(i)) i = (i + 1 + Math.floor(Math.random() * (n - 1))) % n;
+          sessionStorage.setItem("name-meaning", String(i));
+        } catch {}
+        el.textContent = meanings[i];
+      }
+    } catch {}
+  }
+</script>

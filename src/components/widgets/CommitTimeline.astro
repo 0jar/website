@@ -3,6 +3,8 @@ import Icon from "@/components/ui/Icon.astro";
 import T from "@/components/ui/T.astro";
 import { Image } from "astro:assets";
 import { author } from "@/lib/constants";
+import { t } from "@/i18n";
+import { normalizeSearch } from "@/lib/utils/text";
 
 export interface Commit {
   hash: string;
@@ -17,24 +19,33 @@ export interface Props {
   commits: Commit[];
 }
 
+const lang = Astro.locals.lang;
 const { commits } = Astro.props;
+const uid = `commits-${Math.random().toString(36).slice(2, 7)}`;
 ---
 
-<article class="mt-4 bg-card border rounded-xl overflow-hidden">
+<section
+  class="mt-4 bg-card border rounded-xl overflow-hidden"
+  data-commit-timeline
+  data-copied={t(lang, "common.copied")}
+  data-empty={t(lang, "language.noResults")}
+>
   <div class="p-2.5 bg-muted/20 border-b flex items-center gap-2">
     <div class="relative w-full sm:max-w-[280px]">
-      <label for="commit-search" class="sr-only"><T key="scrapbook.searchCommits" tag="Fragment" /></label>
+      <label for={uid} class="sr-only"><T key="scrapbook.searchCommits" tag="Fragment" /></label>
       <input
         type="search"
-        id="commit-search"
-        placeholder="Search commits"
+        id={uid}
+        data-commit-search
+        placeholder={t(lang, "scrapbook.searchCommits")}
         class="w-full bg-background border border-input rounded-md px-3 py-1.5 text-foreground placeholder:text-muted-foreground"
       />
     </div>
+    <span class="sr-only" role="status" aria-live="polite" data-commit-status></span>
   </div>
   <div class="overflow-x-auto">
     <table class="w-full text-left border-collapse">
-      <caption class="sr-only">Commit history</caption>
+      <caption class="sr-only">{t(lang, "scrapbook.commitCaption")}</caption>
       <thead class="bg-muted/40 text-muted-foreground border-b">
         <tr>
           <th scope="col" class="py-2.5 px-3 sm:px-4 font-semibold text-left w-[110px] sm:w-32"><T key="scrapbook.author" tag="Fragment" /></th>
@@ -43,10 +54,10 @@ const { commits } = Astro.props;
           <th scope="col" class="py-2.5 px-3 sm:px-4 font-semibold text-right sm:pr-16"><T key="scrapbook.date" tag="Fragment" /></th>
         </tr>
       </thead>
-      <tbody class="divide-y" id="commit-list">
+      <tbody class="divide-y" data-commit-list>
         {
           commits.map((commit) => (
-            <tr class="hover:bg-muted/30 transition-colors group commit-row" data-search={`${commit.author} ${commit.hash} ${commit.msg}`.toLowerCase()}>
+            <tr class="hover:bg-muted/30 transition-colors group commit-row" data-search={normalizeSearch(`${commit.author} ${commit.hash} ${commit.msg}`)}>
               <td class="py-2.5 px-3 sm:px-4 align-top sm:align-middle">
                 <div class="flex items-center gap-1.5 sm:gap-2">
                   <Image src={author.image} alt="" width={20} height={20} class="rounded-full flex-shrink-0" />
@@ -71,29 +82,23 @@ const { commits } = Astro.props;
                   <time datetime={commit.isoDate} data-date={commit.isoDate} class="text-xs sm:text-sm text-muted-foreground whitespace-nowrap">
                     {commit.date}
                   </time>
-                  <div class="flex gap-0.5">
+                  <div class="flex gap-1">
                     <button
                       type="button"
-                      class="p-1 hover:bg-muted rounded text-muted-foreground hover:text-foreground copy-hash-btn transition-colors"
+                      class="inline-flex items-center justify-center size-7 hover:bg-muted rounded text-muted-foreground hover:text-foreground copy-hash-btn transition-colors"
                       data-hash={commit.hash}
-                      title="Copy hash"
+                      aria-label={t(lang, "about.timeline.copyHash")}
                     >
-                      <span class="sr-only">
-                        <T key="about.timeline.copyHash" tag="Fragment" />
-                      </span>
                       <Icon name="copy" size={14} class="copy-icon" />
-                      <Icon name="check" size={14} class="check-icon hidden text-green-500" />
+                      <Icon name="check" size={14} class="check-icon hidden text-emerald-700 dark:text-emerald-400" />
                     </button>
                     <a
-                      href={`${author.repoUrl}/commit/${commit.hash}`}
+                      href={`${author.repoUrl}/commit/${encodeURIComponent(commit.hash)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="p-1 hover:bg-muted rounded text-muted-foreground hover:text-foreground transition-colors"
-                      title="View commit"
+                      class="inline-flex items-center justify-center size-7 hover:bg-muted rounded text-muted-foreground hover:text-foreground transition-colors"
+                      aria-label={t(lang, "scrapbook.viewCommit")}
                     >
-                      <span class="sr-only">
-                        <T key="scrapbook.viewCommit" tag="Fragment" />
-                      </span>
                       <Icon name="external-link" size={14} />
                     </a>
                   </div>
@@ -105,34 +110,55 @@ const { commits } = Astro.props;
       </tbody>
     </table>
   </div>
-</article>
+  <p data-commit-empty class="hidden p-4 text-sm text-center text-muted-foreground">{t(lang, "language.noResults")}</p>
+</section>
 
 <script>
-  import { bindCopyFeedback } from "@/lib/utils/clipboard";
+  import { normalizeSearch } from "@/lib/utils/text";
 
-  document.querySelectorAll<HTMLButtonElement>(".copy-hash-btn").forEach((btn) => {
-    const copyIcon = btn.querySelector(".copy-icon");
-    const checkIcon = btn.querySelector(".check-icon");
-    bindCopyFeedback(
-      btn,
-      () => btn.dataset.hash || "",
-      () => {
-        copyIcon?.classList.add("hidden");
-        checkIcon?.classList.remove("hidden");
-        return () => {
+  document.querySelectorAll<HTMLElement>("[data-commit-timeline]").forEach((root) => {
+    const list = root.querySelector<HTMLElement>("[data-commit-list]");
+    const status = root.querySelector<HTMLElement>("[data-commit-status]");
+    const emptyEl = root.querySelector<HTMLElement>("[data-commit-empty]");
+    const timers = new WeakMap<HTMLElement, number>();
+
+    list?.addEventListener("click", async (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>(".copy-hash-btn");
+      const hash = btn?.dataset.hash;
+      if (!btn || !hash) return;
+      try {
+        await navigator.clipboard.writeText(hash);
+      } catch {
+        return;
+      }
+      const copyIcon = btn.querySelector(".copy-icon");
+      const checkIcon = btn.querySelector(".check-icon");
+      copyIcon?.classList.add("hidden");
+      checkIcon?.classList.remove("hidden");
+      if (status) status.textContent = root.dataset.copied || "";
+      clearTimeout(timers.get(btn));
+      timers.set(
+        btn,
+        window.setTimeout(() => {
           copyIcon?.classList.remove("hidden");
           checkIcon?.classList.add("hidden");
-        };
-      },
-    );
-  });
+          if (status) status.textContent = "";
+        }, 2000),
+      );
+    });
 
-  const searchInput = document.getElementById("commit-search") as HTMLInputElement | null;
-  const rows = document.querySelectorAll<HTMLElement>(".commit-row");
-  searchInput?.addEventListener("input", () => {
-    const query = searchInput.value.toLowerCase();
-    rows.forEach((row) => {
-      row.hidden = !(row.dataset.search || "").includes(query);
+    const searchInput = root.querySelector<HTMLInputElement>("[data-commit-search]");
+    const rows = Array.from(root.querySelectorAll<HTMLElement>(".commit-row"));
+    searchInput?.addEventListener("input", () => {
+      const query = normalizeSearch(searchInput.value);
+      let visible = 0;
+      for (const row of rows) {
+        const hide = query !== "" && !(row.dataset.search || "").includes(query);
+        row.hidden = hide;
+        if (!hide) visible++;
+      }
+      emptyEl?.classList.toggle("hidden", visible > 0);
+      if (status) status.textContent = query && visible === 0 ? root.dataset.empty || "" : "";
     });
   });
 </script>
