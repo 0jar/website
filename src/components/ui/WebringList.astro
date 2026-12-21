@@ -1,0 +1,144 @@
+---
+import T from "@/components/ui/T.astro";
+import { t } from "@/i18n";
+
+export interface WebringItem {
+  id: string;
+  name: string;
+  url: string;
+  previous: string;
+  random: string | null;
+  next: string;
+  description?: string;
+  status: "active" | "pending";
+}
+
+interface Props {
+  items: WebringItem[];
+  compact?: boolean;
+  pending?: boolean;
+}
+
+const lang = Astro.locals.lang;
+const { items, compact = false, pending = false } = Astro.props;
+const btnCls =
+  "inline-flex items-center justify-center px-2.5 py-1 rounded-lg border shadow-[0_2px_0_0_hsl(var(--border))] active:translate-y-[1px] active:shadow-none hover:border-primary hover:text-primary transition-all text-sm";
+const compactBtnCls = "inline-flex items-center justify-center w-6 h-6 text-muted-foreground hover:text-primary shrink-0 rounded transition-colors";
+---
+
+{
+  compact ? (
+    <div class="rounded-xl border bg-background shadow-[0_3px_0_0_hsl(var(--border)/0.65)] overflow-hidden">
+      <div class="grid grid-cols-1 sm:grid-cols-2 -mr-px -mb-px">
+        {items.map((ring) => (
+          <div
+            class="flex items-center gap-1.5 px-3 py-2 border-r border-b hover:bg-accent/50 transition-colors"
+            role="group"
+            aria-label={t(lang, "webrings.navLabel", { name: ring.name })}
+          >
+            <a
+              href={ring.previous}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={compactBtnCls}
+              title={t(lang, "webrings.previous")}
+              aria-label={t(lang, "webrings.prevSite", { name: ring.name })}
+            >
+              <span aria-hidden="true">←</span>
+            </a>
+            <a
+              href={ring.url}
+              class="text-foreground hover:text-primary hover:underline font-medium truncate flex-1 text-center"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {ring.name}
+            </a>
+            {ring.random ? (
+              <a
+                href={ring.random}
+                target="_blank"
+                rel="noopener noreferrer"
+                class={compactBtnCls}
+                title={t(lang, "webrings.random")}
+                aria-label={t(lang, "webrings.randomSite", { name: ring.name })}
+              >
+                <span aria-hidden="true">?</span>
+              </a>
+            ) : (
+              <span class="w-6 shrink-0" aria-hidden="true" />
+            )}
+            <a
+              href={ring.next}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={compactBtnCls}
+              title={t(lang, "webrings.next")}
+              aria-label={t(lang, "webrings.nextSite", { name: ring.name })}
+            >
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  ) : (
+    <ul class="list-none m-0 p-0 divide-y divide-dashed border-y" role="list">
+      {items.map((ring) => (
+        <li class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex-1 min-w-0">
+            <a href={ring.url} target="_blank" rel="noopener noreferrer" class="text-primary hover:underline font-semibold">
+              {ring.name}
+            </a>
+            {ring.description && <p class="text-muted-foreground mt-0.5">{ring.description}</p>}
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0" role="group" aria-label={t(lang, "webrings.navLabel", { name: ring.name })}>
+            <a
+              href={ring.previous}
+              target="_blank"
+              rel="noopener noreferrer"
+              class:list={[btnCls, pending && "text-muted-foreground"]}
+              title={t(lang, "webrings.previous")}
+              aria-label={t(lang, "webrings.prevSite", { name: ring.name })}
+            >
+              <span aria-hidden="true">←</span>
+              <span class="hidden sm:inline ml-1.5">
+                <T key="webrings.previous" />
+              </span>
+            </a>
+            {ring.random ? (
+              <a
+                href={ring.random}
+                target="_blank"
+                rel="noopener noreferrer"
+                class:list={[btnCls, pending && "text-muted-foreground"]}
+                title={t(lang, "webrings.random")}
+                aria-label={t(lang, "webrings.randomSite", { name: ring.name })}
+              >
+                <span aria-hidden="true">?</span>
+              </a>
+            ) : (
+              <span class="inline-flex items-center justify-center px-2.5 py-1 border border-transparent text-sm invisible" aria-hidden="true">
+                ?
+              </span>
+            )}
+            <a
+              href={ring.next}
+              target="_blank"
+              rel="noopener noreferrer"
+              class:list={[btnCls, pending && "text-muted-foreground"]}
+              title={t(lang, "webrings.next")}
+              aria-label={t(lang, "webrings.nextSite", { name: ring.name })}
+            >
+              <span class="hidden sm:inline mr-1.5">
+                <T key="webrings.next" />
+              </span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}

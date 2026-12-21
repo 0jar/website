@@ -1,19 +1,15 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHeader from "@/components/ui/PageHeader.astro";
+import WebringList from "@/components/ui/WebringList.astro";
 import T from "@/components/ui/T.astro";
 import { t } from "@/i18n";
 import { getData } from "@/lib/data";
 
 const lang = Astro.locals.lang;
 const allWebrings = await getData("webrings");
-const groups = [
-  { items: allWebrings.filter((w) => w.status === "active"), pending: false },
-  { items: allWebrings.filter((w) => w.status === "pending"), pending: true },
-].filter((g) => g.items.length > 0);
-
-const navBtnClass =
-  "px-2.5 py-1 rounded-lg border shadow-[0_2px_0_0_hsl(var(--border))] active:translate-y-[1px] active:shadow-none hover:border-primary hover:text-primary transition-all text-sm";
+const active = allWebrings.filter((w) => w.status === "active");
+const pending = allWebrings.filter((w) => w.status === "pending");
 ---
 
 <BaseLayout title={t(lang, "webrings.title")} description={t(lang, "webrings.description")}>
@@ -26,51 +22,24 @@ const navBtnClass =
     </div>
 
     {
-      groups.map(({ items, pending }) => (
-        <section class={pending ? "mt-12" : "mb-12"}>
-          {pending && (
-            <header class="mb-4">
-              <T key="webrings.pending.title" tag="h2" class="text-2xl font-bold mb-1" />
-              <T key="webrings.pending.description" tag="p" class="text-muted-foreground" />
-            </header>
-          )}
-          <ul class="divide-y divide-dashed border-y">
-            {items.map((ring) => (
-              <li class:list={["py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3", pending && "opacity-75"]}>
-                <div class="flex-1 min-w-0">
-                  <a href={ring.url} target="_blank" rel="noopener noreferrer" class="text-primary hover:underline font-semibold">
-                    {ring.name}
-                  </a>
-                  {ring.description && <p class="text-muted-foreground mt-0.5">{ring.description}</p>}
-                </div>
-                <nav class="flex items-center gap-1.5 shrink-0" aria-label={`Navigate ${ring.name}${pending ? " (pending)" : ""}`}>
-                  <a href={ring.previous} class={navBtnClass} title="Previous site" aria-label={`Previous site in ${ring.name}`}>
-                    <span aria-hidden="true">←</span>
-                    <span class="hidden sm:inline ml-1.5">
-                      <T key="webrings.previous" />
-                    </span>
-                  </a>
-                  {ring.random ? (
-                    <a href={ring.random} class={navBtnClass} title="Random site" aria-label={`Random site in ${ring.name}`}>
-                      ?
-                    </a>
-                  ) : (
-                    <span class="px-2.5 py-1 text-sm invisible" aria-hidden="true">
-                      ?
-                    </span>
-                  )}
-                  <a href={ring.next} class={navBtnClass} title="Next site" aria-label={`Next site in ${ring.name}`}>
-                    <span class="hidden sm:inline mr-1.5">
-                      <T key="webrings.next" />
-                    </span>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                </nav>
-              </li>
-            ))}
-          </ul>
+      active.length > 0 && (
+        <section class="mb-12" aria-labelledby="webrings-active-heading">
+          <T key="webrings.activeHeading" tag="h2" id="webrings-active-heading" class="text-2xl font-bold mb-4" />
+          <WebringList items={active} />
         </section>
-      ))
+      )
+    }
+
+    {
+      pending.length > 0 && (
+        <section class="mt-12" aria-labelledby="webrings-pending-heading">
+          <header class="mb-4">
+            <T key="webrings.pending.title" tag="h2" id="webrings-pending-heading" class="text-2xl font-bold mb-1" />
+            <T key="webrings.pending.description" tag="p" class="text-muted-foreground" />
+          </header>
+          <WebringList items={pending} pending />
+        </section>
+      )
     }
   </div>
 </BaseLayout>
