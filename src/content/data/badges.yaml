@@ -17,7 +17,7 @@
   src: /badges/retrokid.gif
   alt: An animated retro banner showing the pixelated text retrokid.
   category: personal
-  url: /retro
+  url: /retro/
   description: A retro badge for the retro mode! I have a site version for Netscape!
 - id: espy
   name: Espy
@@ -64,7 +64,7 @@
 - id: anti-nft
   name: Anti-NFT site
   src: /badges/antinft.gif
-  alt: A grey banner with a burning computer inside a red no sign, next to the text This is an Anti-NFT Site.
+  alt: This is an Anti-NFT Site (with a crossed-out burning computer)
   category: worldview
   url: null
   description: No NFTs here ever.
@@ -85,7 +85,7 @@
 - id: delete-twitter
   name: Delete Twitter, make a Neocities
   src: /badges/delete-twitter.gif
-  alt: An animated teal banner with a pink and white bottom border reading DELETE TWITTER in dark blue block letters.
+  alt: DELETE TWITTER
   category: worldview
   url: null
   description: Life is genuinely better without Twitter.
@@ -106,7 +106,7 @@
 - id: fediverse
   name: Join the Fediverse
   src: /badges/fediverse.gif
-  alt: A white banner with the colourful Fediverse pentagram logo next to the text Join the Fediverse in black.
+  alt: Join the Fediverse
   category: worldview
   url: https://jointhefediverse.net
   description: Come to the side of the decentralised social web!
@@ -127,7 +127,7 @@
 - id: internet-privacy
   name: Internet privacy Now!
   src: /badges/internetprivacy.gif
-  alt: An animated pixel art banner with a spinning globe, next to the words Internet privacy in black, and Now! in red.
+  alt: Internet privacy Now! (spinning globe)
   category: worldview
   url: null
   description: Let's make internet privacy common again
@@ -135,7 +135,7 @@
 - id: no-paywalls
   name: No paywalls
   src: /badges/nopaywalls.gif
-  alt: A banner showing the text "Don't you hate it when you're reading a page and then some... This content is for subscribers only :) ".
+  alt: '"Don''t you hate it when... This content is for subscribers only :)"'
   category: worldview
   url: null
   description: Paywalls gatekeep knowledge, information should be free.
@@ -150,7 +150,7 @@
 - id: nocookie
   name: 100% cookie free
   src: /badges/nocookie.gif
-  alt: A white banner with a chocolate chip cookie crossed out by a red no sign, next to the text This site is certified 100% cookie free!
+  alt: This site is certified 100% cookie free!
   category: worldview
   url: null
   description: There will never be any tracking cookies on this site.
@@ -164,7 +164,7 @@
 - id: people-pledge
   name: People Pledge
   src: /badges/people_pledge_badge_party_cream_pink_88x31.png
-  alt: A banner with a thin light pink border, showing the text People Pledge next to a party popper icon, both are in pink. The background is light yellow.
+  alt: People Pledge
   category: worldview
   url: https://people.pledge.party/
   description: I pledge to the People Pledge. See https://people.pledge.party
@@ -172,7 +172,7 @@
 - id: pgp-now
   name: Privacy Now! with PGP
   src: /badges/pgp-now.gif
-  alt: A silver banner with a padlock icon, the text Privacy Now! in black and red, and a teal corner ribbon reading PGP.
+  alt: Privacy Now! with PGP
   category: worldview
   url: https://www.openpgp.org/
   description: Encrypt your emails and protect your privacy.
@@ -193,7 +193,7 @@
 - id: seed-your-torrents
   name: Seed your torrents
   src: /badges/seedyourtorrents.gif
-  alt: An animated grey banner reading Sharing is caring... next to a retro desktop computer with a heart on the screen.
+  alt: Sharing is caring (retro computer with heart)
   category: worldview
   url: null
   description: Sharing is caring.
@@ -214,7 +214,7 @@
 - id: cassette
   name: Sounds Better On Cassette
   src: /badges/cassette.gif
-  alt: An animated teal banner showing the top of a cassette tape with the white text Sounds Better On Cassette.
+  alt: Sounds Better On Cassette
   category: fun
   url: null
   description: Analogue hits different.
@@ -223,7 +223,7 @@
   src: /badges/catscape3.gif
   alt: A Netscape parody banner with a C logo over stars and the text CATSCAPE Meow! 3.0 with paw prints.
   category: fun
-  url: /retro
+  url: /retro/
   description: Netscape but cats, truly peak.
 - id: clouds
   name: Clouds are nice
@@ -236,7 +236,7 @@
 - id: dumbass
   name: Dumbass webmaster ahead
   src: /badges/dumbass.gif
-  alt: An animated banner showing the text Danger in red background and vertical, next to the words Dumbass webmaster ahead in horizontal. The word ahead is flashing. Next to the words, there is a girl in braided hairs.
+  alt: 'Danger: Dumbass webmaster ahead'
   category: fun
   url: null
   description: Beware! This webmaster is dumbass.
@@ -251,7 +251,7 @@
 - id: goodnight
   name: Goodnight
   src: /badges/goodnight.gif
-  alt: An animated lavender pixel art banner with twinkling yellow stars, a smiling crescent moon on a cloud, and the text GOODNIGHT.
+  alt: GOODNIGHT (smiling crescent moon on a cloud with twinkling stars)
   category: fun
   url: null
   description: It's time for bed.
@@ -272,7 +272,7 @@
 - id: imagine
   name: Powered by imagination
   src: /badges/imagine.gif
-  alt: An animated banner showing the text This site is powered by in one frame and imagination in the other frame.
+  alt: This site is powered by imagination
   category: fun
   url: null
   description: Well, my imagination sure is terrible it seems...
@@ -286,14 +286,14 @@
 - id: ltt
   name: Free tech tips
   src: /badges/ltt.gif
-  alt: An animated banner with the text Free tech tips click here flashing next to Linus from Linus Tech Tips.
+  alt: Free tech tips click here (Linus Tech Tips)
   category: fun
   url: https://www.youtube.com/channel/UCXuqSBlHAE6Xw-yeJA0Tunw
   description: Click in the banner!
 - id: miaow
   name: Miaow
   src: /badges/join_logo.gif
-  alt: An animated pixel art banner with a thin black border of a white cat sleeping on a red pillow, next to the word miaow in a blocky pixel font alternating between pink and orange. The background is white and has two small pink stars.
+  alt: Miaow (white cat sleeping on a red pillow)
   category: fun
   url: null
   description: Sleeping cat on a pillow, miaow!
@@ -338,7 +338,7 @@
   src: /badges/perfectclear.gif
   alt: An animated banner showing a Tetris gameplay, next to the words Perfect clear in white.
   category: fun
-  url: /tetris
+  url: /tetris/
   description: Tetris, anyone?
 - id: pikachu
   name: Pikachu
@@ -357,7 +357,7 @@
 - id: realm
   name: The Realm of Dream
   src: /badges/bannars.gif
-  alt: An animated pixel art banner with a thin pink border. The background is a rainbow and has ten small white stars. On the background is the text The Realm of Dream in a blocky pixel font alternating between black and orange, with a white outline. Above the text is five hearts with different colors.
+  alt: The Realm of Dream (rainbow background with hearts and stars)
   category: fun
   url: null
   description: This is a cute realm :D
@@ -372,7 +372,7 @@
 - id: sweet
   name: Sweet homepage
   src: /badges/sweet.png
-  alt: A blue banner showing the text Sweet homepage in all caps, next to the word weet is a moon and two stars.
+  alt: Sweet homepage (moon and stars on blue)
   category: fun
   url: null
   description: Isn't this page sweet?
@@ -408,7 +408,7 @@
 - id: tumblr-apocolypse
   name: Tumblr apocolypse survivor
   src: /badges/tumblrapocolypse.png
-  alt: A dark purple banner with the text I survived the Tumblr apocolypse in white, next to the Tumblr logo.
+  alt: I survived the Tumblr apocolypse
   category: fun
   url: null
   description: Yeah... don't remind me about it
@@ -438,12 +438,12 @@
   src: /badges/any_browser.gif
   alt: A banner with the A logo, next to the text Best viewed with Any browser.
   category: web
-  url: /retro
+  url: /retro/
   description: This site is best viewed with any browser. I have a retro mode!
 - id: best-1024
   name: Best viewed at 1024x768
   src: /badges/best1024.gif
-  alt: A retro banner with a vertical red BEST label, the text 1024x768, and a white star gleam on a black square.
+  alt: Best viewed at 1024x768
   category: web
   url: null
   description: 2000s monitor anyone?
@@ -452,12 +452,12 @@
   src: /badges/800x600.gif
   alt: A grey banner with RGB colour bars next to the text Best Viewed 800 x 600.
   category: web
-  url: /retro
+  url: /retro/
   description: Even works on a 90s CRT.
 - id: best-viewed
   name: Best viewed with Eyes
   src: /badges/best_viewed_with_eyes.gif
-  alt: An animated pixel art banner with the word Best in vertical and red background, next to the text viewed with Eyes in horizontal and gray background. At the right is a blinking pair of eyes emoji in black background.
+  alt: Best viewed with Eyes (blinking eyes)
   category: web
   url: null
   description: This site is, of course, best viewed with eyes!
@@ -486,7 +486,7 @@
 - id: button-webdesign
   name: Web design is my passion
   src: /badges/buttonwebdesign.gif
-  alt: An animated banner showing the flashing text web design is my passion, with an orange cat holding art brushes in the background.
+  alt: Web design is my passion (orange cat holding art brushes)
   category: web
   url: https://jarema.neocities.org/
   description: Neocities is my love, web design is my passion
@@ -500,7 +500,7 @@
 - id: css-is-awesome
   name: CSS is awesome
   src: /badges/css.png
-  alt: A banner with a square and the text CSS is awesome in caps in it, but the word awesome is overflowing from the square.
+  alt: CSS is awesome (word overflowing its box)
   category: web
   url: null
   description: It is! Well, sometimes.
@@ -536,7 +536,7 @@
 - id: graphic-design
   name: Graphic design is my passion
   src: /badges/graphicdesign.png
-  alt: A cyan banner showing a frog in white background signifying an image without transparency, with the text graphic design is my passion in blood red.
+  alt: Graphic design is my passion (frog on a white box over cyan)
   category: web
   url: null
   description: Yes I love graphic design! I'm very capable of it! Totally!
@@ -588,14 +588,14 @@
   src: /badges/retrosite.gif
   alt: An animated grey banner reading RETRO SITE in white pixel text next to a spinning blue globe.
   category: web
-  url: /retro
+  url: /retro/
   description: Check out the retro version of this site!
 - id: sign-guestbook
   name: Sign my guestbook
   src: /badges/sign_guestbook1.gif
   alt: A banner with the text Sign my guestbook, next to an icon of a guestbook.
   category: web
-  url: /guestbook
+  url: /guestbook/
   description: Feel free to sign my guestbook!
 - id: valid-atom
   name: Valid Atom
@@ -649,9 +649,9 @@
 - id: anything-but
   name: Anything But Chrome
   src: /badges/anythingbut.gif
-  alt: A banner showing the Chrome logo crossed out with a No sign, next to the words Anything But Chrome in black.
+  alt: Anything But Chrome (crossed-out Chrome logo)
   category: software
-  url: /blog/2025/08/anything-but-chrome
+  url: /blog/2025/08/anything-but-chrome/
   description: I'm willing to use anything EXCEPT Chrome. Never Chrome.
 - id: astro
   name: Astro
@@ -679,7 +679,7 @@
   src: /badges/browsermonopolies.png
   alt: A small banner reading All my friends hate browser monopolies.
   category: software
-  url: /blog/2025/08/anything-but-chrome
+  url: /blog/2025/08/anything-but-chrome/
   description: All my friends use a browser that's not Chrome!
 - id: caddy
   name: Caddy
@@ -698,7 +698,7 @@
 - id: duckduckgo
   name: DuckDuckGo
   src: /badges/ddg.gif
-  alt: An animated retro browser window banner with the DuckDuckGo duck mascot and duckduckgo.com in the title bar.
+  alt: DuckDuckGo (retro browser window with duck mascot)
   category: software
   url: https://duckduckgo.com/
   description: Solid search engine.
@@ -719,7 +719,7 @@
 - id: fedora
   name: Fedora
   src: /badges/fedora.gif
-  alt: A banner showing the text Powered by in black with white background, above the Fedora Linux wordmark with dark blue background.
+  alt: Powered by Fedora Linux
   category: software
   url: https://fedoraproject.org/
   description: This user is proudly a Fedora Linux user and contributor.
@@ -727,7 +727,7 @@
 - id: firefox
   name: Firefox
   src: /badges/firefox4.gif
-  alt: An animated banner with a dark blue background and orange border, showing the Firefox logo next to the text alternating between Tested on and Firefox, both texts in orange.
+  alt: Tested on Firefox
   category: software
   url: https://www.mozilla.org/en-US/firefox/new/
   description: This website is primarily tested on the Firefox browser
@@ -776,21 +776,21 @@
 - id: ie-exploder
   name: Internet Exploder
   src: /badges/ieexplode.gif
-  alt: An animated banner with a vertical red DANGER label, the text Microsoft Internet Exploder, and the Internet Explorer logo.
+  alt: 'Danger: Microsoft Internet Exploder'
   category: software
   url: null
   description: IE deserves all the slander.
 - id: kagi-smallweb-white
   name: Kagi Small Web
   src: /badges/kagi-smallweb.gif
-  alt: An animated banner with the dog mascot Doggo of the Kagi search engine hopping up and down, next to the text Small web. The background is white.
+  alt: Kagi Small Web (hopping Doggo mascot, white background)
   category: other-sites
   url: https://kagi.com/smallweb
   description: Same badge in white background
 - id: kagi-smallweb-yellow
   name: Kagi Small Web
   src: /badges/kagi-smallweb-yellow.gif
-  alt: An animated banner with the dog mascot Doggo of the Kagi search engine hopping up and down, next to the text Small web. The background is light yellow.
+  alt: Kagi Small Web (hopping Doggo mascot)
   category: other-sites
   url: https://kagi.com/smallweb
   description: This website is part of the Kagi Small Web initiative by the Kagi search engine. Learn more at https://blog.kagi.com/small-web
@@ -856,7 +856,7 @@
   src: /badges/netscape_now.gif
   alt: A blue banner showing the Netscape N icon next to the white text Netscape NOW!
   category: software
-  url: /retro
+  url: /retro/
   description: Retro mode is literally built with Netscape in mind.
 - id: notesnook
   name: Notesnook

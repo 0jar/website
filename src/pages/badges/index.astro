@@ -6,14 +6,13 @@ import T from "@/components/ui/T.astro";
 import { Image } from "astro:assets";
 import { t } from "@/i18n";
 import { normalizeSearch } from "@/lib/utils/text";
-import { siteUrl, getSiteName, author } from "@/lib/constants";
+import { siteUrl, author, badgeEmbedSnippet } from "@/lib/constants";
 import { getData } from "@/lib/data";
 
 const categories = ["all", "personal", "friends", "worldview", "other-sites", "software", "web", "fun"];
 const lang = Astro.locals.lang;
 const badgesData = await getData("badges");
-const resolvedSiteName = getSiteName(lang);
-const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badge.png" alt="${resolvedSiteName}" width="88" height="31" style="image-rendering: pixelated;">\n</a>`;
+const embedSnippet = badgeEmbedSnippet(lang);
 ---
 
 <BaseLayout clientSections={["badges"]} title={t(lang, "badges.pageTitle")} description={t(lang, "badges.pageDescription")}>
@@ -29,7 +28,15 @@ const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badg
           <div class="p-6 border-t">
             <T key="badges.myBadgeIntro" tag="p" class="text-muted-foreground mb-4" />
             <div class="mb-5">
-              <img src="/badges/badge.png" alt={`${author.name}'s badge`} width="176" height="62" class="pixelated" />
+              <img
+                src="/badges/badge.png"
+                alt={t(lang, "brand.badge.alt", { author: author.name })}
+                width="176"
+                height="62"
+                loading="lazy"
+                decoding="async"
+                class="pixelated"
+              />
             </div>
             <div class="mb-4">
               <T key="badges.hotlinkUrl" tag="p" class="text-sm text-muted-foreground mb-1" />
@@ -68,7 +75,7 @@ const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badg
         <div class="flex flex-col sm:flex-row gap-4 mb-6">
           <div class="relative flex-1">
             <label for="badge-search" class="sr-only"><T key="badges.search" /></label>
-            <Icon name="search" size={16} class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+            <Icon name="search" size={16} class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
             <input
               type="search"
               id="badge-search"
@@ -86,7 +93,7 @@ const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badg
               ))
             }
           </select>
-          <div class="ui-segmented h-10 shrink-0" role="group" aria-label="Display mode">
+          <div class="ui-segmented h-10 shrink-0" role="group" aria-label={t(lang, "badges.displayMode")}>
             <button id="view-verbose" type="button" aria-pressed="false" class="view-btn ui-segmented-btn flex-1 sm:flex-none px-3.5 text-sm">
               <T key="badges.verboseView" />
             </button>
@@ -226,8 +233,7 @@ const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badg
       el.hidden = !matches;
       if (matches) visible++;
     }
-    const text = t("badges.showingFiltered", { filtered: visible, total: items.length });
-    badgeCount.textContent = text !== "badges.showingFiltered" ? text : `Showing ${visible} of ${items.length} badges`;
+    badgeCount.textContent = t("badges.showingFiltered", { filtered: visible, total: items.length });
     container.hidden = !visible;
     noResults.classList.toggle("hidden", visible > 0);
   };
