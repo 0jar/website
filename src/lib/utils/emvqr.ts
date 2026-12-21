@@ -5,7 +5,7 @@ const decoder = new TextDecoder();
 
 export type EmvScheme = "th" | "sg" | "hk" | "br" | "kh" | "my" | "ph" | "vn" | "custom";
 
-export type EmvErrorCode =
+type EmvErrorCode =
   | "invalidTag"
   | "fieldTooLong"
   | "amountDecimal"
@@ -49,11 +49,11 @@ export class EmvQrError extends Error {
   }
 }
 
-const fail = (code: EmvErrorCode, message: string, params?: Record<string, string | number>): never => {
+function fail(code: EmvErrorCode, message: string, params?: Record<string, string | number>): never {
   throw new EmvQrError(code, message, params);
-};
+}
 
-export interface EmvQrInput {
+interface EmvQrInput {
   scheme: EmvScheme;
   dynamic?: boolean;
   amount?: string;
@@ -73,7 +73,7 @@ export interface EmvQrInput {
   expiry?: string;
 }
 
-export interface TlvField {
+interface TlvField {
   tag: string;
   len: number;
   value: string;
@@ -95,14 +95,14 @@ interface SchemePack {
   tail?: string;
 }
 
-export function tlv(tag: string, value: string): string {
+function tlv(tag: string, value: string): string {
   if (!/^\d{2}$/.test(tag)) fail("invalidTag", `Invalid EMVCo tag: ${tag}`, { tag });
   const len = encoder.encode(value).length;
   if (len > 99) fail("fieldTooLong", `EMVCo field ${tag} exceeds 99 bytes`, { tag });
   return `${tag}${String(len).padStart(2, "0")}${value}`;
 }
 
-export function crc16(data: string): string {
+function crc16(data: string): string {
   let crc = 0xffff;
   for (const byte of encoder.encode(data)) {
     crc ^= byte << 8;
@@ -131,9 +131,9 @@ const cleanAscii = (raw: string | undefined, max: number, fallback = "") => (toP
 function formatAmount(raw: string | undefined, decimals: 0 | 2): string {
   const cleaned = (raw ?? "").trim();
   if (!cleaned) return "";
-  const match = cleaned.match(/^0*(\d+)(?:\.(\d+))?$/);
+  const match = cleaned.match(/^(?:0+(?=\d))?(\d+)(?:\.(\d+))?$/);
   if (!match) fail("amountDecimal", "Amount must be a positive decimal number");
-  const [, whole, frac = ""] = match!;
+  const [, whole, frac = ""] = match;
   if (decimals === 0) {
     if (frac && !/^0+$/.test(frac)) fail("amountWhole", "Amount must be a whole number");
     if (whole === "0") fail("amountPositive", "Amount must be greater than zero");
@@ -258,7 +258,7 @@ export function buildEmvQr(input: EmvQrInput): string {
         proxy = tlv("03", formatFpsMobile(input.account));
       } else if (input.proxyType === "email") {
         const email = toPrintableAscii(input.account).replace(/\s+/g, "");
-        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) fail("hkEmail", "Invalid email address");
+        if (!/^[^@\s]+@[^@\s.]+(?:\.[^@\s.]+)+$/.test(email)) fail("hkEmail", "Invalid email address");
         proxy = tlv("04", email);
       } else {
         const fpsId = input.account.replace(/\D/g, "");
@@ -277,7 +277,10 @@ export function buildEmvQr(input: EmvQrInput): string {
       const descBudget = 99 - encoder.encode(mai).length - 4;
       const desc = descBudget > 0 ? cleanAscii(input.extra, descBudget) : "";
       if (desc) mai += tlv("02", desc);
-      const refValue = cleanAscii(input.reference, 25).replace(/[^A-Za-z0-9]/g, "") || "***";
+      const refValue =
+        toPrintableAscii(input.reference ?? "")
+          .replace(/[^A-Za-z0-9]/g, "")
+          .slice(0, 25) || "***";
       return packEmv(input, {
         init: input.dynamic ? "12" : "",
         maiTag: "26",

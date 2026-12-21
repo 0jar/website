@@ -205,7 +205,7 @@ const phBics = [
               <button
                 id="copy-btn"
                 type="button"
-                data-copied={t(lang, "recase.copied")}
+                data-copied={t(lang, "common.copied")}
                 class="px-2.5 py-1 rounded-md border bg-background text-foreground hover:bg-muted/60 transition-colors shrink-0"
               >
                 <T key="emvqr.copy" />
@@ -239,10 +239,8 @@ const phBics = [
 </style>
 
 <script>
-  import QRCode from "qrcode";
-  import { t } from "@/i18n/client";
-  import { bindCopyFeedback } from "@/lib/utils/clipboard";
-  import { buildEmvQr, EmvQrError, parseTlv, type EmvScheme } from "@/lib/utils/emvqr";
+  import { buildEmvQr, parseTlv, type EmvScheme } from "@/lib/utils/emvqr";
+  import { bindTextCopyButton, formatEmvError, renderQrCanvas } from "@/lib/utils/qr-ui";
 
   type ExtraFlag = "pixDesc" | "expiry" | "mcc" | "editable" | "custom" | "vnHint";
 
@@ -515,36 +513,18 @@ const phBics = [
       outputString.textContent = payload;
       renderTlv(payload);
 
-      const canvas = document.createElement("canvas");
-      canvas.setAttribute("role", "img");
-      canvas.setAttribute("aria-label", `Generated ${scheme.toUpperCase()} EMVCo payment QR code`);
-      await QRCode.toCanvas(canvas, payload, { width: 300, margin: 2, color: { dark: "#000000", light: "#ffffff" } });
-      qrContainer.replaceChildren(canvas);
-      downloadQr.download = `emvqr-${scheme}.png`;
-      downloadQr.href = canvas.toDataURL("image/png");
+      await renderQrCanvas(payload, qrContainer, downloadQr, `emvqr-${scheme}.png`, `Generated ${scheme.toUpperCase()} EMVCo payment QR code`);
 
       resultContainer.hidden = false;
       tlvDetails.hidden = false;
-      void resultContainer.offsetWidth;
-      resultContainer.classList.add("opacity-100");
+      requestAnimationFrame(() => resultContainer.classList.add("opacity-100"));
     } catch (err) {
       hideResult();
-      errorEl.textContent = err instanceof EmvQrError ? t(`emvqr.errors.${err.code}`, err.params) : err instanceof Error ? err.message : String(err);
+      errorEl.textContent = formatEmvError(err);
       errorEl.hidden = false;
     }
   });
 
   form.querySelector<HTMLButtonElement>('button[type="submit"]')!.disabled = false;
-
-  const origLabel = copyBtn.textContent;
-  bindCopyFeedback(
-    copyBtn,
-    () => outputString.textContent || "",
-    () => {
-      copyBtn.textContent = copyBtn.dataset.copied || "Copied!";
-      return () => {
-        copyBtn.textContent = origLabel;
-      };
-    },
-  );
+  bindTextCopyButton(copyBtn, () => outputString.textContent || "");
 </script>
