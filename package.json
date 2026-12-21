@@ -13,8 +13,8 @@
     "sync:books": "node --env-file-if-exists=.env scripts/sync-books.mjs",
     "astro": "astro",
     "check": "astro check",
-    "lint": "prettier --check \"src/**/*.{astro,ts,js,css}\"",
-    "format": "prettier --write \"src/**/*.{astro,ts,js,css}\"",
+    "lint": "prettier --check \"src/**/*.{astro,ts,js,css}\" \"scripts/**/*.mjs\" \"*.mjs\"",
+    "format": "prettier --write \"src/**/*.{astro,ts,js,css}\" \"scripts/**/*.mjs\" \"*.mjs\"",
     "test": "python3 tests/i18n.py && pnpm check && pnpm build:fast && python3 tests/static.py"
   },
   "devDependencies": {
