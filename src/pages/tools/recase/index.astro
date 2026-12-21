@@ -85,6 +85,13 @@ const textareaCls =
     <div class="max-w-6xl mx-auto">
       <PageHeader titleKey="recase.title" descKey="recase.description" divider />
 
+      <noscript>
+        <div class="mb-6 border-y py-4 text-center">
+          <T key="common.jsRequiredTitle" tag="p" class="font-semibold mb-1" />
+          <T key="common.jsRequiredTool" tag="p" class="text-sm text-muted-foreground" />
+        </div>
+      </noscript>
+
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
         <div class="min-w-0">
           <label for="mode" class="font-medium"><T key="recase.mode" /></label>
@@ -101,7 +108,9 @@ const textareaCls =
 
         <div class="min-w-0">
           <label for="operation" class="font-medium"><T key="recase.operation" /></label>
-          <select id="operation" class={controlCls}></select>
+          <select id="operation" class={controlCls}>
+            {options.casing.map((op) => <option value={op.id}>{op.name}</option>)}
+          </select>
         </div>
       </div>
 

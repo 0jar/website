@@ -1,8 +1,16 @@
 import { escapeXml } from "./escape";
-import { eachGrapheme, sanitiseText } from "./text";
+import { eachGrapheme, foldLatin, sanitiseText } from "./text";
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
+const lineCollator = new Intl.Collator();
+const md5K = Int32Array.from({ length: 64 }, (_, j) => Math.trunc(Math.abs(Math.sin(j + 1)) * 4294967296) | 0);
+const hashAlgos: Record<string, AlgorithmIdentifier> = {
+  "sha-1": "SHA-1",
+  "sha-256": "SHA-256",
+  "sha-384": "SHA-384",
+  "sha-512": "SHA-512",
+};
 
 const camelBoundary1 = /([\p{Ll}\p{N}])(\p{Lu})/gu;
 const camelBoundary2 = /(\p{Lu})(\p{Lu}\p{Ll})/gu;
@@ -40,11 +48,13 @@ function titleCase(raw: string): string {
 
 function md5(str: string): string {
   const hash = [1732584193, -271733879, -1732584194, 271733878];
-  const bytes = Array.from(encoder.encode(str));
-  const bitLength = bytes.length * 8;
-  bytes.push(128);
-  while ((bytes.length * 8) % 512 !== 448) bytes.push(0);
-  for (let i = 0; i < 8; i++) bytes.push(Math.floor(bitLength / 2 ** (i * 8)) & 0xff);
+  const src = encoder.encode(str);
+  const bitLength = src.length * 8;
+  const paddedLen = ((src.length + 9 + 63) >> 6) << 6;
+  const bytes = new Uint8Array(paddedLen);
+  bytes.set(src);
+  bytes[src.length] = 128;
+  for (let i = 0; i < 8; i++) bytes[paddedLen - 8 + i] = Math.floor(bitLength / 2 ** (i * 8)) & 0xff;
 
   const w = new Int32Array(16);
   const shifts = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21];
@@ -63,8 +73,8 @@ function md5(str: string): string {
               ? [b ^ c ^ d, (3 * j + 5) % 16]
               : [c ^ (b | ~d), (7 * j) % 16];
       const rot = shifts[((j >> 4) << 2) + (j & 3)];
-      let temp = (a + f + w[k] + Math.trunc(Math.abs(Math.sin(j + 1)) * 4294967296)) | 0;
-      temp = ((temp << rot) | (temp >>> (32 - rot))) + b;
+      let temp = (a + f + w[k] + md5K[j]) | 0;
+      temp = (((temp << rot) | (temp >>> (32 - rot))) + b) | 0;
       a = d;
       d = c;
       c = b;
@@ -85,25 +95,6 @@ const morsePairs =
 const morseMap = new Map(morsePairs);
 const morseReverse = new Map(morsePairs.map(([k, v]) => [v, k]));
 
-const extraFolds: Record<string, string> = {
-  đ: "d",
-  Đ: "D",
-  ð: "d",
-  Ð: "D",
-  ł: "l",
-  Ł: "L",
-  ø: "o",
-  Ø: "O",
-  æ: "ae",
-  Æ: "AE",
-  œ: "oe",
-  Œ: "OE",
-  ß: "ss",
-  ẞ: "SS",
-  þ: "th",
-  Þ: "TH",
-};
-const extraFoldRe = /[đĐðÐłŁøØæÆœŒßẞþÞ]/g;
 const caseSep: Record<string, string> = { snake: "_", kebab: "-", dot: ".", path: "/" };
 
 function crc32(str: string): string {
@@ -129,8 +120,12 @@ function decodeBase64(raw: string): string {
     throw new Error("Invalid Base64 string");
   }
   const padded = cleaned.padEnd(Math.ceil(cleaned.length / 4) * 4, "=");
-  const bin = atob(padded);
-  return decoder.decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+  try {
+    const bin = atob(padded);
+    return decoder.decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+  } catch {
+    throw new Error("Invalid Base64 string");
+  }
 }
 
 function decodeHex(raw: string): string {
@@ -160,15 +155,14 @@ function decodeUnicode(raw: string): string {
   });
 }
 
-function foldDiacritics(raw: string): string {
-  return sanitiseText(raw)
-    .replace(extraFoldRe, (c) => extraFolds[c])
-    .normalize("NFD")
-    .replace(/\p{Mn}/gu, "");
+function decodeHtmlEntities(raw: string): string {
+  const ta = document.createElement("textarea");
+  ta.innerHTML = raw;
+  return ta.value;
 }
 
 function encodeMorse(raw: string): string {
-  return foldDiacritics(raw)
+  return foldLatin(raw)
     .toUpperCase()
     .trim()
     .split(/\s+/)
@@ -222,7 +216,7 @@ export async function transformText(text: string, mode: string, op: string): Pro
     if (op === "camel") return w.length ? w[0].toLowerCase() + w.slice(1).map(capWord).join("") : "";
     if (op === "pascal") return w.map(capWord).join("");
     if (op === "screamingSnake") return w.map((x) => x.toUpperCase()).join("_");
-    if (op in caseSep) return w.map((x) => x.toLowerCase()).join(caseSep[op]);
+    if (Object.hasOwn(caseSep, op)) return w.map((x) => x.toLowerCase()).join(caseSep[op]);
     return "";
   }
 
@@ -246,7 +240,7 @@ export async function transformText(text: string, mode: string, op: string): Pro
   if (mode === "decode") {
     if (op === "b64" || op === "b64url") return decodeBase64(text);
     if (op === "url") return decodeURIComponent(text);
-    if (op === "html") return new DOMParser().parseFromString(text, "text/html").documentElement.textContent || "";
+    if (op === "html") return decodeHtmlEntities(text);
     if (op === "hex") return decodeHex(text);
     if (op === "bin") return decodeBin(text);
     if (op === "unicode") return decodeUnicode(text);
@@ -256,13 +250,16 @@ export async function transformText(text: string, mode: string, op: string): Pro
   if (mode === "hash") {
     if (op === "md5") return md5(text);
     if (op === "crc32") return crc32(text);
-    return Array.from(new Uint8Array(await crypto.subtle.digest(op.toUpperCase(), encoder.encode(text))), (b) => b.toString(16).padStart(2, "0")).join("");
+    const algo = Object.hasOwn(hashAlgos, op) ? hashAlgos[op] : undefined;
+    if (!algo) return "";
+    if (!crypto?.subtle) throw new Error("Web Crypto API requires HTTPS or localhost");
+    return Array.from(new Uint8Array(await crypto.subtle.digest(algo, encoder.encode(text))), (b) => b.toString(16).padStart(2, "0")).join("");
   }
 
   if (mode === "clean") {
-    if (op === "stripDiacritics") return foldDiacritics(text);
+    if (op === "stripDiacritics") return foldLatin(text);
     if (op === "slug")
-      return foldDiacritics(text)
+      return foldLatin(text)
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-+|-+$/g, "");
@@ -276,8 +273,8 @@ export async function transformText(text: string, mode: string, op: string): Pro
 
   if (mode === "lines") {
     const lines = text.split(/\r?\n/);
-    if (op === "sortAsc") return lines.sort((a, b) => a.localeCompare(b)).join("\n");
-    if (op === "sortDesc") return lines.sort((a, b) => b.localeCompare(a)).join("\n");
+    if (op === "sortAsc") return lines.sort(lineCollator.compare).join("\n");
+    if (op === "sortDesc") return lines.sort((a, b) => lineCollator.compare(b, a)).join("\n");
     if (op === "reverseLines") return lines.reverse().join("\n");
     if (op === "numberLines") return lines.map((l, i) => `${i + 1}. ${l}`).join("\n");
     if (op === "joinSpace")

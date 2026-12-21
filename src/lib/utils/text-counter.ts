@@ -1,12 +1,12 @@
 import { hasVisibleRe, eachGrapheme, sanitiseText } from "./text";
 
-export interface TextAnalysisOptions {
+interface TextAnalysisOptions {
   locale?: string;
   newlineAsParagraph?: boolean;
   countWords?: boolean;
 }
 
-export interface TextCounts {
+interface TextCounts {
   characters: number;
   charactersNoSpaces: number;
   readableChars: number;
@@ -29,7 +29,7 @@ const whitespaceOnlyRe = /^[\p{White_Space}]+$/u;
 const hasWordCharRe = /[\p{L}\p{N}]/u;
 
 const urlRe = /\b(?:https?:\/\/|ftp:\/\/|mailto:)[^\s<>"')\]}]+/gi;
-const emailRe = /\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g;
+const emailRe = /(?<![\w.+-])[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g;
 const trailingPunctRe = /[.,!?;:…]+$/;
 const blankLineRe = /\n[^\S\n]*\n+/;
 
@@ -113,12 +113,17 @@ export function analyzeText(raw: string, { locale = "en", newlineAsParagraph = f
 
 export function formatDuration(units: number, wpm: number, fallbackWpm: number): string {
   if (units <= 0) return "0s";
-  const rate = Number.isFinite(wpm) && wpm > 0 ? wpm : fallbackWpm;
+  const rate = Number.isFinite(wpm) && wpm > 0 ? wpm : Number.isFinite(fallbackWpm) && fallbackWpm > 0 ? fallbackWpm : 200;
   const sec = Math.ceil((units / rate) * 60);
   if (sec >= 3600) {
     const h = Math.floor(sec / 3600);
     const m = Math.floor((sec % 3600) / 60);
     return m > 0 ? `${h}h ${m}m` : `${h}h`;
   }
-  return sec >= 60 ? `${Math.floor(sec / 60)}m ${sec % 60}s` : `${sec}s`;
+  if (sec >= 60) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return s > 0 ? `${m}m ${s}s` : `${m}m`;
+  }
+  return `${sec}s`;
 }

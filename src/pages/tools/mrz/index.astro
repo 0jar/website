@@ -35,7 +35,7 @@ const dynamicFields = [
           </div>
           <div class="min-w-0">
             <label for="code" class="font-medium"><T key="mrz.code" /></label>
-            <input type="text" id="code" name="code" class={controlCls} maxlength="2" placeholder="P" />
+            <input type="text" id="code" name="code" class={controlCls} maxlength="2" placeholder="I" />
           </div>
         </div>
 
@@ -114,7 +114,7 @@ const dynamicFields = [
           <button
             id="copy-btn"
             type="button"
-            data-copied={t(lang, "recase.copied")}
+            data-copied={t(lang, "common.copied")}
             class="px-2.5 py-1 rounded-md border bg-background text-foreground hover:bg-muted/60 transition-colors shrink-0"
           >
             <T key="mrz.copy" />
@@ -223,8 +223,14 @@ const dynamicFields = [
   const mrzError = $("mrz-error");
 
   const updateDynFields = () => {
+    const codeInput = document.getElementById("code") as HTMLInputElement | null;
+    if (codeInput) codeInput.placeholder = docType.value === "td3" ? "P" : "I";
     dynFields.querySelectorAll<HTMLElement>("[data-type]").forEach((f) => {
-      f.hidden = f.dataset.type !== docType.value;
+      const hidden = f.dataset.type !== docType.value;
+      f.hidden = hidden;
+      f.querySelectorAll<HTMLInputElement>("input").forEach((el) => {
+        el.disabled = hidden;
+      });
     });
   };
   docType.addEventListener("change", updateDynFields);
@@ -259,6 +265,16 @@ const dynamicFields = [
   );
   const resolveCountry = (raw: string) => fmt(countryByName.get(normalizeSearch(raw)) ?? raw, 3);
 
+  const validMrzDate = (s: string) => {
+    if (!/^\d{6}$/.test(s)) return false;
+    const yy = Number(s.slice(0, 2));
+    const mm = Number(s.slice(2, 4));
+    const dd = Number(s.slice(4, 6));
+    if (mm < 1 || mm > 12 || dd < 1 || dd > 31) return false;
+    const dt = new Date(Date.UTC(2000 + yy, mm - 1, dd));
+    return dt.getUTCMonth() === mm - 1 && dt.getUTCDate() === dd;
+  };
+
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     mrzError.classList.add("hidden");
@@ -266,14 +282,19 @@ const dynamicFields = [
       const fd = new FormData(form);
       const get = (k: string) => String(fd.get(k) || "");
       const typ = get("docType");
+      const rawDob = get("dob").trim();
+      const rawExp = get("exp").trim();
+      if (!validMrzDate(rawDob) || !validMrzDate(rawExp)) {
+        throw new Error("Invalid YYMMDD calendar date");
+      }
       const c = fmt(get("code") || (typ === "td3" ? "P" : "I"), 2);
       const s = resolveCountry(get("state"));
       const dn = fmt(get("docNum"), 9),
         dnc = chk(dn);
-      const db = fmt(get("dob"), 6),
+      const db = fmt(rawDob, 6),
         dbc = chk(db);
       const sx = fmt(get("sex"), 1);
-      const ex = fmt(get("exp"), 6),
+      const ex = fmt(rawExp, 6),
         exc = chk(ex);
       const na = resolveCountry(get("nat"));
 
@@ -301,8 +322,7 @@ const dynamicFields = [
       outputString.value = lines.join("\n");
       outputString.rows = lines.length;
       resultContainer.classList.remove("hidden");
-      void resultContainer.offsetWidth;
-      resultContainer.classList.add("opacity-100");
+      requestAnimationFrame(() => resultContainer.classList.add("opacity-100"));
     } catch (err) {
       mrzError.textContent = err instanceof Error ? err.message : String(err);
       mrzError.classList.remove("hidden");

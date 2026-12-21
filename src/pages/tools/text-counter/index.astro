@@ -19,6 +19,13 @@ const controlCls = "mt-1 h-9 w-full px-3 rounded-[10px] border bg-background tex
     <div class="max-w-6xl mx-auto">
       <PageHeader titleKey="textCounter.title" descKey="textCounter.description" divider />
 
+      <noscript>
+        <div class="mb-6 border-y py-4 text-center">
+          <T key="common.jsRequiredTitle" tag="p" class="font-semibold mb-1" />
+          <T key="common.jsRequiredTool" tag="p" class="text-sm text-muted-foreground" />
+        </div>
+      </noscript>
+
       <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_24rem] gap-8 items-start lg:items-stretch">
         <div class="relative min-w-0 flex flex-col order-2 lg:order-1">
           <label for="text-input" class="sr-only"><T key="textCounter.description" /></label>
@@ -100,7 +107,7 @@ const controlCls = "mt-1 h-9 w-full px-3 rounded-[10px] border bg-background tex
               key="textCounter.speed.englishDefaultsWarning"
               tag="p"
               id="speed-warn"
-              class="text-xs sm:text-sm text-yellow-600 dark:text-yellow-400 hidden"
+              class="text-xs sm:text-sm text-amber-800 dark:text-yellow-400 hidden"
               role="alert"
             />
 
@@ -220,8 +227,12 @@ const controlCls = "mt-1 h-9 w-full px-3 rounded-[10px] border bg-background tex
 
   langSel.addEventListener("change", () => {
     const lang = langSel.value;
-    if (prevLang === "zh" && lang !== "zh" && lang !== "advanced") noWords.checked = false;
-    if (lang === "zh") noWords.checked = true;
+    if (lang !== "advanced") {
+      linePara.checked = false;
+      noWords.checked = lang === "zh";
+    } else if (prevLang === "zh") {
+      noWords.checked = true;
+    }
     prevLang = lang;
     update();
   });
@@ -231,7 +242,15 @@ const controlCls = "mt-1 h-9 w-full px-3 rounded-[10px] border bg-background tex
     update();
     input.focus();
   });
+  let rafId = 0;
+  const scheduleUpdate = () => {
+    if (rafId) return;
+    rafId = requestAnimationFrame(() => {
+      rafId = 0;
+      update();
+    });
+  };
   [noWords, linePara].forEach((el) => el.addEventListener("change", update));
-  [wpmR, wpmS, input].forEach((el) => el.addEventListener("input", update));
+  [wpmR, wpmS, input].forEach((el) => el.addEventListener("input", scheduleUpdate));
   update();
 </script>

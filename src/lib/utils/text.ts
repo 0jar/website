@@ -1,6 +1,5 @@
 const graphemeCache = new Map<string, Intl.Segmenter>();
 const lineBreakRe = /\r\n?|\u0085|\u2028|\u2029/g;
-// eslint-disable-next-line no-control-regex
 const controlGarbageRe = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x9F\uFEFF\uFDD0-\uFDEF\uFFFE\uFFFF]/g;
 const loneSurrogateRe = /(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])/g;
 
@@ -44,6 +43,7 @@ export function* eachGrapheme(text: string, locale = "en"): IterableIterator<str
   }
   let seg = graphemeCache.get(locale);
   if (!seg) {
+    if (graphemeCache.size >= 16) graphemeCache.delete(graphemeCache.keys().next().value!);
     seg = new Intl.Segmenter(locale, { granularity: "grapheme" });
     graphemeCache.set(locale, seg);
   }
