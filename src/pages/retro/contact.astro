@@ -7,96 +7,69 @@ const { contactLinks } = await getSingle("contact");
 const signal = contactLinks.find((c) => c.id === "signal");
 ---
 
-<RetroLayout title={`Contact - ${author.name}'s Retro Site`}>
-  <!-- Page title -->
-  <center>
-    <font size="5">
-      <b>Contact me</b>
-    </font>
-  </center>
+<RetroLayout title={`Contact - ${author.name}'s retro site`}>
+  <div class="retro-center">
+    <h1>Contact me</h1>
+  </div>
 
   <hr />
 
-  <center>
-    <font size="3">
-      <b>I'd love to hear from you!</b>
-    </font>
-  </center>
+  <p class="retro-center"><strong>I'd love to hear from you!</strong></p>
 
-  <p>
-    <font size="3"> Whether you have a question, want to collaborate, or just want to say hello, feel free to reach out using any of the methods below: </font>
-  </p>
+  <p>Whether you have a question, want to collaborate, or just want to say hello, feel free to reach out using any of the methods below:</p>
 
-  <!-- Contact methods -->
-  <table width="100%" border="0" cellpadding="15" cellspacing="5">
-    <tr>
-      <!-- Email -->
-      <td style="width: 50%; vertical-align: top; border: 2px groove #4A3F6F;">
-        <font size="4">
-          <b>Email</b>
-        </font>
-        <br />
-        <font size="3">
-          The best way to reach me!
-          <br /><br />
-          <a href={`mailto:${author.email}`}>
-            <b>{author.email}</b>
-          </a>
-          <br />
-          <a href={author.keyUrl}>PGP public key</a>
-        </font>
-      </td>
-
-      <!-- Signal -->
-      <td style="width: 50%; vertical-align: top; border: 2px groove #4A3F6F;">
-        <font size="4">
-          <b>Signal</b>
-        </font>
-        <br />
-        <font size="3">
-          Private messaging!
-          <br /><br />
-          <a href={signal?.url ?? "https://jar.tf/sn"}>
-            <b>{signal?.handle ?? signal?.url ?? "https://jar.tf/sn"}</b>
-          </a>
-        </font>
-      </td>
-    </tr>
-  </table>
-
-  <br />
-
-  <!-- Response time notice -->
-  <table width="100%" border="0" cellpadding="10" cellspacing="0" style="border: 2px solid #4A3F6F;">
-    <tr>
-      <td align="center">
-        <font size="2"> I try to respond to all messages within 48 hours. If you don't hear back, feel free to send a follow-up! </font>
-      </td>
-    </tr>
-  </table>
-
-  <br />
-
-  <!-- Guestbook -->
-  <center>
-    <table border="0" cellpadding="15" cellspacing="0" style="border: 3px ridge #54D4FF;">
+  <table role="presentation" width="100%" border="0" cellpadding="15" cellspacing="5" class="retro-stack">
+    <tbody>
       <tr>
-        <td align="center">
-          <font size="3">
-            <b>Or sign my guestbook!</b>
-          </font>
-          <br />
-          <font size="2">
-            Leave a message!
-            <br /><br />
-            <a href="/retro/guestbook/">
-              <b>Go to Guestbook</b>
-            </a>
-          </font>
+        <td class="retro-card-half">
+          <h2>Email</h2>
+          <p>The best way to reach me!</p>
+          <p>
+            <a href={`mailto:${author.email}`}><strong>{author.email}</strong></a><br />
+            <a href={author.keyPath}>PGP public key</a>
+          </p>
+        </td>
+
+        {
+          signal && (
+            <td class="retro-card-half">
+              <h2>{signal.name}</h2>
+              <p>Private messaging!</p>
+              <p>
+                <a href={signal.url}>
+                  <strong>{signal.handle ?? signal.url}</strong>
+                </a>
+              </p>
+            </td>
+          )
+        }
+      </tr>
+    </tbody>
+  </table>
+
+  <br />
+
+  <table role="presentation" width="100%" border="0" cellpadding="10" cellspacing="0" class="retro-solid">
+    <tbody>
+      <tr>
+        <td class="retro-center retro-small"> I try to respond to all messages within 48 hours. If you don't hear back, feel free to send a follow-up! </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <br />
+
+  <table role="presentation" width="100%" border="0" cellpadding="15" cellspacing="0" class="retro-ridge">
+    <tbody>
+      <tr>
+        <td class="retro-center">
+          <h2>Or sign my guestbook!</h2>
+          <p class="retro-small">
+            Leave a message!<br /><br />
+            <a href="/retro/guestbook/"><strong>Go to Guestbook</strong></a>
+          </p>
         </td>
       </tr>
-    </table>
-  </center>
-
-  <br />
+    </tbody>
+  </table>
 </RetroLayout>

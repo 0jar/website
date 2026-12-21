@@ -1,66 +1,64 @@
 ---
 import RetroLayout from "@/layouts/RetroLayout.astro";
-import { author } from "@/lib/constants";
+import { author, contentLicense, migrationPostPath } from "@/lib/constants";
 import { t } from "@/i18n";
 
 const lang = "en";
 ---
 
 <RetroLayout title={`Colophon - ${author.name}'s retro site`}>
-  <center>
-    <font size="5"><b>{t(lang, "colophon.title")}</b></font>
-    <hr style="width: 50%" />
-  </center>
+  <div class="retro-center">
+    <h1>{t(lang, "colophon.title")}</h1>
+    <hr class="retro-hr-half" />
+  </div>
 
-  <font size="3">
-    <p>{t(lang, "colophon.intro")}</p>
-    <p><a href={author.repoUrl}>{t(lang, "colophon.source")}</a></p>
+  <p>{t(lang, "colophon.intro")}</p>
+  <p><a href={author.repoUrl}>{t(lang, "colophon.source")}</a></p>
 
-    <hr />
-    <font size="4"><b>{t(lang, "colophon.technology.title")}</b></font>
-    <p>{t(lang, "colophon.technology.build")}</p>
-    <p>{t(lang, "colophon.technology.history")}</p>
-    <p><a href="/retro/blog/2026/04/welcome-home-astro/">{t(lang, "colophon.technology.migration")}</a></p>
-    <p>{t(lang, "colophon.technology.hosting")}</p>
+  <hr />
+  <h2>{t(lang, "colophon.technology.title")}</h2>
+  <p>{t(lang, "colophon.technology.build")}</p>
+  <p>{t(lang, "colophon.technology.history")}</p>
+  <p><a href={`/retro${migrationPostPath}`}>{t(lang, "colophon.technology.migration")}</a></p>
+  <p>{t(lang, "colophon.technology.hosting")}</p>
 
-    <hr />
-    <font size="4"><b>{t(lang, "colophon.writing.title")}</b></font>
-    <p>{t(lang, "colophon.writing.body")}</p>
-    <p>{t(lang, "colophon.writing.images")}</p>
+  <hr />
+  <h2>{t(lang, "colophon.writing.title")}</h2>
+  <p>{t(lang, "colophon.writing.body")}</p>
+  <p>{t(lang, "colophon.writing.images")}</p>
 
-    <hr />
-    <font size="4"><b>{t(lang, "colophon.typography.title")}</b></font>
-    <p>{t(lang, "colophon.typography.body")}</p>
+  <hr />
+  <h2>{t(lang, "colophon.typography.title")}</h2>
+  <p>{t(lang, "colophon.typography.body")}</p>
 
-    <hr />
-    <font size="4"><b>{t(lang, "colophon.follow.title")}</b></font>
-    <p>{t(lang, "colophon.follow.body")}</p>
-    <ul>
-      <li><a href="/rss.xml">{t(lang, "colophon.follow.rss")}</a></li>
-      <li><a href="/retro/contact/">{t(lang, "colophon.follow.contact")}</a></li>
-    </ul>
+  <hr />
+  <h2>{t(lang, "colophon.follow.title")}</h2>
+  <p>{t(lang, "colophon.follow.body")}</p>
+  <ul>
+    <li><a href="/rss.xml">{t(lang, "colophon.follow.rss")}</a></li>
+    <li><a href="/retro/contact/">{t(lang, "colophon.follow.contact")}</a></li>
+  </ul>
 
-    <hr />
-    <font size="4"><b>{t(lang, "colophon.privacy.title")}</b></font>
-    <p>{t(lang, "colophon.privacy.body")}</p>
+  <hr />
+  <h2>{t(lang, "colophon.privacy.title")}</h2>
+  <p>{t(lang, "colophon.privacy.body")}</p>
 
-    <hr />
-    <font size="4"><b>{t(lang, "colophon.licenses.title")}</b></font>
-    <p>{t(lang, "colophon.licenses.body")}</p>
-    <ul>
-      <li><a href={`${author.repoUrl}/src/branch/main/LICENSE`}>AGPL-3.0-or-later</a></li>
-      <li><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
-      <li><a href="/fonts/LICENSES.txt">{t(lang, "colophon.licenses.fonts")}</a></li>
-      <li><a href="/cursor/info.txt">{t(lang, "colophon.licenses.cursors")}</a></li>
-      <li><a href="/retro/badges/">{t(lang, "colophon.licenses.badges")}</a></li>
-    </ul>
+  <hr />
+  <h2>{t(lang, "colophon.licenses.title")}</h2>
+  <p>{t(lang, "colophon.licenses.body")}</p>
+  <ul>
+    <li><a href={author.licenseUrl}>AGPL-3.0-or-later</a></li>
+    <li><a href={contentLicense.url}>{contentLicense.name}</a></li>
+    <li><a href="/fonts/LICENSES.txt">{t(lang, "colophon.licenses.fonts")}</a></li>
+    <li><a href="/cursor/info.txt">{t(lang, "colophon.licenses.cursors")}</a></li>
+    <li><a href="/retro/badges/">{t(lang, "colophon.licenses.badges")}</a></li>
+  </ul>
 
-    <hr />
-    <font size="4"><b>{t(lang, "colophon.inspiration.title")}</b></font>
-    <p>{t(lang, "colophon.inspiration.body")}</p>
-    <ul>
-      <li><a href="https://maggieappleton.com/colophon">Maggie Appleton</a></li>
-      <li><a href="https://gwern.net/about#colophon">Gwern Branwen</a></li>
-    </ul>
-  </font>
+  <hr />
+  <h2>{t(lang, "colophon.inspiration.title")}</h2>
+  <p>{t(lang, "colophon.inspiration.body")}</p>
+  <ul>
+    <li><a href="https://maggieappleton.com/colophon">Maggie Appleton</a></li>
+    <li><a href="https://gwern.net/about#colophon">Gwern Branwen</a></li>
+  </ul>
 </RetroLayout>

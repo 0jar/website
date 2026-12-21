@@ -8,57 +8,48 @@ const { categories: usesCategories } = await getSingle("uses");
 const resolveText = (value?: string | Record<string, string>) => (typeof value === "string" ? value : value ? pickLocalized(value) : "");
 ---
 
-<RetroLayout title={`Uses - ${author.name}'s Retro Site`}>
-  <center>
-    <font size="5"><b>Uses</b></font>
-    <hr style="width: 50%" />
-    <font size="2">
-      <i>A <a href="https://uses.tech/">uses page</a> listing my tools and tech</i>
-    </font>
-  </center>
+<RetroLayout title={`Uses - ${author.name}'s retro site`}>
+  <div class="retro-center">
+    <h1>Uses</h1>
+    <hr class="retro-hr-half" />
+    <p class="retro-small">
+      <em>A <a href="https://uses.tech/">uses page</a> listing my tools and tech</em>
+    </p>
+  </div>
 
   <hr />
-  <p>
-    <font size="3">Here's a list of the hardware, software, and tools I use on a daily basis.</font>
-  </p>
-  <br />
+  <p>Here's a list of the hardware, software, and tools I use on a daily basis.</p>
 
   {
     usesCategories.map((category) => (
       <>
-        <font size="4">
-          <b>{category.title.charAt(0).toUpperCase() + category.title.slice(1).replace(/_/g, " ")}</b>
-        </font>
-        <>
-          <br />
-          <br />
-        </>
-        <table width="100%" border="1" cellpadding="5" cellspacing="0" style="margin-bottom: 15px;">
-          <tr style="background-color: #2A1F45;">
-            <th scope="col" style="width: 35%;" align="left">
-              <font size="2">Name</font>
-            </th>
-            <th scope="col" style="width: 65%;" align="left">
-              <font size="2">Description</font>
-            </th>
-          </tr>
-          {category.items
-            .filter((item) => !item.hidden)
-            .map((item) => {
-              const name = resolveText(item.name);
-              const desc = resolveText(item.description);
-              return (
-                <tr>
-                  <td valign="top">
-                    <font size="2">
-                      <b>{name}</b>
-                    </font>
-                  </td>
-                  <td>
-                    <font size="2">
-                      {item.apps &&
-                        item.apps.length > 0 &&
-                        item.apps.map((app, i) => {
+        <h2>{category.title.charAt(0).toUpperCase() + category.title.slice(1).replace(/_/g, " ")}</h2>
+        <table width="100%" border="1" cellpadding="5" cellspacing="0" class="retro-table retro-small">
+          <thead>
+            <tr class="retro-th">
+              <th scope="col" class="retro-left retro-col-35">
+                Name
+              </th>
+              <th scope="col" class="retro-left retro-col-65">
+                Description
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {category.items
+              .filter((item) => !item.hidden)
+              .map((item) => {
+                const name = resolveText(item.name);
+                const desc = resolveText(item.description);
+                const hasApps = Boolean(item.apps && item.apps.length > 0);
+                return (
+                  <tr>
+                    <td class="retro-top">
+                      <strong>{name}</strong>
+                    </td>
+                    <td>
+                      {hasApps &&
+                        item.apps!.map((app, i) => {
                           const note = resolveText(app.note);
                           return (
                             <>
@@ -68,6 +59,7 @@ const resolveText = (value?: string | Record<string, string>) => (typeof value =
                             </>
                           );
                         })}
+                      {hasApps && desc && " - "}
                       {desc}
                       {item.link && (
                         <>
@@ -77,15 +69,13 @@ const resolveText = (value?: string | Record<string, string>) => (typeof value =
                           </a>
                         </>
                       )}
-                    </font>
-                  </td>
-                </tr>
-              );
-            })}
+                    </td>
+                  </tr>
+                );
+              })}
+          </tbody>
         </table>
       </>
     ))
   }
-
-  <hr />
 </RetroLayout>

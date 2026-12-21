@@ -7,94 +7,100 @@ import { httpUrl } from "@/lib/utils/url";
 const currentDomain = new URL(siteUrl).hostname;
 const { messages: rawMessages } = await getSingle("guestbook");
 const messages = rawMessages
-  .map((r) => ({
-    ...r,
-    website: httpUrl(r.website || undefined),
-    date: new Date(r.created_at),
-    camefrom: r.camefrom?.includes(currentDomain) ? "" : r.camefrom,
-  }))
+  .map((r) => {
+    const d = new Date(r.created_at);
+    return {
+      ...r,
+      website: httpUrl(r.website || undefined),
+      date: Number.isNaN(d.getTime()) ? new Date(0) : d,
+      camefrom: r.camefrom?.includes(currentDomain) ? "" : r.camefrom,
+    };
+  })
   .sort((a, b) => b.date.getTime() - a.date.getTime());
 ---
 
-<RetroLayout title={`Guestbook - ${author.name}'s retro site`}>
-  <center>
-    <font size="5"><b>Guestbook</b></font>
-    <hr style="width: 50%" />
-    <font size="2"><i>Leave a message!</i></font>
-  </center>
+<RetroLayout title={`Guestbook - ${author.name}'s retro site`} allowFormAction>
+  <div class="retro-center">
+    <h1>Guestbook</h1>
+    <hr class="retro-hr-half" />
+    <p class="retro-small"><em>Leave a message!</em></p>
+  </div>
 
   <hr />
 
-  <form name="guestbook" action="/guestbook/success" method="POST" data-netlify="true" netlify-honeypot="company">
-    <table role="presentation" width="100%" border="0" cellpadding="4" cellspacing="0">
-      <tr>
-        <td style="width: 30%;"><label for="name"><font size="2"><b>Name *</b></font></label></td>
-        <td><input type="text" id="name" name="name" required maxlength="200" style="width: 95%;" /></td>
-      </tr>
-      <tr>
-        <td><label for="email"><font size="2">Email (optional, private)</font></label></td>
-        <td><input type="email" id="email" name="email" maxlength="200" style="width: 95%;" /></td>
-      </tr>
-      <tr>
-        <td><label for="website"><font size="2">Website (optional)</font></label></td>
-        <td><input type="url" id="website" name="website" placeholder="https://" maxlength="500" style="width: 95%;" /></td>
-      </tr>
-      <tr>
-        <td><label for="company"><font size="2">Leave blank</font></label></td>
-        <td><input type="text" id="company" name="company" maxlength="200" style="width: 95%;" /></td>
-      </tr>
-      <tr>
-        <td><label for="location"><font size="2">Location (optional)</font></label></td>
-        <td><input type="text" id="location" name="location" maxlength="200" style="width: 95%;" /></td>
-      </tr>
-      <tr>
-        <td valign="top"><label for="message"><font size="2"><b>Message *</b></font></label></td>
-        <td><textarea id="message" name="message" rows="4" required maxlength="2000" style="width: 95%;"></textarea></td>
-      </tr>
-      <tr>
-        <td></td>
-        <td><button type="submit">Sign guestbook</button></td>
-      </tr>
+  <form name="guestbook" action="/guestbook/success/" method="POST" data-netlify="true" netlify-honeypot="company">
+    <table role="presentation" width="100%" border="0" cellpadding="4" cellspacing="0" class="retro-small">
+      <tbody>
+        <tr>
+          <td class="retro-col-30"><label for="name"><strong>Name *</strong></label></td>
+          <td><input type="text" id="name" name="name" required maxlength="200" class="retro-input" /></td>
+        </tr>
+        <tr>
+          <td><label for="email">Email (optional, private)</label></td>
+          <td><input type="email" id="email" name="email" maxlength="200" class="retro-input" /></td>
+        </tr>
+        <tr>
+          <td><label for="website">Website (optional)</label></td>
+          <td><input type="url" id="website" name="website" placeholder="https://" maxlength="500" class="retro-input" /></td>
+        </tr>
+        <tr>
+          <td><label for="social">Social (optional)</label></td>
+          <td><input type="text" id="social" name="social" maxlength="200" class="retro-input" /></td>
+        </tr>
+        <tr>
+          <td><label for="company">Company (leave blank)</label></td>
+          <td><input type="text" id="company" name="company" autocomplete="off" maxlength="200" class="retro-input" /></td>
+        </tr>
+        <tr>
+          <td><label for="location">Location (optional)</label></td>
+          <td><input type="text" id="location" name="location" maxlength="200" class="retro-input" /></td>
+        </tr>
+        <tr>
+          <td><label for="camefrom">How did you find this site? (optional)</label></td>
+          <td><input type="text" id="camefrom" name="camefrom" maxlength="500" class="retro-input" /></td>
+        </tr>
+        <tr>
+          <td class="retro-top"><label for="message"><strong>Message *</strong></label></td>
+          <td><textarea id="message" name="message" rows="4" required maxlength="10000" class="retro-input"></textarea></td>
+        </tr>
+        <tr>
+          <td></td>
+          <td><button type="submit">Sign guestbook</button></td>
+        </tr>
+      </tbody>
     </table>
   </form>
 
   <hr />
 
-  <font size="4"><b>Messages ({messages.length})</b></font>
-  <br /><br />
+  <h2>Messages ({messages.length})</h2>
 
   {
     messages.map((msg) => (
-      <table width="100%" border="0" cellpadding="8" cellspacing="0" style="border: 2px inset #4A3F6F; margin-bottom: 10px;">
-        <tr>
-          <td>
-            <font size="3">
-              <b>{msg.website ? <a href={msg.website}>{msg.name}</a> : msg.name}</b>
-            </font>
-            {msg.social && <font size="2"> ({msg.social})</font>}
-            {" · "}
-            <font size="1" color="#D8D8E0">
-              {msg.date.toLocaleDateString("en-GB", { year: "numeric", month: "short", day: "numeric" })}
-            </font>
-            <p style="white-space: pre-wrap;">
-              <font size="2">{msg.message}</font>
-            </p>
-            {msg.reply && (
-              <blockquote style="border-left: 3px solid #54D4FF; padding-left: 10px; margin: 6px 0;">
-                <font size="2">
-                  <b>{author.name}:</b> {msg.reply}
-                </font>
-              </blockquote>
-            )}
-            {(msg.location || msg.camefrom) && (
-              <font size="1" color="#D8D8E0">
-                {msg.location && <>From: {msg.location}</>}
-                {msg.location && msg.camefrom && " · "}
-                {msg.camefrom && <>Via: {msg.camefrom}</>}
-              </font>
-            )}
-          </td>
-        </tr>
+      <table role="presentation" width="100%" border="0" cellpadding="8" cellspacing="0" class="retro-box">
+        <tbody>
+          <tr>
+            <td>
+              <strong>{msg.website ? <a href={msg.website}>{msg.name}</a> : msg.name}</strong>
+              {msg.social && <span class="retro-small"> ({msg.social})</span>}
+              {" · "}
+              <span class="retro-xs retro-muted">{msg.date.toLocaleDateString("en-GB", { year: "numeric", month: "short", day: "numeric" })}</span>
+              <p class="retro-small retro-prewrap">{msg.message}</p>
+              {msg.reply && (
+                <blockquote class="retro-small">
+                  <strong>{author.name}:</strong> {msg.reply}
+                </blockquote>
+              )}
+              {(msg.location || msg.camefrom) && (
+                <p class="retro-xs retro-muted">
+                  {msg.location && <>From: {msg.location}</>}
+                  {msg.location && msg.camefrom && " · "}
+                  {msg.camefrom && <>Via: {msg.camefrom}</>}
+                </p>
+              )}
+            </td>
+          </tr>
+        </tbody>
       </table>
     ))
   }

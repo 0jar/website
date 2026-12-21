@@ -19,77 +19,78 @@ const lastUpdated = new Date().toLocaleDateString("en-GB", {
 ---
 
 <RetroLayout title={`${author.name} - Retro version`}>
-  <center>
-    <font size="6"><b>Welcome to my corner!</b></font>
-    <br />
-    <font size="3">
-      <b>Hello wanderer!</b> I'm <font color="#54D4FF"><b>{author.name}</b></font>. {author.note}
-    </font>
-    <br /><br />
-    <font size="2">
+  <div class="retro-center">
+    <h1>Welcome to my corner!</h1>
+    <p>
+      <strong>Hello wanderer!</strong> I'm <strong class="retro-accent">{author.name}</strong>. {author.note}
+    </p>
+    <p class="retro-small">
       Current mood:{" "}
       <a href={services.iMood.profileUrl}>
-        <img src={services.iMood.widgetUrl} alt="Current mood" style="vertical-align: middle; image-rendering: pixelated;" />
+        <img
+          src={services.iMood.widgetUrl}
+          alt="Current mood"
+          width="80"
+          height="15"
+          referrerpolicy="no-referrer"
+          class="retro-pixel"
+          loading="lazy"
+          decoding="async"
+        />
       </a>
       {" · "}
       Status:{" "}
       <a href={services.statusCafe.profileUrl}>@{author.statusCafeUsername}</a>
-    </font>
-  </center>
+    </p>
+  </div>
 
-  <hr style="background-color: #4A3F6F; border: none; height: 2px;" />
+  <hr />
 
-  <font size="4"><b>What I'm up to now</b></font>
-  {" "}
-  <font size="2">(<a href="/retro/now/">all updates</a>)</font>
-  <ul>
+  <h2 class="retro-inline-heading">What I'm up to now</h2>{" "}
+  <span class="retro-small">(<a href="/retro/now/">all updates</a>)</span>
+  <ul class="retro-small">
     {
       nowItems.map((item) => (
         <li>
-          <font size="2">
-            <b>{item.category.charAt(0).toUpperCase() + item.category.slice(1)}:</b> {pickLocalized(item.content)}
-            {item.contentSecondary && <> - {pickLocalized(item.contentSecondary)}</>}
-          </font>
+          <strong>{item.category.charAt(0).toUpperCase() + item.category.slice(1)}:</strong> {pickLocalized(item.content)}
+          {item.contentSecondary && <> - {pickLocalized(item.contentSecondary)}</>}
         </li>
       ))
     }
   </ul>
 
-  <hr style="background-color: #4A3F6F; border: none; height: 2px;" />
+  <hr />
 
-  <font size="4"><b>Recent blog posts</b></font>
-  {" "}
-  <font size="2">(<a href="/retro/blog/">all posts</a>)</font>
-  <ul>
+  <h2 class="retro-inline-heading">Recent blog posts</h2>{" "}
+  <span class="retro-small">(<a href="/retro/blog/">all posts</a>)</span>
+  <ul class="retro-small">
     {
       recentPosts.map((post) => (
         <li>
-          <font size="2">
-            <a href={`/retro/blog/${post.id}/`}>
-              <b>{post.data.title}</b>
-            </a>{" "}
-            ({new Date(post.data.date).toLocaleDateString("en-GB", { year: "numeric", month: "short", day: "numeric" })})
-            {post.data.excerpt && (
-              <>
-                <br />
-                <font color="#D8D8E0">{post.data.excerpt}</font>
-              </>
-            )}
-          </font>
+          <a href={`/retro/blog/${post.id}/`}>
+            <strong>{post.data.title}</strong>
+          </a>{" "}
+          ({post.data.date.toLocaleDateString("en-GB", { year: "numeric", month: "short", day: "numeric" })})
+          {post.data.excerpt && (
+            <>
+              <br />
+              <span class="retro-muted">{post.data.excerpt}</span>
+            </>
+          )}
         </li>
       ))
     }
   </ul>
 
-  <hr style="background-color: #4A3F6F; border: none; height: 2px;" />
+  <hr />
 
-  <center>
-    <font size="4"><b>Cat of the day</b></font>
-    <br /><br />
-    <img src={cat.image} alt={`Mood cat: ${cat.caption}`} width="320" style="max-width: 100%; height: auto; border: 2px solid #4A3F6F;" />
-    <br />
-    <font size="2">
-      <i>{cat.caption}</i>
+  <div class="retro-center">
+    <h2>Cat of the day</h2>
+    <p>
+      <img src={cat.image} alt={`Mood cat: ${cat.caption}`} width="320" class="retro-frame" loading="lazy" decoding="async" />
+    </p>
+    <p class="retro-small">
+      <em>{cat.caption}</em>
       {
         cat.url && (
           <>
@@ -98,39 +99,35 @@ const lastUpdated = new Date().toLocaleDateString("en-GB", {
           </>
         )
       }
-    </font>
-  </center>
+    </p>
+  </div>
 
   {
     friendSites.length > 0 && (
       <>
-        <hr style="background-color: #4A3F6F; border: none; height: 2px;" />
-        <center>
-          <font size="4">
-            <b>Check these sites out!</b>
-          </font>
-          <br />
-          <br />
-          {friendSites.map(({ src, alt, url }) => {
-            const img = <img src={src} alt={alt} width="88" height="31" style="margin: 3px; image-rendering: pixelated;" loading="lazy" />;
-            return url ? <a href={url}>{img}</a> : img;
-          })}
-        </center>
+        <hr />
+        <div class="retro-center">
+          <h2>Check these sites out!</h2>
+          <p>
+            {friendSites.map(({ src, alt, url }) => {
+              const img = <img src={src} alt={alt} width="88" height="31" class="retro-friend-badge" loading="lazy" decoding="async" />;
+              return url ? <a href={url}>{img}</a> : img;
+            })}
+          </p>
+        </div>
       </>
     )
   }
 
-  <hr style="background-color: #4A3F6F; border: none; height: 2px;" />
+  <hr />
 
-  <center>
-    <font size="2">
-      This site is part of several webrings: <a href="/retro/webrings/">view all webrings</a>
-      {" · "}
-      <a href="/retro/guestbook/">sign my guestbook</a>
-      {" · "}
-      <a href="/retro/slashes/">all pages</a>
-      <br />
-      <i>Last updated: {lastUpdated}</i>
-    </font>
-  </center>
+  <p class="retro-center retro-small">
+    This site is part of several webrings: <a href="/retro/webrings/">view all webrings</a>
+    {" · "}
+    <a href="/retro/guestbook/">sign my guestbook</a>
+    {" · "}
+    <a href="/retro/slashes/">all pages</a>
+    <br />
+    <em>Last updated: {lastUpdated}</em>
+  </p>
 </RetroLayout>

@@ -20,11 +20,11 @@ const pages = [
 ---
 
 <RetroLayout title={`Slashes - ${author.name}'s retro site`}>
-  <center>
-    <font size="5"><b>{t(lang, "slashes.title")}</b></font>
-    <hr style="width: 50%" />
-    <font size="2"><i>{t(lang, "slashes.description")}</i></font>
-  </center>
+  <div class="retro-center">
+    <h1>{t(lang, "slashes.title")}</h1>
+    <hr class="retro-hr-half" />
+    <p class="retro-small"><em>{t(lang, "slashes.description")}</em></p>
+  </div>
 
   <hr />
 
@@ -33,18 +33,9 @@ const pages = [
       pages.map(({ href, title, desc }) => (
         <>
           <dt>
-            <font size="3">
-              <b>
-                <a href={href}>{t(lang, title)}</a>
-              </b>
-            </font>{" "}
-            <font size="1">
-              <code>{href}</code>
-            </font>
+            <a href={href}>{t(lang, title)}</a> <code class="retro-xs">{href}</code>
           </dt>
-          <dd>
-            <font size="2">{t(lang, desc)}</font>
-          </dd>
+          <dd class="retro-small">{t(lang, desc)}</dd>
         </>
       ))
     }

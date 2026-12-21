@@ -20,64 +20,48 @@ interface Props {
 
 const { post, prev, next } = Astro.props;
 const { Content } = await render(post);
-const dateStr = new Date(post.data.date).toLocaleDateString("en-GB", { year: "numeric", month: "long", day: "numeric" });
+const dateStr = post.data.date.toLocaleDateString("en-GB", { year: "numeric", month: "long", day: "numeric" });
+Astro.csp?.insertDirective("img-src https:");
+Astro.csp?.insertStyleResource({ resource: "'unsafe-inline'", kind: "attribute" });
 ---
 
 <RetroLayout title={`${post.data.title} - ${author.name}'s retro site`}>
-  <center>
-    <font size="5"><b>{post.data.title}</b></font>
-    <br />
-    <font size="2" color="#D8D8E0">
+  <div class="retro-center">
+    <h1>{post.data.title}</h1>
+    <p class="retro-small retro-muted">
       {dateStr}
       {post.data.readingTime && <> · {post.data.readingTime} min read</>}
       {post.data.mood && <> · Mood: {post.data.mood}</>}
-    </font>
-    {
-      post.data.tags && post.data.tags.length > 0 && (
-        <>
-          <br />
-          <font size="1">Tags: {post.data.tags.map((tag) => `[${tag}]`).join(" ")}</font>
-        </>
-      )
-    }
-  </center>
-
-  <hr />
-
-  <div class="retro-post">
-    <Content />
+    </p>
+    {post.data.tags && post.data.tags.length > 0 && <p class="retro-xs">Tags: {post.data.tags.map((tag) => `[${tag}]`).join(" ")}</p>}
   </div>
 
   <hr />
 
-  <table role="presentation" width="100%" border="0" cellpadding="4" cellspacing="0">
-    <tr>
-      <td align="left">
-        {
-          prev && (
-            <font size="2">
-              <a href={`/retro/blog/${prev.id}/`}>&lt;&lt; {prev.data.title}</a>
-            </font>
-          )
-        }
-      </td>
-      <td align="right">
-        {
-          next && (
-            <font size="2">
-              <a href={`/retro/blog/${next.id}/`}>{next.data.title} &gt;&gt;</a>
-            </font>
-          )
-        }
-      </td>
-    </tr>
-  </table>
+  <article class="retro-post">
+    <Content />
+  </article>
 
-  <center>
-    <font size="2">
-      <a href="/retro/blog/">All blog posts</a>
-      {" · "}
-      <a href={`/blog/${post.id}/`}>Modern version</a>
-    </font>
-  </center>
+  <hr />
+
+  <nav aria-label="Post navigation">
+    <table role="presentation" width="100%" border="0" cellpadding="4" cellspacing="0">
+      <tbody>
+        <tr>
+          <td class="retro-left retro-small">
+            {prev && <a href={`/retro/blog/${prev.id}/`}>&lt;&lt; {prev.data.title}</a>}
+          </td>
+          <td class="retro-right retro-small">
+            {next && <a href={`/retro/blog/${next.id}/`}>{next.data.title} &gt;&gt;</a>}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </nav>
+
+  <p class="retro-center retro-small">
+    <a href="/retro/blog/">All blog posts</a>
+    {" · "}
+    <a href={`/blog/${post.id}/`}>Modern version</a>
+  </p>
 </RetroLayout>

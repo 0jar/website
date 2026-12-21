@@ -1,52 +1,54 @@
 ---
 import RetroLayout from "@/layouts/RetroLayout.astro";
-import { author, getSiteName, siteUrl } from "@/lib/constants";
+import { author, badgeEmbedSnippet } from "@/lib/constants";
 import { getData } from "@/lib/data";
 
 const badges = await getData("badges");
-const embedSnippet = `<a href="${siteUrl}/">\n  <img src="${siteUrl}/badges/badge.png"\n       alt="${getSiteName("en")}" width="88" height="31">\n</a>`;
+const embedSnippet = badgeEmbedSnippet("en");
 ---
 
 <RetroLayout title={`Badges - ${author.name}'s retro site`}>
-  <center>
-    <font size="5"><b>Badges &amp; 88x31 buttons</b></font>
-    <hr style="width: 50%" />
-  </center>
+  <div class="retro-center">
+    <h1>Badges &amp; 88x31 buttons</h1>
+    <hr class="retro-hr-half" />
+  </div>
 
-  <font size="4"><b>Link to me</b></font>
+  <h2>Link to me</h2>
   <p>
-    <img src="/badges/badge.png" alt={`${author.name}'s badge`} width="88" height="31" style="image-rendering: pixelated;" />
+    <img src="/badges/badge.png" alt={`${author.name}'s badge`} width="88" height="31" class="retro-pixel" decoding="async" />
   </p>
   <pre><code>{embedSnippet}</code></pre>
 
   <hr />
 
-  <font size="4"><b>Collection ({badges.length})</b></font>
-  <table width="100%" border="1" cellpadding="5" cellspacing="0" style="margin-top: 8px;">
-    <tr style="background-color: #1A0F2E;">
-      <th scope="col" align="left" style="width: 100px;"><font size="2">Badge</font></th>
-      <th scope="col" align="left"><font size="2">Info</font></th>
-    </tr>
-    {
-      badges.map(({ src, alt, url, name, description }) => {
-        const img = <img src={src} alt={alt} width="88" height="31" style="image-rendering: pixelated;" loading="lazy" />;
-        return (
-          <tr>
-            <td align="center">{url ? <a href={url}>{img}</a> : img}</td>
-            <td>
-              <font size="2">
-                <b>{url ? <a href={url}>{name || alt}</a> : name || alt}</b>
+  <h2>Collection ({badges.length})</h2>
+  <table width="100%" border="1" cellpadding="5" cellspacing="0" class="retro-table retro-small">
+    <thead>
+      <tr class="retro-th">
+        <th scope="col" class="retro-left retro-col-105">Badge</th>
+        <th scope="col" class="retro-left">Info</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        badges.map(({ src, alt, url, name, description }) => {
+          const img = <img src={src} alt={alt} class="retro-badge-auto" loading="lazy" decoding="async" />;
+          return (
+            <tr>
+              <td class="retro-center">{url ? <a href={url}>{img}</a> : img}</td>
+              <td>
+                <strong>{url ? <a href={url}>{name || alt}</a> : name || alt}</strong>
                 {description && (
                   <>
                     <br />
                     {description}
                   </>
                 )}
-              </font>
-            </td>
-          </tr>
-        );
-      })
-    }
+              </td>
+            </tr>
+          );
+        })
+      }
+    </tbody>
   </table>
 </RetroLayout>

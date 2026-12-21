@@ -9,36 +9,34 @@ const entries = (await getData("scrapbook")).sort((a, b) => b.date.getTime() - a
 ---
 
 <RetroLayout title={`Scrapbook - ${author.name}'s retro site`}>
-  <center>
-    <font size="5"><b>Scrapbook</b></font>
-    <hr style="width: 50%" />
-    <font size="2"><i>{t(lang, "scrapbook.description")}</i></font>
-  </center>
+  <div class="retro-center">
+    <h1>Scrapbook</h1>
+    <hr class="retro-hr-half" />
+    <p class="retro-small"><em>{t(lang, "scrapbook.description")}</em></p>
+  </div>
 
   <hr />
 
-  <table width="100%" border="1" cellpadding="5" cellspacing="0">
-    <tr style="background-color: #1A0F2E;">
-      <th scope="col" align="left" style="width: 70px;"><font size="2">Hash</font></th>
-      <th scope="col" align="left" style="width: 105px;"><font size="2">Date</font></th>
-      <th scope="col" align="left"><font size="2">Note</font></th>
-    </tr>
-    {
-      entries.map((entry) => (
-        <tr>
-          <td valign="top">
-            <font size="2">
+  <table width="100%" border="1" cellpadding="5" cellspacing="0" class="retro-table retro-small">
+    <thead>
+      <tr class="retro-th">
+        <th scope="col" class="retro-left retro-col-70">Hash</th>
+        <th scope="col" class="retro-left retro-col-105">Date</th>
+        <th scope="col" class="retro-left">Note</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        entries.map((entry) => (
+          <tr>
+            <td class="retro-top">
               <code>{entry.hash.slice(0, 7)}</code>
-            </font>
-          </td>
-          <td valign="top">
-            <font size="2">{entry.date.toLocaleDateString("en-GB", { year: "numeric", month: "short", day: "numeric" })}</font>
-          </td>
-          <td>
-            <font size="2">{pickLocalized(entry.content)}</font>
-          </td>
-        </tr>
-      ))
-    }
+            </td>
+            <td class="retro-top">{entry.date.toLocaleDateString("en-GB", { year: "numeric", month: "short", day: "numeric" })}</td>
+            <td>{pickLocalized(entry.content)}</td>
+          </tr>
+        ))
+      }
+    </tbody>
   </table>
 </RetroLayout>

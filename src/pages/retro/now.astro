@@ -1,6 +1,7 @@
 ---
 import RetroLayout from "@/layouts/RetroLayout.astro";
 import { pickLocalized } from "@/i18n";
+import { author } from "@/lib/constants";
 import { getNowItems } from "@/lib/data";
 
 const nowItems = await getNowItems();
@@ -8,72 +9,43 @@ const lastUpdated = nowItems.reduce((latest, item) => {
   const d = new Date(item.date);
   return d > latest ? d : latest;
 }, new Date(0));
-import { author } from "@/lib/constants";
 ---
 
 <RetroLayout title={`Now - ${author.name}'s retro site`}>
-  <!-- Page title -->
-  <center>
-    <font size="5">
-      <b>What I'm doing now</b>
-    </font>
-    <hr style="width: 50%" />
-    <font size="2">
-      <i>
-        A <a href="https://nownownow.com/about">now page</a> inspired by Derek Sivers
-      </i>
-    </font>
-  </center>
+  <div class="retro-center">
+    <h1>What I'm doing now</h1>
+    <hr class="retro-hr-half" />
+    <p class="retro-small">
+      <em>A <a href="https://nownownow.com/about">now page</a> inspired by Derek Sivers</em>
+    </p>
+  </div>
 
   <hr />
 
-  <p>
-    <font size="3"> This page shows what I'm currently focused on in life. It's updated periodically. </font>
-  </p>
+  <p>This page shows what I'm currently focused on in life. It's updated periodically.</p>
 
-  <!-- Now items -->
   {
     nowItems.map((item) => (
-      <table width="100%" border="0" cellpadding="10" cellspacing="0" style="border: 2px inset #4A3F6F; margin-bottom: 10px;">
-        <tr>
-          <td>
-            <font size="3">
-              <b>{item.category.charAt(0).toUpperCase() + item.category.slice(1)}</b>
-            </font>
-            <br />
-            <font size="2">{pickLocalized(item.content)}</font>
-            {item.contentSecondary && (
-              <>
-                <br />
-                <font size="2" color="#D8D8E0">
-                  {pickLocalized(item.contentSecondary)}
-                </font>
-              </>
-            )}
-            <br />
-            <font size="1" color="#F4F4F5">
-              <i>Updated: {new Date(item.date).toLocaleDateString("en-GB")}</i>
-            </font>
-          </td>
-        </tr>
+      <table role="presentation" width="100%" border="0" cellpadding="10" cellspacing="0" class="retro-box">
+        <tbody>
+          <tr>
+            <td>
+              <h2>{item.category.charAt(0).toUpperCase() + item.category.slice(1)}</h2>
+              <p class="retro-small">{pickLocalized(item.content)}</p>
+              {item.contentSecondary && <p class="retro-small retro-muted">{pickLocalized(item.contentSecondary)}</p>}
+              <p class="retro-xs retro-muted">
+                <em>Updated: {new Date(item.date).toLocaleDateString("en-GB")}</em>
+              </p>
+            </td>
+          </tr>
+        </tbody>
       </table>
     ))
   }
 
   <hr />
 
-  <!-- Last updated -->
-  <center>
-    <font size="2">
-      <i>
-        Last updated: {
-          lastUpdated.toLocaleDateString("en-GB", {
-            year: "numeric",
-            month: "long",
-            day: "numeric",
-          })
-        }
-      </i>
-    </font>
-  </center>
+  <p class="retro-center retro-small">
+    <em>Last updated: {lastUpdated.toLocaleDateString("en-GB", { year: "numeric", month: "long", day: "numeric" })}</em>
+  </p>
 </RetroLayout>

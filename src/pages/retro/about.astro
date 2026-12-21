@@ -12,200 +12,165 @@ const commits = [...aboutData.commits].sort((a, b) => b.date.getTime() - a.date.
 ---
 
 <RetroLayout title={`About me - ${author.name}'s retro site`}>
-  <center>
-    <font size="5"><b>{t(lang, "about.title")}</b></font>
-    <hr style="width: 50%" />
-  </center>
+  <div class="retro-center">
+    <h1>{t(lang, "about.title")}</h1>
+    <hr class="retro-hr-half" />
+  </div>
 
-  <table role="presentation" width="100%" border="0" cellpadding="8" cellspacing="0">
-    <tr>
-      <td style="width: 96px; vertical-align: top; text-align: center;">
-        <img src={author.image} alt={author.name} width="80" height="80" style="border: 2px solid #4A3F6F;" />
-      </td>
-      <td style="vertical-align: top;">
-        <font size="3">
-          <b>{author.name}</b> ({authorTimezoneLabel})<br />
-          <i>{author.note}</i><br />
-          <font size="2">
+  <table role="presentation" width="100%" border="0" cellpadding="8" cellspacing="0" class="retro-stack">
+    <tbody>
+      <tr>
+        <td class="retro-col-96 retro-top retro-center">
+          <img src={author.image} alt={author.name} width="80" height="80" class="retro-frame" decoding="async" />
+        </td>
+        <td class="retro-top">
+          <strong>{author.name}</strong> ({authorTimezoneLabel})<br />
+          <em>{author.note}</em><br />
+          <span class="retro-small">
             <a href={`mailto:${author.email}`}>{author.email}</a>
             {" · "}
-            <a href="/keys/pgp">PGP key</a>
+            <a href={author.keyPath}>PGP key</a>
             {" · "}
             <a href="/retro/contact/">Contact</a>
-          </font>
-        </font>
-      </td>
-    </tr>
+          </span>
+        </td>
+      </tr>
+    </tbody>
   </table>
 
   <hr />
 
-  <font size="4"><b>{t(lang, "about.bio.title")}</b></font>
-  <font size="3">
-    <p>{t(lang, "about.bio.p1")}</p>
-    <p>
-      {t(lang, "about.bio.p2Before")}<a href="/retro/books/">{t(lang, "about.bio.p2Link")}</a>{t(lang, "about.bio.p2After")}
-    </p>
-  </font>
-
-  <hr />
-
-  <font size="4"><b>$ whoami</b></font>
-  <ul>
-    {
-      whoamiLines.map((n) => (
-        <li>
-          <font size="2">{t(lang, `about.terminal.whoami.line${n}`)}</font>
-        </li>
-      ))
-    }
-  </ul>
-
-  <hr />
-
-  <font size="4"><b>{t(lang, "about.name.title")}</b></font>
-  <font size="3">
-    <p>{t(lang, "about.name.p1")}</p>
-    <p>{t(lang, "about.name.p2")}</p>
-    <p>{t(lang, "about.name.p3")}</p>
-    <p>{t(lang, "about.name.p4")}</p>
-  </font>
-
-  <hr />
-
-  <font size="4"><b>{t(lang, "about.interests.languagesTitle")}</b></font>
-  <table width="100%" border="1" cellpadding="5" cellspacing="0" style="margin-top: 8px;">
-    <tr style="background-color: #2A1F45;">
-      <th scope="col" align="left"><font size="2">Language</font></th>
-      <th scope="col" align="left"><font size="2">Level</font></th>
-    </tr>
-    {
-      aboutData.languages.map(({ langKey, level }) => (
-        <tr>
-          <td>
-            <font size="2">
-              <b>{t(lang, `language.${langKey}`)}</b>
-            </font>
-          </td>
-          <td>
-            <font size="2">{t(lang, `about.interests.levels.${level}`)}</font>
-          </td>
-        </tr>
-      ))
-    }
-  </table>
-  <p><font size="2">{t(lang, "about.interests.dabbling", { languages: dabblingList })}</font></p>
-
-  <hr />
-
-  <font size="4"><b>{t(lang, "about.interests.title")}</b></font>
-  <ul>
-    {
-      aboutData.interests.map((interest) => (
-        <li>
-          <font size="2">{pickLocalized(interest.content)}</font>
-        </li>
-      ))
-    }
-  </ul>
-
-  <hr />
-
-  <font size="4"><b>{t(lang, "about.vibes.likesTitle")}</b></font>
-  <ul>
-    {
-      [1, 2, 3, 4, 5].map((n) => (
-        <li>
-          <font size="2">{t(lang, `about.vibes.likes${n}`)}</font>
-        </li>
-      ))
-    }
-  </ul>
-
-  <font size="4"><b>{t(lang, "about.vibes.hillsTitle")}</b></font>
-  <ul>
-    {
-      [1, 2, 3, 4, 5].map((n) => (
-        <li>
-          <font size="2">{t(lang, `about.vibes.hills${n}`)}</font>
-        </li>
-      ))
-    }
-  </ul>
-
-  <hr />
-
-  <font size="4"><b>$ fastfetch</b></font>
-  {" "}
-  <font size="2">(<a href="/retro/uses/">full setup</a>)</font>
-  <table width="100%" border="1" cellpadding="5" cellspacing="0" style="margin-top: 8px;">
-    {
-      aboutData.fastfetch.map(({ title, rows }) => (
-        <>
-          <tr style="background-color: #1A0F2E;">
-            <th scope="colgroup" colspan="2" align="left">
-              <font size="2" color="#54D4FF">
-                {title}
-              </font>
-            </th>
-          </tr>
-          {rows.map((row) => (
-            <tr>
-              <td style="width: 30%;">
-                <font size="2">
-                  <b>{row.label}</b>
-                </font>
-              </td>
-              <td>
-                <font size="2">{row.i18nKey ? t(lang, row.i18nKey) : row.value}</font>
-              </td>
-            </tr>
-          ))}
-        </>
-      ))
-    }
-  </table>
-
-  <hr />
-
-  <font size="4"><b>{t(lang, "about.geekCode.title")}</b></font>
-  {" "}
-  <font size="2">
-    (<a href={aboutData.geekCode.decodeUrl} target="_blank" rel="noopener noreferrer">{t(lang, "about.geekCode.decode").toLowerCase()}</a>)
-  </font>
+  <h2>{t(lang, "about.bio.title")}</h2>
+  <p>{t(lang, "about.bio.p1")}</p>
   <p>
-    <font size="2">
-      <code>{aboutData.geekCode.code}</code>
-    </font>
+    {t(lang, "about.bio.p2Before")}<a href="/retro/books/">{t(lang, "about.bio.p2Link")}</a>{t(lang, "about.bio.p2After")}
   </p>
 
   <hr />
 
-  <font size="4"><b>$ git log --oneline</b></font>
-  <table width="100%" border="1" cellpadding="5" cellspacing="0" style="margin-top: 8px;">
-    {
-      commits.map((c) => {
-        const d = c.date;
-        const dateStr =
-          d.getMonth() === 0 && d.getDate() === 1
-            ? String(d.getFullYear())
-            : d.toLocaleDateString("en-GB", { year: "numeric", month: "short", day: "numeric" });
-        return (
+  <h2>$ whoami</h2>
+  <ul class="retro-small">
+    {whoamiLines.map((n) => <li>{t(lang, `about.terminal.whoami.line${n}`)}</li>)}
+  </ul>
+
+  <hr />
+
+  <h2>{t(lang, "about.name.title")}</h2>
+  <p>{t(lang, "about.name.p1")}</p>
+  <p>{t(lang, "about.name.p2")}</p>
+  <p>{t(lang, "about.name.p3")}</p>
+  <p>{t(lang, "about.name.p4")}</p>
+
+  <hr />
+
+  <h2>{t(lang, "about.interests.languagesTitle")}</h2>
+  <table width="100%" border="1" cellpadding="5" cellspacing="0" class="retro-table retro-small">
+    <thead>
+      <tr class="retro-th">
+        <th scope="col" class="retro-left">Language</th>
+        <th scope="col" class="retro-left">Level</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        aboutData.languages.map(({ langKey, level }) => (
           <tr>
-            <td style="width: 70px; vertical-align: top;">
-              <font size="2">
-                <code>{c.hash.slice(0, 7)}</code>
-              </font>
-            </td>
-            <td style="width: 100px; vertical-align: top;">
-              <font size="2">{dateStr}</font>
-            </td>
             <td>
-              <font size="2">{pickLocalized(c.content)}</font>
+              <strong>{t(lang, `language.${langKey}`)}</strong>
             </td>
+            <td>{t(lang, `about.interests.levels.${level}`)}</td>
           </tr>
-        );
-      })
-    }
+        ))
+      }
+    </tbody>
+  </table>
+  <p class="retro-small">{t(lang, "about.interests.dabbling", { languages: dabblingList })}</p>
+
+  <hr />
+
+  <h2>{t(lang, "about.interests.title")}</h2>
+  <ul class="retro-small">
+    {aboutData.interests.map((interest) => <li>{pickLocalized(interest.content)}</li>)}
+  </ul>
+
+  <hr />
+
+  <h2>{t(lang, "about.vibes.likesTitle")}</h2>
+  <ul class="retro-small">
+    {[1, 2, 3, 4, 5].map((n) => <li>{t(lang, `about.vibes.likes${n}`)}</li>)}
+  </ul>
+
+  <h2>{t(lang, "about.vibes.hillsTitle")}</h2>
+  <ul class="retro-small">
+    {[1, 2, 3, 4, 5].map((n) => <li>{t(lang, `about.vibes.hills${n}`)}</li>)}
+  </ul>
+
+  <hr />
+
+  <h2 class="retro-inline-heading">$ fastfetch</h2>{" "}
+  <span class="retro-small">(<a href="/retro/uses/">full setup</a>)</span>
+  <table width="100%" border="1" cellpadding="5" cellspacing="0" class="retro-table retro-small">
+    <tbody>
+      {
+        aboutData.fastfetch.map(({ title, rows }) => (
+          <>
+            <tr class="retro-th">
+              <th scope="colgroup" colspan="2" class="retro-left retro-accent">
+                {title}
+              </th>
+            </tr>
+            {rows.map((row) => (
+              <tr>
+                <td class="retro-col-30">
+                  <strong>{row.label}</strong>
+                </td>
+                <td>{row.i18nKey ? t(lang, row.i18nKey) : row.value}</td>
+              </tr>
+            ))}
+          </>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <hr />
+
+  <h2 class="retro-inline-heading">{t(lang, "about.geekCode.title")}</h2>{" "}
+  <span class="retro-small">
+    (<a href={aboutData.geekCode.decodeUrl} target="_blank" rel="noopener noreferrer">{t(lang, "about.geekCode.decode").toLowerCase()}</a>)
+  </span>
+  <p class="retro-small"><code>{aboutData.geekCode.code}</code></p>
+
+  <hr />
+
+  <h2>$ git log --oneline</h2>
+  <table width="100%" border="1" cellpadding="5" cellspacing="0" class="retro-table retro-small">
+    <thead>
+      <tr class="retro-th">
+        <th scope="col" class="retro-left retro-col-70">Hash</th>
+        <th scope="col" class="retro-left retro-col-105">Date</th>
+        <th scope="col" class="retro-left">Event</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        commits.map((c) => {
+          const d = c.date;
+          const dateStr =
+            d.getUTCMonth() === 0 && d.getUTCDate() === 1
+              ? String(d.getUTCFullYear())
+              : d.toLocaleDateString("en-GB", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+          return (
+            <tr>
+              <td class="retro-top">
+                <code>{c.hash.slice(0, 7)}</code>
+              </td>
+              <td class="retro-top">{dateStr}</td>
+              <td>{pickLocalized(c.content)}</td>
+            </tr>
+          );
+        })
+      }
+    </tbody>
   </table>
 </RetroLayout>
