@@ -1,6 +1,7 @@
 ---
 import Clock from "@/components/ui/Clock.astro";
 import JsOnly from "@/components/ui/JsOnly.astro";
+import WebringList from "@/components/ui/WebringList.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Card from "@/components/ui/Card.astro";
 import T from "@/components/ui/T.astro";
@@ -15,6 +16,8 @@ import { localePath } from "@/i18n/routing";
 const activeWebringItems = (await getData("webrings")).filter((w) => w.status === "active");
 const friendSites = (await getData("badges")).filter((badge) => badge.category === "friend");
 const lang = Astro.locals.lang;
+Astro.csp?.insertDirective("connect-src api.listenbrainz.org itunes.apple.com status.cafe");
+Astro.csp?.insertDirective("img-src *.ytimg.com *.rcd.gg *.googleusercontent.com moods.imood.com *.mzstatic.com");
 const resolvedSiteName = getSiteName(lang);
 const btn =
   "w-full sm:w-auto inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm sm:text-base font-medium transition-all h-10 px-6 active:translate-y-[2px]";
@@ -58,13 +61,16 @@ const btnOutline =
               <img
                 src={services.iMood.widgetUrl}
                 alt={t(lang, "home.currentMood")}
+                width="80"
+                height="15"
+                referrerpolicy="no-referrer"
                 class="inline-block pixelated h-[22px] w-auto"
                 loading="lazy"
                 decoding="async"
               />
             </a>
           </div>
-          <div id="statuscafe">
+          <div id="statuscafe" aria-live="polite" data-error={t(lang, "home.statusError")}>
             <a id="status-author" href={services.statusCafe.profileUrl} target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">
               @{author.statusCafeUsername}
             </a>
@@ -101,14 +107,7 @@ const btnOutline =
 
       <section class="mt-12" aria-labelledby="webrings-heading">
         <div class="flex items-baseline justify-between gap-4 mb-4">
-          <h2 id="webrings-heading" class="text-2xl font-bold">
-            <a
-              href={localePath(lang, routes.webring)}
-              class="no-underline hover:underline decoration-wavy decoration-primary/70 underline-offset-4 text-inherit"
-            >
-              <T key="webrings.title" />
-            </a>
-          </h2>
+          <T key="webrings.title" tag="h2" id="webrings-heading" class="text-2xl font-bold" />
           <a
             href={localePath(lang, routes.webring)}
             class="group inline-flex items-center gap-1 text-sm sm:text-base text-muted-foreground hover:text-primary transition-colors"
@@ -117,54 +116,7 @@ const btnOutline =
             <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
           </a>
         </div>
-        <div class="rounded-xl border bg-background shadow-[0_3px_0_0_hsl(var(--border)/0.65)] overflow-hidden">
-          <div class="grid grid-cols-1 sm:grid-cols-2 -mr-px -mb-px">
-            {
-              activeWebringItems.map((ring) => (
-                <nav class="flex items-center gap-1.5 px-3 py-2.5 border-r border-b hover:bg-accent/50 transition-colors" aria-label={`Navigate ${ring.name}`}>
-                  <a
-                    href={ring.previous}
-                    class="w-5 text-center text-muted-foreground hover:text-primary shrink-0"
-                    title="Previous site"
-                    aria-label={`Previous site in ${ring.name}`}
-                  >
-                    ←
-                  </a>{" "}
-                  <a
-                    href={ring.url}
-                    class="text-foreground hover:text-primary hover:underline font-medium truncate flex-1 text-center"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {ring.name}
-                  </a>{" "}
-                  {ring.random ? (
-                    <>
-                      <a
-                        href={ring.random}
-                        class="w-5 text-center text-muted-foreground hover:text-primary shrink-0"
-                        title="Random site"
-                        aria-label={`Random site in ${ring.name}`}
-                      >
-                        ?
-                      </a>{" "}
-                    </>
-                  ) : (
-                    <span class="w-5 shrink-0" aria-hidden="true" />
-                  )}
-                  <a
-                    href={ring.next}
-                    class="w-5 text-center text-muted-foreground hover:text-primary shrink-0"
-                    title="Next site"
-                    aria-label={`Next site in ${ring.name}`}
-                  >
-                    →
-                  </a>
-                </nav>
-              ))
-            }
-          </div>
-        </div>
+        <WebringList items={activeWebringItems} compact />
       </section>
 
       <section class="mt-12" aria-labelledby="check-out-heading">
@@ -177,8 +129,8 @@ const btnOutline =
                   <img
                     src={src}
                     alt={alt}
-                    width={100}
-                    height={38}
+                    width={88}
+                    height={31}
                     loading="lazy"
                     decoding="async"
                     class:list={[
@@ -204,7 +156,7 @@ const btnOutline =
               })}
             </div>
           ) : (
-            <p class="text-muted-foreground py-3 border-y">Nothing here yet :p</p>
+            <T key="home.nothingHere" tag="p" class="text-muted-foreground py-3 border-y" />
           )
         }
       </section>
@@ -217,20 +169,23 @@ const btnOutline =
 
   async function loadStatus() {
     if (/(^|\.)neocities\.org$/.test(location.hostname)) return;
+    const box = document.getElementById("statuscafe");
     const content = document.getElementById("status-content")!;
     try {
       const response = await fetch(`${services.statusCafe.profileUrl}/status.json`, { signal: AbortSignal.timeout(5000) });
       if (!response.ok) throw new Error("Status unavailable");
       const status = await response.json();
       if (typeof status.content !== "string" || !status.content) return;
-      document.getElementById("status-author")!.textContent = `@${status.author}`;
+      if (typeof status.author === "string" && status.author) {
+        document.getElementById("status-author")!.textContent = `@${status.author}`;
+      }
       document.getElementById("status-meta")!.textContent = [status.face, status.timeAgo]
-        .filter(Boolean)
+        .filter((v): v is string => typeof v === "string" && v.length > 0)
         .map((v) => ` ${v}`)
         .join("");
       content.textContent = status.content;
     } catch {
-      content.textContent = "Couldn't load status.";
+      content.textContent = box?.dataset.error || "Couldn't load status.";
     }
   }
 

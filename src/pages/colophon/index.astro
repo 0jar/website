@@ -4,7 +4,7 @@ import PageHeader from "@/components/ui/PageHeader.astro";
 import T from "@/components/ui/T.astro";
 import { t } from "@/i18n";
 import { localePath } from "@/i18n/routing";
-import { author, routes } from "@/lib/constants";
+import { author, contentLicense, migrationPostPath, routes } from "@/lib/constants";
 
 const lang = Astro.locals.lang;
 const title = t(lang, "colophon.title");
@@ -22,7 +22,7 @@ const mixedScript = lang === "vi-Hani";
       <T key="colophon.technology.build" tag="p" />
       <T key="colophon.technology.history" tag="p" id="site-history" class="scroll-mt-20" />
       <p>
-        <a href="/blog/2026/04/welcome-home-astro/" hreflang="en"><T key="colophon.technology.migration" /></a>
+        <a href={migrationPostPath} hreflang="en"><T key="colophon.technology.migration" /></a>
       </p>
       <T key="colophon.technology.hosting" tag="p" id="hosting" class="scroll-mt-20" />
     </section>
@@ -64,8 +64,8 @@ const mixedScript = lang === "vi-Hani";
       <T key="colophon.licenses.title" tag="h2" />
       <T key="colophon.licenses.body" tag="p" />
       <ul>
-        <li><a href={`${author.repoUrl}/src/branch/main/LICENSE`}>AGPL-3.0-or-later</a></li>
-        <li><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+        <li><a href={author.licenseUrl}>AGPL-3.0-or-later</a></li>
+        <li><a href={contentLicense.url}>{contentLicense.name}</a></li>
         <li><a href="/fonts/LICENSES.txt"><T key="colophon.licenses.fonts" /></a></li>
         <li><a href="/cursor/info.txt"><T key="colophon.licenses.cursors" /></a></li>
         <li><a href={localePath(lang, routes.badges)}><T key="colophon.licenses.badges" /></a></li>

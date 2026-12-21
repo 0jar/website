@@ -48,7 +48,7 @@ const stats: readonly { value: number; label: string; icon: IconName; strong?: b
           </h1>
         </div>
 
-        <nav aria-label="Repository navigation" class="border-b border-border/50 overflow-x-auto">
+        <nav aria-label={t(lang, "scrapbook.repoNav")} class="border-b border-border/50 overflow-x-auto">
           <ul class="flex items-center gap-6">
             {
               tabs.map((tab) => (

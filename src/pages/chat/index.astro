@@ -1,12 +1,16 @@
 ---
-// Chat page
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHeader from "@/components/ui/PageHeader.astro";
 import T from "@/components/ui/T.astro";
-import { t } from "@/i18n/index";
+import { t } from "@/i18n";
 import { services } from "@/lib/constants";
 
-const lang = Astro.locals?.lang || "en";
+const lang = Astro.locals.lang;
+Astro.csp?.insertDirective("connect-src iframe.chat");
+Astro.csp?.insertDirective("frame-src iframe.chat");
+Astro.csp?.insertDirective("img-src https:");
+Astro.csp?.insertScriptResource("'self'");
+Astro.csp?.insertScriptResource("https://iframe.chat");
 ---
 
 <BaseLayout title={t(lang, "chat.title")} description={t(lang, "chat.description")}>
@@ -23,8 +27,9 @@ const lang = Astro.locals?.lang || "en";
           src={services.iframeChat.host}
           id="chattable"
           class="w-full min-h-[600px] border-0"
-          title="iframe.chat widget"
+          title={t(lang, "chat.title")}
           loading="lazy"
+          referrerpolicy="no-referrer"
           sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
         <noscript>
           <div class="p-6 text-center">
@@ -37,5 +42,8 @@ const lang = Astro.locals?.lang || "en";
 </BaseLayout>
 
 <script>
-  (window as any).chattable?.initialize?.({ theme: "Bytechat" });
+  interface ChattableWindow extends Window {
+    chattable?: { initialize?: (opts: { theme: string }) => void };
+  }
+  (window as ChattableWindow).chattable?.initialize?.({ theme: "Bytechat" });
 </script>

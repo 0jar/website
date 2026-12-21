@@ -1,7 +1,10 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { t } from "@/i18n";
+
+const lang = Astro.locals.lang;
 ---
 
-<BaseLayout title="Blank" description="Intentionally blank page.">
-  <!-- Intentionally blank content area -->
+<BaseLayout title={t(lang, "blank.title")} description={t(lang, "blank.description")} metaTags={[{ name: "robots", content: "noindex" }]}>
+  <h1 class="sr-only">{t(lang, "blank.title")}</h1>
 </BaseLayout>

@@ -11,11 +11,7 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 
 <section aria-labelledby="recent-posts-heading">
   <div class="flex items-baseline justify-between gap-4 mb-4">
-    <h2 id="recent-posts-heading" class="text-2xl font-bold">
-      <a href={localePath(lang, routes.blog)} class="no-underline hover:underline decoration-wavy decoration-primary/70 underline-offset-4 text-inherit">
-        <T key="home.recentPosts" />
-      </a>
-    </h2>
+    <T key="home.recentPosts" tag="h2" id="recent-posts-heading" class="text-2xl font-bold" />
     <a
       href={localePath(lang, routes.blog)}
       class="group inline-flex items-center gap-1 text-sm sm:text-base text-muted-foreground hover:text-primary transition-colors"
@@ -28,26 +24,26 @@ const posts = (await getPublishedPosts()).slice(0, 3);
   <div class="divide-y divide-dashed border-y">
     {
       posts.map((post) => (
-        <article class="py-4 group">
-          <a href={postPath(post, lang)} class="block">
-            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
-              <h3 class="font-semibold text-base sm:text-lg group-hover:text-primary group-hover:translate-x-1 transition-all line-clamp-1">
+        <article class="py-4 group relative">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
+            <h3 class="font-semibold text-base sm:text-lg group-hover:text-primary group-hover:translate-x-1 transition-all line-clamp-1">
+              <a href={postPath(post, lang)} class="after:content-[''] after:absolute after:inset-0">
                 {post.data.title}
-              </h3>
-              <div class="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground shrink-0">
-                <time datetime={post.data.date.toISOString()} data-date={post.data.date.toISOString()}>
-                  {formatDate(post.data.date, lang, dateLong)}
-                </time>{" "}
-                <span aria-hidden="true" class="text-border">
-                  |
-                </span>{" "}
-                <span>
-                  {post.data.readingTime ?? 5} <T key="blog.minRead" />
-                </span>
-              </div>
+              </a>
+            </h3>
+            <div class="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground shrink-0">
+              <time datetime={post.data.date.toISOString()} data-date={post.data.date.toISOString()}>
+                {formatDate(post.data.date, lang, dateLong)}
+              </time>{" "}
+              <span aria-hidden="true" class="text-muted-foreground">
+                |
+              </span>{" "}
+              <span>
+                {post.data.readingTime ?? 5} <T key="blog.minRead" />
+              </span>
             </div>
-            {post.data.excerpt && <p class="text-muted-foreground mt-1.5 line-clamp-2">{post.data.excerpt}</p>}
-          </a>
+          </div>
+          {post.data.excerpt && <p class="text-muted-foreground mt-1.5 line-clamp-2">{post.data.excerpt}</p>}
         </article>
       ))
     }

@@ -4,22 +4,24 @@ import Icon from "@/components/ui/Icon.astro";
 import T from "@/components/ui/T.astro";
 import MoodCat from "@/components/home/MoodCat.astro";
 import { siteUrl } from "@/lib/constants";
+import { t } from "@/i18n";
 
+const lang = Astro.locals.lang;
 const btnClass = "inline-flex items-center justify-center gap-2 rounded-lg text-sm font-medium h-10 px-5 transition-all active:translate-y-[2px]";
 ---
 
-<BaseLayout languagePaths={{}} canonicalUrl={`${siteUrl}/404.html`} title="404 - Page Not Found">
+<BaseLayout languagePaths={{}} canonicalUrl={`${siteUrl}/404.html`} title={t(lang, "404.pageTitle")} metaTags={[{ name: "robots", content: "noindex" }]}>
   <div class="container mx-auto px-4 py-10">
     <div class="max-w-4xl mx-auto text-center">
       <button
         id="cat-404-btn"
         type="button"
-        aria-label="Pet the cat"
+        aria-label={t(lang, "404.petCat")}
         class="mb-6 flex bg-primary rounded-full p-6 w-fit mx-auto text-primary-foreground shadow-[0_4px_0_0_hsl(var(--primary)/0.45)] transition-transform duration-200 hover:-rotate-6 hover:scale-105 active:scale-95"
       >
         <Icon name="cat" size={64} />
       </button>
-      <p id="cat-404-purr" role="status" class="h-5 mb-3 text-xs font-monaspice text-primary opacity-0 transition-opacity"></p>
+      <p id="cat-404-purr" role="status" aria-live="polite" class="h-5 mb-3 text-xs font-monaspice text-primary opacity-0 transition-opacity"></p>
 
       <T key="404.title" tag="h1" class="text-3xl sm:text-4xl font-bold mb-3" />
       <T key="404.description" tag="p" class="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto mb-8" />
